@@ -1148,7 +1148,7 @@ jobs:
           set -euo pipefail
           ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
 
-      - name: 🔨 Build Kernel
+      - name: ICC object-only A/B experiment
         run: |
           WORKDIR="$(pwd)"
           export MAP="-fdebug-prefix-map=${GITHUB_WORKSPACE}=. -fmacro-prefix-map=${GITHUB_WORKSPACE}=. -ffile-prefix-map=${GITHUB_WORKSPACE}=."
@@ -1277,380 +1277,127 @@ jobs:
             exit 1
           fi
 
-          make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-            CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
-            O=$GITHUB_WORKSPACE/kout \
-            "${AUTOFDO_MAKE_ARGS[@]}" \
-            KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}" \
-            Image 2>&1 | tee -a /tmp/kbuild.log
-
-          if [[ "${{ inputs.lto_type }}" == "thin" ]]; then
-            if ! grep -Fxq -- "--lto-sample-profile=$AUTOFDO_PROFILE" "$GITHUB_WORKSPACE/kout/autofdo-linker-args.log"; then
-              echo "::error title=AutoFDO link verification failed::LLD never received --lto-sample-profile"
-              exit 1
+          # Object-only diagnostic. No Image, modules, AnyKernel ZIP or deployment.
+          set -euo pipefail
+          grep -qx 'CONFIG_CC_HAS_COUNTED_BY=y' "$CFG"
+          grep -qx 'CONFIG_INTERCONNECT=y' "$CFG"
+          E="$GITHUB_WORKSPACE/icc-evidence"
+          mkdir -p "$E"
+          cp "$CFG" "$E/resolved.config"
+          cp android/abi_gki_aarch64.stg "$E/palazik.stg"
+          cp drivers/interconnect/internal.h "$E/internal.original.h"
+          sha256sum "$CFG" drivers/interconnect/internal.h drivers/interconnect/core.c android/abi_gki_aarch64.stg > "$E/input.sha256"
+          "$CLANG_DIR/clang" --version > "$E/clang-version.txt"
+          # The original header is restored even if the diagnostic fails.
+          trap 'cp "$E/internal.original.h" drivers/interconnect/internal.h' EXIT
+          flags="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}"
+          for label in control variant; do
+            output="$GITHUB_WORKSPACE/icc-$label-out"
+            mkdir -p "$output"
+            cp "$CFG" "$output/.config"
+            if [[ "$label" == variant ]]; then
+              python3 - <<'PY'
+          from pathlib import Path
+          p=Path("drivers/interconnect/internal.h")
+          s=p.read_text()
+          old="	struct icc_req reqs[] __counted_by(num_nodes);"
+          new="#ifdef __GENKSYMS__\n	struct icc_req reqs[];\n#else\n"+old+"\n#endif"
+          assert s.count(old)==1, "unexpected icc_path declaration"
+          p.write_text(s.replace(old,new))
+          PY
             fi
-            echo "AutoFDO+ThinLTO verified: Kconfig enabled; LLD received the profile"
-            echo "- LLD received the AutoFDO sample profile at link time" >> "$GITHUB_STEP_SUMMARY"
-          fi
+            cp drivers/interconnect/internal.h "$E/internal.$label.h"
+            args=( -j2 ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-
+                   CC=clang LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper"
+                   O="$output" "${AUTOFDO_MAKE_ARGS[@]}" KCFLAGS="$flags" )
+            (
+              timeout 180s make "${args[@]}" olddefconfig
+              timeout 300s make "${args[@]}" prepare scripts
+              timeout 240s make "${args[@]}" KBUILD_SYMTYPES=1 drivers/interconnect/core.o
+              timeout 180s make "${args[@]}" KBUILD_SYMTYPES=1 drivers/interconnect/core.symtypes
+            ) 2>&1 | tee "$E/$label-build.log"
+            test -s "$output/drivers/interconnect/core.symtypes"
+            test -s "$output/drivers/interconnect/.core.o.cmd"
+            cp "$output/.config" "$E/$label.config"
+            cp "$output/drivers/interconnect/core.symtypes" "$E/$label.symtypes"
+            grep '^#SYMVER ' "$output/drivers/interconnect/.core.o.cmd" > "$E/$label.symver"
+          done
+          cp "$E/internal.original.h" drivers/interconnect/internal.h
+          cmp -s "$E/internal.original.h" drivers/interconnect/internal.h
+          trap - EXIT
+          python3 - "$E" <<'PY'
+          import json, pathlib, re, sys, difflib
+          p=pathlib.Path(sys.argv[1])
+          expected={
+              "devm_of_icc_get":("0xd9261ec1","0xcc6ed93c"),
+              "icc_disable":("0x74d48bc7","0x27418cd3"),
+              "icc_enable":("0xc2e72f1c","0xcc1483f4"),
+              "icc_put":("0xa5520429","0xc3da920e"),
+              "icc_set_bw":("0x912111d7","0x54401b7c"),
+              "icc_set_tag":("0xe96fdcf5","0x27eaa7a4"),
+              "of_icc_get":("0xa5fa9ca9","0xb1cf4f18"),
+          }
+          def config(name):
+              d={}
+              for x in (p/name).read_text().splitlines():
+                  if x.startswith("CONFIG_") and "=" in x:
+                      k,v=x.split("=",1);d[k]=v
+                  elif x.startswith("# CONFIG_") and x.endswith(" is not set"):
+                      d[x.split()[1]]="n"
+              return d
+          def crc(name):
+              d={}
+              for line in (p/name).read_text().splitlines():
+                  fields=line.split()
+                  if len(fields)!=3 or fields[0]!="#SYMVER":
+                      raise ValueError(f"unrecognized symver record: {line}")
+                  d[fields[1]]=f"0x{int(fields[2],16):08x}"
+              return d
+          stg={}
+          for b in re.finditer(r"(?m)^elf_symbol \{\n.*?^\}",(p/"palazik.stg").read_text(),re.S|re.M):
+              m=re.search(r'\n  name: "([^"]+)".*?\n  crc: (0x[0-9a-f]+)',b.group(),re.S)
+              if m: stg[m[1]]=m[2]
+          c,v=crc("control.symver"),crc("variant.symver")
+          cfg0,cfg1,cfg2=[config(n) for n in ("resolved.config","control.config","variant.config")]
+          same_config=cfg0==cfg1==cfg2
+          rows=[dict(symbol=n,expected_control=a,reference_stg=b,actual_stg=stg.get(n),
+                     control=c.get(n),variant=v.get(n),
+                     baseline_reproduced=c.get(n)==a,
+                     restored=v.get(n)==b and stg.get(n)==b)
+                for n,(a,b) in expected.items()]
+          changed={n:{"control":c.get(n),"variant":v.get(n)}
+                   for n in sorted(c.keys()|v.keys()) if c.get(n)!=v.get(n)}
+          additional=sorted(set(changed)-set(expected))
+          restored=sum(x["restored"] for x in rows)
+          baseline=sum(x["baseline_reproduced"] for x in rows)
+          old=(p/"control.symtypes").read_text().splitlines()
+          new=(p/"variant.symtypes").read_text().splitlines()
+          (p/"symtypes.diff").write_text("\n".join(difflib.unified_diff(old,new,fromfile="control.symtypes",tofile="variant.symtypes",lineterm=""))+"\n")
+          path_old=[x for x in old if x.startswith("s#icc_path ")]
+          path_new=[x for x in new if x.startswith("s#icc_path ")]
+          success=same_config and baseline==7 and restored==7 and set(c)==set(v)
+          result={"status":"CRC_RESTORED" if success else "NOT_CONFIRMED",
+                  "same_config":same_config,"baseline_matches":baseline,"restored":restored,
+                  "symbols":rows,"all_object_crc_differences":changed,
+                  "additional_changed_exports_not_in_original_seven":additional,
+                  "icc_path_symtypes":{"control":path_old,"variant":path_new},
+                  "linked_image_built":False,"device_modified":False,
+                  "proves_structural_abi":False}
+          (p/"report.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          if not success: raise SystemExit(1)
+          PY
 
-          test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
-          test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
-          {
-            sha256sum "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
-            sha256sum "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
-            sha256sum "$GITHUB_WORKSPACE/kout/.config"
-            grep -E '^(CONFIG_(BPF_SYSCALL|MODVERSIONS)=|# CONFIG_BPF_STREAM_PARSER is not set)' "$CFG"
-          } | tee "$GITHUB_WORKSPACE/parser-off-only-build-evidence.txt"
-          echo "Kernel Compilation Complete!"
-          ccache -c
-          ccache --evict-older-than 10800s
-          echo "CCache Status:"
-          ccache -s
-          df -h
-
-      - name: 📋 Preserve resolved kernel config
+      - name: Preserve ICC A/B evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kernel-config-diagnostics-${{ github.run_id }}
+          name: kmi-icc-counted-by-${{ github.run_id }}
           path: |
-            kout/.config
-            resolved-kernel.config
-            kernel-config-diagnostics.md
-            autofdo-profile-summary.txt
-            kout/autofdo-linker-args.log
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Preserve experimental KMI evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: parser-off-only-kmi-${{ github.run_id }}
-          path: |
-            kout/.config
-            kout/vmlinux.symvers
+            icc-evidence/
             kernel-source-archive.sha256
             kernel-source-revision.txt
-            parser-off-only-build-evidence.txt
+            resolved-kernel.config
             /tmp/kbuild.log
-          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
-
-      - name: 🧩 Build Kasumi LKM
-        if: inputs.ksumi_lkm
-        run: |
-          set -e
-          cd $GITHUB_WORKSPACE/kernel_workspace
-
-          echo "📦 Cloning Kasumi..."
-          rm -rf kasumi
-          git clone --depth=1 https://github.com/Rouyashiki/Kasumi.git kasumi
-
-          echo "🔧 Preparing the same AOSP toolchain used for the 6.6.143 kernel..."
-          export PATH="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH"
-          CLANG_DIR="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin"
-          echo "Clang: $($CLANG_DIR/clang --version | head -n 1)"
-          echo "LLD:   $($CLANG_DIR/ld.lld --version | head -n 1)"
-
-          # Each GitHub Actions step has its own shell, so the ld-wrapper
-          # created by the kernel build step is not guaranteed to exist here.
-          cat > "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" <<'EOF'
-          #!/bin/bash
-          exec ld.lld "$@" --thinlto-cache-dir=$LDCACHE_DIR --thinlto-jobs=$(($(nproc --all) / 2))
-          EOF
-          chmod +x "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper"
-
-          # The Image build may leave generated ARM64 UAPI wrapper headers in
-          # the source tree (arch/arm64/include/generated). Linux 6.6 refuses
-          # modules_prepare when this source-tree path exists. It was absent
-          # after source extraction, so remove only this generated directory.
-          echo "🧹 Removing generated ARM64 headers from source tree..."
-          rm -rf "$GITHUB_WORKSPACE/kernel_workspace/common/arch/arm64/include/generated"
-
-          # Prepare the output tree for an external module; Linux 6.6 generates
-          # scripts/module.lds through modules_prepare, required by the final link.
-          echo "🔧 Preparing kernel tree for external modules..."
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="ccache clang" \
-            O=$GITHUB_WORKSPACE/kout \
-            modules_prepare
-
-          if [ ! -s "$GITHUB_WORKSPACE/kout/scripts/module.lds" ]; then
-            echo "::error::kout/scripts/module.lds was not generated by modules_prepare"
-            exit 1
-          fi
-
-          # The kernel workflow does not build in-tree modules, so the external
-          # module's Module.symvers is absent. vmlinux.symvers is generated
-          # during the vmlinux link and contains the exported kernel symbols
-          # required by modpost for Kasumi.
-          if [ ! -s "$GITHUB_WORKSPACE/kout/Module.symvers" ]; then
-            if [ ! -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers" ]; then
-              echo "::error::Neither kout/Module.symvers nor kout/vmlinux.symvers exists"
-              exit 1
-            fi
-            cp "$GITHUB_WORKSPACE/kout/vmlinux.symvers" \
-               "$GITHUB_WORKSPACE/kout/Module.symvers"
-            echo "✅ Prepared kout/Module.symvers from kout/vmlinux.symvers"
-          fi
-
-          echo "🔧 Building Kasumi against the prepared 6.6.143 kernel..."
-          set -o pipefail
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="ccache clang" \
-            LD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            HOSTLD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            O=$GITHUB_WORKSPACE/kout \
-            M=$GITHUB_WORKSPACE/kernel_workspace/kasumi/src \
-            modules 2>&1 | tee -a /tmp/kasumi-kbuild.log
-
-          KASUMI_KO="$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/kasumi_lkm.ko"
-          if [ ! -f "$KASUMI_KO" ]; then
-            echo "::error::Kasumi module was not produced: $KASUMI_KO"
-            find "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src" -maxdepth 1 -type f -name '*.ko' -print
-            exit 1
-          fi
-
-          mkdir -p "$GITHUB_WORKSPACE/kasumi-artifact"
-          cp "$KASUMI_KO" "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-          cp "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/Module.symvers" "$GITHUB_WORKSPACE/kasumi-artifact/" 2>/dev/null || true
-
-          echo "✅ Kasumi LKM built successfully:"
-          ls -lh "$GITHUB_WORKSPACE/kasumi-artifact/"
-          file "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-
-      - name: 📦 Save New CCache
-        if: success()
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 📦 Save LTO CCache
-        if: success() && inputs.lto_type == 'thin'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 🧠 Package AK3 ZIP
-        id: create_zip
-        run: |
-          cd kernel_workspace
-          git clone https://github.com/palazik/AnyKernel3 --depth=1
-          rm -rf ./AnyKernel3/.git
-          cd AnyKernel3
-          cp $GITHUB_WORKSPACE/kout/arch/arm64/boot/Image ./Image
-          if [[ ! -f ./Image ]]; then
-            echo "Kernel Image not found, build may have failed."
-            exit 1
-          fi
-          case "${{ inputs.ksu_type }}" in
-            "SukiSU Ultra") KSU_TYPENAME="SukiSU-Ultra" ;;
-            "KernelSU Next") KSU_TYPENAME="KSUNext" ;;
-            *) KSU_TYPENAME="${{ inputs.ksu_type }}" ;;
-          esac
-          if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
-            wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
-          fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-only.zip
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          zip -r ../$AK3_NAME ./*
-          echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
-
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "Author: $GITHUB_ACTOR" > ./ak3.log
-          echo "Repo: $GITHUB_REPOSITORY" >> ./ak3.log
-          echo "Branch: $GITHUB_REF_NAME" >> ./ak3.log
-          echo "Run ID: $GITHUB_RUN_ID" >> ./ak3.log
-          echo "Commit: $GITHUB_SHA" >> ./ak3.log
-          echo "Time: $TIME_NOW" >> ./ak3.log
-          echo "Kernel Ver: $FULL_VERSION" >> ./ak3.log
-          echo "KSU Branch: ${KSU_TYPENAME}" >> ./ak3.log
-          echo "KSU Ver: ${KSUVER}" >> ./ak3.log
-          echo "SuSFS: ${{ github.event.inputs.SUSFS }}" >> ./ak3.log
-          echo "LZ4: ${{ github.event.inputs.lz4_enable }}" >> ./ak3.log
-          echo "LZ4KD: ${{ github.event.inputs.lz4kd_enable }}" >> ./ak3.log
-          echo "BBR&Brutal: ${{ github.event.inputs.bbr_enable }}" >> ./ak3.log
-          echo "BBRv3: true (stock)" >> ./ak3.log
-          echo "ADIOS: ${{ github.event.inputs.adios_enable }}" >> ./ak3.log
-          echo "Re-Kernel: ${{ github.event.inputs.rekernel_enable }}" >> ./ak3.log
-          echo "BBG: ${{ github.event.inputs.baseband_guard }}" >> ./ak3.log
-          echo "NTSync: ${{ github.event.inputs.ntsync_enable }}" >> ./ak3.log
-          echo "Droidspaces: ${{ github.event.inputs.droidspaces_enable }}" >> ./ak3.log
-          echo "IP_SET+IPv6NAT: ${{ github.event.inputs.ip_set_enable }}" >> ./ak3.log
-          echo "TTL: ${{ github.event.inputs.ttl_enable }}" >> ./ak3.log
-          echo "MemOpt: ${{ github.event.inputs.mem_opt_patches }}" >> ./ak3.log
-          echo "BORE: ${{ github.event.inputs.bore_enable }}" >> ./ak3.log
-          zip -z ../$AK3_NAME < ./ak3.log
-
-      - name: 📤 Upload Kasumi LKM
-        if: inputs.ksumi_lkm
-        uses: actions/upload-artifact@v4
-        with:
-          name: kasumi-lkm-${{ env.KERNEL_FULL_VERSION }}
-          path: |
-            ${{ github.workspace }}/kasumi-artifact/kasumi_lkm.ko
-            ${{ github.workspace }}/kasumi-artifact/Module.symvers
-
-      - name: 📤 Upload AnyKernel3
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.create_zip.outputs.ak3name }}
-          path: ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip
-
-      - name: 📝 Make ZRAM module
-        run: |
-          ZRAM_KO=$(find $GITHUB_WORKSPACE/kout -name "zram.ko" | head -1)
-          if [ -z "$ZRAM_KO" ]; then
-            echo "⚠️ zram.ko not found, skipping"
-            exit 0
-          fi
-          curl -L "https://github.com/cctv18/oppo_oplus_realme_sm8750/raw/refs/heads/main/zram.zip" -o zram.zip
-          unzip -q zram.zip -d zram
-          find zram -name "zram.ko" -exec cp "$ZRAM_KO" {} \;
-          rm -f zram.zip
-          echo "✅ Done!"
-
-      - name: 📤 Upload zram.zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: zram-module
-          path: ./zram/*
-
-      - name: Send Telegram Notification (Success)
-        if: ${{ false }}
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_HASH=$(echo "${{ github.sha }}" | cut -c1-8)
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-
-
-          CAPTION="✅ <b>Kernel Build Successful!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$COMMIT_HASH</a>
-          🔧 <b>Kernel features:</b> see workflow configuration"
-
-          ZIP_PATH=$(ls ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip | head -n 1)
-          curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-            -F chat_id="$TELEGRAM_CHAT_ID" \
-            -F document="@$ZIP_PATH" \
-            -F caption="$CAPTION" \
-            -F parse_mode="HTML"
-
-      - name: Send Telegram Notification (Failure)
-        if: ${{ false }}
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          CAPTION="❌ <b>Kernel Build Failed!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$(echo "${{ github.sha }}" | cut -c1-8)</a>"
-
-          if [ -s /tmp/kbuild.log ]; then
-            tail -n 3000 /tmp/kbuild.log > /tmp/kbuild_tail.log
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-              -F chat_id="$TELEGRAM_CHAT_ID" \
-              -F document="@/tmp/kbuild_tail.log" \
-              -F caption="$CAPTION" \
-              -F parse_mode="HTML"
-          else
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
-              -d chat_id="$TELEGRAM_CHAT_ID" \
-              -d text="$CAPTION" \
-              -d parse_mode="HTML"
-          fi
-
-  release:
-    needs: build
-    if: ${{ false }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
-      actions: read
-
-    steps:
-      - name: Download ZIP Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.build.outputs.ak3name }}
-          path: ./release_zips
-
-      - name: Set Environment Variables
-        run: |
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          echo "FULL_VERSION=$FULL_VERSION" >> $GITHUB_ENV
-          TIME="$(TZ='Asia/Shanghai' date +'%y%m%d%H%M%S')"
-          TIME_FORM="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "TIME=$TIME" >> $GITHUB_ENV
-          echo "TIME_FORM=$TIME_FORM" >> $GITHUB_ENV
-          TAG_HEAD="OPPO-OPlus-Realme-build"
-          echo "TAG_HEAD=$TAG_HEAD" >> $GITHUB_ENV
-          echo "KSU_TYPENAME=${{ inputs.ksu_type }}" >> $GITHUB_ENV
-
-      - name: Create Release
-        if: ${{ github.event.inputs.github_release == 'true' }}
-        id: create_release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cat << 'EOF' > release_notes.md
-          ### 📱 OnePlus 13 ${{ inputs.ksu_type }} SM8750 AOSP Clang
-          > ⚠️ **ROM Compatibility:** Built with **AOSP Clang** for **AOSP-based ROMs** only. To flash on **ColorOS / OxygenOS**, run the `OP13 Kernel Build` workflow yourself (ZyCromerZ Clang builds are for ColorOS / OxygenOS only).
-
-          - **Kernel Version:** ${{ env.FULL_VERSION }}
-          - **Build Time:** ${{ env.TIME_FORM }}
-          - **KSU Branch:** ${{ inputs.ksu_type }}
-          - **SuSFS:** ${{ github.event.inputs.SUSFS }}
-          - **NTSync:** ${{ github.event.inputs.ntsync_enable }}
-          - **Droidspaces:** ${{ github.event.inputs.droidspaces_enable }}
-          - **IP_SET + IPv6 NAT:** ${{ github.event.inputs.ip_set_enable }}
-          - **TTL Target:** ${{ github.event.inputs.ttl_enable }}
-          - **Memory & Scheduler Optimizations:** ${{ github.event.inputs.mem_opt_patches }}
-          - **Multi-Manager:** true
-          - **LZ4:** ${{ github.event.inputs.lz4_enable }}
-          - **LZ4KD:** ${{ github.event.inputs.lz4kd_enable }}
-          - **BTF + eBPF + FUSE-BPF:** ${{ github.event.inputs.bpf_stack_enable }}
-          - **BBR/Brutal:** ${{ github.event.inputs.bbr_enable }}
-          - **BBRv3:** true (stock)
-          - **ADIOS IO:** ${{ github.event.inputs.adios_enable }}
-          - **Baseband Guard:** ${{ github.event.inputs.baseband_guard }}
-          - **Fengchi:** ${{ github.event.inputs.fengchi }}
-          - **Oryon CPU Optimizations:** ${{ github.event.inputs.cpu_opt }}
-          - **Unicode Fix:** true (stock)
-          - **BORE Scheduler:** ${{ github.event.inputs.bore_enable }}
-          - **WireGuard:** ${{ github.event.inputs.wireguard }}
-          - **LRNG v60:** ${{ github.event.inputs.lrng_enable }}
-          - **Wakelock Blocker:** ${{ github.event.inputs.wakelock_blocker }}
-          EOF
-
-          gh release create "${{ env.TAG_HEAD }}-${{ env.TIME }}" \
-            --repo "${{ github.repository }}" \
-            --title "${{ env.TAG_HEAD }}-${{ env.FULL_VERSION }}" \
-            --notes-file release_notes.md \
-            release_zips/AnyKernel3_*.zip
