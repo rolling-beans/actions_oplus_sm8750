@@ -1142,26 +1142,11 @@ jobs:
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
           echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
 
-      - name: Configure experimental parser-on kernel
+      - name: Configure experimental parser-off kernel
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          ./scripts/config --file arch/arm64/configs/gki_defconfig --enable BPF_STREAM_PARSER
-
-      - name: Integrate VPNHide Next v2.5.9 (in-tree)
-        working-directory: kernel_workspace/common
-        run: |
-          set -euo pipefail
-          BACKEND_SHA=1d68113b8cf48b0f9252332921c3245bcb75ca8c
-          BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
-          git init "$BACKEND_DIR"
-          git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
-          git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
-          git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
-          test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
-          bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
-          ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
-          printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
+          ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
 
       - name: 🔨 Build Kernel
         run: |
@@ -1273,9 +1258,10 @@ jobs:
           fi
 
           # Fail closed if either requested experimental configuration is not resolved.
-          grep -qx 'CONFIG_BPF_STREAM_PARSER=y' "$CFG" || { echo "::error::BPF_STREAM_PARSER is not enabled"; exit 1; }
-          grep -qx 'CONFIG_STREAM_PARSER=y' "$CFG" || { echo "::error::STREAM_PARSER is not enabled"; exit 1; }
-          grep -qx 'CONFIG_VPNHIDE=y' "$CFG" || { echo "::error::VPNHIDE is not built in"; exit 1; }
+          grep -qx '# CONFIG_BPF_STREAM_PARSER is not set' "$CFG" || { echo "::error::BPF_STREAM_PARSER is not disabled"; exit 1; }
+          if grep -Eq '^CONFIG_(STREAM_PARSER|VPNHIDE)=[ym]$' "$CFG"; then
+            echo "::error::STREAM_PARSER or VPNHIDE unexpectedly enabled"; exit 1
+          fi
           grep -qx 'CONFIG_MODVERSIONS=y' "$CFG" || { echo "::error::MODVERSIONS is not enabled"; exit 1; }
 
           # Check the resolved configuration and pass the profile via the
@@ -1309,13 +1295,12 @@ jobs:
 
           test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
           test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
-          test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
           {
             sha256sum "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
             sha256sum "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
             sha256sum "$GITHUB_WORKSPACE/kout/.config"
-            grep -E '^CONFIG_(VPNHIDE|BPF_SYSCALL|MODVERSIONS|BPF_STREAM_PARSER|STREAM_PARSER)=' "$CFG"
-          } | tee "$GITHUB_WORKSPACE/parser-on-vpnhide-build-evidence.txt"
+            grep -E '^(CONFIG_(BPF_SYSCALL|MODVERSIONS)=|# CONFIG_BPF_STREAM_PARSER is not set)' "$CFG"
+          } | tee "$GITHUB_WORKSPACE/parser-off-only-build-evidence.txt"
           echo "Kernel Compilation Complete!"
           ccache -c
           ccache --evict-older-than 10800s
@@ -1340,14 +1325,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: parser-on-vpnhide-kmi-${{ github.run_id }}
+          name: parser-off-only-kmi-${{ github.run_id }}
           path: |
             kout/.config
             kout/vmlinux.symvers
-            vpnhide-backend-revision.txt
             kernel-source-archive.sha256
             kernel-source-revision.txt
-            parser-on-vpnhide-build-evidence.txt
+            parser-off-only-build-evidence.txt
             /tmp/kbuild.log
           include-hidden-files: true
           if-no-files-found: warn
@@ -1476,7 +1460,7 @@ jobs:
           if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
             wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
           fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseron-vpnhide.zip
+          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-only.zip
           FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
           zip -r ../$AK3_NAME ./*
           echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
