@@ -217,8 +217,10 @@ jobs:
             libelf-dev dos2unix pahole cmake &
 
           echo "Cloning source repository..."
-          curl -L https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/refs/heads/${{ env.KERNEL_FULL_VERSION }}_oneplus13_coloros16.zip \
+          curl -L https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b.zip \
             -o common.zip &&
+          sha256sum common.zip > "$GITHUB_WORKSPACE/kernel-source-archive.sha256" &&
+          printf '%s\n' '7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b' > "$GITHUB_WORKSPACE/kernel-source-revision.txt" &&
           unzip -q common.zip &&
           mv android_kernel_common_oneplus_sm8750-* common &&
           rm -f common.zip &
@@ -702,7 +704,7 @@ jobs:
         run: |
           cd kernel_workspace/common
           echo "🛠️ Setting up NoMount (builtin)..."
-          curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
+          curl -fsSL https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s -- dev
 
 
       - name: Apply LZ4 1.10.0 & ZSTD 1.5.7 Patches
@@ -1345,8 +1347,11 @@ jobs:
             kout/.config
             kout/vmlinux.symvers
             vpnhide-backend-revision.txt
+            kernel-source-archive.sha256
+            kernel-source-revision.txt
             parser-off-vpnhide-build-evidence.txt
             /tmp/kbuild.log
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
 
@@ -1540,6 +1545,7 @@ jobs:
 
       - name: Send Telegram Notification (Success)
         if: ${{ false }}
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -1561,7 +1567,10 @@ jobs:
           🔧 <b>Kernel features:</b> see workflow configuration"
 
           ZIP_PATH=$(ls ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip | head -n 1)
-          curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
+          curl --silent --show-error --fail-with-body \
+            --retry 4 --retry-all-errors --retry-delay 2 \
+            --connect-timeout 15 --max-time 180 \
+            -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
             -F chat_id="$TELEGRAM_CHAT_ID" \
             -F document="@$ZIP_PATH" \
             -F caption="$CAPTION" \
@@ -1569,6 +1578,7 @@ jobs:
 
       - name: Send Telegram Notification (Failure)
         if: ${{ false }}
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -1586,13 +1596,19 @@ jobs:
 
           if [ -s /tmp/kbuild.log ]; then
             tail -n 3000 /tmp/kbuild.log > /tmp/kbuild_tail.log
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
+            curl --silent --show-error --fail-with-body \
+              --retry 4 --retry-all-errors --retry-delay 2 \
+              --connect-timeout 15 --max-time 180 \
+              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
               -F chat_id="$TELEGRAM_CHAT_ID" \
               -F document="@/tmp/kbuild_tail.log" \
               -F caption="$CAPTION" \
               -F parse_mode="HTML"
           else
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+            curl --silent --show-error --fail-with-body \
+              --retry 4 --retry-all-errors --retry-delay 2 \
+              --connect-timeout 15 --max-time 180 \
+              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
               -d chat_id="$TELEGRAM_CHAT_ID" \
               -d text="$CAPTION" \
               -d parse_mode="HTML"
