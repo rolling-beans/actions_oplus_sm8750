@@ -1489,6 +1489,7 @@ jobs:
 
       - name: Send Telegram Notification (Success)
         if: success()
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -1510,7 +1511,10 @@ jobs:
           🔧 <b>Kernel features:</b> see workflow configuration"
 
           ZIP_PATH=$(ls ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip | head -n 1)
-          curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
+          curl --silent --show-error --fail-with-body \
+            --retry 4 --retry-all-errors --retry-delay 2 \
+            --connect-timeout 15 --max-time 180 \
+            -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
             -F chat_id="$TELEGRAM_CHAT_ID" \
             -F document="@$ZIP_PATH" \
             -F caption="$CAPTION" \
@@ -1518,6 +1522,7 @@ jobs:
 
       - name: Send Telegram Notification (Failure)
         if: failure()
+        continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -1535,13 +1540,19 @@ jobs:
 
           if [ -s /tmp/kbuild.log ]; then
             tail -n 3000 /tmp/kbuild.log > /tmp/kbuild_tail.log
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
+            curl --silent --show-error --fail-with-body \
+              --retry 4 --retry-all-errors --retry-delay 2 \
+              --connect-timeout 15 --max-time 180 \
+              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
               -F chat_id="$TELEGRAM_CHAT_ID" \
               -F document="@/tmp/kbuild_tail.log" \
               -F caption="$CAPTION" \
               -F parse_mode="HTML"
           else
-            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+            curl --silent --show-error --fail-with-body \
+              --retry 4 --retry-all-errors --retry-delay 2 \
+              --connect-timeout 15 --max-time 180 \
+              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
               -d chat_id="$TELEGRAM_CHAT_ID" \
               -d text="$CAPTION" \
               -d parse_mode="HTML"
