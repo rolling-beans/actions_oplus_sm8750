@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Three-way object comparison on disposable CI source copies. No device access.
+set -euo pipefail
+: "${GITHUB_WORKSPACE:?GITHUB_WORKSPACE is required}"
+W="$GITHUB_WORKSPACE"
+S="$W/kernel_workspace/common"
+E="$W/vpnhide-kmi-evidence"
+HELPERS="$W/ci-tools/.github/scripts"
+SOURCES=(
+  kernel/bpf/syscall.c
+  net/core/dev_ioctl.c net/core/fib_rules.c net/core/net-procfs.c net/core/rtnetlink.c
+  net/ipv4/fib_semantics.c net/ipv4/fib_trie.c net/ipv4/devinet.c
+  net/ipv4/udp.c net/ipv4/ip_sockglue.c
+  net/ipv6/ip6_fib.c net/ipv6/route.c net/ipv6/addrconf.c
+  net/ipv6/udp.c net/ipv6/af_inet6.c net/ipv6/datagram.c
+  net/sched/sch_api.c net/socket.c
+)
+BACKEND=(security/vpnhide/core.c security/vpnhide/hook_socket.c
+         security/vpnhide/hook_netlink.c security/vpnhide/hook_fs.c)
+mkdir -p "$E"
+
+if [[ "${1:-}" == snapshot ]]; then
+  [[ ! -e "$E/sources/baseline" ]] || { echo 'Baseline snapshot already exists' >&2; exit 1; }
+  mkdir -p "$E/sources/baseline"
+  cd "$S"
+  for src in "${SOURCES[@]}"; do
+    test -s "$src"
+    if grep -q 'linux/vpnhide.h' "$src"; then
+      echo "Baseline already contains VPNHide: $src" >&2; exit 1
+    fi
+  done
+  cp --parents "${SOURCES[@]}" "$E/sources/baseline/"
+  sha256sum "${SOURCES[@]}" > "$E/sources-baseline.sha256"
+  exit 0
+fi
+[[ "${1:-}" == run ]] || { echo 'Usage: kmi_vpnhide_probe.sh snapshot|run' >&2; exit 2; }
+
+test -s "$W/kout/.config"
+test -s "$HELPERS/vpnhide-lean.h"
+test -s "$HELPERS/vpnhide-expected-crcs.json"
+test -s "$E/sources/baseline/kernel/bpf/syscall.c"
+grep -qx 'CONFIG_VPNHIDE=y' "$W/kout/.config"
+grep -qx 'CONFIG_MODVERSIONS=y' "$W/kout/.config"
+grep -qx '# CONFIG_BPF_STREAM_PARSER is not set' "$W/kout/.config"
+mkdir -p "$E/sources/original"
+cd "$S"
+cp --parents "${SOURCES[@]}" "${BACKEND[@]}" include/linux/vpnhide.h \
+  security/vpnhide/vpnhide.h "$E/sources/original/"
+for src in "${SOURCES[@]}"; do
+  [[ "$(grep -c '^#include <linux/vpnhide.h>' "$src")" == 1 ]] || {
+    echo "Unexpected VPNHide include count: $src" >&2; exit 1;
+  }
+done
+sha256sum "${SOURCES[@]}" "${BACKEND[@]}" include/linux/vpnhide.h \
+  > "$E/sources-original.sha256"
+cp "$W/kout/.config" "$E/requested.config"
+clang --version > "$E/clang-version.txt"
+
+# Preserve ABI feature detection added by upstream apply.sh to the copied header.
+python3 - "$S/include/linux/vpnhide.h" "$HELPERS/vpnhide-lean.h" "$E" <<'PY'
+import difflib, hashlib, json, re, sys
+from pathlib import Path
+original, candidate = [Path(p).read_text() for p in sys.argv[1:3]]
+e = Path(sys.argv[3])
+detected = re.findall(r'^#define VPNHIDE_(?:SOCK_FROM_FILE_ONE_ARG|FIB_RULE_HAS_UID_RANGE) 1$', original, re.M)
+assert original.count('#ifdef CONFIG_VPNHIDE') == candidate.count('#ifdef CONFIG_VPNHIDE') == 1
+candidate = candidate.replace('#ifdef CONFIG_VPNHIDE\n', '#ifdef CONFIG_VPNHIDE\n' + ''.join(x+'\n' for x in detected), 1)
+assert '__GENKSYMS__' not in candidate
+(e/'candidate.h').write_text(candidate)
+(e/'applied-header.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True), candidate.splitlines(True), fromfile='a/include/linux/vpnhide.h', tofile='b/include/linux/vpnhide.h')))
+(e/'header-provenance.json').write_text(json.dumps({'detected_defines':detected, 'original_sha256':hashlib.sha256(original.encode()).hexdigest(), 'candidate_sha256':hashlib.sha256(candidate.encode()).hexdigest()}, indent=2)+'\n')
+PY
+
+flags="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP:-}"
+afdo=()
+if grep -qx 'CONFIG_AUTOFDO_CLANG=y' "$W/kout/.config"; then
+  test -s "${AUTOFDO_PROFILE:?AutoFDO profile is required}"
+  afdo=("CLANG_AUTOFDO_PROFILE=$AUTOFDO_PROFILE")
+fi
+
+for label in baseline original lean; do
+  srcroot="$W/kernel_workspace/vpnhide-$label-common"
+  out="$W/vpnhide-$label-out"
+  [[ ! -e "$srcroot" && ! -e "$out" ]] || { echo "Experiment destination exists: $label" >&2; exit 1; }
+  mkdir -p "$srcroot" "$out" "$E/$label"
+  rsync -a --no-owner --no-group --exclude='/.git/' --exclude='/.config' \
+    --exclude='/include/config/' --exclude='/include/generated/' \
+    --exclude='/arch/arm64/include/generated/' "$S/" "$srcroot/"
+  if [[ "$label" == baseline ]]; then
+    for src in "${SOURCES[@]}"; do cp "$E/sources/baseline/$src" "$srcroot/$src"; done
+  elif [[ "$label" == lean ]]; then
+    cp "$E/candidate.h" "$srcroot/include/linux/vpnhide.h"
+  fi
+  cp "$W/kout/.config" "$out/.config"
+  objects=("${SOURCES[@]/%.c/.o}")
+  if [[ "$label" != baseline ]]; then objects+=("${BACKEND[@]/%.c/.o}"); fi
+  args=(-C "$srcroot" -j"$(nproc --all)" O="$out" ARCH=arm64 LLVM=1 LLVM_IAS=1
+        CROSS_COMPILE=aarch64-linux-gnu- CC=clang LD="$S/ld-wrapper" HOSTLD="$S/ld-wrapper"
+        "${afdo[@]}" KCFLAGS="$flags" KBUILD_SYMTYPES=1)
+  (
+    timeout 180s make "${args[@]}" olddefconfig
+    timeout 300s make "${args[@]}" prepare scripts
+    timeout 600s make "${args[@]}" "${objects[@]}"
+  ) 2>&1 | tee "$E/$label-build.log"
+  cp "$out/.config" "$E/$label/effective.config"
+  for obj in "${objects[@]}"; do
+    dir="$(dirname "$obj")"
+    stem="$(basename "$obj" .o)"
+    test -s "$out/$dir/.$stem.o.cmd"
+    mkdir -p "$E/$label/$dir"
+    cp "$out/$dir/.$stem.o.cmd" "$E/$label/$dir/"
+    if [[ -f "$out/$dir/$stem.symtypes" ]]; then
+      cp "$out/$dir/$stem.symtypes" "$E/$label/$dir/"
+    fi
+  done
+  if [[ "$label" == lean ]]; then
+    # Compile the public header on its own in both enabled and disabled forms.
+    printf '#include <linux/vpnhide.h>\n' > "$srcroot/security/vpnhide/kmi_header_enabled.c"
+    printf '#undef CONFIG_VPNHIDE\n#include <linux/vpnhide.h>\n' > "$srcroot/security/vpnhide/kmi_header_disabled.c"
+    timeout 180s make "${args[@]}" \
+      KCFLAGS="$flags -Werror=implicit-function-declaration -Werror=implicit-int" \
+      security/vpnhide/kmi_header_enabled.o security/vpnhide/kmi_header_disabled.o \
+      2>&1 | tee "$E/header-self-contained.log"
+  fi
+done
+
+python3 "$HELPERS/kmi_vpnhide_compare.py" --evidence "$E" \
+  --expected "$HELPERS/vpnhide-expected-crcs.json" --expected-new-exports 23
+cat "$E/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+# Only a successful full comparison selects the candidate for the linked build.
+cmp -s "$S/include/linux/vpnhide.h" "$E/sources/original/include/linux/vpnhide.h"
+cp "$E/candidate.h" "$S/include/linux/vpnhide.h"
+sha256sum "$S/include/linux/vpnhide.h" > "$E/selected-header.sha256"
+echo 'VPNHide object comparison passed; selected lean header for full Image build.'

@@ -1,0 +1,222 @@
+{
+  "baseline_exports": 17416,
+  "original_exports": 17439,
+  "changed": {
+    "__ip_dev_find": [
+      "0x2ddef6ce",
+      "0x58e98057"
+    ],
+    "__qdisc_calculate_pkt_len": [
+      "0x23ac7ca7",
+      "0xd3cd8337"
+    ],
+    "bpf_link_get_from_fd": [
+      "0x90e98aa5",
+      "0x79eb5630"
+    ],
+    "bpf_link_inc_not_zero": [
+      "0x4449ed37",
+      "0x46c60528"
+    ],
+    "bpf_link_put": [
+      "0x4c5de6f4",
+      "0x5041977f"
+    ],
+    "bpf_map_get": [
+      "0x175367ed",
+      "0xa82cb558"
+    ],
+    "bpf_map_inc": [
+      "0xb8b26263",
+      "0x3da72656"
+    ],
+    "bpf_map_inc_not_zero": [
+      "0x06a9dd24",
+      "0xa07acf8f"
+    ],
+    "bpf_map_inc_with_uref": [
+      "0x221e3706",
+      "0xce673c09"
+    ],
+    "bpf_map_put": [
+      "0x9829960e",
+      "0xe0e11cb9"
+    ],
+    "bpf_prog_add": [
+      "0x1e0154e9",
+      "0x90db3e3b"
+    ],
+    "bpf_prog_get_type_dev": [
+      "0x3a57f8ca",
+      "0x4a8e2015"
+    ],
+    "bpf_prog_inc": [
+      "0xbf2ae155",
+      "0x11bb9291"
+    ],
+    "bpf_prog_inc_not_zero": [
+      "0x2a201d04",
+      "0x7b79daff"
+    ],
+    "bpf_prog_put": [
+      "0x8c096744",
+      "0x21d32b42"
+    ],
+    "bpf_prog_sub": [
+      "0x0f63c141",
+      "0x15ca93ae"
+    ],
+    "dev_load": [
+      "0xb990ab45",
+      "0xb0c34851"
+    ],
+    "fib_default_rule_add": [
+      "0x41b72944",
+      "0x179720fe"
+    ],
+    "fib_nl_delrule": [
+      "0x93210056",
+      "0xf86c3379"
+    ],
+    "fib_nl_newrule": [
+      "0x4b98b757",
+      "0xbc9c0e68"
+    ],
+    "fib_rule_matchall": [
+      "0x44934084",
+      "0xc50c4bd8"
+    ],
+    "fib_rules_dump": [
+      "0x1754eb6e",
+      "0xd06eb7bc"
+    ],
+    "fib_rules_lookup": [
+      "0x7475fef9",
+      "0x3502eebc"
+    ],
+    "fib_rules_register": [
+      "0xbe468981",
+      "0xf5d019aa"
+    ],
+    "fib_rules_seq_read": [
+      "0xa32d82e7",
+      "0xee4120c8"
+    ],
+    "fib_rules_unregister": [
+      "0x45a5875a",
+      "0x440156e5"
+    ],
+    "generic_hwtstamp_get_lower": [
+      "0x35b07e68",
+      "0x3d8a971a"
+    ],
+    "generic_hwtstamp_set_lower": [
+      "0xd59ad056",
+      "0x4e231926"
+    ],
+    "in_dev_finish_destroy": [
+      "0x09277d93",
+      "0x73ef0b81"
+    ],
+    "inet_confirm_addr": [
+      "0x543fca16",
+      "0x92c491ce"
+    ],
+    "inet_select_addr": [
+      "0xb8eeae35",
+      "0xb402f0d9"
+    ],
+    "inetdev_by_index": [
+      "0xfaebbc52",
+      "0x26162139"
+    ],
+    "ip_cmsg_recv_offset": [
+      "0x06484a8f",
+      "0xd82242fc"
+    ],
+    "ip_getsockopt": [
+      "0x5a80313f",
+      "0x6a14149a"
+    ],
+    "ip_icmp_error": [
+      "0xfc0ef559",
+      "0xa4dba3ff"
+    ],
+    "ip_setsockopt": [
+      "0xb3bc4f70",
+      "0x831769d8"
+    ],
+    "ip_sock_set_freebind": [
+      "0x9bd361b1",
+      "0x604369be"
+    ],
+    "ip_sock_set_mtu_discover": [
+      "0x1db4afb8",
+      "0x689c546f"
+    ],
+    "ip_sock_set_pktinfo": [
+      "0xb59b47d4",
+      "0x3b6f9b13"
+    ],
+    "ip_sock_set_recverr": [
+      "0x36e69b91",
+      "0xa0d928f5"
+    ],
+    "ip_sock_set_tos": [
+      "0x03d2a955",
+      "0xd01a11f3"
+    ],
+    "qdisc_class_hash_grow": [
+      "0xfe37eebe",
+      "0x151bd978"
+    ],
+    "qdisc_hash_add": [
+      "0x17f8add8",
+      "0xca9fe50c"
+    ],
+    "qdisc_hash_del": [
+      "0xf36e79e0",
+      "0x82086dd4"
+    ],
+    "qdisc_offload_dump_helper": [
+      "0xfb63d399",
+      "0xb6a2730a"
+    ],
+    "qdisc_offload_graft_helper": [
+      "0x347fcb50",
+      "0xf43dfd0a"
+    ],
+    "qdisc_offload_query_caps": [
+      "0xd59c1375",
+      "0xf9b99001"
+    ],
+    "qdisc_tree_reduce_backlog": [
+      "0x363c9e76",
+      "0x2bdcf76a"
+    ],
+    "qdisc_watchdog_cancel": [
+      "0x640e4a70",
+      "0x7f9a3f39"
+    ],
+    "qdisc_watchdog_init": [
+      "0x06b8f9bf",
+      "0x8da82a16"
+    ],
+    "qdisc_watchdog_init_clockid": [
+      "0x06719be5",
+      "0x58597582"
+    ],
+    "qdisc_watchdog_schedule_range_ns": [
+      "0xad94d7cb",
+      "0x270d8fb5"
+    ],
+    "register_qdisc": [
+      "0xe3472da5",
+      "0xda2049d2"
+    ],
+    "unregister_qdisc": [
+      "0xa8e4af42",
+      "0xd16b1f4a"
+    ]
+  }
+}

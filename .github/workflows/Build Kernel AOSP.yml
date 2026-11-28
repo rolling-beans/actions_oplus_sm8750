@@ -1,5 +1,5 @@
-name: OP13 Kernel AOSP Build
-run-name: ${{ inputs.ksu_type }} OP13 AOSP Build
+name: KMI VPNHide compatibility
+run-name: VPNHide KMI header experiment (${{ inputs.ksu_type }})
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
@@ -411,8 +411,7 @@ jobs:
           echo "KSUVER=$KSUVER" >> $GITHUB_ENV
           echo "✅ ReSukiSU $(git rev-parse --short HEAD) (ver $KSUVER)"
 
-      - name: 📥 Checkout ReSukiSU CI patch helper
-        if: inputs.ksu_type == 'ReSukiSU'
+      - name: 📥 Checkout CI helpers
         uses: actions/checkout@v4
         with:
           path: ci-tools
@@ -1159,6 +1158,7 @@ jobs:
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
           git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
           test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_probe.sh" snapshot
           bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
           ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
           printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
@@ -1293,6 +1293,8 @@ jobs:
             exit 1
           fi
 
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_probe.sh" run
+
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
             CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
@@ -1312,6 +1314,8 @@ jobs:
           test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
           test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
           test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_linked.py" \
+            "$GITHUB_WORKSPACE/vpnhide-kmi-evidence" "$GITHUB_WORKSPACE/kout"
           {
             sha256sum "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
             sha256sum "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
@@ -1338,14 +1342,15 @@ jobs:
             kout/autofdo-linker-args.log
           if-no-files-found: warn
           retention-days: 14
-      - name: Preserve experimental KMI evidence
+      - name: Preserve VPNHide compatibility evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: parser-off-vpnhide-kmi-${{ github.run_id }}
+          name: vpnhide-header-kmi-${{ github.run_id }}
           path: |
             kout/.config
             kout/vmlinux.symvers
+            vpnhide-kmi-evidence/
             vpnhide-backend-revision.txt
             kernel-source-archive.sha256
             kernel-source-revision.txt
@@ -1478,7 +1483,7 @@ jobs:
           if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
             wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
           fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-vpnhide.zip
+          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-vpnhide-kmifix.zip
           FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
           zip -r ../$AK3_NAME ./*
           echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
@@ -1683,3 +1688,4 @@ jobs:
             --title "${{ env.TAG_HEAD }}-${{ env.FULL_VERSION }}" \
             --notes-file release_notes.md \
             release_zips/AnyKernel3_*.zip
+
