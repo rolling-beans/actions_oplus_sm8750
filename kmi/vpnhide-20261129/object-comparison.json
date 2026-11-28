@@ -1,0 +1,1537 @@
+{
+  "schema_version": 1,
+  "status": "TARGET_CRC_RESTORED",
+  "scope": "Object-level exported genksyms CRCs of all supplied translation units",
+  "gates": {
+    "evidence_complete": true,
+    "same_effective_config": true,
+    "vpn_hide_enabled": true,
+    "modversions_enabled": true,
+    "parser_disabled": true,
+    "historical_six_pairs_reproduced": true,
+    "original_drift_matches_expected_54_names": true,
+    "all_baseline_target_crcs_restored": true,
+    "same_original_and_lean_export_sets": true,
+    "new_vpnhide_exports_unchanged": true,
+    "expected_new_vpnhide_exports_present": true,
+    "historical_54_pairs_reproduced": true
+  },
+  "errors": [],
+  "mandatory_targets": [
+    "kernel/bpf/syscall",
+    "net/core/dev_ioctl",
+    "net/core/fib_rules",
+    "net/ipv4/devinet",
+    "net/ipv4/ip_sockglue",
+    "net/sched/sch_api"
+  ],
+  "targets": [
+    "kernel/bpf/syscall",
+    "net/core/dev_ioctl",
+    "net/core/fib_rules",
+    "net/core/net-procfs",
+    "net/core/rtnetlink",
+    "net/ipv4/devinet",
+    "net/ipv4/fib_semantics",
+    "net/ipv4/fib_trie",
+    "net/ipv4/ip_sockglue",
+    "net/ipv4/udp",
+    "net/ipv6/addrconf",
+    "net/ipv6/af_inet6",
+    "net/ipv6/datagram",
+    "net/ipv6/ip6_fib",
+    "net/ipv6/route",
+    "net/ipv6/udp",
+    "net/sched/sch_api",
+    "net/socket",
+    "security/vpnhide/core",
+    "security/vpnhide/hook_fs",
+    "security/vpnhide/hook_netlink",
+    "security/vpnhide/hook_socket"
+  ],
+  "object_files": {
+    "baseline": {
+      "kernel/bpf/syscall": {
+        "cmd": "baseline/kernel/bpf/.syscall.o.cmd",
+        "symtypes": "baseline/kernel/bpf/syscall.symtypes"
+      },
+      "net/core/dev_ioctl": {
+        "cmd": "baseline/net/core/.dev_ioctl.o.cmd",
+        "symtypes": "baseline/net/core/dev_ioctl.symtypes"
+      },
+      "net/core/fib_rules": {
+        "cmd": "baseline/net/core/.fib_rules.o.cmd",
+        "symtypes": "baseline/net/core/fib_rules.symtypes"
+      },
+      "net/core/net-procfs": {
+        "cmd": "baseline/net/core/.net-procfs.o.cmd",
+        "symtypes": null
+      },
+      "net/core/rtnetlink": {
+        "cmd": "baseline/net/core/.rtnetlink.o.cmd",
+        "symtypes": "baseline/net/core/rtnetlink.symtypes"
+      },
+      "net/ipv4/devinet": {
+        "cmd": "baseline/net/ipv4/.devinet.o.cmd",
+        "symtypes": "baseline/net/ipv4/devinet.symtypes"
+      },
+      "net/ipv4/fib_semantics": {
+        "cmd": "baseline/net/ipv4/.fib_semantics.o.cmd",
+        "symtypes": "baseline/net/ipv4/fib_semantics.symtypes"
+      },
+      "net/ipv4/fib_trie": {
+        "cmd": "baseline/net/ipv4/.fib_trie.o.cmd",
+        "symtypes": "baseline/net/ipv4/fib_trie.symtypes"
+      },
+      "net/ipv4/ip_sockglue": {
+        "cmd": "baseline/net/ipv4/.ip_sockglue.o.cmd",
+        "symtypes": "baseline/net/ipv4/ip_sockglue.symtypes"
+      },
+      "net/ipv4/udp": {
+        "cmd": "baseline/net/ipv4/.udp.o.cmd",
+        "symtypes": "baseline/net/ipv4/udp.symtypes"
+      },
+      "net/ipv6/addrconf": {
+        "cmd": "baseline/net/ipv6/.addrconf.o.cmd",
+        "symtypes": "baseline/net/ipv6/addrconf.symtypes"
+      },
+      "net/ipv6/af_inet6": {
+        "cmd": "baseline/net/ipv6/.af_inet6.o.cmd",
+        "symtypes": "baseline/net/ipv6/af_inet6.symtypes"
+      },
+      "net/ipv6/datagram": {
+        "cmd": "baseline/net/ipv6/.datagram.o.cmd",
+        "symtypes": "baseline/net/ipv6/datagram.symtypes"
+      },
+      "net/ipv6/ip6_fib": {
+        "cmd": "baseline/net/ipv6/.ip6_fib.o.cmd",
+        "symtypes": "baseline/net/ipv6/ip6_fib.symtypes"
+      },
+      "net/ipv6/route": {
+        "cmd": "baseline/net/ipv6/.route.o.cmd",
+        "symtypes": "baseline/net/ipv6/route.symtypes"
+      },
+      "net/ipv6/udp": {
+        "cmd": "baseline/net/ipv6/.udp.o.cmd",
+        "symtypes": "baseline/net/ipv6/udp.symtypes"
+      },
+      "net/sched/sch_api": {
+        "cmd": "baseline/net/sched/.sch_api.o.cmd",
+        "symtypes": "baseline/net/sched/sch_api.symtypes"
+      },
+      "net/socket": {
+        "cmd": "baseline/net/.socket.o.cmd",
+        "symtypes": "baseline/net/socket.symtypes"
+      }
+    },
+    "original": {
+      "kernel/bpf/syscall": {
+        "cmd": "original/kernel/bpf/.syscall.o.cmd",
+        "symtypes": "original/kernel/bpf/syscall.symtypes"
+      },
+      "net/core/dev_ioctl": {
+        "cmd": "original/net/core/.dev_ioctl.o.cmd",
+        "symtypes": "original/net/core/dev_ioctl.symtypes"
+      },
+      "net/core/fib_rules": {
+        "cmd": "original/net/core/.fib_rules.o.cmd",
+        "symtypes": "original/net/core/fib_rules.symtypes"
+      },
+      "net/core/net-procfs": {
+        "cmd": "original/net/core/.net-procfs.o.cmd",
+        "symtypes": null
+      },
+      "net/core/rtnetlink": {
+        "cmd": "original/net/core/.rtnetlink.o.cmd",
+        "symtypes": "original/net/core/rtnetlink.symtypes"
+      },
+      "net/ipv4/devinet": {
+        "cmd": "original/net/ipv4/.devinet.o.cmd",
+        "symtypes": "original/net/ipv4/devinet.symtypes"
+      },
+      "net/ipv4/fib_semantics": {
+        "cmd": "original/net/ipv4/.fib_semantics.o.cmd",
+        "symtypes": "original/net/ipv4/fib_semantics.symtypes"
+      },
+      "net/ipv4/fib_trie": {
+        "cmd": "original/net/ipv4/.fib_trie.o.cmd",
+        "symtypes": "original/net/ipv4/fib_trie.symtypes"
+      },
+      "net/ipv4/ip_sockglue": {
+        "cmd": "original/net/ipv4/.ip_sockglue.o.cmd",
+        "symtypes": "original/net/ipv4/ip_sockglue.symtypes"
+      },
+      "net/ipv4/udp": {
+        "cmd": "original/net/ipv4/.udp.o.cmd",
+        "symtypes": "original/net/ipv4/udp.symtypes"
+      },
+      "net/ipv6/addrconf": {
+        "cmd": "original/net/ipv6/.addrconf.o.cmd",
+        "symtypes": "original/net/ipv6/addrconf.symtypes"
+      },
+      "net/ipv6/af_inet6": {
+        "cmd": "original/net/ipv6/.af_inet6.o.cmd",
+        "symtypes": "original/net/ipv6/af_inet6.symtypes"
+      },
+      "net/ipv6/datagram": {
+        "cmd": "original/net/ipv6/.datagram.o.cmd",
+        "symtypes": "original/net/ipv6/datagram.symtypes"
+      },
+      "net/ipv6/ip6_fib": {
+        "cmd": "original/net/ipv6/.ip6_fib.o.cmd",
+        "symtypes": "original/net/ipv6/ip6_fib.symtypes"
+      },
+      "net/ipv6/route": {
+        "cmd": "original/net/ipv6/.route.o.cmd",
+        "symtypes": "original/net/ipv6/route.symtypes"
+      },
+      "net/ipv6/udp": {
+        "cmd": "original/net/ipv6/.udp.o.cmd",
+        "symtypes": "original/net/ipv6/udp.symtypes"
+      },
+      "net/sched/sch_api": {
+        "cmd": "original/net/sched/.sch_api.o.cmd",
+        "symtypes": "original/net/sched/sch_api.symtypes"
+      },
+      "net/socket": {
+        "cmd": "original/net/.socket.o.cmd",
+        "symtypes": "original/net/socket.symtypes"
+      },
+      "security/vpnhide/core": {
+        "cmd": "original/security/vpnhide/.core.o.cmd",
+        "symtypes": "original/security/vpnhide/core.symtypes"
+      },
+      "security/vpnhide/hook_fs": {
+        "cmd": "original/security/vpnhide/.hook_fs.o.cmd",
+        "symtypes": "original/security/vpnhide/hook_fs.symtypes"
+      },
+      "security/vpnhide/hook_netlink": {
+        "cmd": "original/security/vpnhide/.hook_netlink.o.cmd",
+        "symtypes": "original/security/vpnhide/hook_netlink.symtypes"
+      },
+      "security/vpnhide/hook_socket": {
+        "cmd": "original/security/vpnhide/.hook_socket.o.cmd",
+        "symtypes": "original/security/vpnhide/hook_socket.symtypes"
+      }
+    },
+    "lean": {
+      "kernel/bpf/syscall": {
+        "cmd": "lean/kernel/bpf/.syscall.o.cmd",
+        "symtypes": "lean/kernel/bpf/syscall.symtypes"
+      },
+      "net/core/dev_ioctl": {
+        "cmd": "lean/net/core/.dev_ioctl.o.cmd",
+        "symtypes": "lean/net/core/dev_ioctl.symtypes"
+      },
+      "net/core/fib_rules": {
+        "cmd": "lean/net/core/.fib_rules.o.cmd",
+        "symtypes": "lean/net/core/fib_rules.symtypes"
+      },
+      "net/core/net-procfs": {
+        "cmd": "lean/net/core/.net-procfs.o.cmd",
+        "symtypes": null
+      },
+      "net/core/rtnetlink": {
+        "cmd": "lean/net/core/.rtnetlink.o.cmd",
+        "symtypes": "lean/net/core/rtnetlink.symtypes"
+      },
+      "net/ipv4/devinet": {
+        "cmd": "lean/net/ipv4/.devinet.o.cmd",
+        "symtypes": "lean/net/ipv4/devinet.symtypes"
+      },
+      "net/ipv4/fib_semantics": {
+        "cmd": "lean/net/ipv4/.fib_semantics.o.cmd",
+        "symtypes": "lean/net/ipv4/fib_semantics.symtypes"
+      },
+      "net/ipv4/fib_trie": {
+        "cmd": "lean/net/ipv4/.fib_trie.o.cmd",
+        "symtypes": "lean/net/ipv4/fib_trie.symtypes"
+      },
+      "net/ipv4/ip_sockglue": {
+        "cmd": "lean/net/ipv4/.ip_sockglue.o.cmd",
+        "symtypes": "lean/net/ipv4/ip_sockglue.symtypes"
+      },
+      "net/ipv4/udp": {
+        "cmd": "lean/net/ipv4/.udp.o.cmd",
+        "symtypes": "lean/net/ipv4/udp.symtypes"
+      },
+      "net/ipv6/addrconf": {
+        "cmd": "lean/net/ipv6/.addrconf.o.cmd",
+        "symtypes": "lean/net/ipv6/addrconf.symtypes"
+      },
+      "net/ipv6/af_inet6": {
+        "cmd": "lean/net/ipv6/.af_inet6.o.cmd",
+        "symtypes": "lean/net/ipv6/af_inet6.symtypes"
+      },
+      "net/ipv6/datagram": {
+        "cmd": "lean/net/ipv6/.datagram.o.cmd",
+        "symtypes": "lean/net/ipv6/datagram.symtypes"
+      },
+      "net/ipv6/ip6_fib": {
+        "cmd": "lean/net/ipv6/.ip6_fib.o.cmd",
+        "symtypes": "lean/net/ipv6/ip6_fib.symtypes"
+      },
+      "net/ipv6/route": {
+        "cmd": "lean/net/ipv6/.route.o.cmd",
+        "symtypes": "lean/net/ipv6/route.symtypes"
+      },
+      "net/ipv6/udp": {
+        "cmd": "lean/net/ipv6/.udp.o.cmd",
+        "symtypes": "lean/net/ipv6/udp.symtypes"
+      },
+      "net/sched/sch_api": {
+        "cmd": "lean/net/sched/.sch_api.o.cmd",
+        "symtypes": "lean/net/sched/sch_api.symtypes"
+      },
+      "net/socket": {
+        "cmd": "lean/net/.socket.o.cmd",
+        "symtypes": "lean/net/socket.symtypes"
+      },
+      "security/vpnhide/core": {
+        "cmd": "lean/security/vpnhide/.core.o.cmd",
+        "symtypes": "lean/security/vpnhide/core.symtypes"
+      },
+      "security/vpnhide/hook_fs": {
+        "cmd": "lean/security/vpnhide/.hook_fs.o.cmd",
+        "symtypes": "lean/security/vpnhide/hook_fs.symtypes"
+      },
+      "security/vpnhide/hook_netlink": {
+        "cmd": "lean/security/vpnhide/.hook_netlink.o.cmd",
+        "symtypes": "lean/security/vpnhide/hook_netlink.symtypes"
+      },
+      "security/vpnhide/hook_socket": {
+        "cmd": "lean/security/vpnhide/.hook_socket.o.cmd",
+        "symtypes": "lean/security/vpnhide/hook_socket.symtypes"
+      }
+    }
+  },
+  "export_counts": {
+    "baseline": 233,
+    "original": 256,
+    "lean": 256
+  },
+  "object_export_counts": {
+    "baseline": {
+      "kernel/bpf/syscall": 15,
+      "net/core/dev_ioctl": 3,
+      "net/core/fib_rules": 9,
+      "net/core/net-procfs": 0,
+      "net/core/rtnetlink": 34,
+      "net/ipv4/devinet": 9,
+      "net/ipv4/fib_semantics": 5,
+      "net/ipv4/fib_trie": 2,
+      "net/ipv4/ip_sockglue": 9,
+      "net/ipv4/udp": 41,
+      "net/ipv6/addrconf": 8,
+      "net/ipv6/af_inet6": 12,
+      "net/ipv6/datagram": 8,
+      "net/ipv6/ip6_fib": 3,
+      "net/ipv6/route": 14,
+      "net/ipv6/udp": 5,
+      "net/sched/sch_api": 21,
+      "net/socket": 35
+    },
+    "original": {
+      "kernel/bpf/syscall": 15,
+      "net/core/dev_ioctl": 3,
+      "net/core/fib_rules": 9,
+      "net/core/net-procfs": 0,
+      "net/core/rtnetlink": 34,
+      "net/ipv4/devinet": 9,
+      "net/ipv4/fib_semantics": 5,
+      "net/ipv4/fib_trie": 2,
+      "net/ipv4/ip_sockglue": 9,
+      "net/ipv4/udp": 41,
+      "net/ipv6/addrconf": 8,
+      "net/ipv6/af_inet6": 12,
+      "net/ipv6/datagram": 8,
+      "net/ipv6/ip6_fib": 3,
+      "net/ipv6/route": 14,
+      "net/ipv6/udp": 5,
+      "net/sched/sch_api": 21,
+      "net/socket": 35,
+      "security/vpnhide/core": 1,
+      "security/vpnhide/hook_fs": 2,
+      "security/vpnhide/hook_netlink": 2,
+      "security/vpnhide/hook_socket": 18
+    },
+    "lean": {
+      "kernel/bpf/syscall": 15,
+      "net/core/dev_ioctl": 3,
+      "net/core/fib_rules": 9,
+      "net/core/net-procfs": 0,
+      "net/core/rtnetlink": 34,
+      "net/ipv4/devinet": 9,
+      "net/ipv4/fib_semantics": 5,
+      "net/ipv4/fib_trie": 2,
+      "net/ipv4/ip_sockglue": 9,
+      "net/ipv4/udp": 41,
+      "net/ipv6/addrconf": 8,
+      "net/ipv6/af_inet6": 12,
+      "net/ipv6/datagram": 8,
+      "net/ipv6/ip6_fib": 3,
+      "net/ipv6/route": 14,
+      "net/ipv6/udp": 5,
+      "net/sched/sch_api": 21,
+      "net/socket": 35,
+      "security/vpnhide/core": 1,
+      "security/vpnhide/hook_fs": 2,
+      "security/vpnhide/hook_netlink": 2,
+      "security/vpnhide/hook_socket": 18
+    }
+  },
+  "config_differences": {
+    "original": {
+      "common_count": 6366,
+      "changed": {},
+      "added": {},
+      "removed": {}
+    },
+    "lean": {
+      "common_count": 6366,
+      "changed": {},
+      "added": {},
+      "removed": {}
+    }
+  },
+  "historical_pairs": [
+    {
+      "symbol": "__ip_dev_find",
+      "historical_baseline": "0x2ddef6ce",
+      "historical_original": "0x58e98057",
+      "baseline": "0x2ddef6ce",
+      "original": "0x58e98057",
+      "lean": "0x2ddef6ce",
+      "reproduced": true
+    },
+    {
+      "symbol": "dev_load",
+      "historical_baseline": "0xb990ab45",
+      "historical_original": "0xb0c34851",
+      "baseline": "0xb990ab45",
+      "original": "0xb0c34851",
+      "lean": "0xb990ab45",
+      "reproduced": true
+    },
+    {
+      "symbol": "generic_hwtstamp_get_lower",
+      "historical_baseline": "0x35b07e68",
+      "historical_original": "0x3d8a971a",
+      "baseline": "0x35b07e68",
+      "original": "0x3d8a971a",
+      "lean": "0x35b07e68",
+      "reproduced": true
+    },
+    {
+      "symbol": "generic_hwtstamp_set_lower",
+      "historical_baseline": "0xd59ad056",
+      "historical_original": "0x4e231926",
+      "baseline": "0xd59ad056",
+      "original": "0x4e231926",
+      "lean": "0xd59ad056",
+      "reproduced": true
+    },
+    {
+      "symbol": "register_qdisc",
+      "historical_baseline": "0xe3472da5",
+      "historical_original": "0xda2049d2",
+      "baseline": "0xe3472da5",
+      "original": "0xda2049d2",
+      "lean": "0xe3472da5",
+      "reproduced": true
+    },
+    {
+      "symbol": "unregister_qdisc",
+      "historical_baseline": "0xa8e4af42",
+      "historical_original": "0xd16b1f4a",
+      "baseline": "0xa8e4af42",
+      "original": "0xd16b1f4a",
+      "lean": "0xa8e4af42",
+      "reproduced": true
+    }
+  ],
+  "full_historical_pairs": [
+    {
+      "symbol": "__ip_dev_find",
+      "historical_baseline": "0x2ddef6ce",
+      "historical_original": "0x58e98057",
+      "baseline": "0x2ddef6ce",
+      "original": "0x58e98057",
+      "reproduced": true
+    },
+    {
+      "symbol": "__qdisc_calculate_pkt_len",
+      "historical_baseline": "0x23ac7ca7",
+      "historical_original": "0xd3cd8337",
+      "baseline": "0x23ac7ca7",
+      "original": "0xd3cd8337",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_link_get_from_fd",
+      "historical_baseline": "0x90e98aa5",
+      "historical_original": "0x79eb5630",
+      "baseline": "0x90e98aa5",
+      "original": "0x79eb5630",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_link_inc_not_zero",
+      "historical_baseline": "0x4449ed37",
+      "historical_original": "0x46c60528",
+      "baseline": "0x4449ed37",
+      "original": "0x46c60528",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_link_put",
+      "historical_baseline": "0x4c5de6f4",
+      "historical_original": "0x5041977f",
+      "baseline": "0x4c5de6f4",
+      "original": "0x5041977f",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_map_get",
+      "historical_baseline": "0x175367ed",
+      "historical_original": "0xa82cb558",
+      "baseline": "0x175367ed",
+      "original": "0xa82cb558",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_map_inc",
+      "historical_baseline": "0xb8b26263",
+      "historical_original": "0x3da72656",
+      "baseline": "0xb8b26263",
+      "original": "0x3da72656",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_map_inc_not_zero",
+      "historical_baseline": "0x06a9dd24",
+      "historical_original": "0xa07acf8f",
+      "baseline": "0x06a9dd24",
+      "original": "0xa07acf8f",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_map_inc_with_uref",
+      "historical_baseline": "0x221e3706",
+      "historical_original": "0xce673c09",
+      "baseline": "0x221e3706",
+      "original": "0xce673c09",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_map_put",
+      "historical_baseline": "0x9829960e",
+      "historical_original": "0xe0e11cb9",
+      "baseline": "0x9829960e",
+      "original": "0xe0e11cb9",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_add",
+      "historical_baseline": "0x1e0154e9",
+      "historical_original": "0x90db3e3b",
+      "baseline": "0x1e0154e9",
+      "original": "0x90db3e3b",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_get_type_dev",
+      "historical_baseline": "0x3a57f8ca",
+      "historical_original": "0x4a8e2015",
+      "baseline": "0x3a57f8ca",
+      "original": "0x4a8e2015",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_inc",
+      "historical_baseline": "0xbf2ae155",
+      "historical_original": "0x11bb9291",
+      "baseline": "0xbf2ae155",
+      "original": "0x11bb9291",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_inc_not_zero",
+      "historical_baseline": "0x2a201d04",
+      "historical_original": "0x7b79daff",
+      "baseline": "0x2a201d04",
+      "original": "0x7b79daff",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_put",
+      "historical_baseline": "0x8c096744",
+      "historical_original": "0x21d32b42",
+      "baseline": "0x8c096744",
+      "original": "0x21d32b42",
+      "reproduced": true
+    },
+    {
+      "symbol": "bpf_prog_sub",
+      "historical_baseline": "0x0f63c141",
+      "historical_original": "0x15ca93ae",
+      "baseline": "0x0f63c141",
+      "original": "0x15ca93ae",
+      "reproduced": true
+    },
+    {
+      "symbol": "dev_load",
+      "historical_baseline": "0xb990ab45",
+      "historical_original": "0xb0c34851",
+      "baseline": "0xb990ab45",
+      "original": "0xb0c34851",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_default_rule_add",
+      "historical_baseline": "0x41b72944",
+      "historical_original": "0x179720fe",
+      "baseline": "0x41b72944",
+      "original": "0x179720fe",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_nl_delrule",
+      "historical_baseline": "0x93210056",
+      "historical_original": "0xf86c3379",
+      "baseline": "0x93210056",
+      "original": "0xf86c3379",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_nl_newrule",
+      "historical_baseline": "0x4b98b757",
+      "historical_original": "0xbc9c0e68",
+      "baseline": "0x4b98b757",
+      "original": "0xbc9c0e68",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rule_matchall",
+      "historical_baseline": "0x44934084",
+      "historical_original": "0xc50c4bd8",
+      "baseline": "0x44934084",
+      "original": "0xc50c4bd8",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rules_dump",
+      "historical_baseline": "0x1754eb6e",
+      "historical_original": "0xd06eb7bc",
+      "baseline": "0x1754eb6e",
+      "original": "0xd06eb7bc",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rules_lookup",
+      "historical_baseline": "0x7475fef9",
+      "historical_original": "0x3502eebc",
+      "baseline": "0x7475fef9",
+      "original": "0x3502eebc",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rules_register",
+      "historical_baseline": "0xbe468981",
+      "historical_original": "0xf5d019aa",
+      "baseline": "0xbe468981",
+      "original": "0xf5d019aa",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rules_seq_read",
+      "historical_baseline": "0xa32d82e7",
+      "historical_original": "0xee4120c8",
+      "baseline": "0xa32d82e7",
+      "original": "0xee4120c8",
+      "reproduced": true
+    },
+    {
+      "symbol": "fib_rules_unregister",
+      "historical_baseline": "0x45a5875a",
+      "historical_original": "0x440156e5",
+      "baseline": "0x45a5875a",
+      "original": "0x440156e5",
+      "reproduced": true
+    },
+    {
+      "symbol": "generic_hwtstamp_get_lower",
+      "historical_baseline": "0x35b07e68",
+      "historical_original": "0x3d8a971a",
+      "baseline": "0x35b07e68",
+      "original": "0x3d8a971a",
+      "reproduced": true
+    },
+    {
+      "symbol": "generic_hwtstamp_set_lower",
+      "historical_baseline": "0xd59ad056",
+      "historical_original": "0x4e231926",
+      "baseline": "0xd59ad056",
+      "original": "0x4e231926",
+      "reproduced": true
+    },
+    {
+      "symbol": "in_dev_finish_destroy",
+      "historical_baseline": "0x09277d93",
+      "historical_original": "0x73ef0b81",
+      "baseline": "0x09277d93",
+      "original": "0x73ef0b81",
+      "reproduced": true
+    },
+    {
+      "symbol": "inet_confirm_addr",
+      "historical_baseline": "0x543fca16",
+      "historical_original": "0x92c491ce",
+      "baseline": "0x543fca16",
+      "original": "0x92c491ce",
+      "reproduced": true
+    },
+    {
+      "symbol": "inet_select_addr",
+      "historical_baseline": "0xb8eeae35",
+      "historical_original": "0xb402f0d9",
+      "baseline": "0xb8eeae35",
+      "original": "0xb402f0d9",
+      "reproduced": true
+    },
+    {
+      "symbol": "inetdev_by_index",
+      "historical_baseline": "0xfaebbc52",
+      "historical_original": "0x26162139",
+      "baseline": "0xfaebbc52",
+      "original": "0x26162139",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_cmsg_recv_offset",
+      "historical_baseline": "0x06484a8f",
+      "historical_original": "0xd82242fc",
+      "baseline": "0x06484a8f",
+      "original": "0xd82242fc",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_getsockopt",
+      "historical_baseline": "0x5a80313f",
+      "historical_original": "0x6a14149a",
+      "baseline": "0x5a80313f",
+      "original": "0x6a14149a",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_icmp_error",
+      "historical_baseline": "0xfc0ef559",
+      "historical_original": "0xa4dba3ff",
+      "baseline": "0xfc0ef559",
+      "original": "0xa4dba3ff",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_setsockopt",
+      "historical_baseline": "0xb3bc4f70",
+      "historical_original": "0x831769d8",
+      "baseline": "0xb3bc4f70",
+      "original": "0x831769d8",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_sock_set_freebind",
+      "historical_baseline": "0x9bd361b1",
+      "historical_original": "0x604369be",
+      "baseline": "0x9bd361b1",
+      "original": "0x604369be",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_sock_set_mtu_discover",
+      "historical_baseline": "0x1db4afb8",
+      "historical_original": "0x689c546f",
+      "baseline": "0x1db4afb8",
+      "original": "0x689c546f",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_sock_set_pktinfo",
+      "historical_baseline": "0xb59b47d4",
+      "historical_original": "0x3b6f9b13",
+      "baseline": "0xb59b47d4",
+      "original": "0x3b6f9b13",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_sock_set_recverr",
+      "historical_baseline": "0x36e69b91",
+      "historical_original": "0xa0d928f5",
+      "baseline": "0x36e69b91",
+      "original": "0xa0d928f5",
+      "reproduced": true
+    },
+    {
+      "symbol": "ip_sock_set_tos",
+      "historical_baseline": "0x03d2a955",
+      "historical_original": "0xd01a11f3",
+      "baseline": "0x03d2a955",
+      "original": "0xd01a11f3",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_class_hash_grow",
+      "historical_baseline": "0xfe37eebe",
+      "historical_original": "0x151bd978",
+      "baseline": "0xfe37eebe",
+      "original": "0x151bd978",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_hash_add",
+      "historical_baseline": "0x17f8add8",
+      "historical_original": "0xca9fe50c",
+      "baseline": "0x17f8add8",
+      "original": "0xca9fe50c",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_hash_del",
+      "historical_baseline": "0xf36e79e0",
+      "historical_original": "0x82086dd4",
+      "baseline": "0xf36e79e0",
+      "original": "0x82086dd4",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_offload_dump_helper",
+      "historical_baseline": "0xfb63d399",
+      "historical_original": "0xb6a2730a",
+      "baseline": "0xfb63d399",
+      "original": "0xb6a2730a",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_offload_graft_helper",
+      "historical_baseline": "0x347fcb50",
+      "historical_original": "0xf43dfd0a",
+      "baseline": "0x347fcb50",
+      "original": "0xf43dfd0a",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_offload_query_caps",
+      "historical_baseline": "0xd59c1375",
+      "historical_original": "0xf9b99001",
+      "baseline": "0xd59c1375",
+      "original": "0xf9b99001",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_tree_reduce_backlog",
+      "historical_baseline": "0x363c9e76",
+      "historical_original": "0x2bdcf76a",
+      "baseline": "0x363c9e76",
+      "original": "0x2bdcf76a",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_watchdog_cancel",
+      "historical_baseline": "0x640e4a70",
+      "historical_original": "0x7f9a3f39",
+      "baseline": "0x640e4a70",
+      "original": "0x7f9a3f39",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_watchdog_init",
+      "historical_baseline": "0x06b8f9bf",
+      "historical_original": "0x8da82a16",
+      "baseline": "0x06b8f9bf",
+      "original": "0x8da82a16",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_watchdog_init_clockid",
+      "historical_baseline": "0x06719be5",
+      "historical_original": "0x58597582",
+      "baseline": "0x06719be5",
+      "original": "0x58597582",
+      "reproduced": true
+    },
+    {
+      "symbol": "qdisc_watchdog_schedule_range_ns",
+      "historical_baseline": "0xad94d7cb",
+      "historical_original": "0x270d8fb5",
+      "baseline": "0xad94d7cb",
+      "original": "0x270d8fb5",
+      "reproduced": true
+    },
+    {
+      "symbol": "register_qdisc",
+      "historical_baseline": "0xe3472da5",
+      "historical_original": "0xda2049d2",
+      "baseline": "0xe3472da5",
+      "original": "0xda2049d2",
+      "reproduced": true
+    },
+    {
+      "symbol": "unregister_qdisc",
+      "historical_baseline": "0xa8e4af42",
+      "historical_original": "0xd16b1f4a",
+      "baseline": "0xa8e4af42",
+      "original": "0xd16b1f4a",
+      "reproduced": true
+    }
+  ],
+  "new_vpnhide_exports": {
+    "expected_count": 23,
+    "original_count": 23,
+    "lean_count": 23,
+    "comparison": {
+      "common_count": 23,
+      "changed": {},
+      "added": {},
+      "removed": {}
+    }
+  },
+  "expected_original_changed_count": 54,
+  "observed_original_changed_count": 54,
+  "missing_expected_original_changes": [],
+  "unexpected_original_changes": [],
+  "comparisons": {
+    "baseline_to_original": {
+      "common_count": 233,
+      "changed": {
+        "__ip_dev_find": {
+          "before": "0x2ddef6ce",
+          "after": "0x58e98057"
+        },
+        "__qdisc_calculate_pkt_len": {
+          "before": "0x23ac7ca7",
+          "after": "0xd3cd8337"
+        },
+        "bpf_link_get_from_fd": {
+          "before": "0x90e98aa5",
+          "after": "0x79eb5630"
+        },
+        "bpf_link_inc_not_zero": {
+          "before": "0x4449ed37",
+          "after": "0x46c60528"
+        },
+        "bpf_link_put": {
+          "before": "0x4c5de6f4",
+          "after": "0x5041977f"
+        },
+        "bpf_map_get": {
+          "before": "0x175367ed",
+          "after": "0xa82cb558"
+        },
+        "bpf_map_inc": {
+          "before": "0xb8b26263",
+          "after": "0x3da72656"
+        },
+        "bpf_map_inc_not_zero": {
+          "before": "0x06a9dd24",
+          "after": "0xa07acf8f"
+        },
+        "bpf_map_inc_with_uref": {
+          "before": "0x221e3706",
+          "after": "0xce673c09"
+        },
+        "bpf_map_put": {
+          "before": "0x9829960e",
+          "after": "0xe0e11cb9"
+        },
+        "bpf_prog_add": {
+          "before": "0x1e0154e9",
+          "after": "0x90db3e3b"
+        },
+        "bpf_prog_get_type_dev": {
+          "before": "0x3a57f8ca",
+          "after": "0x4a8e2015"
+        },
+        "bpf_prog_inc": {
+          "before": "0xbf2ae155",
+          "after": "0x11bb9291"
+        },
+        "bpf_prog_inc_not_zero": {
+          "before": "0x2a201d04",
+          "after": "0x7b79daff"
+        },
+        "bpf_prog_put": {
+          "before": "0x8c096744",
+          "after": "0x21d32b42"
+        },
+        "bpf_prog_sub": {
+          "before": "0x0f63c141",
+          "after": "0x15ca93ae"
+        },
+        "dev_load": {
+          "before": "0xb990ab45",
+          "after": "0xb0c34851"
+        },
+        "fib_default_rule_add": {
+          "before": "0x41b72944",
+          "after": "0x179720fe"
+        },
+        "fib_nl_delrule": {
+          "before": "0x93210056",
+          "after": "0xf86c3379"
+        },
+        "fib_nl_newrule": {
+          "before": "0x4b98b757",
+          "after": "0xbc9c0e68"
+        },
+        "fib_rule_matchall": {
+          "before": "0x44934084",
+          "after": "0xc50c4bd8"
+        },
+        "fib_rules_dump": {
+          "before": "0x1754eb6e",
+          "after": "0xd06eb7bc"
+        },
+        "fib_rules_lookup": {
+          "before": "0x7475fef9",
+          "after": "0x3502eebc"
+        },
+        "fib_rules_register": {
+          "before": "0xbe468981",
+          "after": "0xf5d019aa"
+        },
+        "fib_rules_seq_read": {
+          "before": "0xa32d82e7",
+          "after": "0xee4120c8"
+        },
+        "fib_rules_unregister": {
+          "before": "0x45a5875a",
+          "after": "0x440156e5"
+        },
+        "generic_hwtstamp_get_lower": {
+          "before": "0x35b07e68",
+          "after": "0x3d8a971a"
+        },
+        "generic_hwtstamp_set_lower": {
+          "before": "0xd59ad056",
+          "after": "0x4e231926"
+        },
+        "in_dev_finish_destroy": {
+          "before": "0x09277d93",
+          "after": "0x73ef0b81"
+        },
+        "inet_confirm_addr": {
+          "before": "0x543fca16",
+          "after": "0x92c491ce"
+        },
+        "inet_select_addr": {
+          "before": "0xb8eeae35",
+          "after": "0xb402f0d9"
+        },
+        "inetdev_by_index": {
+          "before": "0xfaebbc52",
+          "after": "0x26162139"
+        },
+        "ip_cmsg_recv_offset": {
+          "before": "0x06484a8f",
+          "after": "0xd82242fc"
+        },
+        "ip_getsockopt": {
+          "before": "0x5a80313f",
+          "after": "0x6a14149a"
+        },
+        "ip_icmp_error": {
+          "before": "0xfc0ef559",
+          "after": "0xa4dba3ff"
+        },
+        "ip_setsockopt": {
+          "before": "0xb3bc4f70",
+          "after": "0x831769d8"
+        },
+        "ip_sock_set_freebind": {
+          "before": "0x9bd361b1",
+          "after": "0x604369be"
+        },
+        "ip_sock_set_mtu_discover": {
+          "before": "0x1db4afb8",
+          "after": "0x689c546f"
+        },
+        "ip_sock_set_pktinfo": {
+          "before": "0xb59b47d4",
+          "after": "0x3b6f9b13"
+        },
+        "ip_sock_set_recverr": {
+          "before": "0x36e69b91",
+          "after": "0xa0d928f5"
+        },
+        "ip_sock_set_tos": {
+          "before": "0x03d2a955",
+          "after": "0xd01a11f3"
+        },
+        "qdisc_class_hash_grow": {
+          "before": "0xfe37eebe",
+          "after": "0x151bd978"
+        },
+        "qdisc_hash_add": {
+          "before": "0x17f8add8",
+          "after": "0xca9fe50c"
+        },
+        "qdisc_hash_del": {
+          "before": "0xf36e79e0",
+          "after": "0x82086dd4"
+        },
+        "qdisc_offload_dump_helper": {
+          "before": "0xfb63d399",
+          "after": "0xb6a2730a"
+        },
+        "qdisc_offload_graft_helper": {
+          "before": "0x347fcb50",
+          "after": "0xf43dfd0a"
+        },
+        "qdisc_offload_query_caps": {
+          "before": "0xd59c1375",
+          "after": "0xf9b99001"
+        },
+        "qdisc_tree_reduce_backlog": {
+          "before": "0x363c9e76",
+          "after": "0x2bdcf76a"
+        },
+        "qdisc_watchdog_cancel": {
+          "before": "0x640e4a70",
+          "after": "0x7f9a3f39"
+        },
+        "qdisc_watchdog_init": {
+          "before": "0x06b8f9bf",
+          "after": "0x8da82a16"
+        },
+        "qdisc_watchdog_init_clockid": {
+          "before": "0x06719be5",
+          "after": "0x58597582"
+        },
+        "qdisc_watchdog_schedule_range_ns": {
+          "before": "0xad94d7cb",
+          "after": "0x270d8fb5"
+        },
+        "register_qdisc": {
+          "before": "0xe3472da5",
+          "after": "0xda2049d2"
+        },
+        "unregister_qdisc": {
+          "before": "0xa8e4af42",
+          "after": "0xd16b1f4a"
+        }
+      },
+      "added": {
+        "vpnhide_bind": "0x87926f93",
+        "vpnhide_bind_post": "0x2655b866",
+        "vpnhide_bind_pre": "0x65f54b23",
+        "vpnhide_bpf_lookup_batch": "0x908ac602",
+        "vpnhide_bpf_lookup_elem": "0xfd6e5a39",
+        "vpnhide_connect": "0x8a3a5417",
+        "vpnhide_connect_pre": "0xff71c193",
+        "vpnhide_getname": "0x43cebb2a",
+        "vpnhide_getname_post": "0xea0d7b1a",
+        "vpnhide_getsockopt": "0x348a8558",
+        "vpnhide_getsockopt_post": "0x782593cd",
+        "vpnhide_inet6_bind_ll": "0xc4262035",
+        "vpnhide_listen_post": "0xcd87916f",
+        "vpnhide_pktinfo4_post": "0x424867d7",
+        "vpnhide_pktinfo6_post": "0x12497a4e",
+        "vpnhide_setsockopt": "0x7b50619e",
+        "vpnhide_setsockopt_sock": "0x83cf89fd",
+        "vpnhide_should_hide_dev": "0x180f97aa",
+        "vpnhide_should_hide_ifname": "0xcf48a3ac",
+        "vpnhide_skip_fib_rule": "0x5620e141",
+        "vpnhide_udp_sendmsg": "0xfcc87df2",
+        "vpnhide_udp_sendmsg_pre": "0x44c839b5",
+        "vpnhide_udpv6_sendmsg_ll": "0x938ac8b5"
+      },
+      "removed": {}
+    },
+    "baseline_to_lean": {
+      "common_count": 233,
+      "changed": {},
+      "added": {
+        "vpnhide_bind": "0x87926f93",
+        "vpnhide_bind_post": "0x2655b866",
+        "vpnhide_bind_pre": "0x65f54b23",
+        "vpnhide_bpf_lookup_batch": "0x908ac602",
+        "vpnhide_bpf_lookup_elem": "0xfd6e5a39",
+        "vpnhide_connect": "0x8a3a5417",
+        "vpnhide_connect_pre": "0xff71c193",
+        "vpnhide_getname": "0x43cebb2a",
+        "vpnhide_getname_post": "0xea0d7b1a",
+        "vpnhide_getsockopt": "0x348a8558",
+        "vpnhide_getsockopt_post": "0x782593cd",
+        "vpnhide_inet6_bind_ll": "0xc4262035",
+        "vpnhide_listen_post": "0xcd87916f",
+        "vpnhide_pktinfo4_post": "0x424867d7",
+        "vpnhide_pktinfo6_post": "0x12497a4e",
+        "vpnhide_setsockopt": "0x7b50619e",
+        "vpnhide_setsockopt_sock": "0x83cf89fd",
+        "vpnhide_should_hide_dev": "0x180f97aa",
+        "vpnhide_should_hide_ifname": "0xcf48a3ac",
+        "vpnhide_skip_fib_rule": "0x5620e141",
+        "vpnhide_udp_sendmsg": "0xfcc87df2",
+        "vpnhide_udp_sendmsg_pre": "0x44c839b5",
+        "vpnhide_udpv6_sendmsg_ll": "0x938ac8b5"
+      },
+      "removed": {}
+    },
+    "original_to_lean": {
+      "common_count": 256,
+      "changed": {
+        "__ip_dev_find": {
+          "before": "0x58e98057",
+          "after": "0x2ddef6ce"
+        },
+        "__qdisc_calculate_pkt_len": {
+          "before": "0xd3cd8337",
+          "after": "0x23ac7ca7"
+        },
+        "bpf_link_get_from_fd": {
+          "before": "0x79eb5630",
+          "after": "0x90e98aa5"
+        },
+        "bpf_link_inc_not_zero": {
+          "before": "0x46c60528",
+          "after": "0x4449ed37"
+        },
+        "bpf_link_put": {
+          "before": "0x5041977f",
+          "after": "0x4c5de6f4"
+        },
+        "bpf_map_get": {
+          "before": "0xa82cb558",
+          "after": "0x175367ed"
+        },
+        "bpf_map_inc": {
+          "before": "0x3da72656",
+          "after": "0xb8b26263"
+        },
+        "bpf_map_inc_not_zero": {
+          "before": "0xa07acf8f",
+          "after": "0x06a9dd24"
+        },
+        "bpf_map_inc_with_uref": {
+          "before": "0xce673c09",
+          "after": "0x221e3706"
+        },
+        "bpf_map_put": {
+          "before": "0xe0e11cb9",
+          "after": "0x9829960e"
+        },
+        "bpf_prog_add": {
+          "before": "0x90db3e3b",
+          "after": "0x1e0154e9"
+        },
+        "bpf_prog_get_type_dev": {
+          "before": "0x4a8e2015",
+          "after": "0x3a57f8ca"
+        },
+        "bpf_prog_inc": {
+          "before": "0x11bb9291",
+          "after": "0xbf2ae155"
+        },
+        "bpf_prog_inc_not_zero": {
+          "before": "0x7b79daff",
+          "after": "0x2a201d04"
+        },
+        "bpf_prog_put": {
+          "before": "0x21d32b42",
+          "after": "0x8c096744"
+        },
+        "bpf_prog_sub": {
+          "before": "0x15ca93ae",
+          "after": "0x0f63c141"
+        },
+        "dev_load": {
+          "before": "0xb0c34851",
+          "after": "0xb990ab45"
+        },
+        "fib_default_rule_add": {
+          "before": "0x179720fe",
+          "after": "0x41b72944"
+        },
+        "fib_nl_delrule": {
+          "before": "0xf86c3379",
+          "after": "0x93210056"
+        },
+        "fib_nl_newrule": {
+          "before": "0xbc9c0e68",
+          "after": "0x4b98b757"
+        },
+        "fib_rule_matchall": {
+          "before": "0xc50c4bd8",
+          "after": "0x44934084"
+        },
+        "fib_rules_dump": {
+          "before": "0xd06eb7bc",
+          "after": "0x1754eb6e"
+        },
+        "fib_rules_lookup": {
+          "before": "0x3502eebc",
+          "after": "0x7475fef9"
+        },
+        "fib_rules_register": {
+          "before": "0xf5d019aa",
+          "after": "0xbe468981"
+        },
+        "fib_rules_seq_read": {
+          "before": "0xee4120c8",
+          "after": "0xa32d82e7"
+        },
+        "fib_rules_unregister": {
+          "before": "0x440156e5",
+          "after": "0x45a5875a"
+        },
+        "generic_hwtstamp_get_lower": {
+          "before": "0x3d8a971a",
+          "after": "0x35b07e68"
+        },
+        "generic_hwtstamp_set_lower": {
+          "before": "0x4e231926",
+          "after": "0xd59ad056"
+        },
+        "in_dev_finish_destroy": {
+          "before": "0x73ef0b81",
+          "after": "0x09277d93"
+        },
+        "inet_confirm_addr": {
+          "before": "0x92c491ce",
+          "after": "0x543fca16"
+        },
+        "inet_select_addr": {
+          "before": "0xb402f0d9",
+          "after": "0xb8eeae35"
+        },
+        "inetdev_by_index": {
+          "before": "0x26162139",
+          "after": "0xfaebbc52"
+        },
+        "ip_cmsg_recv_offset": {
+          "before": "0xd82242fc",
+          "after": "0x06484a8f"
+        },
+        "ip_getsockopt": {
+          "before": "0x6a14149a",
+          "after": "0x5a80313f"
+        },
+        "ip_icmp_error": {
+          "before": "0xa4dba3ff",
+          "after": "0xfc0ef559"
+        },
+        "ip_setsockopt": {
+          "before": "0x831769d8",
+          "after": "0xb3bc4f70"
+        },
+        "ip_sock_set_freebind": {
+          "before": "0x604369be",
+          "after": "0x9bd361b1"
+        },
+        "ip_sock_set_mtu_discover": {
+          "before": "0x689c546f",
+          "after": "0x1db4afb8"
+        },
+        "ip_sock_set_pktinfo": {
+          "before": "0x3b6f9b13",
+          "after": "0xb59b47d4"
+        },
+        "ip_sock_set_recverr": {
+          "before": "0xa0d928f5",
+          "after": "0x36e69b91"
+        },
+        "ip_sock_set_tos": {
+          "before": "0xd01a11f3",
+          "after": "0x03d2a955"
+        },
+        "qdisc_class_hash_grow": {
+          "before": "0x151bd978",
+          "after": "0xfe37eebe"
+        },
+        "qdisc_hash_add": {
+          "before": "0xca9fe50c",
+          "after": "0x17f8add8"
+        },
+        "qdisc_hash_del": {
+          "before": "0x82086dd4",
+          "after": "0xf36e79e0"
+        },
+        "qdisc_offload_dump_helper": {
+          "before": "0xb6a2730a",
+          "after": "0xfb63d399"
+        },
+        "qdisc_offload_graft_helper": {
+          "before": "0xf43dfd0a",
+          "after": "0x347fcb50"
+        },
+        "qdisc_offload_query_caps": {
+          "before": "0xf9b99001",
+          "after": "0xd59c1375"
+        },
+        "qdisc_tree_reduce_backlog": {
+          "before": "0x2bdcf76a",
+          "after": "0x363c9e76"
+        },
+        "qdisc_watchdog_cancel": {
+          "before": "0x7f9a3f39",
+          "after": "0x640e4a70"
+        },
+        "qdisc_watchdog_init": {
+          "before": "0x8da82a16",
+          "after": "0x06b8f9bf"
+        },
+        "qdisc_watchdog_init_clockid": {
+          "before": "0x58597582",
+          "after": "0x06719be5"
+        },
+        "qdisc_watchdog_schedule_range_ns": {
+          "before": "0x270d8fb5",
+          "after": "0xad94d7cb"
+        },
+        "register_qdisc": {
+          "before": "0xda2049d2",
+          "after": "0xe3472da5"
+        },
+        "unregister_qdisc": {
+          "before": "0xd16b1f4a",
+          "after": "0xa8e4af42"
+        }
+      },
+      "added": {},
+      "removed": {}
+    }
+  },
+  "evidence_sha256": {
+    "baseline/effective.config": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+    "baseline/kernel/bpf/.syscall.o.cmd": "05d3d4e3595108b15466ddeb456c8a8ab9ff845c03da0e58590fd9e3b106c585",
+    "baseline/kernel/bpf/syscall.symtypes": "72f95a31cb001f81aedbd6c95fc2f72b3ca250e13c636b73119313ff7ec03e85",
+    "baseline/net/core/.dev_ioctl.o.cmd": "11184eb2223c40f9bb9a4d58ef980e042a928c446e4527d988b9cb5f09400e1e",
+    "baseline/net/core/dev_ioctl.symtypes": "01a8d47eea70f064bc1cf2eb8c78ffe8053430c5b5288b268868d46cfb4cc484",
+    "baseline/net/core/.fib_rules.o.cmd": "6cea65df095bc28381e90dc843622f6c9d37b9ca0a83749fb2f3e665571f7d4e",
+    "baseline/net/core/fib_rules.symtypes": "14020105e7fee77016024cb4c1c7f4b9f18b86f5b51b31848da84acec4ebe135",
+    "baseline/net/core/.net-procfs.o.cmd": "b8a91587f14bc1f3f35e6dab3f6300e09a667b5c1d0d4d3d551cd163aaa9670c",
+    "baseline/net/core/.rtnetlink.o.cmd": "fa276f4781f617e09e833c8ded1b9e39301f7a81f60e9de137174acc90f0d91d",
+    "baseline/net/core/rtnetlink.symtypes": "997154864b14a9c077a14e687d4bd4a0300521e244f631dddfdc47f86ae89256",
+    "baseline/net/ipv4/.devinet.o.cmd": "297d96f872018b9c85144075a9fe6bc6ae39604b3d638f72307d8896ed4fd192",
+    "baseline/net/ipv4/devinet.symtypes": "caa4cd628796722e23af18153b7382efd0d01462831ea44e532302c925810e3d",
+    "baseline/net/ipv4/.fib_semantics.o.cmd": "1e5560462d7b71210a3943f35e62dad8c66fb2a0b9da66197194da9511e6e87e",
+    "baseline/net/ipv4/fib_semantics.symtypes": "4a1b7d30a49a28a15a3b21f449cfec06af143af219e990222d4d2970e30d0cb2",
+    "baseline/net/ipv4/.fib_trie.o.cmd": "07956993e14d565e79fac4c1a73d87aad8a1662aa40b93478116c3f55b7d78fb",
+    "baseline/net/ipv4/fib_trie.symtypes": "541a5ef3aaf6959f16cdb77c7c6910e3e8ad698028944febd14c803925da8f0b",
+    "baseline/net/ipv4/.ip_sockglue.o.cmd": "00bb33b47a0f416a5961873d7ccf9918cc872e9b4535e26edaf699864a59b4bb",
+    "baseline/net/ipv4/ip_sockglue.symtypes": "5bbac6626446da82ae5a0daef66109219c43a36686c7620f8e22bd85b31bff9e",
+    "baseline/net/ipv4/.udp.o.cmd": "6a6bdfe711f0958138bcbd7a62ca309f942f60976c22c8fea34fcda4844ad944",
+    "baseline/net/ipv4/udp.symtypes": "8c49dccffe14209fffa0a0bc216713ba51e2191493fe1b1690f7ce4ec0e677bc",
+    "baseline/net/ipv6/.addrconf.o.cmd": "42f71300352722fbb8fc73d4a824f6f676088e52933402739f2d0bd2b1b50eac",
+    "baseline/net/ipv6/addrconf.symtypes": "851f8289a48db15f2bf48fb459b6a3c317b13ade91c8c328ce335355dce9a231",
+    "baseline/net/ipv6/.af_inet6.o.cmd": "eff99a3e9bf53ea81917f096fd0252211e3ee70d73c29bea7b08f5c685e3b652",
+    "baseline/net/ipv6/af_inet6.symtypes": "6da12bbba99face0edb4353e8605221c33d28af0bd6e59addfaadf3504e59f79",
+    "baseline/net/ipv6/.datagram.o.cmd": "4a098a482cd6d7d293f6f29d024c9090eb8bd68e02aae8c8382095e6ef0c710a",
+    "baseline/net/ipv6/datagram.symtypes": "b1f7e21fbab6db9d86b5da5352185aa76eb8c6399c2c2534edeb2e2a02ec5264",
+    "baseline/net/ipv6/.ip6_fib.o.cmd": "978bf3daa1f96160ce7dac42e254a694ac86d2b590a32733023d82f9efcff17b",
+    "baseline/net/ipv6/ip6_fib.symtypes": "e1785eff223e0880737a09813d714f3ee3114c91608df745b27356cef41c3845",
+    "baseline/net/ipv6/.route.o.cmd": "2b252154b0aa330cf55b6b57d480a7061ab21354e9d71bf93c2bd28cb324c4b7",
+    "baseline/net/ipv6/route.symtypes": "b98a156de1829f3cea6caf45bc7f69e220974ab54695a18014b420c1b8c4848a",
+    "baseline/net/ipv6/.udp.o.cmd": "8e9e41dabd82aa2a3759b624518c806620a713ca810148e222f57918859bd86c",
+    "baseline/net/ipv6/udp.symtypes": "f2db5119178429f9cd5f87c6d544ed017437a083b1ab8f6e8ce9695b2565b7a0",
+    "baseline/net/sched/.sch_api.o.cmd": "74200797bd15fa2ff1c5db16e278f16b172e0e8ec0a044fcbf782680452caf2a",
+    "baseline/net/sched/sch_api.symtypes": "9121efdfd16ae3ca712904dcf1ba8cc7b2812c54d0605dd01e7fe9a0a6be3fe7",
+    "baseline/net/.socket.o.cmd": "3563da52bd0d2fc2ce2bc6b3b7a983aa31a897d688c6efe1d5a194650ae2fde7",
+    "baseline/net/socket.symtypes": "5fc42c0cfdb8ea82eaf20cb88638d644849298571d3c5b7fdf1f1697583e9092",
+    "original/effective.config": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+    "original/kernel/bpf/.syscall.o.cmd": "70632e45b75e88765a313d68bd489b7ac8cb3ee216d67ff5ac949769b6f50f79",
+    "original/kernel/bpf/syscall.symtypes": "0abdb7a041617d525d39dca97b833b5cb02418e01275dfca34703f294ea4b6f0",
+    "original/net/core/.dev_ioctl.o.cmd": "56b214e729ef9cecb44f3ee43027e7556a52779979004a32ef8c0af490e53926",
+    "original/net/core/dev_ioctl.symtypes": "70d0d921dd6edfee91f1f9cb74824b8101abe155787403a161441467e65b6937",
+    "original/net/core/.fib_rules.o.cmd": "d04eafd39620f73db63b8e5588ff282a63240ba4262b3569fd6e2a0b7d4dba7b",
+    "original/net/core/fib_rules.symtypes": "e603a2adde77aebefdf57e739140c4e126efa35e80450cc3bb4bc756e1fb1b24",
+    "original/net/core/.net-procfs.o.cmd": "1b9387536720246c9fe8af261fecb0a3e42aee800e5c4ccc2d8f8a4646c25717",
+    "original/net/core/.rtnetlink.o.cmd": "b53a43ad14a102138fb3652165fd16bed6a79982e4af57d37365c90b46c4f682",
+    "original/net/core/rtnetlink.symtypes": "997154864b14a9c077a14e687d4bd4a0300521e244f631dddfdc47f86ae89256",
+    "original/net/ipv4/.devinet.o.cmd": "fad2120804f30287af99f1ac15e0cca46c4afa71ae455a00dbd7ce3e790bc540",
+    "original/net/ipv4/devinet.symtypes": "cebef2a4ac44d45408f5429c17b16f7c07e935ea1c029eaf1371c7a5b0b29f33",
+    "original/net/ipv4/.fib_semantics.o.cmd": "c835cc6bc9ba79c7276ab4a790de54da4cc403f50086bbea1b8455763209e5ab",
+    "original/net/ipv4/fib_semantics.symtypes": "4a1b7d30a49a28a15a3b21f449cfec06af143af219e990222d4d2970e30d0cb2",
+    "original/net/ipv4/.fib_trie.o.cmd": "e7620b5351eab57c391b8bb524fa7a3ef9b45bf65c0ae8461d4529492c1a5320",
+    "original/net/ipv4/fib_trie.symtypes": "541a5ef3aaf6959f16cdb77c7c6910e3e8ad698028944febd14c803925da8f0b",
+    "original/net/ipv4/.ip_sockglue.o.cmd": "bdae9bc7f2dac515e21317cf3c38839c0352385269c3be25cf0e4f62814ad2cc",
+    "original/net/ipv4/ip_sockglue.symtypes": "0eed194bd21114a20ba9c414d5551fac285373edf83b14054388e2f978e18f77",
+    "original/net/ipv4/.udp.o.cmd": "2d26543a9999de14270ee8f0d09a1df92d380afe3d8d4109943e8ee5ef782be8",
+    "original/net/ipv4/udp.symtypes": "8c49dccffe14209fffa0a0bc216713ba51e2191493fe1b1690f7ce4ec0e677bc",
+    "original/net/ipv6/.addrconf.o.cmd": "e34f0abc5eb6a2cb45535c05fb560bee8d6ac919b24ea4f2569ae9589fef97dd",
+    "original/net/ipv6/addrconf.symtypes": "851f8289a48db15f2bf48fb459b6a3c317b13ade91c8c328ce335355dce9a231",
+    "original/net/ipv6/.af_inet6.o.cmd": "b4af05585baf7c1a15a40a7dd6f40b07bb5dd2998699f691a07c04d381bf3c2b",
+    "original/net/ipv6/af_inet6.symtypes": "6da12bbba99face0edb4353e8605221c33d28af0bd6e59addfaadf3504e59f79",
+    "original/net/ipv6/.datagram.o.cmd": "7db2a2b55c5bd773dfa4c8343a2d6a11d78c512e5b4abfb40fa9b44ee5541b12",
+    "original/net/ipv6/datagram.symtypes": "b1f7e21fbab6db9d86b5da5352185aa76eb8c6399c2c2534edeb2e2a02ec5264",
+    "original/net/ipv6/.ip6_fib.o.cmd": "acc985644ae0b4abb148c1f0e62adf1a7e58008a1273fb80df8519381f01e3a1",
+    "original/net/ipv6/ip6_fib.symtypes": "e1785eff223e0880737a09813d714f3ee3114c91608df745b27356cef41c3845",
+    "original/net/ipv6/.route.o.cmd": "231755a5b091a110fde96028ade56c4cc8189e71b4dfb3b517de46920a27e953",
+    "original/net/ipv6/route.symtypes": "b98a156de1829f3cea6caf45bc7f69e220974ab54695a18014b420c1b8c4848a",
+    "original/net/ipv6/.udp.o.cmd": "b05fba2425e536effc5f95be5011f0e71529d66c6c2979af7aa12d07b7a52b7c",
+    "original/net/ipv6/udp.symtypes": "f2db5119178429f9cd5f87c6d544ed017437a083b1ab8f6e8ce9695b2565b7a0",
+    "original/net/sched/.sch_api.o.cmd": "84412288e9ed2121489f13f48c0f48f139ae11533f8e2878111bb68b6fb1792e",
+    "original/net/sched/sch_api.symtypes": "85bd6b8d95631230332f3b9417ee7d231639df741710680d3b409b756673a1fa",
+    "original/net/.socket.o.cmd": "7013b7ad972cdd3e09545686a71c2f3730b1a7027d1a394e3f9fd66aed7ac519",
+    "original/net/socket.symtypes": "5fc42c0cfdb8ea82eaf20cb88638d644849298571d3c5b7fdf1f1697583e9092",
+    "original/security/vpnhide/.core.o.cmd": "4cff74380e144ff4ef7fb697269a671137638b6d344e912a4588f463153e82c9",
+    "original/security/vpnhide/core.symtypes": "41c367b0705fad26a8b1c1101acf962cc2ca1fe2cfeb1e12f9e8f4a7bff67952",
+    "original/security/vpnhide/.hook_fs.o.cmd": "c463b31d2d0c59a72c6184f472301a2553f927c43dc64add398abb6262751362",
+    "original/security/vpnhide/hook_fs.symtypes": "8e776399d9116f4ad7df417b14db35c8096074029ed2aaf9548955014321f5ce",
+    "original/security/vpnhide/.hook_netlink.o.cmd": "45b5cf479d413f1f99e01234bbc860b7dfa31bb50326cc6adb28a2aedd583810",
+    "original/security/vpnhide/hook_netlink.symtypes": "3d2c9a0415a5e604c295bd736e52250c8b3f94d8a17c572d79ff206cd165011c",
+    "original/security/vpnhide/.hook_socket.o.cmd": "7de5edb76899f87557611b462a72ff649d059e501a6abf389572b3d19e4d122e",
+    "original/security/vpnhide/hook_socket.symtypes": "176311d7bded34c3be2247fb94b4be79e4d4a0e65d307618a85e52bd5dedb386",
+    "lean/effective.config": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+    "lean/kernel/bpf/.syscall.o.cmd": "d40f776883ce76d586316aef24050d936ef357052116ecec823ba4fed75ecff2",
+    "lean/kernel/bpf/syscall.symtypes": "72f95a31cb001f81aedbd6c95fc2f72b3ca250e13c636b73119313ff7ec03e85",
+    "lean/net/core/.dev_ioctl.o.cmd": "bbe2a342e3c58ed918ed1ff1c6cad4c192302d46f5f896831853395dc0b5c146",
+    "lean/net/core/dev_ioctl.symtypes": "01a8d47eea70f064bc1cf2eb8c78ffe8053430c5b5288b268868d46cfb4cc484",
+    "lean/net/core/.fib_rules.o.cmd": "4c1abd10dbcb14da1cb0ec8e37d5fbe882b35bec6d16a8f67096486897f0d84d",
+    "lean/net/core/fib_rules.symtypes": "14020105e7fee77016024cb4c1c7f4b9f18b86f5b51b31848da84acec4ebe135",
+    "lean/net/core/.net-procfs.o.cmd": "dbfe6442148fc0af9954ef883634630d7019b4fad2c1409f02d891c7fa29f7f3",
+    "lean/net/core/.rtnetlink.o.cmd": "b71dac7cddb72f640db5e9e466d2833d0f52915e7362e9925c80f9c8149791bd",
+    "lean/net/core/rtnetlink.symtypes": "997154864b14a9c077a14e687d4bd4a0300521e244f631dddfdc47f86ae89256",
+    "lean/net/ipv4/.devinet.o.cmd": "9a0bf362aa4bef1ec4784309d0b5f5bab07a59727ca31f9cecf8b4b90d86baab",
+    "lean/net/ipv4/devinet.symtypes": "caa4cd628796722e23af18153b7382efd0d01462831ea44e532302c925810e3d",
+    "lean/net/ipv4/.fib_semantics.o.cmd": "60bfde797f96228ee15f7c33242fa6840686a95769433944dda983b48c1dd50c",
+    "lean/net/ipv4/fib_semantics.symtypes": "4a1b7d30a49a28a15a3b21f449cfec06af143af219e990222d4d2970e30d0cb2",
+    "lean/net/ipv4/.fib_trie.o.cmd": "0dda7fd8fa92200830f1f96faad1877892ab706a096cd33cc7c77609246ea448",
+    "lean/net/ipv4/fib_trie.symtypes": "541a5ef3aaf6959f16cdb77c7c6910e3e8ad698028944febd14c803925da8f0b",
+    "lean/net/ipv4/.ip_sockglue.o.cmd": "793851db28414498f91175e847be4fa7be648d8a0236dd80c61e0858b2e65063",
+    "lean/net/ipv4/ip_sockglue.symtypes": "5bbac6626446da82ae5a0daef66109219c43a36686c7620f8e22bd85b31bff9e",
+    "lean/net/ipv4/.udp.o.cmd": "e68a15abf9c990dfe3fd7267227f99ce9ed23398abccaca1f9537565e086e997",
+    "lean/net/ipv4/udp.symtypes": "8c49dccffe14209fffa0a0bc216713ba51e2191493fe1b1690f7ce4ec0e677bc",
+    "lean/net/ipv6/.addrconf.o.cmd": "cae16e54c1ffda8cd9c8e6dc505c1ded7f7ab97872efb9b8447f86c5a7aabf1d",
+    "lean/net/ipv6/addrconf.symtypes": "851f8289a48db15f2bf48fb459b6a3c317b13ade91c8c328ce335355dce9a231",
+    "lean/net/ipv6/.af_inet6.o.cmd": "c8b51a204e6128b68f016142a8aa3b55332b99a2695b560cf4eaa245a9596aab",
+    "lean/net/ipv6/af_inet6.symtypes": "6da12bbba99face0edb4353e8605221c33d28af0bd6e59addfaadf3504e59f79",
+    "lean/net/ipv6/.datagram.o.cmd": "b612362a3489f84637aec775132e250d152cbb47c63905e1c7fc475b6ecccd7b",
+    "lean/net/ipv6/datagram.symtypes": "b1f7e21fbab6db9d86b5da5352185aa76eb8c6399c2c2534edeb2e2a02ec5264",
+    "lean/net/ipv6/.ip6_fib.o.cmd": "bbb296e8a2bec5109a9dff45aa07fe3ecc2295c876a87e3fabefa67454665abe",
+    "lean/net/ipv6/ip6_fib.symtypes": "e1785eff223e0880737a09813d714f3ee3114c91608df745b27356cef41c3845",
+    "lean/net/ipv6/.route.o.cmd": "18c5c18ff6c14e01369c3bd6e0f896d9fd66999040e888530293733817b62637",
+    "lean/net/ipv6/route.symtypes": "b98a156de1829f3cea6caf45bc7f69e220974ab54695a18014b420c1b8c4848a",
+    "lean/net/ipv6/.udp.o.cmd": "dc5cbb500789af02ea7be8a8af05b93a9d2d9b3812d21826fd263232e07202cd",
+    "lean/net/ipv6/udp.symtypes": "f2db5119178429f9cd5f87c6d544ed017437a083b1ab8f6e8ce9695b2565b7a0",
+    "lean/net/sched/.sch_api.o.cmd": "5cd7eadcb43bc6252686962a7dadb36255c1f47f4b680b4ce65199260c4dd538",
+    "lean/net/sched/sch_api.symtypes": "9121efdfd16ae3ca712904dcf1ba8cc7b2812c54d0605dd01e7fe9a0a6be3fe7",
+    "lean/net/.socket.o.cmd": "63534dad92941506eb8678022a07bc2477836d4da1c2a7918af64bd6aee3e44f",
+    "lean/net/socket.symtypes": "5fc42c0cfdb8ea82eaf20cb88638d644849298571d3c5b7fdf1f1697583e9092",
+    "lean/security/vpnhide/.core.o.cmd": "dc8817753b04040088f1dcc8075582edcfa0ed96e890282b62e29155baa980a3",
+    "lean/security/vpnhide/core.symtypes": "41c367b0705fad26a8b1c1101acf962cc2ca1fe2cfeb1e12f9e8f4a7bff67952",
+    "lean/security/vpnhide/.hook_fs.o.cmd": "996c2d954c8890d0d61037ea09e15956355577c7bc729c81a5bed276a4a851a2",
+    "lean/security/vpnhide/hook_fs.symtypes": "8e776399d9116f4ad7df417b14db35c8096074029ed2aaf9548955014321f5ce",
+    "lean/security/vpnhide/.hook_netlink.o.cmd": "1ec597d880c702f5183b414580882ab8d81ea8596e961be7d6465bc844d6635a",
+    "lean/security/vpnhide/hook_netlink.symtypes": "3d2c9a0415a5e604c295bd736e52250c8b3f94d8a17c572d79ff206cd165011c",
+    "lean/security/vpnhide/.hook_socket.o.cmd": "da200389fc7b874572ad3f8366a374c5ae78979d33f483948d41b31ea634f60d",
+    "lean/security/vpnhide/hook_socket.symtypes": "176311d7bded34c3be2247fb94b4be79e4d4a0e65d307618a85e52bd5dedb386"
+  },
+  "type_evidence_file": "type-differences.json",
+  "linked_image_built": false,
+  "private_module_imports_checked": false,
+  "module_loading_tested": false,
+  "device_modified": false,
+  "proves_structural_abi": false,
+  "proves_vpnhide_runtime_behavior": false
+}

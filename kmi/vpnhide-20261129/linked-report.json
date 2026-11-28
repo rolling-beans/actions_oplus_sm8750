@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "linked_export_count": 17439,
+  "checked_object_exports": 256,
+  "mismatches": {},
+  "same_config_bytes": true,
+  "image_sha256": "4136b3b2dfab18585f83974744fead67da77e448f07d0fd0a16ae283bcad04e3",
+  "symvers_sha256": "5ced2cd114f6a1a66347fe1e2ecbf22b3e9722af3560b5b13f86bda63f464b82",
+  "config_sha256": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+  "linked_image_built": true,
+  "private_module_imports_checked": false,
+  "device_modified": false,
+  "module_loading_tested": false,
+  "proves_structural_abi": false,
+  "proves_vpnhide_runtime_behavior": false
+}

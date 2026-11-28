@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "run_id": 46195224053,
+  "build_commit": "6abe581e3e739f7325c58213d5bf5d7297837478",
+  "source_type_differences_sha256": "77582d4e5ca5d76e129e3e5646ee92460f90e03fbabcfba6de7b862e9b264a49",
+  "definition_transitions": {
+    "s#ipv6_devconf": {
+      "before": "struct ipv6_devconf { UNKNOWN }",
+      "after": "struct ipv6_devconf { t#__s32 forwarding ; t#__s32 hop_limit ; t#__s32 mtu6 ; t#__s32 accept_ra ; t#__s32 accept_redirects ; t#__s32 autoconf ; t#__s32 dad_transmits ; t#__s32 rtr_solicits ; t#__s32 rtr_solicit_interval ; t#__s32 rtr_solicit_max_interval ; t#__s32 rtr_solicit_delay ; t#__s32 force_mld_version ; t#__s32 mldv1_unsolicited_report_interval ; t#__s32 mldv2_unsolicited_report_interval ; t#__s32 use_tempaddr ; t#__s32 temp_valid_lft ; t#__s32 temp_prefered_lft ; t#__s32 regen_max_retry ; t#__s32 max_desync_factor ; t#__s32 max_addresses ; t#__s32 accept_ra_defrtr ; t#__u32 ra_defrtr_metric ; t#__s32 accept_ra_min_hop_limit ; t#__s32 accept_ra_min_lft ; t#__s32 accept_ra_pinfo ; t#__s32 ignore_routes_with_linkdown ; t#__s32 accept_ra_rtr_pref ; t#__s32 rtr_probe_interval ; t#__s32 accept_ra_rt_info_min_plen ; t#__s32 accept_ra_rt_info_max_plen ; t#__s32 accept_ra_rt_table ; t#__s32 proxy_ndp ; t#__s32 accept_source_route ; t#__s32 accept_ra_from_local ; t#__s32 optimistic_dad ; t#__s32 use_optimistic ; t#atomic_t mc_forwarding ; t#__s32 disable_ipv6 ; t#__s32 drop_unicast_in_l2_multicast ; t#__s32 accept_dad ; t#__s32 force_tllao ; t#__s32 ndisc_notify ; t#__s32 suppress_frag_ndisc ; t#__s32 accept_ra_mtu ; t#__s32 drop_unsolicited_na ; t#__s32 accept_untracked_na ; s#ipv6_stable_secret stable_secret ; t#__s32 use_oif_addrs_only ; t#__s32 keep_addr_on_down ; t#__s32 seg6_enabled ; t#__u32 enhanced_dad ; t#__u32 addr_gen_mode ; t#__s32 disable_policy ; t#__s32 ndisc_tclass ; t#__s32 rpl_seg_enabled ; t#__u32 ioam6_id ; t#__u32 ioam6_id_wide ; t#__u8 ioam6_enabled ; t#__u8 ndisc_evict_nocarrier ; s#ctl_table_header * sysctl_header ; t#u64 android_kabi_reserved1 ; t#u64 android_kabi_reserved2 ; t#u64 android_kabi_reserved3 ; t#u64 android_kabi_reserved4 ; }"
+    },
+    "s#request_sock_ops": {
+      "before": "struct request_sock_ops { UNKNOWN }",
+      "after": "struct request_sock_ops { int family ; unsigned int obj_size ; s#kmem_cache * slab ; char * slab_name ; int ( * rtx_syn_ack ) ( const s#sock * , s#request_sock * ) ; void ( * send_ack ) ( const s#sock * , s#sk_buff * , s#request_sock * ) ; void ( * send_reset ) ( const s#sock * , s#sk_buff * ) ; void ( * destructor ) ( s#request_sock * ) ; void ( * syn_ack_timeout ) ( const s#request_sock * ) ; }"
+    },
+    "s#timewait_sock_ops": {
+      "before": "struct timewait_sock_ops { UNKNOWN }",
+      "after": "struct timewait_sock_ops { s#kmem_cache * twsk_slab ; char * twsk_slab_name ; unsigned int twsk_obj_size ; int ( * twsk_unique ) ( s#sock * , s#sock * , void * ) ; void ( * twsk_destructor ) ( s#sock * ) ; }"
+    },
+    "s#bpf_offloaded_map": {
+      "before": "struct bpf_offloaded_map { UNKNOWN }",
+      "after": "struct bpf_offloaded_map { s#bpf_map map ; s#net_device * netdev ; const s#bpf_map_dev_ops * dev_ops ; void * dev_priv ; s#list_head offloads ; }"
+    },
+    "s#bpf_prog": {
+      "before": "struct bpf_prog { UNKNOWN }",
+      "after": "struct bpf_prog { t#u16 pages ; t#u16 jited : 1 , jit_requested : 1 , gpl_compatible : 1 , cb_access : 1 , dst_needed : 1 , blinding_requested : 1 , blinded : 1 , is_func : 1 , kprobe_override : 1 , has_callchain_buf : 1 , enforce_expected_attach_type : 1 , call_get_stack : 1 , call_get_func_ip : 1 , tstamp_type_access : 1 ; e#bpf_prog_type type ; e#bpf_attach_type expected_attach_type ; t#u32 len ; t#u32 jited_len ; t#u8 tag [ 8 ] ; s#bpf_prog_stats __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * stats ; int __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * active ; unsigned int ( * bpf_func ) ( const void * , const s#bpf_insn * ) ; s#bpf_prog_aux * aux ; s#sock_fprog_kern * orig_prog ; t#u64 android_kabi_reserved1 ; union { struct { struct { } __empty_insns ; s#sock_filter insns [ ] ; } ; struct { struct { } __empty_insnsi ; s#bpf_insn insnsi [ ] ; } ; } ; }"
+    },
+    "s#bpf_prog_array": {
+      "before": "struct bpf_prog_array { UNKNOWN }",
+      "after": "struct bpf_prog_array { s#callback_head rcu ; s#bpf_prog_array_item items [ ] ; }"
+    },
+    "s#bpf_run_ctx": {
+      "before": "struct bpf_run_ctx { UNKNOWN }",
+      "after": "struct bpf_run_ctx { }"
+    }
+  },
+  "translation_units": {
+    "kernel/bpf/syscall": {
+      "changed_exports": [
+        "bpf_link_get_from_fd",
+        "bpf_link_inc_not_zero",
+        "bpf_link_put",
+        "bpf_map_get",
+        "bpf_map_inc",
+        "bpf_map_inc_not_zero",
+        "bpf_map_inc_with_uref",
+        "bpf_map_put",
+        "bpf_prog_add",
+        "bpf_prog_get_type_dev",
+        "bpf_prog_inc",
+        "bpf_prog_inc_not_zero",
+        "bpf_prog_put",
+        "bpf_prog_sub"
+      ],
+      "changed_definitions": [
+        "s#ipv6_devconf",
+        "s#request_sock_ops",
+        "s#timewait_sock_ops"
+      ]
+    },
+    "net/core/dev_ioctl": {
+      "changed_exports": [
+        "dev_load",
+        "generic_hwtstamp_get_lower",
+        "generic_hwtstamp_set_lower"
+      ],
+      "changed_definitions": [
+        "s#bpf_offloaded_map",
+        "s#bpf_prog",
+        "s#bpf_prog_array",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "net/core/fib_rules": {
+      "changed_exports": [
+        "fib_default_rule_add",
+        "fib_nl_delrule",
+        "fib_nl_newrule",
+        "fib_rule_matchall",
+        "fib_rules_dump",
+        "fib_rules_lookup",
+        "fib_rules_register",
+        "fib_rules_seq_read",
+        "fib_rules_unregister"
+      ],
+      "changed_definitions": [
+        "s#bpf_offloaded_map",
+        "s#bpf_prog",
+        "s#bpf_prog_array",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "net/ipv4/devinet": {
+      "changed_exports": [
+        "__ip_dev_find",
+        "in_dev_finish_destroy",
+        "inet_confirm_addr",
+        "inet_select_addr",
+        "inetdev_by_index"
+      ],
+      "changed_definitions": [
+        "s#bpf_offloaded_map",
+        "s#bpf_prog",
+        "s#bpf_prog_array",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "net/ipv4/ip_sockglue": {
+      "changed_exports": [
+        "ip_cmsg_recv_offset",
+        "ip_getsockopt",
+        "ip_icmp_error",
+        "ip_setsockopt",
+        "ip_sock_set_freebind",
+        "ip_sock_set_mtu_discover",
+        "ip_sock_set_pktinfo",
+        "ip_sock_set_recverr",
+        "ip_sock_set_tos"
+      ],
+      "changed_definitions": [
+        "s#bpf_offloaded_map",
+        "s#bpf_prog",
+        "s#bpf_prog_array",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "net/sched/sch_api": {
+      "changed_exports": [
+        "__qdisc_calculate_pkt_len",
+        "qdisc_class_hash_grow",
+        "qdisc_hash_add",
+        "qdisc_hash_del",
+        "qdisc_offload_dump_helper",
+        "qdisc_offload_graft_helper",
+        "qdisc_offload_query_caps",
+        "qdisc_tree_reduce_backlog",
+        "qdisc_watchdog_cancel",
+        "qdisc_watchdog_init",
+        "qdisc_watchdog_init_clockid",
+        "qdisc_watchdog_schedule_range_ns",
+        "register_qdisc",
+        "unregister_qdisc"
+      ],
+      "changed_definitions": [
+        "s#bpf_offloaded_map",
+        "s#bpf_prog",
+        "s#bpf_prog_array",
+        "s#bpf_run_ctx",
+        "s#ipv6_devconf",
+        "s#request_sock_ops",
+        "s#timewait_sock_ops"
+      ]
+    }
+  },
+  "representative_paths": {
+    "bpf_map_get": {
+      "s#ipv6_devconf": [
+        "bpf_map_get",
+        "s#bpf_map",
+        "s#obj_cgroup",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#net",
+        "s#netns_ipv6",
+        "s#ipv6_devconf"
+      ],
+      "s#request_sock_ops": [
+        "bpf_map_get",
+        "s#bpf_map",
+        "s#bpf_map_ops",
+        "s#bpf_prog_aux",
+        "s#bpf_prog_offload",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#sock",
+        "s#proto",
+        "s#request_sock_ops"
+      ],
+      "s#timewait_sock_ops": [
+        "bpf_map_get",
+        "s#bpf_map",
+        "s#bpf_map_ops",
+        "s#bpf_prog_aux",
+        "s#bpf_prog_offload",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#sock",
+        "s#proto",
+        "s#timewait_sock_ops"
+      ]
+    },
+    "dev_load": {
+      "s#bpf_offloaded_map": [
+        "dev_load",
+        "s#net",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "dev_load",
+        "s#net",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "dev_load",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "dev_load",
+        "s#net",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "generic_hwtstamp_get_lower": {
+      "s#bpf_offloaded_map": [
+        "generic_hwtstamp_get_lower",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "generic_hwtstamp_get_lower",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "generic_hwtstamp_get_lower",
+        "s#net_device",
+        "s#rtnl_link_ops",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "generic_hwtstamp_get_lower",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "generic_hwtstamp_set_lower": {
+      "s#bpf_offloaded_map": [
+        "generic_hwtstamp_set_lower",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "generic_hwtstamp_set_lower",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "generic_hwtstamp_set_lower",
+        "s#net_device",
+        "s#rtnl_link_ops",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "generic_hwtstamp_set_lower",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "__ip_dev_find": {
+      "s#bpf_offloaded_map": [
+        "__ip_dev_find",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "__ip_dev_find",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "__ip_dev_find",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "__ip_dev_find",
+        "s#net",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "ip_setsockopt": {
+      "s#bpf_offloaded_map": [
+        "ip_setsockopt",
+        "s#sock",
+        "s#dst_entry",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "ip_setsockopt",
+        "s#sock",
+        "s#dst_entry",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "ip_setsockopt",
+        "s#sock",
+        "s#dst_entry",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "ip_setsockopt",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ]
+    },
+    "register_qdisc": {
+      "s#bpf_offloaded_map": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#Qdisc_class_ops",
+        "s#tcf_block",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ],
+      "s#ipv6_devconf": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#Qdisc_class_ops",
+        "s#tcf_block",
+        "s#net",
+        "s#netns_ipv6",
+        "s#ipv6_devconf"
+      ],
+      "s#request_sock_ops": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#proto",
+        "s#request_sock_ops"
+      ],
+      "s#timewait_sock_ops": [
+        "register_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#proto",
+        "s#timewait_sock_ops"
+      ]
+    },
+    "unregister_qdisc": {
+      "s#bpf_offloaded_map": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#net_device",
+        "s#net_device_ops",
+        "s#netdev_bpf",
+        "s#bpf_offloaded_map"
+      ],
+      "s#bpf_prog": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#net_device",
+        "s#bpf_prog"
+      ],
+      "s#bpf_prog_array": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#Qdisc_class_ops",
+        "s#tcf_block",
+        "s#net",
+        "s#netns_bpf",
+        "s#bpf_prog_array"
+      ],
+      "s#bpf_run_ctx": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#mem_cgroup",
+        "s#task_struct",
+        "s#bpf_run_ctx"
+      ],
+      "s#ipv6_devconf": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#Qdisc_class_ops",
+        "s#tcf_block",
+        "s#net",
+        "s#netns_ipv6",
+        "s#ipv6_devconf"
+      ],
+      "s#request_sock_ops": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#proto",
+        "s#request_sock_ops"
+      ],
+      "s#timewait_sock_ops": [
+        "unregister_qdisc",
+        "s#Qdisc_ops",
+        "s#sk_buff",
+        "s#sock",
+        "s#proto",
+        "s#timewait_sock_ops"
+      ]
+    }
+  },
+  "all_affected_exports_reach_all_listed_changed_definitions": true,
+  "kernel_type_tables_restored": [
+    "kernel/bpf/syscall",
+    "net/core/dev_ioctl",
+    "net/core/fib_rules",
+    "net/core/rtnetlink",
+    "net/ipv4/devinet",
+    "net/ipv4/fib_semantics",
+    "net/ipv4/fib_trie",
+    "net/ipv4/ip_sockglue",
+    "net/ipv4/udp",
+    "net/ipv6/addrconf",
+    "net/ipv6/af_inet6",
+    "net/ipv6/datagram",
+    "net/ipv6/ip6_fib",
+    "net/ipv6/route",
+    "net/ipv6/udp",
+    "net/sched/sch_api",
+    "net/socket"
+  ],
+  "backend_type_tables_preserved": [
+    "security/vpnhide/core",
+    "security/vpnhide/hook_fs",
+    "security/vpnhide/hook_netlink",
+    "security/vpnhide/hook_socket"
+  ],
+  "proves_full_structural_abi": false
+}

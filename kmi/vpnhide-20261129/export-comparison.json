@@ -1,0 +1,261 @@
+{
+  "B": {
+    "baseline_export_count": 17416,
+    "candidate_export_count": 17439,
+    "common_export_count": 17416,
+    "crc_changes": {},
+    "metadata_changes": {},
+    "added_exports": {
+      "vpnhide_bind": "0x87926f93",
+      "vpnhide_bind_post": "0x2655b866",
+      "vpnhide_bind_pre": "0x65f54b23",
+      "vpnhide_bpf_lookup_batch": "0x908ac602",
+      "vpnhide_bpf_lookup_elem": "0xfd6e5a39",
+      "vpnhide_connect": "0x8a3a5417",
+      "vpnhide_connect_pre": "0xff71c193",
+      "vpnhide_getname": "0x43cebb2a",
+      "vpnhide_getname_post": "0xea0d7b1a",
+      "vpnhide_getsockopt": "0x348a8558",
+      "vpnhide_getsockopt_post": "0x782593cd",
+      "vpnhide_inet6_bind_ll": "0xc4262035",
+      "vpnhide_listen_post": "0xcd87916f",
+      "vpnhide_pktinfo4_post": "0x424867d7",
+      "vpnhide_pktinfo6_post": "0x12497a4e",
+      "vpnhide_setsockopt": "0x7b50619e",
+      "vpnhide_setsockopt_sock": "0x83cf89fd",
+      "vpnhide_should_hide_dev": "0x180f97aa",
+      "vpnhide_should_hide_ifname": "0xcf48a3ac",
+      "vpnhide_skip_fib_rule": "0x5620e141",
+      "vpnhide_udp_sendmsg": "0xfcc87df2",
+      "vpnhide_udp_sendmsg_pre": "0x44c839b5",
+      "vpnhide_udpv6_sendmsg_ll": "0x938ac8b5"
+    },
+    "removed_exports": []
+  },
+  "D": {
+    "baseline_export_count": 17439,
+    "candidate_export_count": 17439,
+    "common_export_count": 17439,
+    "crc_changes": {
+      "__ip_dev_find": {
+        "baseline": "0x58e98057",
+        "candidate": "0x2ddef6ce"
+      },
+      "__qdisc_calculate_pkt_len": {
+        "baseline": "0xd3cd8337",
+        "candidate": "0x23ac7ca7"
+      },
+      "bpf_link_get_from_fd": {
+        "baseline": "0x79eb5630",
+        "candidate": "0x90e98aa5"
+      },
+      "bpf_link_inc_not_zero": {
+        "baseline": "0x46c60528",
+        "candidate": "0x4449ed37"
+      },
+      "bpf_link_put": {
+        "baseline": "0x5041977f",
+        "candidate": "0x4c5de6f4"
+      },
+      "bpf_map_get": {
+        "baseline": "0xa82cb558",
+        "candidate": "0x175367ed"
+      },
+      "bpf_map_inc": {
+        "baseline": "0x3da72656",
+        "candidate": "0xb8b26263"
+      },
+      "bpf_map_inc_not_zero": {
+        "baseline": "0xa07acf8f",
+        "candidate": "0x06a9dd24"
+      },
+      "bpf_map_inc_with_uref": {
+        "baseline": "0xce673c09",
+        "candidate": "0x221e3706"
+      },
+      "bpf_map_put": {
+        "baseline": "0xe0e11cb9",
+        "candidate": "0x9829960e"
+      },
+      "bpf_prog_add": {
+        "baseline": "0x90db3e3b",
+        "candidate": "0x1e0154e9"
+      },
+      "bpf_prog_get_type_dev": {
+        "baseline": "0x4a8e2015",
+        "candidate": "0x3a57f8ca"
+      },
+      "bpf_prog_inc": {
+        "baseline": "0x11bb9291",
+        "candidate": "0xbf2ae155"
+      },
+      "bpf_prog_inc_not_zero": {
+        "baseline": "0x7b79daff",
+        "candidate": "0x2a201d04"
+      },
+      "bpf_prog_put": {
+        "baseline": "0x21d32b42",
+        "candidate": "0x8c096744"
+      },
+      "bpf_prog_sub": {
+        "baseline": "0x15ca93ae",
+        "candidate": "0x0f63c141"
+      },
+      "dev_load": {
+        "baseline": "0xb0c34851",
+        "candidate": "0xb990ab45"
+      },
+      "fib_default_rule_add": {
+        "baseline": "0x179720fe",
+        "candidate": "0x41b72944"
+      },
+      "fib_nl_delrule": {
+        "baseline": "0xf86c3379",
+        "candidate": "0x93210056"
+      },
+      "fib_nl_newrule": {
+        "baseline": "0xbc9c0e68",
+        "candidate": "0x4b98b757"
+      },
+      "fib_rule_matchall": {
+        "baseline": "0xc50c4bd8",
+        "candidate": "0x44934084"
+      },
+      "fib_rules_dump": {
+        "baseline": "0xd06eb7bc",
+        "candidate": "0x1754eb6e"
+      },
+      "fib_rules_lookup": {
+        "baseline": "0x3502eebc",
+        "candidate": "0x7475fef9"
+      },
+      "fib_rules_register": {
+        "baseline": "0xf5d019aa",
+        "candidate": "0xbe468981"
+      },
+      "fib_rules_seq_read": {
+        "baseline": "0xee4120c8",
+        "candidate": "0xa32d82e7"
+      },
+      "fib_rules_unregister": {
+        "baseline": "0x440156e5",
+        "candidate": "0x45a5875a"
+      },
+      "generic_hwtstamp_get_lower": {
+        "baseline": "0x3d8a971a",
+        "candidate": "0x35b07e68"
+      },
+      "generic_hwtstamp_set_lower": {
+        "baseline": "0x4e231926",
+        "candidate": "0xd59ad056"
+      },
+      "in_dev_finish_destroy": {
+        "baseline": "0x73ef0b81",
+        "candidate": "0x09277d93"
+      },
+      "inet_confirm_addr": {
+        "baseline": "0x92c491ce",
+        "candidate": "0x543fca16"
+      },
+      "inet_select_addr": {
+        "baseline": "0xb402f0d9",
+        "candidate": "0xb8eeae35"
+      },
+      "inetdev_by_index": {
+        "baseline": "0x26162139",
+        "candidate": "0xfaebbc52"
+      },
+      "ip_cmsg_recv_offset": {
+        "baseline": "0xd82242fc",
+        "candidate": "0x06484a8f"
+      },
+      "ip_getsockopt": {
+        "baseline": "0x6a14149a",
+        "candidate": "0x5a80313f"
+      },
+      "ip_icmp_error": {
+        "baseline": "0xa4dba3ff",
+        "candidate": "0xfc0ef559"
+      },
+      "ip_setsockopt": {
+        "baseline": "0x831769d8",
+        "candidate": "0xb3bc4f70"
+      },
+      "ip_sock_set_freebind": {
+        "baseline": "0x604369be",
+        "candidate": "0x9bd361b1"
+      },
+      "ip_sock_set_mtu_discover": {
+        "baseline": "0x689c546f",
+        "candidate": "0x1db4afb8"
+      },
+      "ip_sock_set_pktinfo": {
+        "baseline": "0x3b6f9b13",
+        "candidate": "0xb59b47d4"
+      },
+      "ip_sock_set_recverr": {
+        "baseline": "0xa0d928f5",
+        "candidate": "0x36e69b91"
+      },
+      "ip_sock_set_tos": {
+        "baseline": "0xd01a11f3",
+        "candidate": "0x03d2a955"
+      },
+      "qdisc_class_hash_grow": {
+        "baseline": "0x151bd978",
+        "candidate": "0xfe37eebe"
+      },
+      "qdisc_hash_add": {
+        "baseline": "0xca9fe50c",
+        "candidate": "0x17f8add8"
+      },
+      "qdisc_hash_del": {
+        "baseline": "0x82086dd4",
+        "candidate": "0xf36e79e0"
+      },
+      "qdisc_offload_dump_helper": {
+        "baseline": "0xb6a2730a",
+        "candidate": "0xfb63d399"
+      },
+      "qdisc_offload_graft_helper": {
+        "baseline": "0xf43dfd0a",
+        "candidate": "0x347fcb50"
+      },
+      "qdisc_offload_query_caps": {
+        "baseline": "0xf9b99001",
+        "candidate": "0xd59c1375"
+      },
+      "qdisc_tree_reduce_backlog": {
+        "baseline": "0x2bdcf76a",
+        "candidate": "0x363c9e76"
+      },
+      "qdisc_watchdog_cancel": {
+        "baseline": "0x7f9a3f39",
+        "candidate": "0x640e4a70"
+      },
+      "qdisc_watchdog_init": {
+        "baseline": "0x8da82a16",
+        "candidate": "0x06b8f9bf"
+      },
+      "qdisc_watchdog_init_clockid": {
+        "baseline": "0x58597582",
+        "candidate": "0x06719be5"
+      },
+      "qdisc_watchdog_schedule_range_ns": {
+        "baseline": "0x270d8fb5",
+        "candidate": "0xad94d7cb"
+      },
+      "register_qdisc": {
+        "baseline": "0xda2049d2",
+        "candidate": "0xe3472da5"
+      },
+      "unregister_qdisc": {
+        "baseline": "0xd16b1f4a",
+        "candidate": "0xa8e4af42"
+      }
+    },
+    "metadata_changes": {},
+    "added_exports": {},
+    "removed_exports": []
+  }
+}

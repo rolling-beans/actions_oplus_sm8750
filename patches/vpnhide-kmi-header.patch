@@ -1,0 +1,83 @@
+--- a/include/linux/vpnhide.h
++++ b/include/linux/vpnhide.h
+@@ -8,22 +8,26 @@
+  * false/0/void so the compiler optimises the call sites away.
+  */
+ 
+-#ifdef CONFIG_VPNHIDE
+-#define VPNHIDE_FIB_RULE_HAS_UID_RANGE 1
+-#define VPNHIDE_SOCK_FROM_FILE_ONE_ARG 1
++#include <linux/types.h>
++#include <linux/version.h>
+ 
+-#include <linux/version.h>
+-#include <linux/skbuff.h>
+-#include <linux/netdevice.h>
+-#include <linux/seq_file.h>
+-#include <linux/bpf.h>
+-#include <linux/socket.h>
+-#include <linux/in.h>
+-#include <linux/ipv6.h>
++/* Pointer-only API parameters do not need the subsystem type definitions. */
++struct msghdr;
++struct sk_buff;
++struct net_device;
++struct seq_file;
++struct socket;
++struct sockaddr;
++struct sock;
++struct bpf_map;
++union bpf_attr;
++struct in_pktinfo;
++struct in6_pktinfo;
+ 
+ /* sockptr_t was introduced after the 5.4 kernel line.  Keep the public
+  * call-site API source-compatible with pre-sockptr kernels. */
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 9, 0)
++#include <linux/sockptr.h>
+ #define VPNHIDE_SOCKPTR_T sockptr_t
+ #define VPNHIDE_USER_SOCKPTR(p) USER_SOCKPTR(p)
+ #define VPNHIDE_COPY_FROM_SOCKPTR(d, s, n) copy_from_sockptr((d), (s), (n))
+@@ -32,6 +36,10 @@
+ #define VPNHIDE_USER_SOCKPTR(p) (p)
+ #define VPNHIDE_COPY_FROM_SOCKPTR(d, s, n) copy_from_user((d), (s), (n))
+ #endif
++
++#ifdef CONFIG_VPNHIDE
++#define VPNHIDE_FIB_RULE_HAS_UID_RANGE 1
++#define VPNHIDE_SOCK_FROM_FILE_ONE_ARG 1
+ 
+ /* ------------------------------------------------------------------ */
+ /* Netlink / routing                                                    */
+@@ -90,21 +98,6 @@
+ 
+ #else /* !CONFIG_VPNHIDE */
+ 
+-#include <linux/types.h>
+-#include <linux/version.h>
+-
+-struct msghdr;
+-struct sk_buff;
+-struct net_device;
+-struct seq_file;
+-struct socket;
+-struct sockaddr;
+-struct sock;
+-struct bpf_map;
+-union bpf_attr;
+-struct in_pktinfo;
+-struct in6_pktinfo;
+-
+ static inline bool vpnhide_should_hide_dev(const struct net_device *d)
+ 	{ return false; }
+ static inline bool vpnhide_should_hide_ifname(const char *n) { return false; }
+--- a/security/vpnhide/vpnhide.h
++++ b/security/vpnhide/vpnhide.h
+@@ -17,6 +17,7 @@
+ #include <linux/miscdevice.h>
+ #include <linux/sort.h>
+ #include <linux/vmalloc.h>
++#include <linux/ipv6.h>
+ #include <linux/vpnhide.h>
+ 
+ #include "vpnhide_uapi.h"
