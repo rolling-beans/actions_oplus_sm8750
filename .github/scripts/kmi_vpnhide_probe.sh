@@ -69,6 +69,16 @@ assert '__GENKSYMS__' not in candidate
 (e/'candidate.h').write_text(candidate)
 (e/'applied-header.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True), candidate.splitlines(True), fromfile='a/include/linux/vpnhide.h', tofile='b/include/linux/vpnhide.h')))
 (e/'header-provenance.json').write_text(json.dumps({'detected_defines':detected, 'original_sha256':hashlib.sha256(original.encode()).hexdigest(), 'candidate_sha256':hashlib.sha256(candidate.encode()).hexdigest()}, indent=2)+'\n')
+# The first experiment isolated the four backend-only CRC changes to
+# ipv6_devconf becoming opaque. Keep that dependency private to VPNHide.
+private_path = e/'sources/original/security/vpnhide/vpnhide.h'
+private_original = private_path.read_text()
+anchor = '#include <linux/vpnhide.h>\n'
+assert private_original.count(anchor) == 1
+assert '#include <linux/ipv6.h>' not in private_original
+private_candidate = private_original.replace(anchor, '#include <linux/ipv6.h>\n' + anchor, 1)
+(e/'candidate-private.h').write_text(private_candidate)
+(e/'applied-private-header.patch').write_text(''.join(difflib.unified_diff(private_original.splitlines(True), private_candidate.splitlines(True), fromfile='a/security/vpnhide/vpnhide.h', tofile='b/security/vpnhide/vpnhide.h')))
 PY
 
 flags="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP:-}"
@@ -90,6 +100,7 @@ for label in baseline original lean; do
     for src in "${SOURCES[@]}"; do cp "$E/sources/baseline/$src" "$srcroot/$src"; done
   elif [[ "$label" == lean ]]; then
     cp "$E/candidate.h" "$srcroot/include/linux/vpnhide.h"
+    cp "$E/candidate-private.h" "$srcroot/security/vpnhide/vpnhide.h"
   fi
   cp "$W/kout/.config" "$out/.config"
   objects=("${SOURCES[@]/%.c/.o}")
@@ -130,6 +141,8 @@ cat "$E/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
 
 # Only a successful full comparison selects the candidate for the linked build.
 cmp -s "$S/include/linux/vpnhide.h" "$E/sources/original/include/linux/vpnhide.h"
+cmp -s "$S/security/vpnhide/vpnhide.h" "$E/sources/original/security/vpnhide/vpnhide.h"
 cp "$E/candidate.h" "$S/include/linux/vpnhide.h"
-sha256sum "$S/include/linux/vpnhide.h" > "$E/selected-header.sha256"
+cp "$E/candidate-private.h" "$S/security/vpnhide/vpnhide.h"
+sha256sum "$S/include/linux/vpnhide.h" "$S/security/vpnhide/vpnhide.h" > "$E/selected-header.sha256"
 echo 'VPNHide object comparison passed; selected lean header for full Image build.'
