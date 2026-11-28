@@ -1,0 +1,31 @@
+{
+  "repository": "soranerai/vpnhide_next_backend",
+  "base_commit": "bc55448046fd120c25ab110697deccec74681eaa",
+  "base_ref": "main",
+  "observed_date": "2026-11-29",
+  "files": [
+    {
+      "path": "kpatch/include/linux/vpnhide.h",
+      "sha": "2a8cd241a839fc25530dd7925ed9fb998d933c78",
+      "url": "https://github.com/soranerai/vpnhide_next_backend/blob/bc55448046fd120c25ab110697deccec74681eaa/kpatch/include/linux/vpnhide.h"
+    },
+    {
+      "path": "kpatch/security/vpnhide/vpnhide.h",
+      "sha": "205c151e2e03db343c5d7e26c4661a011b336f53",
+      "url": "https://github.com/soranerai/vpnhide_next_backend/blob/bc55448046fd120c25ab110697deccec74681eaa/kpatch/security/vpnhide/vpnhide.h"
+    },
+    {
+      "path": "kpatch/scripts/apply.sh",
+      "sha": "2d03543c1a7bc64faef5afeeecf1296d248059c3",
+      "url": "https://github.com/soranerai/vpnhide_next_backend/blob/bc55448046fd120c25ab110697deccec74681eaa/kpatch/scripts/apply.sh"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "9e7d0eac796e796b787ed0879b92d6ae0466edce",
+      "url": "https://github.com/soranerai/vpnhide_next_backend/blob/bc55448046fd120c25ab110697deccec74681eaa/CONTRIBUTING.md"
+    }
+  ],
+  "agents_md_present": false,
+  "tree_complete": true,
+  "contributing_note": "CONTRIBUTING.md references AGENTS.md for a changelog fragment; no AGENTS.md or fragment directory is present in the pinned complete tree."
+}

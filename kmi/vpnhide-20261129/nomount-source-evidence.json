@@ -1,0 +1,86 @@
+{
+  "status": "SOURCE_ANALYSIS_ONLY_NO_BOOTLOOP_CAUSE_PROVEN",
+  "backend": {
+    "tested_kernel_integration_commit": "1d68113b8cf48b0f9252332921c3245bcb75ca8c",
+    "current_main": "bc55448046fd120c25ab110697deccec74681eaa",
+    "shared_files_identical": [
+      "daemon/file_hiding.c",
+      "daemon/main.c",
+      "daemon/network.c"
+    ],
+    "file_hiding_blob": "44480726d21608baaaa80e937feccbeefacf347a",
+    "version_2_5_5_commit": "82abd57857f7afe3ef0f7c0f7ec8fa3a9ed76c45",
+    "version_2_5_5_monolith": "kmod/vpnhide_daemon.c",
+    "version_2_5_5_blob": "d6f8838f2e7a2a37d34304a40144ecadb6e3be26"
+  },
+  "frontend": {
+    "current_main": "e20f93eeca5f21ff9713f3ae7071574d06e51f36",
+    "setting_file": "lsposed/app/src/main/kotlin/dev/soranerai/vpnhidenext/FileHidingSettingsPrefs.kt",
+    "setting_blob": "b9bb689b0f4ab5d6ab84df1c336e74e7ef46ea35",
+    "same_setting_code_at_tag": "v2.5.5"
+  },
+  "nomount": {
+    "installed_module_commit_reported_by_parent": "87b05967532a039f5d3bea660eadcabed43d3e71",
+    "installed_kernel_commit": "NOT_BINARY_ATTESTED; live kernel API build agrees with module report",
+    "current_master": "6849f00a342b80338fb4398765f75f014dbcd557",
+    "live_kernel_api_version": "23 (796)",
+    "inspected_dev_head": "87b05967532a039f5d3bea660eadcabed43d3e71"
+  },
+  "dataflow": [
+    "SettingsScreen toggles -> setUseNoMountForFileHiding",
+    "AppDatabase persists globalConfig.useNoMountForFileHiding in Device Protected Storage vpnhide_config.json",
+    "DatabaseSync runs vpnhide-ctl load on that config; daemon also watches file",
+    "service.sh starts daemon after PackageManager/application and config checks; built-in post-fs-data.sh does not apply filesystem hiding",
+    "daemon update_spoof_ip identifies VPN interfaces and calls file_hiding_sync_interfaces",
+    "NoMount branch forks/execs nm rule add --whiteout for six paths per VPN interface, with no UID scope",
+    "kernel-side NoMount implements VFS whiteout; this is independent of VPNHide symbol CRC generation"
+  ],
+  "paths": [
+    "/sys/class/net/<ifname>",
+    "/proc/sys/net/ipv4/conf/<ifname>",
+    "/proc/sys/net/ipv6/conf/<ifname>",
+    "/proc/sys/net/ipv4/neigh/<ifname>",
+    "/proc/sys/net/ipv6/neigh/<ifname>",
+    "/proc/net/dev_snmp6/<ifname>"
+  ],
+  "source_confirmed": [
+    "exec uses execl argv, not a shell; shell-quoting bug is not supported",
+    "NoMount commands have no --uid or --uid-range and do not consult protected app selection",
+    "kernelHookMask bit18 gates only susfs_enabled; setting NoMount true takes NoMount branch regardless of bit18",
+    "Current code ignores return values from nomount_run_rule and performs no rule rollback or cleanup on toggle off",
+    "nomount_find_tool tests only executable access; it does not check module disable/remove marker or NoMount safe mode",
+    "Per-interface path updates occur at startup, on netlink changes/followups, and periodic10s scans",
+    "NoMount call timeout is2s followed by SIGKILL and blocking waitpid; it is not a guarantee against an uninterruptible kernel wait",
+    "v2.5.5 did track generations, prune stale paths and remove recorded rules on toggle off; current no-cleanup must not be attributed to v2.5.5",
+    "No evidence proves kernel panic versus userspace critical-service reboot versus hang for the user's historical event"
+  ],
+  "upstream_evidence": [
+    {
+      "url": "https://github.com/maxsteeel/nomount/issues/62",
+      "kind": "same six VPN pseudo-filesystem whiteout paths",
+      "reported_by": "soranerai",
+      "not_a_bootloop_report": true
+    },
+    {
+      "url": "https://github.com/maxsteeel/nomount/issues/62#issuecomment-6858603980",
+      "date": "2026-11-13",
+      "kind": "maintainer acknowledged remaining pseudo-filesystem limitations; current VPNHide not tested"
+    },
+    {
+      "url": "https://github.com/maxsteeel/nomount/issues/132",
+      "kind": "shutdown panic under storage/emulated whiteout; different paths, not established explanation for VPNHide"
+    },
+    {
+      "url": "https://github.com/soranerai/vpnhide_next/releases/tag/v2.5.5",
+      "kind": "release lists Nomount hide PR122"
+    },
+    {
+      "url": "https://github.com/soranerai/vpnhide_next_backend/commit/395766310d1d252a7ee06030a327defee396ce98",
+      "kind": "remove generation/stale pruning"
+    },
+    {
+      "url": "https://github.com/soranerai/vpnhide_next_backend/commit/8a937e6ff9cfd6dba19ce09c459dff2cbd344861",
+      "kind": "remove registration cache and off-toggle cleanup; repeat add each update"
+    }
+  ]
+}

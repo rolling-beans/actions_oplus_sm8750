@@ -1,0 +1,35 @@
+{
+  "base_commit": "bc55448046fd120c25ab110697deccec74681eaa",
+  "public_api_declarations_and_constants_identical": true,
+  "public_function_declaration_count": 33,
+  "disabled_stubs_identical": true,
+  "named_api_tags_have_common_forward_declarations": true,
+  "named_api_tags": [
+    "bpf_attr",
+    "bpf_map",
+    "fib_rule",
+    "in6_pktinfo",
+    "in_pktinfo",
+    "msghdr",
+    "net_device",
+    "nlmsghdr",
+    "sk_buff",
+    "sock",
+    "sockaddr",
+    "socket"
+  ],
+  "feature_detection_macros_not_hardcoded": true,
+  "apply_sh_config_insertion_anchor_count": 1,
+  "patch_applies_without_offsets": true,
+  "patch_result_matches_candidate_bytes": true,
+  "patch_reverse_check": true,
+  "patch_added_whitespace_check": true,
+  "current_main_kernel_compile": "NOT_RUN",
+  "current_main_genksyms_comparison": "NOT_RUN",
+  "runtime_test": "NOT_RUN",
+  "candidate_sha256": {
+    "kpatch/include/linux/vpnhide.h": "4a3df843f8305a31abbe6593b807ac368d26680de62fb385c163acb97113c7b0",
+    "kpatch/security/vpnhide/vpnhide.h": "6bdda78abf5c5eb9b3529be6db1b6b71471dd07d1695a2d64cfe8ce11c6b1e11"
+  },
+  "patch_sha256": "06285f03116cf8f6cd9288419011eadbbce91481f279e9de50a1d2a52d5381e6"
+}

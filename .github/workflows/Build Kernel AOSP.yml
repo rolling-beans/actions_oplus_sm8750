@@ -1147,18 +1147,18 @@ jobs:
           set -euo pipefail
           ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
 
-      - name: Integrate VPNHide Next v2.5.9 (in-tree)
+      - name: Integrate pinned VPNHide current main (KMI experiment)
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          BACKEND_SHA=1d68113b8cf48b0f9252332921c3245bcb75ca8c
+          BACKEND_SHA=bc55448046fd120c25ab110697deccec74681eaa
           BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
           git init "$BACKEND_DIR"
           git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
           git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
           test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
-          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_probe.sh" snapshot
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_current_probe.sh" snapshot current-main-bc554480
           bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
           ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
           printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
@@ -1293,7 +1293,7 @@ jobs:
             exit 1
           fi
 
-          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_probe.sh" run
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_current_probe.sh" run current-main-bc554480
 
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
             CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
@@ -1346,7 +1346,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vpnhide-header-kmi-${{ github.run_id }}
+          name: vpnhide-header-kmi-current-${{ github.run_id }}
           path: |
             kout/.config
             kout/vmlinux.symvers
@@ -1483,7 +1483,7 @@ jobs:
           if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
             wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
           fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-vpnhide-kmifix.zip
+          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts-parseroff-vpnhide-current-kmifix.zip
           FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
           zip -r ../$AK3_NAME ./*
           echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT

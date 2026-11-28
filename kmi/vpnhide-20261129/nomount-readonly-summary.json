@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-11-29",
+  "mode": "READ_ONLY",
+  "device": {
+    "android": "17",
+    "kernel_release": "6.6.144-palaziks-ShiftPorts",
+    "boot_completed": true,
+    "boot_reason": "reboot,"
+  },
+  "vpnhide": {
+    "app_version": "2.5.9",
+    "module_version": "2.5.9",
+    "useNoMountForFileHiding": false,
+    "kernelHookMask": 4294967295,
+    "debugLogging": 0,
+    "daemon_running": true,
+    "configuration_found_in_daemon_mount_namespace": true
+  },
+  "nomount": {
+    "module_version": "v2.3.1 (796-87b0596-dev)",
+    "live_kernel_api_version": "23 (796)",
+    "rules_count": 14,
+    "whiteout_count": 0,
+    "uid_exclusion_count": 0,
+    "source_revision_reported": "87b05967532a039f5d3bea660eadcabed43d3e71",
+    "binary_source_attestation": false
+  },
+  "logs": {
+    "pstore_records": 0,
+    "vpnhide_daemon_log_bytes": 0,
+    "saved_kernel_logs_cover_recent_successful_boots": true,
+    "historical_failed_boot_identified": false,
+    "available_dropbox_system_entries_since": "2026-11-27",
+    "matching_system_server_crash_or_watchdog_found": false,
+    "vendor_ramdump_files_found": false,
+    "previous_boot_nomount_completed_safely": true
+  },
+  "result": "HISTORICAL_BOOTLOOP_CAUSE_NOT_ESTABLISHED",
+  "device_changes": [],
+  "raw_app_selections_published": false,
+  "raw_device_logs_published": false
+}

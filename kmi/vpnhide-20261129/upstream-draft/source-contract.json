@@ -1,0 +1,91 @@
+{
+  "backend_commit": "bc55448046fd120c25ab110697deccec74681eaa",
+  "kernel_commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "profile": "current-main-bc554480",
+  "kernel_translation_units": [
+    "kernel/bpf/syscall.c",
+    "net/core/dev_ioctl.c",
+    "net/core/fib_rules.c",
+    "net/core/net-procfs.c",
+    "net/core/rtnetlink.c",
+    "net/core/sock.c",
+    "net/ipv4/devinet.c",
+    "net/ipv4/fib_semantics.c",
+    "net/ipv4/fib_trie.c",
+    "net/ipv4/ip_sockglue.c",
+    "net/ipv4/route.c",
+    "net/ipv4/udp.c",
+    "net/ipv6/addrconf.c",
+    "net/ipv6/af_inet6.c",
+    "net/ipv6/datagram.c",
+    "net/ipv6/ip6_fib.c",
+    "net/ipv6/route.c",
+    "net/ipv6/udp.c",
+    "net/sched/sch_api.c",
+    "net/socket.c"
+  ],
+  "backend_exports": {
+    "security/vpnhide/core": {
+      "count": 1,
+      "exports": [
+        "vpnhide_should_hide_ifname"
+      ]
+    },
+    "security/vpnhide/hook_fs": {
+      "count": 2,
+      "exports": [
+        "vpnhide_bpf_lookup_elem",
+        "vpnhide_bpf_lookup_batch"
+      ]
+    },
+    "security/vpnhide/hook_netlink": {
+      "count": 9,
+      "exports": [
+        "vpnhide_rewrite_getroute",
+        "vpnhide_hidden_route_reply",
+        "vpnhide_should_hide_dev_hook",
+        "vpnhide_should_hide_ioctl_name",
+        "vpnhide_should_hide_ioctl",
+        "vpnhide_should_hide_ifconf",
+        "vpnhide_should_hide_qdisc",
+        "vpnhide_should_hide_dev",
+        "vpnhide_skip_fib_rule"
+      ]
+    },
+    "security/vpnhide/hook_socket": {
+      "count": 19,
+      "exports": [
+        "vpnhide_setsockopt_sock",
+        "vpnhide_deny_bind_index",
+        "vpnhide_getsockopt_post",
+        "vpnhide_pktinfo4_post",
+        "vpnhide_pktinfo6_post",
+        "vpnhide_connect_pre",
+        "vpnhide_bind_pre",
+        "vpnhide_bind_post",
+        "vpnhide_listen_post",
+        "vpnhide_getname_post",
+        "vpnhide_inet6_bind_ll",
+        "vpnhide_udpv6_sendmsg_ll",
+        "vpnhide_udp_sendmsg",
+        "vpnhide_udp_sendmsg_pre",
+        "vpnhide_bind",
+        "vpnhide_connect",
+        "vpnhide_getname",
+        "vpnhide_setsockopt",
+        "vpnhide_getsockopt"
+      ]
+    }
+  },
+  "kernel_tu_count": 20,
+  "backend_export_count": 31,
+  "candidate_header_matches_upstream_pr_bytes": true,
+  "workflow_yaml_parse": "PASS",
+  "probe_bash_syntax": "PASS",
+  "acceptance_boundary_tests": {
+    "count": 12,
+    "status": "PASS"
+  },
+  "kernel_compile": "NOT_RUN",
+  "ci_dispatched": false
+}
