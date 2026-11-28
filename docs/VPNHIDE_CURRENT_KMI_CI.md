@@ -1,9 +1,11 @@
-# Pinned current-main CI preparation
+# Pinned current-main CI method
 
-These files are ready for a separate project research branch based on
-`a6db50a7feeb7e47057bd916d7de9c022a0ebb6a`.
-`upload-manifest.json` maps the five local files to repository paths and records
-their SHA256 digests. This preparation has not dispatched CI.
+The pipeline is on `research/vpnhide-upstream-pr-20261129`, based on
+`a6db50a7feeb7e47057bd916d7de9c022a0ebb6a`. The first current-profile run
+[46201481825](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46201481825)
+completed successfully at project commit
+`4e0c7f2807d25bc6682e082e1fce21507242021b`. Full results are recorded in
+`docs/VPNHIDE_CURRENT_KMI_RESULTS.md`.
 
 ## Scope change established from upstream source
 
@@ -15,7 +17,8 @@ The modern injector now touches 20 kernel translation units. New relative to
 the previous probe are `net/ipv4/route.c` and `net/core/sock.c`. Its new
 `adjust_filter()` can also add an explicit `net/nexthop.h` include to
 `net/ipv4/fib_semantics.c` / `net/ipv4/fib_trie.c`, depending on kernel source.
-`source-contract.json` records the complete 20-TU and 31-export inventories.
+`kmi/vpnhide-20261129/upstream-draft/source-contract.json` records the complete
+20-TU and 31-export inventories.
 
 ## Minimal integration
 
@@ -69,5 +72,6 @@ unknown profile.
 
 The source inventories were matched against the pinned injector and four
 backend files. Candidate-header byte equality, Bash syntax, and workflow YAML
-parsing also passed. No current-main kernel compile or runtime test has yet
-been performed.
+parsing also passed. The current-main kernel compile subsequently passed all
+16 object gates, both standalone header builds and the linked-image checker.
+No device boot/runtime test has been performed for this current-base candidate.

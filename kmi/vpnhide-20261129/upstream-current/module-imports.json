@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "CRC imports in supplied vendor/system_dlkm manifests only",
+  "module_count": 593,
+  "source_labels": [
+    "odm",
+    "system_dlkm",
+    "vendor",
+    "vendor_boot"
+  ],
+  "source_available": false,
+  "modules_with_incomplete_capture": 0,
+  "observed_required_import_count": 34353,
+  "baseline": {
+    "crc_mismatch": 6,
+    "matched": 34347
+  },
+  "variant": {
+    "matched": 34353
+  },
+  "baseline_definite_rejection_modules": 4,
+  "variant_definite_rejection_modules": 0,
+  "baseline_boot_requested_rejection_modules": 4,
+  "variant_boot_requested_rejection_modules": 0,
+  "changed_kernel_export_crc_count": 71,
+  "removed_kernel_export_count": 0,
+  "added_kernel_export_count": 8,
+  "changed_or_removed_export_imports": [
+    {
+      "symbol": "__ip_dev_find",
+      "importing_modules": 1
+    },
+    {
+      "symbol": "dev_load",
+      "importing_modules": 1
+    },
+    {
+      "symbol": "generic_hwtstamp_get_lower",
+      "importing_modules": 1
+    },
+    {
+      "symbol": "generic_hwtstamp_set_lower",
+      "importing_modules": 1
+    },
+    {
+      "symbol": "register_qdisc",
+      "importing_modules": 1
+    },
+    {
+      "symbol": "unregister_qdisc",
+      "importing_modules": 1
+    }
+  ],
+  "sk_filter_trim_cap": {
+    "baseline_crc": "0x553e24af",
+    "variant_crc": "0x553e24af",
+    "supplied_importer_count": 0
+  },
+  "source_coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+  "proves_android_boot_safety": false,
+  "proves_nested_structural_abi_safety": false,
+  "does_not_publish_module_paths": true,
+  "expected_modules_met": true,
+  "expected_imports_met": true,
+  "status": "PARTIAL_OR_UNVERIFIED"
+}

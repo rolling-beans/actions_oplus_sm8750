@@ -1,0 +1,8 @@
+{
+  "detected_defines": [
+    "#define VPNHIDE_FIB_RULE_HAS_UID_RANGE 1",
+    "#define VPNHIDE_SOCK_FROM_FILE_ONE_ARG 1"
+  ],
+  "original_sha256": "3871725f79e660b7fa12a929e84916ee26daee9c3db9fd2b652b50330d01995a",
+  "candidate_sha256": "eb60218677bdbcfea2346e01a3d1fdd626f64124a5beb0484daed1770dfda3c7"
+}

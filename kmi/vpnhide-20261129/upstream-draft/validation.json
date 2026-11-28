@@ -24,12 +24,27 @@
   "patch_result_matches_candidate_bytes": true,
   "patch_reverse_check": true,
   "patch_added_whitespace_check": true,
-  "current_main_kernel_compile": "NOT_RUN",
-  "current_main_genksyms_comparison": "NOT_RUN",
+  "current_main_kernel_compile": "PASS",
+  "current_main_genksyms_comparison": "PASS",
   "runtime_test": "NOT_RUN",
   "candidate_sha256": {
     "kpatch/include/linux/vpnhide.h": "4a3df843f8305a31abbe6593b807ac368d26680de62fb385c163acb97113c7b0",
     "kpatch/security/vpnhide/vpnhide.h": "6bdda78abf5c5eb9b3529be6db1b6b71471dd07d1695a2d64cfe8ce11c6b1e11"
   },
-  "patch_sha256": "06285f03116cf8f6cd9288419011eadbbce91481f279e9de50a1d2a52d5381e6"
+  "patch_sha256": "06285f03116cf8f6cd9288419011eadbbce91481f279e9de50a1d2a52d5381e6",
+  "current_main_ci_run": 46201481825,
+  "current_main_ci_head": "4e0c7f2807d25bc6682e082e1fce21507242021b",
+  "current_main_ci_url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46201481825",
+  "current_gate_count": 16,
+  "historical_54_pairs_also_reproduced_observationally": true,
+  "actual_public_candidate_matches_after_removing_detected_defines": true,
+  "actual_private_candidate_matches_bytes": true,
+  "standalone_enabled_disabled_compiles": "PASS",
+  "full_non_vpnhide_export_records_equal_to_previous_verified_baseline": 17416,
+  "captured_module_count": 593,
+  "captured_import_count": 34353,
+  "captured_import_mismatches": 0,
+  "module_coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+  "artifact_id": 15286650728,
+  "artifact_sha256": "deb3d72df440d6884d6da9475d406d816177b46a9661eed87ce8813acf226a79"
 }

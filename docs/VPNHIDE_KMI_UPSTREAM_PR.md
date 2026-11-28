@@ -31,72 +31,90 @@ source-based detection of `VPNHIDE_SOCK_FROM_FILE_ONE_ARG` and
 `VPNHIDE_FIB_RULE_HAS_UID_RANGE` intact. There are no hook-body changes, CRC
 overrides, synthetic type definitions, or new `__GENKSYMS__` exceptions.
 
-## Completed experiment on the earlier backend revision
+## Validation on this exact upstream base
 
-The following results apply to the same header fix on VPNHide Next 2.5.9,
-commit `1d68113b8cf48b0f9252332921c3245bcb75ca8c`.
+Base: `bc55448046fd120c25ab110697deccec74681eaa`.
 
-- Kernel: `palazik/android_kernel_common_oneplus_sm8750` at
-  `7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b` (6.6.144).
-- Profile: `android15-6.6`, ARM64, AOSP `clang-r563880c`, AutoFDO + ThinLTO.
-- Configuration: `CONFIG_VPNHIDE=y`, `CONFIG_MODVERSIONS=y`,
-  `CONFIG_BPF_STREAM_PARSER=n`.
+The current-base experiment completed successfully in
+[GitHub Actions run 46201481825](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46201481825),
+using ARM64 `android15-6.6`, kernel
+`palazik/android_kernel_common_oneplus_sm8750@7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b`
+(6.6.144), AOSP `clang-r563880c`, AutoFDO + ThinLTO,
+`CONFIG_VPNHIDE=y`, `CONFIG_MODVERSIONS=y`, and `CONFIG_BPF_STREAM_PARSER=n`.
 
-The baseline, original VPNHide, and fixed VPNHide object builds used copies of
-one prepared source tree and an identical resolved configuration. The baseline
-restored pre-injection source files while retaining that configuration; it was
-an object-comparison control, not a separately boot-tested kernel.
+Three object builds used copies of one prepared source tree and the same
+resolved configuration: pre-injection source control, unmodified current
+VPNHide, and current VPNHide with the two header changes. The source control
+retains `CONFIG_VPNHIDE=y`; it is an object-comparison control, not a separately
+boot-tested kernel. All 20 kernel translation units touched by the current
+injector and all four backend translation units are covered.
 
 | Check | Result |
 |---|---|
-| Original header reproduces historical CRC changes | All 54 pairs match |
-| Fixed header restores baseline exports in the object probe | All 233 match |
-| Baseline/fixed `.symtypes` for exporting kernel translation units | All 17 identical |
-| Original/fixed `.symtypes` for backend translation units | All four identical |
-| Own VPNHide export CRCs | All 23 preserved |
+| Original current integration changes existing kernel CRCs | 54 changes |
+| Candidate restores baseline target exports | All 343 match; zero removals |
+| Baseline/candidate type tables in the 19 exporting kernel TUs | All identical |
+| Remaining export-free kernel TU | Compiles and is included in coverage |
+| Original/candidate backend type tables | All four identical |
+| Current VPNHide export CRCs | All 31 preserved within this revision |
+| Required backend export identities and defining objects | Exact match |
 | Standalone public-header compile, VPNHide enabled and disabled | Both pass |
+| Object-comparison gates | All 16 pass |
 | Full linked `Image` | Build succeeds |
-| Full linked kernel compared with the no-VPNHide reference | All 17,416 common export records match; 23 VPNHide exports added |
-| Collected-module CRC conflicts | Six before; zero after |
+| Object CRCs checked against linked exports | All 374 match |
+| Full linked export count | 17,447 |
+| All 17,416 non-VPNHide export records vs the prior verified baseline | Identical |
+| Configuration vs the prior D2/candidate build | Byte-identical |
+| Captured vendor/system module imports | All 34,353 match in 593 modules |
 
-The private module collection contains 593 modules with 34,353 import
-instances. This is an offline compatibility check for that collection, not a
-claim of complete firmware coverage or successful runtime module loading.
+The earlier 54 historical CRC pairs also reproduced exactly as an observation.
+They were not used as the acceptance contract for this newer injector: the
+current contract independently requires complete coverage, baseline CRC/type
+table restoration, and preservation of the exact 31 current backend exports.
 
-The explicit private IPv6 include is necessary: the initial public-header-only
-candidate restored the existing kernel CRCs but changed four VPNHide export
-CRCs. Adding the private include restored all four and passed the new-export
-preservation gate.
+The built public candidate, after removing only the two feature-detection
+lines inserted by `apply.sh`, matches this PR's canonical header byte for byte.
+The built private candidate matches without normalization. The diff preserves
+all 33 enabled function declarations, all hook constants and existing disabled
+stub bodies. Patch application and reverse-application checks pass.
 
-Evidence:
+The 31-export preservation claim is **within the pinned current revision**.
+Between the earlier backend and current upstream, eight exports were added
+and 17 existing VPNHide export CRCs changed; those cross-revision differences
+are not introduced by this two-header patch. No captured module in the audit
+imports those changed VPNHide-owned exports.
 
-- [Successful CI run](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46195224053)
-- [Detailed method, source pins, and measured type-reference paths](https://github.com/rolling-beans/actions_oplus_sm8750/blob/a6db50a7feeb7e47057bd916d7de9c022a0ebb6a/docs/KMI_VPNHIDE.md)
-- [Machine-readable aggregate evidence](https://github.com/rolling-beans/actions_oplus_sm8750/tree/a6db50a7feeb7e47057bd916d7de9c022a0ebb6a/kmi/vpnhide-20261129)
+## Earlier experiment and why the private include matters
 
-## Current-base validation and remaining work
+The same approach was first validated on VPNHide 2.5.9 at
+`1d68113b8cf48b0f9252332921c3245bcb75ca8c` in
+[run 46195224053](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46195224053).
+That injector touched 18 kernel TUs and added 23 backend exports.
 
-This draft is rebased to
-`bc55448046fd120c25ab110697deccec74681eaa`, the inspected `main` head.
-That revision adds networking APIs, so the earlier public-header template was
-adapted rather than copied over it.
+The initial public-header-only candidate restored existing kernel CRCs but
+changed four backend CRCs. The type dumps traced this to loss of the complete
+`ipv6_devconf` dependency. Including `linux/ipv6.h` explicitly in the private
+header restored those four backend CRCs without exposing that dependency to
+all hooked kernel files.
 
-Completed for this exact draft:
+[Detailed earlier method and type-reference paths](https://github.com/rolling-beans/actions_oplus_sm8750/blob/a6db50a7feeb7e47057bd916d7de9c022a0ebb6a/docs/KMI_VPNHIDE.md)
 
-- Patch application and reverse-application checks against the pinned base.
-- Patched bytes match both supplied candidate headers.
-- All 33 enabled function declarations, all hook constants, and the existing
-  disabled stub bodies are unchanged.
-- Every named struct/union API type has a common forward declaration; the
-  `apply.sh` feature-detection insertion point is preserved.
+## Evidence and limits
 
-Still pending for this exact base:
+- [Current run](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46201481825)
+- [Current machine-readable evidence](https://github.com/rolling-beans/actions_oplus_sm8750/tree/research/vpnhide-upstream-pr-20261129/kmi/vpnhide-20261129/upstream-current)
+- [Current method and results](https://github.com/rolling-beans/actions_oplus_sm8750/blob/research/vpnhide-upstream-pr-20261129/docs/VPNHIDE_CURRENT_KMI_RESULTS.md)
+- Evidence artifact `15286650728`, ZIP SHA256
+  `deb3d72df440d6884d6da9475d406d816177b46a9661eed87ce8813acf226a79`.
 
-- Repeat the paired kernel compile and `genksyms` comparison.
-- Check the supported legacy kernel profiles for formerly implicit include
-  dependencies. Retaining version branches does not establish build coverage.
+The module audit is an offline check of the supplied collection. First-stage,
+`vendor_boot` and `odm` coverage remains unverified, so zero captured import
+conflicts is not a claim of complete firmware coverage or successful runtime
+module loading. The underlying source preparation contains other kernel
+patches; the paired experiment isolates the header change by using copies of
+one prepared tree.
 
-No device boot or runtime VPNHide test has been performed for this patch.
-The measured 54-symbol result above is specific to the pinned earlier
-backend/kernel/configuration; it is not claimed for every supported kernel or
-for the current `main` before rerunning the experiment.
+Other supported kernel profiles, including pre-5.9 compatibility branches,
+have not received the same compile/KMI run. No device boot or runtime VPNHide
+behavior test has been performed for this current-base candidate. This PR
+makes no claim about the separate NoMount filesystem-hiding bootloop.

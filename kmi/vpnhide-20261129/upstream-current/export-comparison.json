@@ -1,0 +1,303 @@
+{
+  "previous_verified_build": "46195224053",
+  "current_build": "46201481825",
+  "previous_export_count": 17439,
+  "current_export_count": 17447,
+  "common_export_count": 17439,
+  "changed_common_records": {
+    "vpnhide_bind": {
+      "previous": [
+        "0x87926f93",
+        "vpnhide_bind",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x1be5696c",
+        "vpnhide_bind",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_bind_post": {
+      "previous": [
+        "0x2655b866",
+        "vpnhide_bind_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0xc5599594",
+        "vpnhide_bind_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_bind_pre": {
+      "previous": [
+        "0x65f54b23",
+        "vpnhide_bind_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x2098837b",
+        "vpnhide_bind_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_connect": {
+      "previous": [
+        "0x8a3a5417",
+        "vpnhide_connect",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x78218caa",
+        "vpnhide_connect",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_connect_pre": {
+      "previous": [
+        "0xff71c193",
+        "vpnhide_connect_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x0f03b81a",
+        "vpnhide_connect_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_getname": {
+      "previous": [
+        "0x43cebb2a",
+        "vpnhide_getname",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0xe048595a",
+        "vpnhide_getname",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_getname_post": {
+      "previous": [
+        "0xea0d7b1a",
+        "vpnhide_getname_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x7501ecba",
+        "vpnhide_getname_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_getsockopt": {
+      "previous": [
+        "0x348a8558",
+        "vpnhide_getsockopt",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x259c623b",
+        "vpnhide_getsockopt",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_getsockopt_post": {
+      "previous": [
+        "0x782593cd",
+        "vpnhide_getsockopt_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x7287f56b",
+        "vpnhide_getsockopt_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_inet6_bind_ll": {
+      "previous": [
+        "0xc4262035",
+        "vpnhide_inet6_bind_ll",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x7eebecd7",
+        "vpnhide_inet6_bind_ll",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_listen_post": {
+      "previous": [
+        "0xcd87916f",
+        "vpnhide_listen_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0xae9e5f30",
+        "vpnhide_listen_post",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_setsockopt_sock": {
+      "previous": [
+        "0x83cf89fd",
+        "vpnhide_setsockopt_sock",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0xe1716ef4",
+        "vpnhide_setsockopt_sock",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_should_hide_dev": {
+      "previous": [
+        "0x180f97aa",
+        "vpnhide_should_hide_dev",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x0176a646",
+        "vpnhide_should_hide_dev",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_skip_fib_rule": {
+      "previous": [
+        "0x5620e141",
+        "vpnhide_skip_fib_rule",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x708ca7e9",
+        "vpnhide_skip_fib_rule",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_udp_sendmsg": {
+      "previous": [
+        "0xfcc87df2",
+        "vpnhide_udp_sendmsg",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x793bfdc6",
+        "vpnhide_udp_sendmsg",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_udp_sendmsg_pre": {
+      "previous": [
+        "0x44c839b5",
+        "vpnhide_udp_sendmsg_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x6e264d22",
+        "vpnhide_udp_sendmsg_pre",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "vpnhide_udpv6_sendmsg_ll": {
+      "previous": [
+        "0x938ac8b5",
+        "vpnhide_udpv6_sendmsg_ll",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "current": [
+        "0x678870c8",
+        "vpnhide_udpv6_sendmsg_ll",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    }
+  },
+  "added": {
+    "vpnhide_deny_bind_index": [
+      "0xb3d7d597",
+      "vpnhide_deny_bind_index",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_hidden_route_reply": [
+      "0x4202b267",
+      "vpnhide_hidden_route_reply",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_rewrite_getroute": [
+      "0x7c4dfdf5",
+      "vpnhide_rewrite_getroute",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_should_hide_dev_hook": [
+      "0x3bd13ef6",
+      "vpnhide_should_hide_dev_hook",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_should_hide_ifconf": [
+      "0x4fb5856a",
+      "vpnhide_should_hide_ifconf",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_should_hide_ioctl": [
+      "0x583aceab",
+      "vpnhide_should_hide_ioctl",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_should_hide_ioctl_name": [
+      "0x852f93a9",
+      "vpnhide_should_hide_ioctl_name",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ],
+    "vpnhide_should_hide_qdisc": [
+      "0x47c9dcfa",
+      "vpnhide_should_hide_qdisc",
+      "vmlinux",
+      "EXPORT_SYMBOL_GPL"
+    ]
+  },
+  "removed": {},
+  "previous_non_vpnhide_exports": 17416,
+  "non_vpnhide_mismatches": {},
+  "config_identical_to_previous_candidate": true,
+  "config_identical_to_D2": true,
+  "current_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3"
+}
