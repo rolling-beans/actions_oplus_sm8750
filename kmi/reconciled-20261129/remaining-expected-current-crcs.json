@@ -1,0 +1,8 @@
+{
+  "add_disk_randomness": "0xf6e7347d",
+  "zstd_compress_cctx": "0xc752ed9d",
+  "zstd_compress_using_cdict": "0xe3ae8a15",
+  "zstd_create_cctx_advanced": "0xef7ca9a8",
+  "zstd_free_cctx": "0x892eee26",
+  "zstd_init_cctx": "0x477f25a4"
+}
