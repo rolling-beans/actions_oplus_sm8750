@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-29",
+  "repository": "maxsteeel/nomount",
+  "previously_observed_revision": "87b05967532a039f5d3bea660eadcabed43d3e71",
+  "diagnostic_ci_revision": "dcd77d03e9912f397a586d7da81694d1628f170e",
+  "forward_compare": {
+    "status": "behind",
+    "ahead_by": 0,
+    "behind_by": 11,
+    "total_commits": 0,
+    "merge_base": "dcd77d03e9912f397a586d7da81694d1628f170e"
+  },
+  "reverse_compare": {
+    "status": "ahead",
+    "ahead_by": 11,
+    "behind_by": 0,
+    "total_commits": 11,
+    "merge_base": "dcd77d03e9912f397a586d7da81694d1628f170e"
+  },
+  "dev_ref_observed": "87b05967532a039f5d3bea660eadcabed43d3e71",
+  "setup_script_blob": "fcb726891de87febffab8b5ffeece93dd8b767c0",
+  "provenance_explanation": "The inherited ICC/remaining workflow downloads setup.sh from dev but executes it without a revision argument (bash -). This setup script selects the latest v* tag when no argument is given. The ICC job log confirms checkout of v2.3.1. The newer VPNHide research workflow already passes dev explicitly. No upstream dev rollback is established.",
+  "commits_between": [
+    {
+      "sha": "6849f00a342b80338fb4398765f75f014dbcd557",
+      "message": "kernel: resolve virtual backing paths (#129)\n\nuse the resolved virtual inode's authoritative backing path instead of rejecting the rule. this lets symlinked and independently virtualized backings resolve to their real object without recursively walking rule chains.\n\nSigned-off-by: Sohan Ali <96324905+sohan-f@users.noreply.github.com>",
+      "date": "2026-11-21T14:17:41Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/6849f00a342b80338fb4398765f75f014dbcd557"
+    },
+    {
+      "sha": "2e696f6dabd24617285119b39a90129663f8d711",
+      "message": "kernel: reject rename targets before rebind (#130)",
+      "date": "2026-11-21T23:43:09Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/2e696f6dabd24617285119b39a90129663f8d711"
+    },
+    {
+      "sha": "5f33211ea464a8e8b5fe7c22b79787dcc4f494e9",
+      "message": "kernel: proxy backing directory lookups (#131)\n\nresolve backing children through the VFS unlocked-lookup helper and\nmaterialize proxy inodes on the virtual superblock. remove direct\nfilesystem lookup calls that violated parent locking and dentry/inode\nsuperblock identity.\n\nSigned-off-by: Sohan Ali <96324905+sohan-f@users.noreply.github.com>",
+      "date": "2026-11-23T21:39:30Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/5f33211ea464a8e8b5fe7c22b79787dcc4f494e9"
+    },
+    {
+      "sha": "ba8e1dba7bcb49cd7b78ee2aaa8f21fa14e89b07",
+      "message": "kernel: rebind rules whose backing was replaced, not unlinked",
+      "date": "2026-11-24T11:25:32Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/ba8e1dba7bcb49cd7b78ee2aaa8f21fa14e89b07"
+    },
+    {
+      "sha": "c803cbf0ad2c2dce695cece50259c16d0a84361c",
+      "message": "kernel: pin native parents with full paths (#133)\n\nwhiteout parent pins hold only a dentry, so FUSE can reach final unmount before PID 1's shutdown release. the late sync_fs/put_super\ndrain runs after shrink_dcache_for_umount() and cannot prevent its\nbusy-dentry warning.\n\nkeep each native parent as a full struct path instead. plain unmount\nthen stays busy and MNT_DETACH defers final teardown until the existing global rule drain drops the path. empty child views release it\nsynchronously, leaving RCU directory cleanup memory-only.\n\nSigned-off-by: Sohan Ali <96324905+sohan-f@users.noreply.github.com>",
+      "date": "2026-11-25T18:56:52Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/c803cbf0ad2c2dce695cece50259c16d0a84361c"
+    },
+    {
+      "sha": "e8af5331e72f876d7131d974fc6d2579321cd8ab",
+      "message": "kernel: check the backing inode before caching the file",
+      "date": "2026-11-26T22:16:29Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/e8af5331e72f876d7131d974fc6d2579321cd8ab"
+    },
+    {
+      "sha": "d86631a5b9a73cd7cb2caf34ebe2f71f29af7d0b",
+      "message": "module: remove disable flag when flash new version",
+      "date": "2026-11-26T22:17:02Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/d86631a5b9a73cd7cb2caf34ebe2f71f29af7d0b"
+    },
+    {
+      "sha": "0efde36376d711f5d4cf1fc50006fd427be930f7",
+      "message": "module: common.sh: harden bootloop_check locking",
+      "date": "2026-11-26T22:17:02Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/0efde36376d711f5d4cf1fc50006fd427be930f7"
+    },
+    {
+      "sha": "6b28a193033482e43cc4f8e2845dbe5483f7a210",
+      "message": "module: common.sh: use /proc/stat btime instead of date +%s for boot_id fallback",
+      "date": "2026-11-26T22:17:02Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/6b28a193033482e43cc4f8e2845dbe5483f7a210"
+    },
+    {
+      "sha": "5fae1694c2efa8903775e50f49289449200900f3",
+      "message": "module: common.sh: add driver check in dump_all_rules_logcat",
+      "date": "2026-11-26T22:17:02Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/5fae1694c2efa8903775e50f49289449200900f3"
+    },
+    {
+      "sha": "87b05967532a039f5d3bea660eadcabed43d3e71",
+      "message": "module: service.sh: reuse common.sh vars and try helper",
+      "date": "2026-11-26T22:17:02Z",
+      "url": "https://github.com/maxsteeel/nomount/commit/87b05967532a039f5d3bea660eadcabed43d3e71"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "kernel/src/nomount.c",
+      "changes": 89,
+      "status": "modified"
+    },
+    {
+      "path": "kernel/src/nomount.h",
+      "changes": 17,
+      "status": "modified"
+    },
+    {
+      "path": "module/common.sh",
+      "changes": 19,
+      "status": "modified"
+    },
+    {
+      "path": "module/customize.sh",
+      "changes": 2,
+      "status": "modified"
+    },
+    {
+      "path": "module/service.sh",
+      "changes": 7,
+      "status": "modified"
+    }
+  ],
+  "relevant_shutdown_fix": {
+    "sha": "c803cbf0ad2c2dce695cece50259c16d0a84361c",
+    "present_in_previous_revision": true,
+    "present_in_diagnostic_revision": false,
+    "mechanism": "Retain native whiteout parents as a full struct path, pinning the mount as well as the dentry; release pins synchronously when child views are emptied; defer final teardown until rule drain.",
+    "reported_reproducer": {
+      "issue": 132,
+      "title": "Kernel panic on shutdown with whiteout rules on /storage/emulated/0 since v2.3.0",
+      "paths": "/storage/emulated/0/...",
+      "phase": "shutdown",
+      "kernel": "6.1.157 WildKernel",
+      "android": 17
+    },
+    "same_as_user_historical_failure_proven": false
+  },
+  "other_potentially_related_commits": [
+    {
+      "sha": "5f33211ea464a8e8b5fe7c22b79787dcc4f494e9",
+      "subject": "proxy backing directory lookups",
+      "scope": "Correct parent locking and dentry/inode superblock identity; no reproduced historical /proc,/sys reboot failure linked."
+    },
+    {
+      "sha": "0efde36376d711f5d4cf1fc50006fd427be930f7",
+      "subject": "harden bootloop_check locking",
+      "scope": "Module bootloop detection/disable handling; not proof of a kernel whiteout crash fix."
+    },
+    {
+      "sha": "6b28a193033482e43cc4f8e2845dbe5483f7a210",
+      "subject": "stable fallback boot ID from /proc/stat",
+      "scope": "Module boot detection bookkeeping; not proof of the user's root cause."
+    }
+  ],
+  "user_event_scope": "Historical reboot bootloop only; no new user NoMount test since.",
+  "device_actions_performed": false,
+  "remote_mutations_performed": false,
+  "safe_next_step": "Record provenance and keep future full-build NoMount revision explicit; do not infer a historical crash cause without matching source/version and logs."
+}

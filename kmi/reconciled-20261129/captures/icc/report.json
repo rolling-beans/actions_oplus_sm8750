@@ -1,0 +1,131 @@
+{
+  "status": "CRC_RESTORED",
+  "same_config": true,
+  "baseline_matches": 7,
+  "restored": 7,
+  "symbols": [
+    {
+      "symbol": "devm_of_icc_get",
+      "expected_control": "0xd9261ec1",
+      "reference_stg": "0xcc6ed93c",
+      "actual_stg": "0xcc6ed93c",
+      "control": "0xd9261ec1",
+      "variant": "0xcc6ed93c",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "icc_disable",
+      "expected_control": "0x74d48bc7",
+      "reference_stg": "0x27418cd3",
+      "actual_stg": "0x27418cd3",
+      "control": "0x74d48bc7",
+      "variant": "0x27418cd3",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "icc_enable",
+      "expected_control": "0xc2e72f1c",
+      "reference_stg": "0xcc1483f4",
+      "actual_stg": "0xcc1483f4",
+      "control": "0xc2e72f1c",
+      "variant": "0xcc1483f4",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "icc_put",
+      "expected_control": "0xa5520429",
+      "reference_stg": "0xc3da920e",
+      "actual_stg": "0xc3da920e",
+      "control": "0xa5520429",
+      "variant": "0xc3da920e",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "icc_set_bw",
+      "expected_control": "0x912111d7",
+      "reference_stg": "0x54401b7c",
+      "actual_stg": "0x54401b7c",
+      "control": "0x912111d7",
+      "variant": "0x54401b7c",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "icc_set_tag",
+      "expected_control": "0xe96fdcf5",
+      "reference_stg": "0x27eaa7a4",
+      "actual_stg": "0x27eaa7a4",
+      "control": "0xe96fdcf5",
+      "variant": "0x27eaa7a4",
+      "baseline_reproduced": true,
+      "restored": true
+    },
+    {
+      "symbol": "of_icc_get",
+      "expected_control": "0xa5fa9ca9",
+      "reference_stg": "0xb1cf4f18",
+      "actual_stg": "0xb1cf4f18",
+      "control": "0xa5fa9ca9",
+      "variant": "0xb1cf4f18",
+      "baseline_reproduced": true,
+      "restored": true
+    }
+  ],
+  "all_object_crc_differences": {
+    "devm_of_icc_get": {
+      "control": "0xd9261ec1",
+      "variant": "0xcc6ed93c"
+    },
+    "icc_disable": {
+      "control": "0x74d48bc7",
+      "variant": "0x27418cd3"
+    },
+    "icc_enable": {
+      "control": "0xc2e72f1c",
+      "variant": "0xcc1483f4"
+    },
+    "icc_get_name": {
+      "control": "0x7029654e",
+      "variant": "0x36407823"
+    },
+    "icc_put": {
+      "control": "0xa5520429",
+      "variant": "0xc3da920e"
+    },
+    "icc_set_bw": {
+      "control": "0x912111d7",
+      "variant": "0x54401b7c"
+    },
+    "icc_set_tag": {
+      "control": "0xe96fdcf5",
+      "variant": "0x27eaa7a4"
+    },
+    "of_icc_get": {
+      "control": "0xa5fa9ca9",
+      "variant": "0xb1cf4f18"
+    },
+    "of_icc_get_by_index": {
+      "control": "0x0a768c2b",
+      "variant": "0x1e435f9a"
+    }
+  },
+  "additional_changed_exports_not_in_original_seven": [
+    "icc_get_name",
+    "of_icc_get_by_index"
+  ],
+  "icc_path_symtypes": {
+    "control": [
+      "s#icc_path struct icc_path { const char * name ; t#size_t num_nodes ; s#icc_req reqs [ ] __attribute__ ( ( __counted_by__ ( num_nodes ) ) ) ; } "
+    ],
+    "variant": [
+      "s#icc_path struct icc_path { const char * name ; t#size_t num_nodes ; s#icc_req reqs [ ] ; } "
+    ]
+  },
+  "linked_image_built": false,
+  "device_modified": false,
+  "proves_structural_abi": false
+}

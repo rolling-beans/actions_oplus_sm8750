@@ -34,15 +34,21 @@ The linked current candidate still has 24 differences against the Palazik source
 
 - BORE: exact pinned-genksyms probes reproduce both observed CRCs. The uint typedef and prefix read_mostly section attribute both contribute. The represented scalar remains unsigned int; scheduling behavior itself changes separately.
 - LZ4: source/header probes and the saved runtime BTF distinguish visibility-attribute differences from real streaming-state layout changes. Details are recorded in the accompanying analysis.
-- ZSTD and LRNG: a targeted object-only collection is prepared to capture their actual symtypes, full command files, object files, source snapshots, compiler hash, and patch dependency revisions. It does not introduce genksyms filters or modify exported CRCs. The six target control CRCs must match the already linked candidate.
+- ZSTD and LRNG: the targeted object-only collection completed successfully in run 46277610731 at 44babbb517a273148648755e5e8f523fdb53c5c7. All 6 targeted CRCs and all 32 measured object exports match the already linked candidate. All 124 source snapshot hashes were checked. ZSTD replay of one private context record restores its 5 STG values exactly; all 25 original ZSTD CRCs are independently reproduced. The direct classic-random/LRNG pair in run 46279017015 at cc61f0db7207c499fa0283a88dd05354ee4b987a also completed: classic CRC exactly matches STG (09626c97), LRNG matches the linked candidate (f6e7347d). The two actual reachable graphs differ by 23 complete-to-opaque records plus 158 associated dependencies. Transferring the measured graph differences reproduces both CRCs in both directions. timer_rand_state is opaque in both real captures and was not a causal difference.
 
-The object collector is a separate research workflow; it does not build Image, package a flashing ZIP, publish a release, or touch the phone. Its results will be added after execution and inspection.
+The object collector is a separate research workflow; it does not build Image, package a flashing ZIP, publish a release, or touch the phone. Its completed results and raw type evidence are retained with this reconciliation. The completed follow-up pair resolves the final LRNG difference. All 24 source-STG differences are now causally explained; none was normalized in a shipping kernel by this research.
 
 ## Existing work retained
 
 The VPNHide draft is at `docs/VPNHIDE_KMI_UPSTREAM_PR.md`, with patch `patches/vpnhide-kmi-upstream-bc554480.patch`. Its completed current-backend results are at `docs/VPNHIDE_CURRENT_KMI_RESULTS.md` and [run 46201481825](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46201481825). No upstream PR was published.
 
 The NoMount report remains at `docs/VPNHIDE_NOMOUNT_INVESTIGATION.md`. The clarification above supersedes any suggestion that a new bootloop was reproduced. No causal attribution to NoMount issue #62, issue #132, the ICC experiment, or the 24 STG differences has been established for that historical incident.
+
+## NoMount source selection discovered during reconciliation
+
+The older ICC workflow downloads kernel/setup.sh from the dev branch but invokes it without a version argument. The setup script then selects the latest v* tag. This is why the unchanged ZSTD/LRNG evidence run records NoMount dcd77d03e9912f397a586d7da81694d1628f170e (v2.3.1), which is 11 commits behind dev 87b05967532a039f5d3bea660eadcabed43d3e71. The newer VPNHide research workflow already explicitly passed dev. This is a workflow-input difference, not an upstream rollback or a phone update.
+
+The intervening commits include c803cbf0, the full-path native-parent pinning fix associated with shutdown/FUSE whiteouts. It is absent from the release used by the old diagnostic workflow and present in the previously observed dev revision. That issue used emulated-storage paths; VPNHide hides proc/sys interface paths. Neither the exact historical kernel-integrated NoMount revision nor a matching panic trace has been established for the user's old reboot incident. Preserve the explicit version choice when preparing a future full build; do not copy the older workflow wholesale as a production change.
 
 ## Evidence limits
 

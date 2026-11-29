@@ -1,0 +1,172 @@
+{
+  "module_count": 593,
+  "observed_required_import_count": 34353,
+  "source_coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+  "scope": "Captured vendor/system_dlkm imports only; no phone access and no kernel variant created.",
+  "baseline_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+  "does_not_publish_module_paths": true,
+  "proves_runtime_safety": false,
+  "symbol_count": 17,
+  "group_symbol_counts": {
+    "LZ4": 10,
+    "LRNG": 1,
+    "BORE": 1,
+    "ZSTD": 5
+  },
+  "captured_import_instances_total": 0,
+  "symbols": [
+    {
+      "symbol": "LZ4_compress_HC",
+      "group": "LZ4",
+      "current_crc": "0x927798f2",
+      "stg_crc": "0xddf86133",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_compress_HC_continue",
+      "group": "LZ4",
+      "current_crc": "0x817590ab",
+      "stg_crc": "0x38f7b6e0",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_compress_default",
+      "group": "LZ4",
+      "current_crc": "0x1f46eb66",
+      "stg_crc": "0x4f4d78c5",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_compress_fast",
+      "group": "LZ4",
+      "current_crc": "0x768466b5",
+      "stg_crc": "0x6004858d",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe",
+      "group": "LZ4",
+      "current_crc": "0xcaacb0bf",
+      "stg_crc": "0xc7c1107a",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe_continue",
+      "group": "LZ4",
+      "current_crc": "0x475a734c",
+      "stg_crc": "0x8a47043d",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe_partial",
+      "group": "LZ4",
+      "current_crc": "0x3daaefd8",
+      "stg_crc": "0x15bed7a5",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_loadDict",
+      "group": "LZ4",
+      "current_crc": "0xfb35b0d5",
+      "stg_crc": "0x749849d8",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_loadDictHC",
+      "group": "LZ4",
+      "current_crc": "0xd2afc8f7",
+      "stg_crc": "0x93ff008c",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "LZ4_setStreamDecode",
+      "group": "LZ4",
+      "current_crc": "0xab7b3309",
+      "stg_crc": "0x3b321462",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "add_disk_randomness",
+      "group": "LRNG",
+      "current_crc": "0xf6e7347d",
+      "stg_crc": "0x09626c97",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "sysctl_sched_base_slice",
+      "group": "BORE",
+      "current_crc": "0xb874bc16",
+      "stg_crc": "0xc8eb9e9e",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_cctx",
+      "group": "ZSTD",
+      "current_crc": "0xc752ed9d",
+      "stg_crc": "0xf2628676",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_using_cdict",
+      "group": "ZSTD",
+      "current_crc": "0xe3ae8a15",
+      "stg_crc": "0xe210316b",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_create_cctx_advanced",
+      "group": "ZSTD",
+      "current_crc": "0xef7ca9a8",
+      "stg_crc": "0x556d59f5",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_free_cctx",
+      "group": "ZSTD",
+      "current_crc": "0x892eee26",
+      "stg_crc": "0xeafdafcc",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_init_cctx",
+      "group": "ZSTD",
+      "current_crc": "0x477f25a4",
+      "stg_crc": "0x0a84b15d",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    }
+  ]
+}

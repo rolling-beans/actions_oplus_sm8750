@@ -1,0 +1,11 @@
+--- control.symtypes
++++ variant.symtypes
+@@ -615,7 +615,7 @@
+ of_icc_xlate_onecell s#icc_node * of_icc_xlate_onecell ( s#of_phandle_args * , void * ) 
+ of_icc_get_from_provider s#icc_node_data * of_icc_get_from_provider ( s#of_phandle_args * ) 
+ s#icc_req struct icc_req { s#hlist_node req_node ; s#icc_node * node ; s#device * dev ; t#bool enabled ; t#u32 tag ; t#u32 avg_bw ; t#u32 peak_bw ; } 
+-s#icc_path struct icc_path { const char * name ; t#size_t num_nodes ; s#icc_req reqs [ ] __attribute__ ( ( __counted_by__ ( num_nodes ) ) ) ; } 
++s#icc_path struct icc_path { const char * name ; t#size_t num_nodes ; s#icc_req reqs [ ] ; } 
+ devm_of_icc_get s#icc_path * devm_of_icc_get ( s#device * , const char * ) 
+ of_icc_get_by_index s#icc_path * of_icc_get_by_index ( s#device * , int ) 
+ of_icc_get s#icc_path * of_icc_get ( s#device * , const char * ) 

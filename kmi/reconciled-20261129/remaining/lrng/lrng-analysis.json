@@ -1,0 +1,157 @@
+{
+  "schema": "dodge-kernel-lrng-source-review-v2",
+  "checked_date": "2026-11-29",
+  "symbol": "add_disk_randomness",
+  "crc": {
+    "stg": "0x09626c97",
+    "classic_same_config": "0x09626c97",
+    "lrng_current": "0xf6e7347d",
+    "full_current_type_graph_replayed": true,
+    "both_directions_replayed": true
+  },
+  "patch": {
+    "repo": "palazik/kernel_patches",
+    "commit": "060d753ed9a088bfcc3f7408690eeaa591291d61",
+    "path": "common/lrng/lrng_v60_android15-6.6.patch",
+    "blob": "7567dc0cb49913840884291c6e7c9d6cc225841f",
+    "date": "2026-09-15T13:03:15Z",
+    "url": "https://github.com/palazik/kernel_patches/blob/060d753ed9a088bfcc3f7408690eeaa591291d61/common/lrng/lrng_v60_android15-6.6.patch",
+    "workflow_clone_pinned": false,
+    "history_file_commits_observed": 1,
+    "pair_probe_git_revision_attested": "060d753ed9a088bfcc3f7408690eeaa591291d61"
+  },
+  "kernel": {
+    "repo": "palazik/android_kernel_common_oneplus_sm8750",
+    "commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+    "sources": [
+      {
+        "path": "drivers/char/random.c",
+        "blob": "c66aecb56164058aa86ab5dd8a9464008763f955"
+      },
+      {
+        "path": "include/linux/blkdev.h",
+        "blob": "0c53535a97e24bf135b277d3de23bbee594d0bf2"
+      },
+      {
+        "path": "include/linux/export.h",
+        "blob": "06f7a4eb6492860ecaaf4ffaa225382420e5275f"
+      },
+      {
+        "path": "scripts/genksyms/genksyms.c",
+        "blob": "6b0eb3898e4ec7a8a3925aa400003e77c16ab45a"
+      }
+    ]
+  },
+  "confirmed": {
+    "prototype_before": "void add_disk_randomness(struct gendisk *disk)",
+    "prototype_after": "void add_disk_randomness(struct gendisk *disk)",
+    "direct_api_signature_changed": false,
+    "implementation_before": "Checks disk/disk->random then calls add_timer_randomness(disk->random, 0x100 + disk_devt(disk)).",
+    "implementation_after": "Empty body; rand_initialize_disk is also empty.",
+    "export_before": "EXPORT_SYMBOL_GPL",
+    "export_after": "EXPORT_SYMBOL",
+    "export_license_change_affects_crc": false,
+    "export_license_crc_explanation": "include/linux/export.h __GENKSYMS__ branch maps both forms to __GENKSYMS_EXPORT_SYMBOL(sym), dropping license and namespace.",
+    "original_translation_unit": "drivers/char/random.c",
+    "replacement_translation_unit": "drivers/char/lrng/lrng_interface_random_kernel.c",
+    "replacement_object": "drivers/char/lrng/lrng_interface_random_kernel.o",
+    "replacement_config": "CONFIG_LRNG_RANDOM_IF",
+    "original_timer_rand_state_definition": "struct timer_rand_state { unsigned long last_time; long last_delta, last_delta2; };",
+    "gendisk_member": "struct timer_rand_state *random;",
+    "patch_has_timer_rand_state_definition": false,
+    "original_and_replacement_include_blkdev_h": true,
+    "captured_timer_rand_state_definition": "struct timer_rand_state { UNKNOWN }",
+    "classic_captured_timer_rand_state_definition": "struct timer_rand_state { UNKNOWN }",
+    "source_definition_is_not_proof_of_captured_crc_visibility": true
+  },
+  "crc_cause": {
+    "status": "CONFIRMED_BY_REAL_OBJECT_PAIR_AND_BIDIRECTIONAL_REPLAY",
+    "cause": "Different translation-unit include/declaration visibility makes 23 common reachable tagged types complete in classic random.c and opaque in LRNG, removing 158 further reachable dependencies.",
+    "direct_signature_changed": false,
+    "common_reachable_definition_change_count": 23,
+    "changed_common_records": [
+      "e#dev_dma_attr",
+      "s#acpi_device_id",
+      "s#backing_dev_info",
+      "s#bdi_writeback",
+      "s#cgroup_namespace",
+      "s#css_set",
+      "s#device_node",
+      "s#mem_cgroup",
+      "s#of_device_id",
+      "s#perf_event",
+      "s#perf_event_context",
+      "s#readahead_control",
+      "s#reclaim_state",
+      "s#seq_file",
+      "s#swap_info_struct",
+      "s#taskstats",
+      "s#trace_eval_map",
+      "s#trace_event_call",
+      "s#ucounts",
+      "s#user_namespace",
+      "s#uts_namespace",
+      "s#wait_page_queue",
+      "s#writeback_control"
+    ],
+    "classic_additional_reachable_dependencies": 158,
+    "classic_reachable_records": 720,
+    "lrng_reachable_records": 562,
+    "classic_crc": "0x09626c97",
+    "lrng_crc": "0xf6e7347d",
+    "restored_classic_graph_in_lrng_crc": "0x09626c97",
+    "lrng_opacity_applied_to_classic_crc": "0xf6e7347d",
+    "entire_reachable_definition_maps_equal_in_each_direction": true,
+    "timer_rand_state": "Opaque and identical in both actual captures; the earlier timer-only hypothesis is rejected.",
+    "minimality": "The 23-record set is sufficient; individual necessity/minimality was not tested.",
+    "detailed_evidence": "pair-causal-replay.json and pair-closure-comparison.json"
+  },
+  "minimal_probe": {
+    "genksyms_kernel_commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+    "genksyms_sha256": "5b774a54e6751b3f2ee57a61ab87490321082b5090441df60d4987af90633dfa",
+    "cases": [
+      {
+        "label": "complete",
+        "source": "struct timer_rand_state { unsigned long last_time; long last_delta, last_delta2; };\nstruct gendisk { struct timer_rand_state *random; };\nvoid add_disk_randomness(struct gendisk *disk) { }\n__GENKSYMS_EXPORT_SYMBOL(add_disk_randomness);\n",
+        "crc": "0x249aada1",
+        "returncode": 0
+      },
+      {
+        "label": "opaque",
+        "source": "struct timer_rand_state;\nstruct gendisk { struct timer_rand_state *random; };\nvoid add_disk_randomness(struct gendisk *disk) { }\n__GENKSYMS_EXPORT_SYMBOL(add_disk_randomness);\n",
+        "crc": "0x67b0f21c",
+        "returncode": 0
+      },
+      {
+        "label": "opaque_different_body",
+        "source": "struct timer_rand_state;\nstruct gendisk { struct timer_rand_state *random; };\nvoid add_disk_randomness(struct gendisk *disk) { if (disk) disk->random = 0; }\n__GENKSYMS_EXPORT_SYMBOL(add_disk_randomness);\n",
+        "crc": "0x67b0f21c",
+        "returncode": 0
+      }
+    ],
+    "interpretation": "A pointer's pointee completeness changes CRC despite an unchanged call signature; changing a function body does not. These toy CRCs are deliberately distinguished from the real kernel CRCs."
+  },
+  "limits": [
+    "The CRC cause is established; changing a production CRC still needs the separate consumer-compatibility decision.",
+    "The classic function collected disk-event timing while the LRNG replacement is empty. Restoring the classic CRC would not restore that behavior.",
+    "The source export policy also changes GPL-only to ordinary EXPORT_SYMBOL; both map to the same genksyms marker and this policy difference does not cause the CRC change.",
+    "No device setting, loaded kernel or module was changed by this investigation."
+  ],
+  "preliminary_ci_capture": {
+    "run_id": 46277610731,
+    "artifact_id": 15316962378,
+    "zip_sha256": "163fe1475ebec90669a8f4350cc3d50f956ae5a70ded086da4173a3ce8946350",
+    "workflow_commit": "44babbb517a273148648755e5e8f523fdb53c5c7",
+    "source_random_c_blob": "c66aecb56164058aa86ab5dd8a9464008763f955"
+  },
+  "ci_capture": {
+    "run_id": 46279017015,
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46279017015",
+    "workflow_commit": "cc61f0db7207c499fa0283a88dd05354ee4b987a",
+    "artifact_id": 15316634215,
+    "zip_sha256": "2a8f2451eac1c0fbb1a06697b2f39fbf8c80316e8d3fb27c687a2e11f422f0b7",
+    "config_sha256": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "configs_byte_identical": true
+  },
+  "remaining_crc_cause_question": null
+}

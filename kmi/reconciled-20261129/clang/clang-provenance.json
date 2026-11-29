@@ -1,0 +1,319 @@
+{
+  "schema": "dodge-kernel-clang-provenance-v1",
+  "checked_date": "2026-11-29",
+  "conclusion": "The AOSP compiler is inherited from Palazik's AOSP workflow. r510928 in kernel build.config.constants is a source-tree default, not proof that Palazik's AOSP 6.6.144 binary used it.",
+  "source_defaults": {
+    "value": "r510928",
+    "llvm_version": "18.0.0",
+    "blob": "c6ecc8bf01cae9ef5f604b566aa7cf228f25b86d",
+    "sources": [
+      {
+        "repo": "palazik/android_kernel_common_oneplus_sm8750",
+        "commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+        "path": "build.config.constants",
+        "url": "https://github.com/palazik/android_kernel_common_oneplus_sm8750/blob/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/build.config.constants"
+      },
+      {
+        "repo": "OnePlusOSS/android_kernel_common_oneplus_sm8750",
+        "commit": "e1b346b6b4f4096eb342ae3684838a942fd6f6c4",
+        "path": "build.config.constants",
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/blob/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/build.config.constants"
+      },
+      {
+        "repo": "OnePlusOSS/android_kernel_common_oneplus_sm8750",
+        "commit": "aabe047d52d1532226a514571064c11d2479b96c",
+        "path": "build.config.constants",
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/blob/aabe047d52d1532226a514571064c11d2479b96c/build.config.constants"
+      }
+    ],
+    "llvm_version_source": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/tags/android-14.0.0_r33/clang-r510928/AndroidVersion.txt",
+    "llvm_version_blob": "171fdf234e6146752d28521e0bfa6998d9dd360c"
+  },
+  "current_workflow": {
+    "repo": "rolling-beans/actions_oplus_sm8750",
+    "commit": "94d0e0ee239d508f4f8260f65ab75fc8aa58b70f",
+    "path": ".github/workflows/Build Kernel AOSP.yml",
+    "blob": "a816dd85184cd735abda61861d6955dc9c8b8bb0",
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/blob/94d0e0ee239d508f4f8260f65ab75fc8aa58b70f/.github/workflows/Build%20Kernel%20AOSP.yml",
+    "compiler": "clang-r563880c",
+    "selection": [
+      {
+        "line": 193,
+        "text": "          path: kernel_workspace/clang-r563880c"
+      },
+      {
+        "line": 194,
+        "text": "          key: Linux-aosp-clang-clang-r563880c"
+      },
+      {
+        "line": 213,
+        "text": "          mkdir -p kernel_workspace/clang-r563880c kernel_workspace/build-tools"
+      },
+      {
+        "line": 227,
+        "text": "            echo \"Cache miss — downloading clang-r563880c...\""
+      },
+      {
+        "line": 228,
+        "text": "            mkdir -p clang-r563880c"
+      },
+      {
+        "line": 230,
+        "text": "              -d /tmp -o clang-r563880c.tar.gz \\"
+      },
+      {
+        "line": 231,
+        "text": "              \"https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android16-qpr2-release/clang-r563880c.tar.gz\""
+      },
+      {
+        "line": 232,
+        "text": "            tar -C clang-r563880c -zxf /tmp/clang-r563880c.tar.gz"
+      },
+      {
+        "line": 233,
+        "text": "            rm -f /tmp/clang-r563880c.tar.gz"
+      },
+      {
+        "line": 290,
+        "text": "            LLVM_PROFDATA=\"$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin/llvm-profdata\""
+      },
+      {
+        "line": 1148,
+        "text": "          export PATH=\"$WORKDIR/kernel_workspace/clang-r563880c/bin:$WORKDIR/kernel_workspace/build-tools/linux-x86/bin:$PATH\""
+      },
+      {
+        "line": 1149,
+        "text": "          CLANG_DIR=\"$WORKDIR/kernel_workspace/clang-r563880c/bin\""
+      },
+      {
+        "line": 1187,
+        "text": "          make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \\"
+      },
+      {
+        "line": 1188,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 1266,
+        "text": "          make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \\"
+      },
+      {
+        "line": 1267,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 1313,
+        "text": "          export PATH=\"$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH\""
+      },
+      {
+        "line": 1314,
+        "text": "          CLANG_DIR=\"$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin\""
+      },
+      {
+        "line": 1340,
+        "text": "            CC=\"ccache clang\" \\"
+      },
+      {
+        "line": 1369,
+        "text": "            CC=\"ccache clang\" \\"
+      }
+    ]
+  },
+  "palazik_aosp_workflow": {
+    "repo": "palazik/actions_oplus_sm8750",
+    "commit": "b48942287fc4408d4d7c66b78ba8d1c1746ae9f7",
+    "path": ".github/workflows/Build Kernel AOSP.yml",
+    "blob": "81a5f3861e23ed1e037a8eee85f2537a19ef929f",
+    "url": "https://github.com/palazik/actions_oplus_sm8750/blob/b48942287fc4408d4d7c66b78ba8d1c1746ae9f7/.github/workflows/Build%20Kernel%20AOSP.yml",
+    "compiler": "clang-r563880c",
+    "selection": [
+      {
+        "line": 174,
+        "text": "          path: kernel_workspace/clang-r563880c"
+      },
+      {
+        "line": 175,
+        "text": "          key: Linux-aosp-clang-clang-r563880c"
+      },
+      {
+        "line": 194,
+        "text": "          mkdir -p kernel_workspace/clang-r563880c kernel_workspace/build-tools"
+      },
+      {
+        "line": 208,
+        "text": "            echo \"Cache miss — downloading clang-r563880c...\""
+      },
+      {
+        "line": 209,
+        "text": "            mkdir -p clang-r563880c"
+      },
+      {
+        "line": 211,
+        "text": "              -d /tmp -o clang-r563880c.tar.gz \\"
+      },
+      {
+        "line": 212,
+        "text": "              \"https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android16-qpr2-release/clang-r563880c.tar.gz\""
+      },
+      {
+        "line": 213,
+        "text": "            tar -C clang-r563880c -zxf /tmp/clang-r563880c.tar.gz"
+      },
+      {
+        "line": 214,
+        "text": "            rm -f /tmp/clang-r563880c.tar.gz"
+      },
+      {
+        "line": 924,
+        "text": "          export PATH=\"$WORKDIR/kernel_workspace/clang-r563880c/bin:$WORKDIR/kernel_workspace/build-tools/linux-x86/bin:$PATH\""
+      },
+      {
+        "line": 925,
+        "text": "          CLANG_DIR=\"$WORKDIR/kernel_workspace/clang-r563880c/bin\""
+      },
+      {
+        "line": 953,
+        "text": "          make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \\"
+      },
+      {
+        "line": 954,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 959,
+        "text": "          make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \\"
+      },
+      {
+        "line": 960,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 1098,
+        "text": "          export TG_CLANG=\"clang-r563880c\""
+      }
+    ]
+  },
+  "introduction": {
+    "commit": "88d747fc2539c19120dbcf92f45c5402acb03dd1",
+    "url": "https://github.com/palazik/actions_oplus_sm8750/commit/88d747fc2539c19120dbcf92f45c5402acb03dd1",
+    "author": "palazik",
+    "date": "2026-06-30T20:51:32Z",
+    "title": "feat: add AOSP clang for AOSP roms",
+    "path": ".github/workflows/Build SukiSU Ultra AOSP.yml",
+    "compiler": "clang-r563880c"
+  },
+  "workflow_consolidation": {
+    "commit": "2d8397300fba3fcf5276faefd4e0762a84330b92",
+    "date": "2026-09-15T11:59:15Z",
+    "message": "feat: merge per-manager AOSP build workflows into OP13 Kernel AOSP Build with KSU type selector",
+    "compiler_changed": false
+  },
+  "palazik_normal_workflow": {
+    "repo": "palazik/actions_oplus_sm8750",
+    "commit": "b48942287fc4408d4d7c66b78ba8d1c1746ae9f7",
+    "path": ".github/workflows/Build Kernel.yml",
+    "blob": "9e05503a5f4ca72ae2453c33e7fd9a9bf1b24fc0",
+    "url": "https://github.com/palazik/actions_oplus_sm8750/blob/b48942287fc4408d4d7c66b78ba8d1c1746ae9f7/.github/workflows/Build%20Kernel.yml",
+    "compiler": "ZyCromerZ Clang 19.0.0git-20240723",
+    "selection": [
+      {
+        "line": 174,
+        "text": "          path: kernel_workspace/zyc-clang"
+      },
+      {
+        "line": 175,
+        "text": "          key: zyc-clang-19.0.0git-20240723"
+      },
+      {
+        "line": 194,
+        "text": "          mkdir -p kernel_workspace/zyc-clang kernel_workspace/build-tools"
+      },
+      {
+        "line": 208,
+        "text": "            echo \"Cache miss — downloading ZyCromerZ Clang 19...\""
+      },
+      {
+        "line": 209,
+        "text": "            mkdir -p zyc-clang"
+      },
+      {
+        "line": 211,
+        "text": "              -d /tmp -o zyc-clang.tar.gz \\"
+      },
+      {
+        "line": 212,
+        "text": "              \"https://github.com/ZyCromerZ/Clang/releases/download/19.0.0git-20240723-release/Clang-19.0.0git-20240723.tar.gz\""
+      },
+      {
+        "line": 213,
+        "text": "            tar -C zyc-clang -zxf /tmp/zyc-clang.tar.gz"
+      },
+      {
+        "line": 214,
+        "text": "            rm -f /tmp/zyc-clang.tar.gz"
+      },
+      {
+        "line": 924,
+        "text": "          export PATH=\"$WORKDIR/kernel_workspace/zyc-clang/bin:$WORKDIR/kernel_workspace/build-tools/linux-x86/bin:$PATH\""
+      },
+      {
+        "line": 925,
+        "text": "          CLANG_DIR=\"$WORKDIR/kernel_workspace/zyc-clang/bin\""
+      },
+      {
+        "line": 954,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 960,
+        "text": "            CC=\"ccache clang\" LD=\"$(pwd)/ld-wrapper\" HOSTLD=\"$(pwd)/ld-wrapper\" \\"
+      },
+      {
+        "line": 1161,
+        "text": "              {\"tag\": \"p\", \"children\": [\"⚠️ Built with ZyCromerZ Clang for ColorOS / OxygenOS ONLY. To flash on an AOSP-based ROM, run the OP13 Kernel AOSP Build workflow yourself — AOSP Clang builds are for AOSP ROMs only.\"]},"
+      },
+      {
+        "line": 1290,
+        "text": "          > ⚠️ **ROM Compatibility:** Built with **ZyCromerZ Clang** for **ColorOS / OxygenOS** only. To flash on an **AOSP**-based ROM, run the `OP13 Kernel AOSP Build` workflow yourself (AOSP Clang builds are for AOSP ROMs only)."
+      }
+    ]
+  },
+  "upstream_policy": {
+    "readme_blob": "351ae2c6c778a97fc887ad1b2cd2f39167801f9a",
+    "url": "https://github.com/palazik/actions_oplus_sm8750/blob/b48942287fc4408d4d7c66b78ba8d1c1746ae9f7/README.md",
+    "selection": [
+      {
+        "line": 47,
+        "text": "- **ZyCromerZ Clang builds → ColorOS / OxygenOS only.**"
+      },
+      {
+        "line": 48,
+        "text": "- **AOSP Clang builds → AOSP ROMs only.**"
+      },
+      {
+        "line": 52,
+        "text": "> **GitHub Releases only ship the ColorOS / OxygenOS (normal) builds.** If you're on an AOSP ROM, there is no prebuilt release — fork the repo and run **OP13 Kernel AOSP Build** yourself under **Actions**, then grab the ZIP from the artifacts (or your Telegram bot)."
+      },
+      {
+        "line": 136,
+        "text": "- **Clang**: ZyCromerZ Clang 19.0.0git, Oryon-optimized (ColorOS/OxygenOS) — or AOSP Clang `clang-r563880c` for AOSP builds"
+      }
+    ]
+  },
+  "actual_our_build": {
+    "compiler": "Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)",
+    "CONFIG_CLANG_VERSION": 210000,
+    "CONFIG_CC_HAS_COUNTED_BY": "y",
+    "CI_run": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/46272036894",
+    "evidence_path": "icc-reconcile-20261129/evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/icc-evidence/clang-version.txt",
+    "confirmed_also_in": "vpnhide-pr-draft/current-evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kout/.config",
+    "official_version_url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/android16-qpr2-release/clang-r563880c/AndroidVersion.txt",
+    "official_version_text": "21.0.0\nbased on r563880c\nfor additional information on LLVM revision and cherry-picks, see clang_source_info.md\n"
+  },
+  "limits": [
+    "Source build.config.constants alone does not attest the compiler that produced a specific released binary or historical STG.",
+    "The workflow history documents an AOSP-ROM build variant; it does not prove performance gains from the newer compiler.",
+    "Upstream README's ROM split is the project's policy; compiler version alone does not mathematically guarantee ROM compatibility.",
+    "Do not infer the need to downgrade Clang or change runtime/device settings from these findings."
+  ]
+}

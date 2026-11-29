@@ -1,0 +1,11 @@
+#SYMVER LZ4_compress_HC 0x927798f2
+#SYMVER LZ4_compress_HC_continue 0x817590ab
+#SYMVER LZ4_compress_default 0x1f46eb66
+#SYMVER LZ4_compress_fast 0x768466b5
+#SYMVER LZ4_decompress_safe 0xcaacb0bf
+#SYMVER LZ4_decompress_safe_continue 0x475a734c
+#SYMVER LZ4_decompress_safe_partial 0x3daaefd8
+#SYMVER LZ4_loadDict 0xfb35b0d5
+#SYMVER LZ4_loadDictHC 0xd2afc8f7
+#SYMVER LZ4_setStreamDecode 0xab7b3309
+

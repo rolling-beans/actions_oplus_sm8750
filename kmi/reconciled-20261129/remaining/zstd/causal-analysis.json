@@ -1,0 +1,100 @@
+{
+  "run_id": 46277610731,
+  "workflow_commit": "44babbb517a273148648755e5e8f523fdb53c5c7",
+  "all_object_exports": 25,
+  "stg_intersection": 11,
+  "current_stg_mismatches": 5,
+  "opaque_stg_mismatches": 0,
+  "one_changed_type": "s#ZSTD_CCtx_s",
+  "changed_exports_total": 13,
+  "changed_exports_outside_stg": [
+    "zstd_cctx_set_param",
+    "zstd_compress_sequences_and_literals",
+    "zstd_compress_stream",
+    "zstd_end_stream",
+    "zstd_flush_stream",
+    "zstd_init_cstream",
+    "zstd_register_sequence_producer",
+    "zstd_reset_cstream"
+  ],
+  "rows": [
+    {
+      "symbol": "zstd_cctx_workspace_bound",
+      "stg": "0xbe6a8c96",
+      "current": "0xbe6a8c96",
+      "opaque_context": "0xbe6a8c96"
+    },
+    {
+      "symbol": "zstd_compress_cctx",
+      "stg": "0xf2628676",
+      "current": "0xc752ed9d",
+      "opaque_context": "0xf2628676"
+    },
+    {
+      "symbol": "zstd_compress_using_cdict",
+      "stg": "0xe210316b",
+      "current": "0xe3ae8a15",
+      "opaque_context": "0xe210316b"
+    },
+    {
+      "symbol": "zstd_create_cctx_advanced",
+      "stg": "0x556d59f5",
+      "current": "0xef7ca9a8",
+      "opaque_context": "0x556d59f5"
+    },
+    {
+      "symbol": "zstd_create_cdict_byreference",
+      "stg": "0x6eb92bfb",
+      "current": "0x6eb92bfb",
+      "opaque_context": "0x6eb92bfb"
+    },
+    {
+      "symbol": "zstd_default_clevel",
+      "stg": "0xbc630e8b",
+      "current": "0xbc630e8b",
+      "opaque_context": "0xbc630e8b"
+    },
+    {
+      "symbol": "zstd_free_cctx",
+      "stg": "0xeafdafcc",
+      "current": "0x892eee26",
+      "opaque_context": "0xeafdafcc"
+    },
+    {
+      "symbol": "zstd_free_cdict",
+      "stg": "0xcb3d63da",
+      "current": "0xcb3d63da",
+      "opaque_context": "0xcb3d63da"
+    },
+    {
+      "symbol": "zstd_get_cparams",
+      "stg": "0x5c931650",
+      "current": "0x5c931650",
+      "opaque_context": "0x5c931650"
+    },
+    {
+      "symbol": "zstd_get_params",
+      "stg": "0x6315c42c",
+      "current": "0x6315c42c",
+      "opaque_context": "0x6315c42c"
+    },
+    {
+      "symbol": "zstd_init_cctx",
+      "stg": "0x0a84b15d",
+      "current": "0x477f25a4",
+      "opaque_context": "0x0a84b15d"
+    }
+  ],
+  "replay_source_sha256": "3f400ca3f93076a855ec75dd4793a2601664632628a04a8cae4042f4998e8360",
+  "replay_harness_sha256": "c2cbb6bafd871e39f53e49432233d8f82de53b7f9616b3a23345a897ea122708",
+  "source_patch": {
+    "repo": "mrcxlinux/kernel_patches",
+    "commit": "18894b5647b6146b0101401190fa3c4abf7114a1",
+    "path": "zram/002-zstd.patch",
+    "git_blob": "4ccd81176c1f1a463481d975cc1e6f9d31769fc7"
+  },
+  "source_include_added": "compress/zstd_compress_internal.h",
+  "real_context_layout_changed": true,
+  "kernel_source_changed_by_analysis": false,
+  "compiled_variant_object": false
+}

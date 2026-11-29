@@ -1,0 +1,134 @@
+{
+  "module_count": 593,
+  "observed_required_import_count": 34353,
+  "source_coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+  "scope": "Captured vendor/system_dlkm imports only; no phone access and no kernel variant created.",
+  "baseline_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+  "does_not_publish_module_paths": true,
+  "proves_runtime_safety": false,
+  "input_replay_sha256": "01ff9ae7ca695cb1c229b9671d869a50bb4b3508fd4d0ff7d2eb8e8bd08c2807",
+  "changed_export_count": 13,
+  "original_stg_export_count": 5,
+  "additional_export_count": 8,
+  "captured_import_instances_total": 0,
+  "captured_additional_import_instances": 0,
+  "symbols": [
+    {
+      "symbol": "zstd_cctx_set_param",
+      "current_crc": "0x71e960bf",
+      "diagnostic_opaque_crc": "0xbdfbb59c",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_cctx",
+      "current_crc": "0xc752ed9d",
+      "diagnostic_opaque_crc": "0xf2628676",
+      "in_remaining_five_stg": true,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_sequences_and_literals",
+      "current_crc": "0x82e1ef31",
+      "diagnostic_opaque_crc": "0xad28d827",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_stream",
+      "current_crc": "0x98a7897c",
+      "diagnostic_opaque_crc": "0xffc4f200",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_compress_using_cdict",
+      "current_crc": "0xe3ae8a15",
+      "diagnostic_opaque_crc": "0xe210316b",
+      "in_remaining_five_stg": true,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_create_cctx_advanced",
+      "current_crc": "0xef7ca9a8",
+      "diagnostic_opaque_crc": "0x556d59f5",
+      "in_remaining_five_stg": true,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_end_stream",
+      "current_crc": "0x42551a1a",
+      "diagnostic_opaque_crc": "0x0d333b64",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_flush_stream",
+      "current_crc": "0xa873a01c",
+      "diagnostic_opaque_crc": "0xdad1fc3f",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_free_cctx",
+      "current_crc": "0x892eee26",
+      "diagnostic_opaque_crc": "0xeafdafcc",
+      "in_remaining_five_stg": true,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_init_cctx",
+      "current_crc": "0x477f25a4",
+      "diagnostic_opaque_crc": "0x0a84b15d",
+      "in_remaining_five_stg": true,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_init_cstream",
+      "current_crc": "0x57e0d54d",
+      "diagnostic_opaque_crc": "0xc078d22c",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_register_sequence_producer",
+      "current_crc": "0x79e82811",
+      "diagnostic_opaque_crc": "0x26f70d49",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "zstd_reset_cstream",
+      "current_crc": "0xb5c2062b",
+      "diagnostic_opaque_crc": "0x39d95ca4",
+      "in_remaining_five_stg": false,
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    }
+  ]
+}

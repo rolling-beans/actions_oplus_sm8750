@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "method": "Exact pinned genksyms run on isolated preprocessed old/new library headers with relevant pinned Linux typedef chains; third probe removes only LZ4LIB_VISIBILITY for diagnosis. No kernel changes.",
+  "kernel_source_commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "old_header_git_blob": "b16e15b9587a110fdce82b2271ef4b9097644357",
+  "patch_repository_commit": "mrcxlinux/kernel_patches@18894b5647b6146b0101401190fa3c4abf7114a1",
+  "patch_git_blob": "fd410a05b66082cf4439687a80f932ca0f3be325",
+  "patch_sha256": "8d0f2f5c196baa9f027116d4e0e99ab6f9257fc3477ec835bbfceaaa1e125f9a",
+  "stg_sha256": "5f7b99b24404fa77676e0fe9c379ca5bb3b727c70a3bc2219c2857bc04628194",
+  "saved_live_btf_sha256": "87353723e90b97cbcc77d33808cafbe5abb7fe09b2fc05382619c712bf93b4ab",
+  "genksyms_executable_sha256": "5b774a54e6751b3f2ee57a61ab87490321082b5090441df60d4987af90633dfa",
+  "comparison_count": 10,
+  "old_crc_reproduced_count": 10,
+  "new_crc_reproduced_count": 10,
+  "visibility_only_crc_differences": 5,
+  "remaining_differences_after_visibility_removed": 5,
+  "symbols": [
+    {
+      "symbol": "LZ4_compress_HC",
+      "stg": "0xddf86133",
+      "current": "0x927798f2",
+      "reproduced_old": "0xddf86133",
+      "reproduced_new": "0x927798f2",
+      "diagnostic_visibility_empty": "0xddf86133",
+      "visibility_alone_accounts_for_crc_change": true
+    },
+    {
+      "symbol": "LZ4_compress_HC_continue",
+      "stg": "0x38f7b6e0",
+      "current": "0x817590ab",
+      "reproduced_old": "0x38f7b6e0",
+      "reproduced_new": "0x817590ab",
+      "diagnostic_visibility_empty": "0x872a07c2",
+      "visibility_alone_accounts_for_crc_change": false
+    },
+    {
+      "symbol": "LZ4_compress_default",
+      "stg": "0x4f4d78c5",
+      "current": "0x1f46eb66",
+      "reproduced_old": "0x4f4d78c5",
+      "reproduced_new": "0x1f46eb66",
+      "diagnostic_visibility_empty": "0x4f4d78c5",
+      "visibility_alone_accounts_for_crc_change": true
+    },
+    {
+      "symbol": "LZ4_compress_fast",
+      "stg": "0x6004858d",
+      "current": "0x768466b5",
+      "reproduced_old": "0x6004858d",
+      "reproduced_new": "0x768466b5",
+      "diagnostic_visibility_empty": "0x6004858d",
+      "visibility_alone_accounts_for_crc_change": true
+    },
+    {
+      "symbol": "LZ4_decompress_safe",
+      "stg": "0xc7c1107a",
+      "current": "0xcaacb0bf",
+      "reproduced_old": "0xc7c1107a",
+      "reproduced_new": "0xcaacb0bf",
+      "diagnostic_visibility_empty": "0xc7c1107a",
+      "visibility_alone_accounts_for_crc_change": true
+    },
+    {
+      "symbol": "LZ4_decompress_safe_continue",
+      "stg": "0x8a47043d",
+      "current": "0x475a734c",
+      "reproduced_old": "0x8a47043d",
+      "reproduced_new": "0x475a734c",
+      "diagnostic_visibility_empty": "0x213d0910",
+      "visibility_alone_accounts_for_crc_change": false
+    },
+    {
+      "symbol": "LZ4_decompress_safe_partial",
+      "stg": "0x15bed7a5",
+      "current": "0x3daaefd8",
+      "reproduced_old": "0x15bed7a5",
+      "reproduced_new": "0x3daaefd8",
+      "diagnostic_visibility_empty": "0x15bed7a5",
+      "visibility_alone_accounts_for_crc_change": true
+    },
+    {
+      "symbol": "LZ4_loadDict",
+      "stg": "0x749849d8",
+      "current": "0xfb35b0d5",
+      "reproduced_old": "0x749849d8",
+      "reproduced_new": "0xfb35b0d5",
+      "diagnostic_visibility_empty": "0x0fb99fb1",
+      "visibility_alone_accounts_for_crc_change": false
+    },
+    {
+      "symbol": "LZ4_loadDictHC",
+      "stg": "0x93ff008c",
+      "current": "0xd2afc8f7",
+      "reproduced_old": "0x93ff008c",
+      "reproduced_new": "0xd2afc8f7",
+      "diagnostic_visibility_empty": "0xa76bd7ab",
+      "visibility_alone_accounts_for_crc_change": false
+    },
+    {
+      "symbol": "LZ4_setStreamDecode",
+      "stg": "0x3b321462",
+      "current": "0xab7b3309",
+      "reproduced_old": "0x3b321462",
+      "reproduced_new": "0xab7b3309",
+      "diagnostic_visibility_empty": "0x59f97402",
+      "visibility_alone_accounts_for_crc_change": false
+    }
+  ],
+  "stg_layouts": {
+    "LZ4_stream_t": {
+      "typedef_id": "0x24853ea8",
+      "record_id": "0x7b6a1bfa",
+      "kind": "UNION",
+      "size": 16416,
+      "members": [
+        {
+          "name": "table",
+          "bits_offset": 0,
+          "type_id": "0xe09e2127",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "internal_donotuse",
+          "bits_offset": 0,
+          "type_id": "0x8827e777",
+          "type_kind": "typedef",
+          "type_name": "LZ4_stream_t_internal"
+        }
+      ]
+    },
+    "LZ4_stream_t_internal": {
+      "typedef_id": "0x8827e777",
+      "record_id": "0x0ec065d6",
+      "kind": "STRUCT",
+      "size": 16416,
+      "members": [
+        {
+          "name": "hashTable",
+          "bits_offset": 0,
+          "type_id": "0x87673b5a",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "currentOffset",
+          "bits_offset": 131072,
+          "type_id": "0x1c3dbe5a",
+          "type_kind": "typedef",
+          "type_name": "uint32_t"
+        },
+        {
+          "name": "initCheck",
+          "bits_offset": 131104,
+          "type_id": "0x1c3dbe5a",
+          "type_kind": "typedef",
+          "type_name": "uint32_t"
+        },
+        {
+          "name": "dictionary",
+          "bits_offset": 131136,
+          "type_id": "0x39aad3c3",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "bufferStart",
+          "bits_offset": 131200,
+          "type_id": "0x1a6a7d94",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "dictSize",
+          "bits_offset": 131264,
+          "type_id": "0x1c3dbe5a",
+          "type_kind": "typedef",
+          "type_name": "uint32_t"
+        }
+      ]
+    },
+    "LZ4_streamHC_t": {
+      "typedef_id": "0x16a4ad88",
+      "record_id": "0x7b572b19",
+      "kind": "UNION",
+      "size": 262192,
+      "members": [
+        {
+          "name": "table",
+          "bits_offset": 0,
+          "type_id": "0x14f6aed9",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "internal_donotuse",
+          "bits_offset": 0,
+          "type_id": "0x2324d4ee",
+          "type_kind": "typedef",
+          "type_name": "LZ4HC_CCtx_internal"
+        }
+      ]
+    },
+    "LZ4HC_CCtx_internal": {
+      "typedef_id": "0x2324d4ee",
+      "record_id": "0x0ec2f9ed",
+      "kind": "STRUCT",
+      "size": 262184,
+      "members": [
+        {
+          "name": "hashTable",
+          "bits_offset": 0,
+          "type_id": "0x8879416f",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "chainTable",
+          "bits_offset": 1048576,
+          "type_id": "0x6a7ab4b2",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "end",
+          "bits_offset": 2097152,
+          "type_id": "0x384c5795",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "base",
+          "bits_offset": 2097216,
+          "type_id": "0x384c5795",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "dictBase",
+          "bits_offset": 2097280,
+          "type_id": "0x384c5795",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "dictLimit",
+          "bits_offset": 2097344,
+          "type_id": "0x4585663f",
+          "type_kind": "primitive",
+          "type_name": "unsigned int"
+        },
+        {
+          "name": "lowLimit",
+          "bits_offset": 2097376,
+          "type_id": "0x4585663f",
+          "type_kind": "primitive",
+          "type_name": "unsigned int"
+        },
+        {
+          "name": "nextToUpdate",
+          "bits_offset": 2097408,
+          "type_id": "0x4585663f",
+          "type_kind": "primitive",
+          "type_name": "unsigned int"
+        },
+        {
+          "name": "compressionLevel",
+          "bits_offset": 2097440,
+          "type_id": "0x4585663f",
+          "type_kind": "primitive",
+          "type_name": "unsigned int"
+        }
+      ]
+    },
+    "LZ4_streamDecode_t": {
+      "typedef_id": "0xe4dbeedf",
+      "record_id": "0x7b7c4473",
+      "kind": "UNION",
+      "size": 32,
+      "members": [
+        {
+          "name": "table",
+          "bits_offset": 0,
+          "type_id": "0xb93acad6",
+          "type_kind": "array",
+          "type_name": null
+        },
+        {
+          "name": "internal_donotuse",
+          "bits_offset": 0,
+          "type_id": "0x52eae58e",
+          "type_kind": "typedef",
+          "type_name": "LZ4_streamDecode_t_internal"
+        }
+      ]
+    },
+    "LZ4_streamDecode_t_internal": {
+      "typedef_id": "0x52eae58e",
+      "record_id": "0x303af64b",
+      "kind": "STRUCT",
+      "size": 32,
+      "members": [
+        {
+          "name": "externalDict",
+          "bits_offset": 0,
+          "type_id": "0x39aad3c3",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "extDictSize",
+          "bits_offset": 64,
+          "type_id": "0xf435685e",
+          "type_kind": "typedef",
+          "type_name": "size_t"
+        },
+        {
+          "name": "prefixEnd",
+          "bits_offset": 128,
+          "type_id": "0x39aad3c3",
+          "type_kind": "pointer_reference",
+          "type_name": null
+        },
+        {
+          "name": "prefixSize",
+          "bits_offset": 192,
+          "type_id": "0xf435685e",
+          "type_kind": "typedef",
+          "type_name": "size_t"
+        }
+      ]
+    }
+  },
+  "saved_live_btf_layouts": {
+    "LZ4_stream_t": {
+      "typedef_id": 33928,
+      "record_id": 33929,
+      "record_name": "LZ4_stream_u",
+      "kind": "UNION",
+      "size": 16416,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 33930,
+          "bits_offset": 0,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 33931,
+          "bits_offset": 0,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_stream_t_internal"
+        }
+      ]
+    },
+    "LZ4_stream_t_internal": {
+      "typedef_id": 33931,
+      "record_id": 33932,
+      "record_name": "LZ4_stream_t_internal",
+      "kind": "STRUCT",
+      "size": 16416,
+      "members": [
+        {
+          "name": "hashTable",
+          "type_id": 33933,
+          "bits_offset": 0,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "dictionary",
+          "type_id": 33935,
+          "bits_offset": 131072,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "dictCtx",
+          "type_id": 33938,
+          "bits_offset": 131136,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "currentOffset",
+          "type_id": 33934,
+          "bits_offset": 131200,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        },
+        {
+          "name": "tableType",
+          "type_id": 33934,
+          "bits_offset": 131232,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        },
+        {
+          "name": "dictSize",
+          "type_id": 33934,
+          "bits_offset": 131264,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        }
+      ]
+    },
+    "LZ4_streamHC_t": {
+      "typedef_id": 34001,
+      "record_id": 34002,
+      "record_name": "LZ4_streamHC_u",
+      "kind": "UNION",
+      "size": 262200,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 34003,
+          "bits_offset": 0,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 34004,
+          "bits_offset": 0,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4HC_CCtx_internal"
+        }
+      ]
+    },
+    "LZ4HC_CCtx_internal": {
+      "typedef_id": 34004,
+      "record_id": 34005,
+      "record_name": "LZ4HC_CCtx_internal",
+      "kind": "STRUCT",
+      "size": 262192,
+      "members": [
+        {
+          "name": "hashTable",
+          "type_id": 34006,
+          "bits_offset": 0,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "chainTable",
+          "type_id": 34007,
+          "bits_offset": 1048576,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "end",
+          "type_id": 33935,
+          "bits_offset": 2097152,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "prefixStart",
+          "type_id": 33935,
+          "bits_offset": 2097216,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "dictStart",
+          "type_id": 33935,
+          "bits_offset": 2097280,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "dictLimit",
+          "type_id": 33934,
+          "bits_offset": 2097344,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        },
+        {
+          "name": "lowLimit",
+          "type_id": 33934,
+          "bits_offset": 2097376,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        },
+        {
+          "name": "nextToUpdate",
+          "type_id": 33934,
+          "bits_offset": 2097408,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_u32"
+        },
+        {
+          "name": "compressionLevel",
+          "type_id": 375,
+          "bits_offset": 2097440,
+          "type_kind": "INT",
+          "type_name": "short"
+        },
+        {
+          "name": "favorDecSpeed",
+          "type_id": 34009,
+          "bits_offset": 2097456,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_i8"
+        },
+        {
+          "name": "dirty",
+          "type_id": 34009,
+          "bits_offset": 2097464,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_i8"
+        },
+        {
+          "name": "dictCtx",
+          "type_id": 34011,
+          "bits_offset": 2097472,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        }
+      ]
+    },
+    "LZ4_streamDecode_t": {
+      "typedef_id": 33985,
+      "record_id": 33986,
+      "record_name": "LZ4_streamDecode_u",
+      "kind": "UNION",
+      "size": 32,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 1118,
+          "bits_offset": 0,
+          "type_kind": "ARRAY",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 33987,
+          "bits_offset": 0,
+          "type_kind": "TYPEDEF",
+          "type_name": "LZ4_streamDecode_t_internal"
+        }
+      ]
+    },
+    "LZ4_streamDecode_t_internal": {
+      "typedef_id": 33987,
+      "record_id": 33988,
+      "record_name": "(anon)",
+      "kind": "STRUCT",
+      "size": 32,
+      "members": [
+        {
+          "name": "externalDict",
+          "type_id": 33935,
+          "bits_offset": 0,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "prefixEnd",
+          "type_id": 33935,
+          "bits_offset": 64,
+          "type_kind": "PTR",
+          "type_name": "(anon)"
+        },
+        {
+          "name": "extDictSize",
+          "type_id": 35,
+          "bits_offset": 128,
+          "type_kind": "TYPEDEF",
+          "type_name": "size_t"
+        },
+        {
+          "name": "prefixSize",
+          "type_id": 35,
+          "bits_offset": 192,
+          "type_kind": "TYPEDEF",
+          "type_name": "size_t"
+        }
+      ]
+    }
+  },
+  "full_kernel_built": false,
+  "runtime_safety_proven": false,
+  "important_limit": "Even an attribute-only CRC difference does not establish unchanged allocation or runtime contracts: the void* work-memory API does not encode workspace size; LZ4HC_MEM_COMPRESS changes 262192 to 262200 bytes."
+}

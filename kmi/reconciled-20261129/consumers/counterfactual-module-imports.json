@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "scope": "CRC imports in supplied vendor/system_dlkm manifests only",
+  "module_count": 593,
+  "source_labels": [
+    "odm",
+    "system_dlkm",
+    "vendor",
+    "vendor_boot"
+  ],
+  "source_available": false,
+  "modules_with_incomplete_capture": 0,
+  "observed_required_import_count": 34353,
+  "baseline": {
+    "matched": 34353
+  },
+  "variant": {
+    "crc_mismatch": 72,
+    "matched": 34281
+  },
+  "baseline_definite_rejection_modules": 0,
+  "variant_definite_rejection_modules": 27,
+  "baseline_boot_requested_rejection_modules": 0,
+  "variant_boot_requested_rejection_modules": 18,
+  "changed_kernel_export_crc_count": 9,
+  "removed_kernel_export_count": 0,
+  "added_kernel_export_count": 0,
+  "changed_or_removed_export_imports": [
+    {
+      "symbol": "devm_of_icc_get",
+      "importing_modules": 6
+    },
+    {
+      "symbol": "icc_put",
+      "importing_modules": 15
+    },
+    {
+      "symbol": "icc_set_bw",
+      "importing_modules": 27
+    },
+    {
+      "symbol": "icc_set_tag",
+      "importing_modules": 6
+    },
+    {
+      "symbol": "of_icc_get",
+      "importing_modules": 18
+    }
+  ],
+  "sk_filter_trim_cap": {
+    "baseline_crc": "0x553e24af",
+    "variant_crc": "0x553e24af",
+    "supplied_importer_count": 0
+  },
+  "source_coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+  "proves_android_boot_safety": false,
+  "proves_nested_structural_abi_safety": false,
+  "does_not_publish_module_paths": true,
+  "expected_modules_met": true,
+  "expected_imports_met": true,
+  "status": "PARTIAL_OR_UNVERIFIED",
+  "method": "In-memory overlay of all nine measured ICC core.o CRC deltas onto the independently linked current VPNHide candidate symvers; all remaining export records unchanged. No kernel was linked with this overlay and no device operation was performed.",
+  "icc_run_id": 46272036894,
+  "icc_build_commit": "6ac467e8305986c407cf5b9fbe9e70fb72101bcb",
+  "icc_report_sha256": "12ab2f61c68a338501f0099ca7410c72fe5d016b4cbbc5e26e8e8e4a0223c4d1",
+  "baseline_linked_run_id": 46201481825,
+  "baseline_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+  "counterfactual_only": true,
+  "runtime_rejection_assumes_enforced_modversions": true,
+  "symbol_details": [
+    {
+      "symbol": "devm_of_icc_get",
+      "control_crc": "0xd9261ec1",
+      "variant_crc": "0xcc6ed93c",
+      "importing_modules": 6,
+      "imported_crc_counts": {
+        "0xd9261ec1": 6
+      },
+      "boot_requested_importers": 2
+    },
+    {
+      "symbol": "icc_disable",
+      "control_crc": "0x74d48bc7",
+      "variant_crc": "0x27418cd3",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "icc_enable",
+      "control_crc": "0xc2e72f1c",
+      "variant_crc": "0xcc1483f4",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "icc_get_name",
+      "control_crc": "0x7029654e",
+      "variant_crc": "0x36407823",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    },
+    {
+      "symbol": "icc_put",
+      "control_crc": "0xa5520429",
+      "variant_crc": "0xc3da920e",
+      "importing_modules": 15,
+      "imported_crc_counts": {
+        "0xa5520429": 15
+      },
+      "boot_requested_importers": 12
+    },
+    {
+      "symbol": "icc_set_bw",
+      "control_crc": "0x912111d7",
+      "variant_crc": "0x54401b7c",
+      "importing_modules": 27,
+      "imported_crc_counts": {
+        "0x912111d7": 27
+      },
+      "boot_requested_importers": 18
+    },
+    {
+      "symbol": "icc_set_tag",
+      "control_crc": "0xe96fdcf5",
+      "variant_crc": "0x27eaa7a4",
+      "importing_modules": 6,
+      "imported_crc_counts": {
+        "0xe96fdcf5": 6
+      },
+      "boot_requested_importers": 4
+    },
+    {
+      "symbol": "of_icc_get",
+      "control_crc": "0xa5fa9ca9",
+      "variant_crc": "0xb1cf4f18",
+      "importing_modules": 18,
+      "imported_crc_counts": {
+        "0xa5fa9ca9": 18
+      },
+      "boot_requested_importers": 13
+    },
+    {
+      "symbol": "of_icc_get_by_index",
+      "control_crc": "0x0a768c2b",
+      "variant_crc": "0x1e435f9a",
+      "importing_modules": 0,
+      "imported_crc_counts": {},
+      "boot_requested_importers": 0
+    }
+  ],
+  "icc_import_instances_total": 72,
+  "changed_symbols_without_captured_importers": [
+    "icc_disable",
+    "icc_enable",
+    "icc_get_name",
+    "of_icc_get_by_index"
+  ],
+  "audit_script_sha256": "b355b4d62c11e55da094b776ef7a07fa73e12f496868c64427bc4b0c79060195"
+}
+

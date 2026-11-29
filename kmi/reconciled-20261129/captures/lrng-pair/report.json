@@ -1,0 +1,208 @@
+{
+  "status": "CLASSIC_MATCHES_STG",
+  "object_count": 2,
+  "objects": {
+    "drivers/char/random.o": {
+      "export_count": 13,
+      "exports": {
+        "rng_is_initialized": "0x3a4f9d28",
+        "wait_for_random_bytes": "0x742578a5",
+        "get_random_bytes": "0x41ed3709",
+        "get_random_u8": "0x9858f364",
+        "get_random_u16": "0x044f0ad9",
+        "get_random_u32": "0xd36dc10c",
+        "get_random_u64": "0xe3ff2c41",
+        "__get_random_u32_below": "0xfba7a5f5",
+        "add_device_randomness": "0xd66c8184",
+        "add_hwgenerator_randomness": "0xc64fd66a",
+        "add_interrupt_randomness": "0x16dfbf36",
+        "add_input_randomness": "0x3cd06035",
+        "add_disk_randomness": "0x09626c97"
+      },
+      "files_sha256": {
+        "object": "451eabf3d4fb683d97f9d0ae09fa42cbd79ddf97f31d9988b736564c75a11628",
+        "symtypes": "70eb4fb0a48586146c42e7c30c6a256d01517b940ef6e953627db4ad4f394383",
+        "cmd": "5cb1cb17ec7d4adbd96ada51d87c67d8f6c2b229a7af5a39aaae8cdd15c8baa1"
+      }
+    },
+    "drivers/char/lrng/lrng_interface_random_kernel.o": {
+      "export_count": 7,
+      "exports": {
+        "add_hwgenerator_randomness": "0xc64fd66a",
+        "add_input_randomness": "0x3cd06035",
+        "add_device_randomness": "0xd66c8184",
+        "add_disk_randomness": "0xf6e7347d",
+        "get_random_bytes": "0x41ed3709",
+        "wait_for_random_bytes": "0x742578a5",
+        "rng_is_initialized": "0x3a4f9d28"
+      },
+      "files_sha256": {
+        "object": "ec925cdd8e37229d4a8a50f8b75d024ef862b9731880615ce51edf4884672fce",
+        "symtypes": "a00d13f86ab39a38134ad0ed02a47bab6e33ef0e5a4d29a6e24849a0aefbfea2",
+        "cmd": "9919058ed126f58de9012a86c4bf5794ab62aa5178afb6e86b28fbbb5f61c033"
+      }
+    }
+  },
+  "shared_export_names": [
+    "add_device_randomness",
+    "add_disk_randomness",
+    "add_hwgenerator_randomness",
+    "add_input_randomness",
+    "get_random_bytes",
+    "rng_is_initialized",
+    "wait_for_random_bytes"
+  ],
+  "shared_exports_by_object": {
+    "add_device_randomness": {
+      "drivers/char/random.o": "0xd66c8184",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0xd66c8184"
+    },
+    "add_disk_randomness": {
+      "drivers/char/random.o": "0x09626c97",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0xf6e7347d"
+    },
+    "add_hwgenerator_randomness": {
+      "drivers/char/random.o": "0xc64fd66a",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0xc64fd66a"
+    },
+    "add_input_randomness": {
+      "drivers/char/random.o": "0x3cd06035",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0x3cd06035"
+    },
+    "get_random_bytes": {
+      "drivers/char/random.o": "0x41ed3709",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0x41ed3709"
+    },
+    "rng_is_initialized": {
+      "drivers/char/random.o": "0x3a4f9d28",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0x3a4f9d28"
+    },
+    "wait_for_random_bytes": {
+      "drivers/char/random.o": "0x742578a5",
+      "drivers/char/lrng/lrng_interface_random_kernel.o": "0x742578a5"
+    }
+  },
+  "comparison": {
+    "symbol": "add_disk_randomness",
+    "lrng_current_expected": "0xf6e7347d",
+    "lrng_actual": "0xf6e7347d",
+    "lrng_current_gate_passed": true,
+    "classic_actual": "0x09626c97",
+    "classic_stg_expected": "0x09626c97",
+    "classic_measured": true,
+    "classic_matches_stg": true,
+    "classic_equals_lrng": false
+  },
+  "config_sha256": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+  "config_byte_identical": true,
+  "source_hashes": {
+    "drivers/char/lrng/lrng_definitions.h": "c13a816160754431f560083560e989f649e574a054c088d2c73c00c16dc520da",
+    "drivers/char/lrng/lrng_drng_atomic.c": "bd7b2ed586fa2dd6f83855239462fcb7086a3b15ea7ca86cc1851154ce9ab4b3",
+    "drivers/char/lrng/lrng_drng_atomic.h": "573e09db8aed55e5949d552e3de227a3611261a4f8ec6f1aa071abbb69f47f80",
+    "drivers/char/lrng/lrng_drng_chacha20.c": "5031a0f328a49d1bc4507255901901414f160fec4615969164b96a71bb4350c5",
+    "drivers/char/lrng/lrng_drng_chacha20.h": "7e38ebc7735a3883ee9fc1b8af395d7f412556eca8f09be83768451df0c826a2",
+    "drivers/char/lrng/lrng_drng_drbg.c": "59477a36f87a7a96b4b228fe81a0d362df897454cc1fbd5964096431c5bdd534",
+    "drivers/char/lrng/lrng_drng_drbg.h": "83d43d768a02d80dbf68b1bdf75e8fa097f302ec9fb39609e822909f6a90fdcd",
+    "drivers/char/lrng/lrng_drng_kcapi.c": "de1609b427ee8d5686265565e2812c95f4b2d4b67d871605b98f30a3ee0076f1",
+    "drivers/char/lrng/lrng_drng_kcapi.h": "66c3f584128ba02f6abc906538937dbc9ea92ad24a27f2d58bdd0aeb287dbf94",
+    "drivers/char/lrng/lrng_drng_mgr.c": "3b4896cee8a5a91702898c33e16d56e406dc41e07034fa87771a1d11ca3e0f53",
+    "drivers/char/lrng/lrng_drng_mgr.h": "ade6bb046a361e33a532641a36c8fea3b5dccfff97032f0ee953f36396c461e7",
+    "drivers/char/lrng/lrng_es_aux.c": "0538bf554c111c1d96e96e31db5eb9b8c829301c6b446ab154019ab4163cc484",
+    "drivers/char/lrng/lrng_es_aux.h": "151158e20ef4d96745b3a72383d19e8f876821a540b839b89a30cfe5df3f6d92",
+    "drivers/char/lrng/lrng_es_cpu.c": "e4d388431801e585fb2d3f7377d7f5f11aeebc7a0c9635787a8fe81eee6d1ae6",
+    "drivers/char/lrng/lrng_es_cpu.h": "d4052351e4a6e59951dd60fa1cc617baca84de3b9a16b46264cb16bf1a790809",
+    "drivers/char/lrng/lrng_es_irq.c": "c379469b8e7465f277826a70edc3bb08037596a23172e2580a49af7daf839a2c",
+    "drivers/char/lrng/lrng_es_irq.h": "3cddaf014a1d9075bd34e4446d5951a05ef34f7e7072e3b1481f5cf42777c85b",
+    "drivers/char/lrng/lrng_es_jent.c": "5152e6dcfa0932e5488d41b5969de5c28d3292efa48651369432f7171005a108",
+    "drivers/char/lrng/lrng_es_jent.h": "a327acebf6f46c616d0d8355b5169d0542a18f08e23935cfe7c3a051bdd7ee17",
+    "drivers/char/lrng/lrng_es_krng.c": "f3f3fa4e69a43f8fb83c6782c6c252d93ee79628377574e9bed9f6b09b3e1bba",
+    "drivers/char/lrng/lrng_es_krng.h": "856db06f0d54b49f298c6d6dc09ec3d700ad067f58b8c9dcc923a0082f7f38bc",
+    "drivers/char/lrng/lrng_es_mgr.c": "f24652b87eb8f6bbfd15fd10d5f266b1ef9793ff2beb1bde205db25ada07b9cd",
+    "drivers/char/lrng/lrng_es_mgr.h": "c339f420aead4deb0bd1a7c6d45c8cc74ae25fb5c2bc550631d0674ca1628b42",
+    "drivers/char/lrng/lrng_es_mgr_cb.h": "0ff2870625545b22879e5d83b2707fcf3c3e8c81316a08101a9c3c72a72ad60b",
+    "drivers/char/lrng/lrng_es_sched.c": "96deb6dc7e2be7b568dcc0f90f6b0792ad53f9cce4de42da53327f9b65d21225",
+    "drivers/char/lrng/lrng_es_sched.h": "da276dde48d80c6235c533330cc1231fb131ccd3db761ab26a39f63943ef418c",
+    "drivers/char/lrng/lrng_es_timer_common.c": "196e84e1dc714619014274174df28ce686ead0ed1bc81cfdf9f8d5ffbe704ab2",
+    "drivers/char/lrng/lrng_es_timer_common.h": "1011884d3d38645a173636253bec3534d70c95ba6b79213f4cc5b882d76264fb",
+    "drivers/char/lrng/lrng_hash_kcapi.c": "8cbccf8df558fe05568fc6a60dd4b66106ec813fb4263371524bc8a3fe07263a",
+    "drivers/char/lrng/lrng_health.c": "d3218f507dd9e8329d291847bece8550e0f981a259ac4ab404be02752159589c",
+    "drivers/char/lrng/lrng_health.h": "225c82ef66445443b760c05d3e04f22e7aa6d58596322db63720d24c96037194",
+    "drivers/char/lrng/lrng_interface_aux.c": "3aea9e8b2c2aac0708ea75e072967858df1994012b7989b64475c798c9d39b42",
+    "drivers/char/lrng/lrng_interface_dev.c": "f2b129adfe22737ca1d37194d45958eeabc66a85fd97ec42a3476fda19789f0d",
+    "drivers/char/lrng/lrng_interface_dev_common.c": "2f7b45719fd7b79fc47166da9821ccad2dbc8bd0b3a79f8e20805aaaf411afcd",
+    "drivers/char/lrng/lrng_interface_dev_common.h": "4405f44c9096875a4a016f7630ff9f628e5e7df853a717903286efd074f1d6c6",
+    "drivers/char/lrng/lrng_interface_hwrand.c": "3ea8f15196d670944059b7b9d2b0b8713f8dd0c2117e8b417edb5966d16b8456",
+    "drivers/char/lrng/lrng_interface_kcapi.c": "43e6cccb0c062a255d8591f8e248a9d7678f41d1a82b298d263b1347bbc23b72",
+    "drivers/char/lrng/lrng_interface_random_kernel.c": "fa0143f2c95fcd2e6d5a1fb22919882e42aef5c3d30756cd5aebabf5ba27943d",
+    "drivers/char/lrng/lrng_interface_random_kernel.h": "4d21fc739d5e8c2e63d2eec6fd25fad68c25a499450ee43332a0c051567b8015",
+    "drivers/char/lrng/lrng_interface_random_user.c": "340c2d3963bc4106c7d377cb26af99e6ee1251152f781a5bc80f8454e44de98d",
+    "drivers/char/lrng/lrng_numa.c": "0a87639771dddc0e2671ea4807707eb6299be1e3ae7e025a023f9a8554bd9c8e",
+    "drivers/char/lrng/lrng_numa.h": "cc8218874d03aa92b4c88112fe80966e83f2fc2108daaea3b11ed9386cf6c581",
+    "drivers/char/lrng/lrng_proc.c": "467fd27b2ca7402866f1bf74a62995a32d7c46c22150242af5204482b74c7204",
+    "drivers/char/lrng/lrng_proc.h": "2921243f14943c6eb0013ccc8d6870a7e8412194db379e7a1c7b9e99e8027d89",
+    "drivers/char/lrng/lrng_selftest.c": "4cc5ec7d00838256e7402428d13e0e064894c569b5dce03bcf274c1d1cca73b7",
+    "drivers/char/lrng/lrng_sha.h": "003e9e6c3c1ecf072e3adf293fcbc4369b11038b5f177f1e1bead83bda8f6738",
+    "drivers/char/lrng/lrng_sha1.c": "af18010ecc32e575b6e8c7a03c528606afb79536e82cdf43db693fc590f084b9",
+    "drivers/char/lrng/lrng_sha256.c": "e4ecfef6892e621f84b58f7ff76248cb8b753399cfd76537952e0b3734a17e59",
+    "drivers/char/lrng/lrng_switch.c": "d70bfbfce3051c6232b9d23daada65fae3c8d373cd0f41c36ffcdefe1a523a7f",
+    "drivers/char/lrng/lrng_sysctl.c": "8c6f0d0993a3a11fef508c5e44bdd58792b252a24ded8228daa7a56a064b9b95",
+    "drivers/char/lrng/lrng_sysctl.h": "3b6db86efff771588f948f82c266804dd665c033b51b8403e710e596a14a6071",
+    "drivers/char/lrng/lrng_testing.c": "da3967342fe5292f08b10b0021df09014cf5d63f7daaf70677eaeeb8874d8442",
+    "drivers/char/lrng/lrng_testing.h": "34e43d3cf38d3e2c7e3c378e734b91dd528dd40ac41f0624cd486aac898a436c",
+    "drivers/char/random.c": "9505682ce1ea6851d6193b57867b4e2b4ab6d26de9c723f25b2029c54ab3f934",
+    "include/linux/blkdev.h": "975459da9b21fe24c6edfa6d4f63e767528d98c46a9816917547e66fad5e2b72",
+    "include/linux/compiler.h": "6db11c05944b7b4bf5584e842a0f2c929359096f3e5c7afa3fd3a4c5be0b4d32",
+    "include/linux/compiler_attributes.h": "dc8d066a70da42db96ac295f9a5de951e8e7a89853922a7a0141dea548993233",
+    "include/linux/compiler_types.h": "1c6f7e9716c80c8417cfbc099ac07d08b776c686139a0cc236ed01cd8cb73c42",
+    "include/linux/random.h": "c9c5ed2a5545f9444988f73ed7485adb7579f0c09d59ce346e0753f6e268d1ed",
+    "include/linux/types.h": "2ee1cf551306421db469e828ef8b73e1fe81a077a14307f5736dcc603edf30be",
+    "kernel/module/version.c": "59e095d2e241f81f9148ace8e62a557376ec74f904a349f27aa1504737165ac0",
+    "scripts/genksyms/genksyms.c": "3f400ca3f93076a855ec75dd4793a2601664632628a04a8cae4042f4998e8360",
+    "scripts/genksyms/genksyms.h": "2846e71d05ee7b45e6b7d9fd818df1211cd092b5ba2e05302518c6ea01bc0c66",
+    "scripts/genksyms/keywords.c": "1b9c66f80f9820a22f73f86e0b4d6efec381a59a895774e6c5a25a4e00021d27",
+    "scripts/genksyms/lex.l": "9f3b68f2a956faf0ef03b36bd01500177de87ffbe936569047aeb594ed0a6eaa",
+    "scripts/genksyms/parse.y": "7869fec829c5754fc47a972a360eabf5e1504a4e4e048535c1522b1c54d3b69c",
+    "scripts/mod/modpost.c": "5e117adb0de34df2e19eb9c3d33424b3365f5417645bb6ccf098c0e8190b3600"
+  },
+  "source_changed_during_probe": [],
+  "git_dependencies": [
+    {
+      "path": "SukiSU_patch",
+      "revision": "4ee085a39e3c95e44c9cac7af040e83bf926e6fa"
+    },
+    {
+      "path": "build-tools",
+      "revision": "434f141b6d22a773a163fa9c707b19b4d254d989"
+    },
+    {
+      "path": "kernel_patches",
+      "revision": "bb66b906b0c4e2be0682dd488ccbedfe50a183bf"
+    },
+    {
+      "path": "susfs4ksu",
+      "revision": "27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5"
+    },
+    {
+      "path": "wildkernels_patches",
+      "revision": "060d753ed9a088bfcc3f7408690eeaa591291d61"
+    },
+    {
+      "path": "common/KernelSU",
+      "revision": "6a9851e06ef5173af3f9b4c22231817bec5bb828"
+    },
+    {
+      "path": "common/NoMount",
+      "revision": "dcd77d03e9912f397a586d7da81694d1628f170e"
+    },
+    {
+      "path": "common/Baseband-guard",
+      "revision": "a5b57f15d6b597a1bd157c42330fe80020b1d628"
+    }
+  ],
+  "kernel_source_revision": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "workflow_revision": "cc61f0db7207c499fa0283a88dd05354ee4b987a",
+  "compiler_type_filter_added": false,
+  "linked_image_built": false,
+  "device_modified": false,
+  "purpose": "Measure classic random.c and LRNG separately with unchanged source and identical LRNG config; shared export names are expected and are not flattened."
+}

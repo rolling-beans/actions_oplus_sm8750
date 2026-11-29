@@ -1,0 +1,119 @@
+{
+  "status": "VERIFIED_CAUSE_NOT_DEPLOYMENT_APPROVAL",
+  "run_id": 46272036894,
+  "workflow_commit": "6ac467e8305986c407cf5b9fbe9e70fb72101bcb",
+  "workflow_blob": "f61483a8f4af7bd8f753e90e572898fa6e490241",
+  "kernel_revision": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "kernel_archive_sha256": "1f810b2f389bf78400cced902f1a360f48922aed104d69b8f698cdef5696e5c6",
+  "compiler": "Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)",
+  "export_count": 22,
+  "unchanged_export_count": 13,
+  "changed_export_count": 9,
+  "changed_exports": {
+    "devm_of_icc_get": {
+      "control": "0xd9261ec1",
+      "variant": "0xcc6ed93c"
+    },
+    "icc_disable": {
+      "control": "0x74d48bc7",
+      "variant": "0x27418cd3"
+    },
+    "icc_enable": {
+      "control": "0xc2e72f1c",
+      "variant": "0xcc1483f4"
+    },
+    "icc_get_name": {
+      "control": "0x7029654e",
+      "variant": "0x36407823"
+    },
+    "icc_put": {
+      "control": "0xa5520429",
+      "variant": "0xc3da920e"
+    },
+    "icc_set_bw": {
+      "control": "0x912111d7",
+      "variant": "0x54401b7c"
+    },
+    "icc_set_tag": {
+      "control": "0xe96fdcf5",
+      "variant": "0x27eaa7a4"
+    },
+    "of_icc_get": {
+      "control": "0xa5fa9ca9",
+      "variant": "0xb1cf4f18"
+    },
+    "of_icc_get_by_index": {
+      "control": "0x0a768c2b",
+      "variant": "0x1e435f9a"
+    }
+  },
+  "stg_total_crc_symbols": 9559,
+  "stg_object_intersection": 17,
+  "control_stg_mismatches": [
+    "devm_of_icc_get",
+    "icc_disable",
+    "icc_enable",
+    "icc_put",
+    "icc_set_bw",
+    "icc_set_tag",
+    "of_icc_get"
+  ],
+  "variant_stg_mismatches": [],
+  "changed_exports_absent_from_stg": [
+    "icc_get_name",
+    "of_icc_get_by_index"
+  ],
+  "changed_type_records": [
+    "s#icc_path"
+  ],
+  "exports_referencing_icc_path": [
+    "devm_of_icc_get",
+    "icc_disable",
+    "icc_enable",
+    "icc_get_name",
+    "icc_put",
+    "icc_set_bw",
+    "icc_set_tag",
+    "of_icc_get",
+    "of_icc_get_by_index"
+  ],
+  "configs_byte_identical": true,
+  "config_sha256": {
+    "resolved.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "control.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "variant.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb"
+  },
+  "current_linked_image_control_validation": {
+    "run_id": 46201481825,
+    "sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+    "compared_exports": 22,
+    "differences": []
+  },
+  "input_sha256": {
+    "clang-version.txt": "37719c9eea5469281c30dbec2544262c4a416a155640a4dd42d9b73e472fe62c",
+    "control-build.log": "ade0d635bbf6e8f80c81fd3071468e292e76d67a81d182b2e288bbed8466a2f6",
+    "control.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "control.symtypes": "ae37e884df93d3ffe3933f6239d9747ae6a332ef196342f052f5a3a42b38d5dc",
+    "control.symver": "e9489287044bdcf1652d412e2c6efd8200e0df8039e676f0aa2c2d8ebf9f4503",
+    "input.sha256": "b3d3ad20a322c89cc61d1dd3a57ceb24e0850f9f4c66813bc34b6f386628e2e1",
+    "internal.control.h": "17193108453449ede9eb4f3709d35d58e931f015ebc892134c635150256f9489",
+    "internal.original.h": "17193108453449ede9eb4f3709d35d58e931f015ebc892134c635150256f9489",
+    "internal.variant.h": "85ed56704f872939d25fe508d160af8e3ccd641c5fb8a08067c4cb2656e69b67",
+    "palazik.stg": "5f7b99b24404fa77676e0fe9c379ca5bb3b727c70a3bc2219c2857bc04628194",
+    "report.json": "12ab2f61c68a338501f0099ca7410c72fe5d016b4cbbc5e26e8e8e4a0223c4d1",
+    "resolved.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "symtypes.diff": "e07e62c915bf0eb71d660378343eae7e28ab628c1a3aba422c7bd35e39cf9f71",
+    "variant-build.log": "4a10eea05f36baa912d70e1e3f128ddba03efcc732be329407b0a74bb9ed5649",
+    "variant.config": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+    "variant.symtypes": "5bf4920aed1f3c3e04e5bad3949cc20bde5e51b04a92bb6b790171def96d3d97",
+    "variant.symver": "1a79c18371c6b912c8ed4e80cf278e71ab8b47bc79aa4e96cd01e2b997616889"
+  },
+  "limits": [
+    "Object-only compilation and genksyms output; no linked Image or module-load test.",
+    "core.o, full .core.o.cmd, and compiler-preprocessed source are not archived.",
+    "The source conditional retains counted_by for ordinary compilation; machine-code identity is not measured.",
+    "Workflow success requires seven expected restorations, unchanged symbol names, and same config; it does not reject additional CRC changes.",
+    "Compiler version output and CONFIG_CC_VERSION_TEXT identify the observed compiler but do not attest its executable digest.",
+    "Current module CRC compatibility is an independent acceptance condition; STG equality alone does not establish deployability."
+  ]
+}

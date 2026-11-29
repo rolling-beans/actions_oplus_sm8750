@@ -1,0 +1,41 @@
+LZ4_compress_HC __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_compress_HC ( const char * , char * , int , int , int , void * ) 
+t#__u32 typedef unsigned int __u32 
+t#u32 typedef t#__u32 u32 
+t#uint32_t typedef t#u32 uint32_t 
+t#LZ4_u32 typedef t#uint32_t LZ4_u32 
+t#__u16 typedef unsigned short __u16 
+t#u16 typedef t#__u16 u16 
+t#uint16_t typedef t#u16 uint16_t 
+t#LZ4_u16 typedef t#uint16_t LZ4_u16 
+t#__u8 typedef unsigned char __u8 
+t#u8 typedef t#__u8 u8 
+t#uint8_t typedef t#u8 uint8_t 
+t#LZ4_byte typedef t#uint8_t LZ4_byte 
+t#__s8 typedef __signed__ char __s8 
+t#s8 typedef t#__s8 s8 
+t#int8_t typedef t#s8 int8_t 
+t#LZ4_i8 typedef t#int8_t LZ4_i8 
+s#LZ4HC_CCtx_internal struct LZ4HC_CCtx_internal { t#LZ4_u32 hashTable [ ( 1 << 15 ) ] ; t#LZ4_u16 chainTable [ ( 1 << 16 ) ] ; const t#LZ4_byte * end ; const t#LZ4_byte * prefixStart ; const t#LZ4_byte * dictStart ; t#LZ4_u32 dictLimit ; t#LZ4_u32 lowLimit ; t#LZ4_u32 nextToUpdate ; short compressionLevel ; t#LZ4_i8 favorDecSpeed ; t#LZ4_i8 dirty ; const t#LZ4HC_CCtx_internal * dictCtx ; } 
+t#LZ4HC_CCtx_internal typedef s#LZ4HC_CCtx_internal LZ4HC_CCtx_internal 
+u#LZ4_streamHC_u union LZ4_streamHC_u { char minStateSize [ 262200 ] ; t#LZ4HC_CCtx_internal internal_donotuse ; } 
+t#LZ4_streamHC_t typedef u#LZ4_streamHC_u LZ4_streamHC_t 
+LZ4_compress_HC_continue __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_compress_HC_continue ( t#LZ4_streamHC_t * , const char * , char * , int , int ) 
+LZ4_compress_default __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_compress_default ( const char * , char * , int , int , void * ) 
+LZ4_compress_fast __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_compress_fast ( const char * , char * , int , int , int , void * ) 
+LZ4_decompress_safe __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_decompress_safe ( const char * , char * , int , int ) 
+t#__kernel_ulong_t typedef unsigned long __kernel_ulong_t 
+t#__kernel_size_t typedef t#__kernel_ulong_t __kernel_size_t 
+t#size_t typedef t#__kernel_size_t size_t 
+t#LZ4_streamDecode_t_internal typedef struct { const t#LZ4_byte * externalDict ; const t#LZ4_byte * prefixEnd ; t#size_t extDictSize ; t#size_t prefixSize ; } LZ4_streamDecode_t_internal 
+u#LZ4_streamDecode_u union LZ4_streamDecode_u { char minStateSize [ 32 ] ; t#LZ4_streamDecode_t_internal internal_donotuse ; } 
+t#LZ4_streamDecode_t typedef u#LZ4_streamDecode_u LZ4_streamDecode_t 
+LZ4_decompress_safe_continue __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_decompress_safe_continue ( t#LZ4_streamDecode_t * , const char * , char * , int , int ) 
+LZ4_decompress_safe_partial __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_decompress_safe_partial ( const char * , char * , int , int , int ) 
+s#LZ4_stream_t_internal struct LZ4_stream_t_internal { t#LZ4_u32 hashTable [ ( 1 << ( 14 - 2 ) ) ] ; const t#LZ4_byte * dictionary ; const t#LZ4_stream_t_internal * dictCtx ; t#LZ4_u32 currentOffset ; t#LZ4_u32 tableType ; t#LZ4_u32 dictSize ; } 
+t#LZ4_stream_t_internal typedef s#LZ4_stream_t_internal LZ4_stream_t_internal 
+u#LZ4_stream_u union LZ4_stream_u { char minStateSize [ ( ( 1UL << ( 14 ) ) + 32 ) ] ; t#LZ4_stream_t_internal internal_donotuse ; } 
+t#LZ4_stream_t typedef u#LZ4_stream_u LZ4_stream_t 
+LZ4_loadDict __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_loadDict ( t#LZ4_stream_t * , const char * , int ) 
+LZ4_loadDictHC __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_loadDictHC ( t#LZ4_streamHC_t * , const char * , int ) 
+LZ4_setStreamDecode __attribute__ ( ( visibility ( "default" ) ) ) int LZ4_setStreamDecode ( t#LZ4_streamDecode_t * , const char * , int ) 
+

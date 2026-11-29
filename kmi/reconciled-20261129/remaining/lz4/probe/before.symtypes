@@ -1,0 +1,26 @@
+LZ4_compress_HC int LZ4_compress_HC ( const char * , char * , int , int , int , void * ) 
+t#__kernel_ulong_t typedef unsigned long __kernel_ulong_t 
+t#__kernel_size_t typedef t#__kernel_ulong_t __kernel_size_t 
+t#size_t typedef t#__kernel_size_t size_t 
+t#LZ4HC_CCtx_internal typedef struct { unsigned int hashTable [ ( 1 << ( 16 - 1 ) ) ] ; unsigned short chainTable [ ( 1 << 16 ) ] ; const unsigned char * end ; const unsigned char * base ; const unsigned char * dictBase ; unsigned int dictLimit ; unsigned int lowLimit ; unsigned int nextToUpdate ; unsigned int compressionLevel ; } LZ4HC_CCtx_internal 
+t#LZ4_streamHC_t typedef union { t#size_t table [ ( 262192 / sizeof ( size_t ) ) ] ; t#LZ4HC_CCtx_internal internal_donotuse ; } LZ4_streamHC_t 
+LZ4_compress_HC_continue int LZ4_compress_HC_continue ( t#LZ4_streamHC_t * , const char * , char * , int , int ) 
+LZ4_compress_default int LZ4_compress_default ( const char * , char * , int , int , void * ) 
+LZ4_compress_fast int LZ4_compress_fast ( const char * , char * , int , int , int , void * ) 
+LZ4_decompress_safe int LZ4_decompress_safe ( const char * , char * , int , int ) 
+t#__u8 typedef unsigned char __u8 
+t#u8 typedef t#__u8 u8 
+t#uint8_t typedef t#u8 uint8_t 
+t#LZ4_streamDecode_t_internal typedef struct { const t#uint8_t * externalDict ; t#size_t extDictSize ; const t#uint8_t * prefixEnd ; t#size_t prefixSize ; } LZ4_streamDecode_t_internal 
+t#LZ4_streamDecode_t typedef union { unsigned long long table [ 4 ] ; t#LZ4_streamDecode_t_internal internal_donotuse ; } LZ4_streamDecode_t 
+LZ4_decompress_safe_continue int LZ4_decompress_safe_continue ( t#LZ4_streamDecode_t * , const char * , char * , int , int ) 
+LZ4_decompress_safe_partial int LZ4_decompress_safe_partial ( const char * , char * , int , int , int ) 
+t#__u32 typedef unsigned int __u32 
+t#u32 typedef t#__u32 u32 
+t#uint32_t typedef t#u32 uint32_t 
+t#LZ4_stream_t_internal typedef struct { t#uint32_t hashTable [ ( 1 << ( 14 - 2 ) ) ] ; t#uint32_t currentOffset ; t#uint32_t initCheck ; const t#uint8_t * dictionary ; t#uint8_t * bufferStart ; t#uint32_t dictSize ; } LZ4_stream_t_internal 
+t#LZ4_stream_t typedef union { unsigned long long table [ ( ( 1 << ( 14 - 3 ) ) + 4 ) ] ; t#LZ4_stream_t_internal internal_donotuse ; } LZ4_stream_t 
+LZ4_loadDict int LZ4_loadDict ( t#LZ4_stream_t * , const char * , int ) 
+LZ4_loadDictHC int LZ4_loadDictHC ( t#LZ4_streamHC_t * , const char * , int ) 
+LZ4_setStreamDecode int LZ4_setStreamDecode ( t#LZ4_streamDecode_t * , const char * , int ) 
+

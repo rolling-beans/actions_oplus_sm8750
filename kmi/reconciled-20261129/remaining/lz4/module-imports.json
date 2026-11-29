@@ -1,0 +1,57 @@
+{
+  "scope": "593 captured vendor/system_dlkm modules, 34353 required imports; vendor_boot/odm coverage unavailable",
+  "symbols": [
+    {
+      "symbol": "LZ4_compress_HC",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_compress_HC_continue",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_compress_default",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_compress_fast",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_decompress_safe",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_decompress_safe_continue",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_decompress_safe_partial",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_loadDict",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_loadDictHC",
+      "importing_modules": 0,
+      "crc_counts": {}
+    },
+    {
+      "symbol": "LZ4_setStreamDecode",
+      "importing_modules": 0,
+      "crc_counts": {}
+    }
+  ],
+  "captured_lz4_imports_total": 0,
+  "no_device_access_performed": true
+}

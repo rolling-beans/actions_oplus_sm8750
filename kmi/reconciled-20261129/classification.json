@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "source_stg_mismatch_count": 24,
+  "causally_explained_count": 24,
+  "shipping_crc_changes_made": 0,
+  "module_count": 593,
+  "captured_import_count": 34353,
+  "crc_normalization_accepted": false,
+  "symbols": [
+    {
+      "symbol": "LZ4_compress_HC",
+      "stg": "0xddf86133",
+      "current": "0x927798f2",
+      "cause": "LZ4: visibility",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_compress_HC_continue",
+      "stg": "0x38f7b6e0",
+      "current": "0x817590ab",
+      "cause": "LZ4: граф потокового состояния",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_compress_default",
+      "stg": "0x4f4d78c5",
+      "current": "0x1f46eb66",
+      "cause": "LZ4: visibility",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_compress_fast",
+      "stg": "0x6004858d",
+      "current": "0x768466b5",
+      "cause": "LZ4: visibility",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe",
+      "stg": "0xc7c1107a",
+      "current": "0xcaacb0bf",
+      "cause": "LZ4: visibility",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe_continue",
+      "stg": "0x8a47043d",
+      "current": "0x475a734c",
+      "cause": "LZ4: граф потокового состояния",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_decompress_safe_partial",
+      "stg": "0x15bed7a5",
+      "current": "0x3daaefd8",
+      "cause": "LZ4: visibility",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_loadDict",
+      "stg": "0x749849d8",
+      "current": "0xfb35b0d5",
+      "cause": "LZ4: граф потокового состояния",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_loadDictHC",
+      "stg": "0x93ff008c",
+      "current": "0xd2afc8f7",
+      "cause": "LZ4: граф потокового состояния",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "LZ4_setStreamDecode",
+      "stg": "0x3b321462",
+      "current": "0xab7b3309",
+      "cause": "LZ4: граф потокового состояния",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "add_disk_randomness",
+      "stg": "0x09626c97",
+      "current": "0xf6e7347d",
+      "cause": "LRNG: видимость связанных типов",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "devm_of_icc_get",
+      "stg": "0xcc6ed93c",
+      "current": "0xd9261ec1",
+      "cause": "ICC: counted_by",
+      "captured_imports": 6
+    },
+    {
+      "symbol": "icc_disable",
+      "stg": "0x27418cd3",
+      "current": "0x74d48bc7",
+      "cause": "ICC: counted_by",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "icc_enable",
+      "stg": "0xcc1483f4",
+      "current": "0xc2e72f1c",
+      "cause": "ICC: counted_by",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "icc_put",
+      "stg": "0xc3da920e",
+      "current": "0xa5520429",
+      "cause": "ICC: counted_by",
+      "captured_imports": 15
+    },
+    {
+      "symbol": "icc_set_bw",
+      "stg": "0x54401b7c",
+      "current": "0x912111d7",
+      "cause": "ICC: counted_by",
+      "captured_imports": 27
+    },
+    {
+      "symbol": "icc_set_tag",
+      "stg": "0x27eaa7a4",
+      "current": "0xe96fdcf5",
+      "cause": "ICC: counted_by",
+      "captured_imports": 6
+    },
+    {
+      "symbol": "of_icc_get",
+      "stg": "0xb1cf4f18",
+      "current": "0xa5fa9ca9",
+      "cause": "ICC: counted_by",
+      "captured_imports": 18
+    },
+    {
+      "symbol": "sysctl_sched_base_slice",
+      "stg": "0xc8eb9e9e",
+      "current": "0xb874bc16",
+      "cause": "BORE: typedef и секция",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "zstd_compress_cctx",
+      "stg": "0xf2628676",
+      "current": "0xc752ed9d",
+      "cause": "ZSTD: видимость контекста",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "zstd_compress_using_cdict",
+      "stg": "0xe210316b",
+      "current": "0xe3ae8a15",
+      "cause": "ZSTD: видимость контекста",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "zstd_create_cctx_advanced",
+      "stg": "0x556d59f5",
+      "current": "0xef7ca9a8",
+      "cause": "ZSTD: видимость контекста",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "zstd_free_cctx",
+      "stg": "0xeafdafcc",
+      "current": "0x892eee26",
+      "cause": "ZSTD: видимость контекста",
+      "captured_imports": 0
+    },
+    {
+      "symbol": "zstd_init_cctx",
+      "stg": "0x0a84b15d",
+      "current": "0x477f25a4",
+      "cause": "ZSTD: видимость контекста",
+      "captured_imports": 0
+    }
+  ]
+}

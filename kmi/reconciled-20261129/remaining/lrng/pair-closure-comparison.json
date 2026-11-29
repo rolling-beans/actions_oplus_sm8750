@@ -1,0 +1,2685 @@
+{
+  "symbol": "add_disk_randomness",
+  "classic": {
+    "path": "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/lrng-pair-evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-lrng-classic-evidence/objects/drivers/char/random.symtypes",
+    "sha256": "70eb4fb0a48586146c42e7c30c6a256d01517b940ef6e953627db4ad4f394383",
+    "records": 732,
+    "reachable_records": 720
+  },
+  "lrng": {
+    "path": "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/lrng-pair-evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-lrng-classic-evidence/objects/drivers/char/lrng/lrng_interface_random_kernel.symtypes",
+    "sha256": "a00d13f86ab39a38134ad0ed02a47bab6e33ef0e5a4d29a6e24849a0aefbfea2",
+    "records": 568,
+    "reachable_records": 562
+  },
+  "root_declaration_equal": true,
+  "common_reachable_definition_changes": {
+    "e#dev_dma_attr": {
+      "kind": "complete_to_opaque",
+      "classic": "enum dev_dma_attr { DEV_DMA_NOT_SUPPORTED , DEV_DMA_NON_COHERENT , DEV_DMA_COHERENT , }",
+      "lrng": "enum dev_dma_attr { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#fwnode_handle",
+        "s#fwnode_operations",
+        "e#dev_dma_attr"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#fwnode_handle",
+        "s#fwnode_operations",
+        "e#dev_dma_attr"
+      ]
+    },
+    "s#acpi_device_id": {
+      "kind": "complete_to_opaque",
+      "classic": "struct acpi_device_id { t#__u8 id [ 16 ] ; t#kernel_ulong_t driver_data ; t#__u32 cls ; t#__u32 cls_msk ; }",
+      "lrng": "struct acpi_device_id { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_driver",
+        "s#acpi_device_id"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_driver",
+        "s#acpi_device_id"
+      ]
+    },
+    "s#backing_dev_info": {
+      "kind": "complete_to_opaque",
+      "classic": "struct backing_dev_info { t#u64 id ; s#rb_node rb_node ; s#list_head bdi_list ; unsigned long ra_pages ; unsigned long io_pages ; s#kref refcnt ; unsigned int capabilities ; unsigned int min_ratio ; unsigned int max_ratio , max_prop_frac ; t#atomic_long_t tot_write_bandwidth ; unsigned long last_bdp_sleep ; s#bdi_writeback wb ; s#list_head wb_list ; s#xarray cgwb_tree ; s#mutex cgwb_release_mutex ; s#rw_semaphore wb_switch_rwsem ; t#wait_queue_head_t wb_waitq ; s#device * dev ; char dev_name [ 64 ] ; s#device * owner ; s#timer_list laptop_mode_wb_timer ; s#dentry * debug_dir ; t#u64 android_kabi_reserved1 ; t#u64 android_kabi_reserved2 ; }",
+      "lrng": "struct backing_dev_info { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info"
+      ]
+    },
+    "s#bdi_writeback": {
+      "kind": "complete_to_opaque",
+      "classic": "struct bdi_writeback { s#backing_dev_info * bdi ; unsigned long state ; unsigned long last_old_flush ; s#list_head b_dirty ; s#list_head b_io ; s#list_head b_more_io ; s#list_head b_dirty_time ; t#spinlock_t list_lock ; t#atomic_t writeback_inodes ; s#percpu_counter stat [ E#NR_WB_STAT_ITEMS ] ; unsigned long bw_time_stamp ; unsigned long dirtied_stamp ; unsigned long written_stamp ; unsigned long write_bandwidth ; unsigned long avg_write_bandwidth ; unsigned long dirty_ratelimit ; unsigned long balanced_dirty_ratelimit ; s#fprop_local_percpu completions ; int dirty_exceeded ; e#wb_reason start_all_reason ; t#spinlock_t work_lock ; s#list_head work_list ; s#delayed_work dwork ; s#delayed_work bw_dwork ; s#list_head bdi_node ; s#percpu_ref refcnt ; s#fprop_local_percpu memcg_completions ; s#cgroup_subsys_state * memcg_css ; s#cgroup_subsys_state * blkcg_css ; s#list_head memcg_node ; s#list_head blkcg_node ; s#list_head b_attached ; s#list_head offline_node ; union { s#work_struct release_work ; s#callback_head rcu ; } ; t#u64 android_kabi_reserved1 ; t#u64 android_kabi_reserved2 ; t#u64 android_oem_data1 [ 2 ] ; }",
+      "lrng": "struct bdi_writeback { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#bdi_writeback"
+      ]
+    },
+    "s#cgroup_namespace": {
+      "kind": "complete_to_opaque",
+      "classic": "struct cgroup_namespace { s#ns_common ns ; s#user_namespace * user_ns ; s#ucounts * ucounts ; s#css_set * root_cset ; }",
+      "lrng": "struct cgroup_namespace { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#cgroup_namespace"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#cgroup_namespace"
+      ]
+    },
+    "s#css_set": {
+      "kind": "complete_to_opaque",
+      "classic": "struct css_set { s#cgroup_subsys_state * subsys [ E#CGROUP_SUBSYS_COUNT ] ; t#refcount_t refcount ; s#css_set * dom_cset ; s#cgroup * dfl_cgrp ; int nr_tasks ; s#list_head tasks ; s#list_head mg_tasks ; s#list_head dying_tasks ; s#list_head task_iters ; s#list_head e_cset_node [ E#CGROUP_SUBSYS_COUNT ] ; s#list_head threaded_csets ; s#list_head threaded_csets_node ; s#hlist_node hlist ; s#list_head cgrp_links ; s#list_head mg_src_preload_node ; s#list_head mg_dst_preload_node ; s#list_head mg_node ; s#cgroup * mg_src_cgrp ; s#cgroup * mg_dst_cgrp ; s#css_set * mg_dst_cset ; t#bool dead ; s#callback_head callback_head ; }",
+      "lrng": "struct css_set { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup_subsys",
+        "s#css_set"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#css_set"
+      ]
+    },
+    "s#device_node": {
+      "kind": "complete_to_opaque",
+      "classic": "struct device_node { const char * name ; t#phandle t#phandle ; const char * full_name ; s#fwnode_handle fwnode ; s#property * properties ; s#property * deadprops ; s#device_node * parent ; s#device_node * child ; s#device_node * sibling ; s#kobject kobj ; unsigned long _flags ; void * data ; }",
+      "lrng": "struct device_node { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_node"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_node"
+      ]
+    },
+    "s#mem_cgroup": {
+      "kind": "complete_to_opaque",
+      "classic": "struct mem_cgroup { s#cgroup_subsys_state css ; s#mem_cgroup_id id ; s#page_counter memory ; union { s#page_counter swap ; s#page_counter memsw ; } ; s#page_counter kmem ; s#page_counter tcpmem ; s#work_struct high_work ; unsigned long soft_limit ; s#vmpressure vmpressure ; t#bool oom_group ; t#bool oom_lock ; int under_oom ; int swappiness ; int oom_kill_disable ; s#cgroup_file events_file ; s#cgroup_file events_local_file ; s#cgroup_file swap_events_file ; s#mutex thresholds_lock ; s#mem_cgroup_thresholds thresholds ; s#mem_cgroup_thresholds memsw_thresholds ; s#list_head oom_notify ; unsigned long move_charge_at_immigrate ; t#spinlock_t move_lock ; unsigned long move_lock_flags ; s#cacheline_padding _pad1_ ; s#memcg_vmstats * vmstats ; t#atomic_long_t memory_events [ E#MEMCG_NR_MEMORY_EVENTS ] ; t#atomic_long_t memory_events_local [ E#MEMCG_NR_MEMORY_EVENTS ] ; unsigned long socket_pressure ; t#bool tcpmem_active ; int tcpmem_pressure ; int kmemcg_id ; s#obj_cgroup __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * objcg ; s#list_head objcg_list ; s#cacheline_padding _pad2_ ; t#atomic_t moving_account ; s#task_struct * move_lock_task ; s#memcg_vmstats_percpu __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * vmstats_percpu ; s#list_head cgwb_list ; s#wb_domain cgwb_domain ; s#memcg_cgwb_frn cgwb_frn [ 4 ] ; s#list_head event_list ; t#spinlock_t event_list_lock ; s#deferred_split deferred_split_queue ; s#lru_gen_mm_list mm_list ; t#u64 android_backport_reserved1 ; t#u64 android_backport_reserved2 ; t#u64 android_oem_data1 [ 2 ] ; s#mem_cgroup_per_node * nodeinfo [ ] ; }",
+      "lrng": "struct mem_cgroup { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup"
+      ]
+    },
+    "s#of_device_id": {
+      "kind": "complete_to_opaque",
+      "classic": "struct of_device_id { char name [ 32 ] ; char type [ 32 ] ; char compatible [ 128 ] ; const void * data ; }",
+      "lrng": "struct of_device_id { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_driver",
+        "s#of_device_id"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_driver",
+        "s#of_device_id"
+      ]
+    },
+    "s#perf_event": {
+      "kind": "complete_to_opaque",
+      "classic": "struct perf_event { s#list_head event_entry ; s#list_head sibling_list ; s#list_head active_list ; s#rb_node group_node ; t#u64 group_index ; s#list_head migrate_entry ; s#hlist_node hlist_entry ; s#list_head active_entry ; int nr_siblings ; int event_caps ; int group_caps ; unsigned int group_generation ; s#perf_event * group_leader ; s#pmu * pmu ; void * pmu_private ; e#perf_event_state state ; unsigned int attach_state ; t#local64_t count ; t#atomic64_t child_count ; t#u64 total_time_enabled ; t#u64 total_time_running ; t#u64 tstamp ; s#perf_event_attr attr ; t#u16 header_size ; t#u16 id_header_size ; t#u16 read_size ; s#hw_perf_event hw ; s#perf_event_context * ctx ; s#perf_event_pmu_context * pmu_ctx ; t#atomic_long_t refcount ; t#atomic64_t child_total_time_enabled ; t#atomic64_t child_total_time_running ; s#mutex child_mutex ; s#list_head child_list ; s#perf_event * parent ; int oncpu ; int cpu ; s#list_head owner_entry ; s#task_struct * owner ; s#mutex mmap_mutex ; t#atomic_t mmap_count ; s#perf_buffer * rb ; s#list_head rb_entry ; unsigned long rcu_batches ; int rcu_pending ; t#wait_queue_head_t waitq ; s#fasync_struct * fasync ; unsigned int pending_wakeup ; unsigned int pending_kill ; unsigned int pending_disable ; unsigned int pending_sigtrap ; unsigned long pending_addr ; s#irq_work pending_irq ; s#callback_head pending_task ; unsigned int pending_work ; t#atomic_t event_limit ; s#perf_addr_filters_head addr_filters ; s#perf_addr_filter_range * addr_filter_ranges ; unsigned long addr_filters_gen ; s#perf_event * aux_event ; void ( * destroy ) ( s#perf_event * ) ; s#callback_head callback_head ; s#pid_namespace * ns ; t#u64 id ; t#atomic64_t lost_samples ; t#u64 ( * clock ) ( void ) ; t#perf_overflow_handler_t overflow_handler ; void * overflow_handler_context ; t#perf_overflow_handler_t orig_overflow_handler ; s#bpf_prog * prog ; t#u64 bpf_cookie ; s#trace_event_call * tp_event ; s#event_filter * filter ; void * security ; s#list_head sb_list ; t#__u32 orig_type ; }",
+      "lrng": "struct perf_event { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#thread_struct",
+        "s#debug_info",
+        "s#perf_event"
+      ]
+    },
+    "s#perf_event_context": {
+      "kind": "complete_to_opaque",
+      "classic": "struct perf_event_context { t#raw_spinlock_t lock ; s#mutex mutex ; s#list_head pmu_ctx_list ; s#perf_event_groups pinned_groups ; s#perf_event_groups flexible_groups ; s#list_head event_list ; int nr_events ; int nr_user ; int is_active ; int nr_task_data ; int nr_stat ; int nr_freq ; int rotate_disable ; t#refcount_t refcount ; s#task_struct * task ; t#u64 time ; t#u64 timestamp ; t#u64 timeoffset ; s#perf_event_context * parent_ctx ; t#u64 parent_gen ; t#u64 generation ; int pin_count ; s#callback_head callback_head ; t#local_t nr_pending ; }",
+      "lrng": "struct perf_event_context { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_event_context"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#perf_event_context"
+      ]
+    },
+    "s#readahead_control": {
+      "kind": "complete_to_opaque",
+      "classic": "struct readahead_control { s#file * file ; s#address_space * mapping ; s#file_ra_state * ra ; unsigned long _index ; unsigned int _nr_pages ; unsigned int _batch_count ; t#bool _workingset ; unsigned long _pflags ; t#u64 android_oem_data1 ; }",
+      "lrng": "struct readahead_control { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#readahead_control"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#readahead_control"
+      ]
+    },
+    "s#reclaim_state": {
+      "kind": "complete_to_opaque",
+      "classic": "struct reclaim_state { unsigned long reclaimed ; s#lru_gen_mm_walk * mm_walk ; }",
+      "lrng": "struct reclaim_state { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#reclaim_state"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#reclaim_state"
+      ]
+    },
+    "s#seq_file": {
+      "kind": "complete_to_opaque",
+      "classic": "struct seq_file { char * buf ; t#size_t size ; t#size_t from ; t#size_t count ; t#size_t pad_until ; t#loff_t index ; t#loff_t read_pos ; s#mutex lock ; const s#seq_operations * op ; int poll_event ; const s#file * file ; void * private ; }",
+      "lrng": "struct seq_file { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#seq_file"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#seq_file"
+      ]
+    },
+    "s#swap_info_struct": {
+      "kind": "complete_to_opaque",
+      "classic": "struct swap_info_struct { s#percpu_ref users ; unsigned long flags ; signed short prio ; s#plist_node list ; signed char type ; unsigned int max ; unsigned char * swap_map ; s#swap_cluster_info * cluster_info ; s#list_head free_clusters ; s#list_head nonfull_clusters [ ( ( ( ( 12 - 3 ) * ( 4 - ( 2 ) ) + 3 ) - 12 ) + 1 ) ] ; unsigned int lowest_bit ; unsigned int highest_bit ; unsigned int pages ; unsigned int inuse_pages ; unsigned int cluster_next ; unsigned int cluster_nr ; unsigned int __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * cluster_next_cpu ; s#percpu_cluster __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * percpu_cluster ; s#rb_root swap_extent_root ; s#block_device * bdev ; s#file * swap_file ; unsigned int old_block_size ; s#completion comp ; t#spinlock_t lock ; t#spinlock_t cont_lock ; s#work_struct discard_work ; s#list_head discard_clusters ; s#plist_node avail_lists [ ] ; }",
+      "lrng": "struct swap_info_struct { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#swap_info_struct"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#swap_info_struct"
+      ]
+    },
+    "s#taskstats": {
+      "kind": "complete_to_opaque",
+      "classic": "struct taskstats { t#__u16 version ; t#__u32 ac_exitcode ; t#__u8 ac_flag ; t#__u8 ac_nice ; t#__u64 cpu_count __attribute__ ( ( aligned ( 8 ) ) ) ; t#__u64 cpu_delay_total ; t#__u64 blkio_count ; t#__u64 blkio_delay_total ; t#__u64 swapin_count ; t#__u64 swapin_delay_total ; t#__u64 cpu_run_real_total ; t#__u64 cpu_run_virtual_total ; char ac_comm [ 32 ] ; t#__u8 ac_sched __attribute__ ( ( aligned ( 8 ) ) ) ; t#__u8 ac_pad [ 3 ] ; t#__u32 ac_uid __attribute__ ( ( aligned ( 8 ) ) ) ; t#__u32 ac_gid ; t#__u32 ac_pid ; t#__u32 ac_ppid ; t#__u32 ac_btime ; t#__u64 ac_etime __attribute__ ( ( aligned ( 8 ) ) ) ; t#__u64 ac_utime ; t#__u64 ac_stime ; t#__u64 ac_minflt ; t#__u64 ac_majflt ; t#__u64 coremem ; t#__u64 virtmem ; t#__u64 hiwater_rss ; t#__u64 hiwater_vm ; t#__u64 read_char ; t#__u64 write_char ; t#__u64 read_syscalls ; t#__u64 write_syscalls ; t#__u64 read_bytes ; t#__u64 write_bytes ; t#__u64 cancelled_write_bytes ; t#__u64 nvcsw ; t#__u64 nivcsw ; t#__u64 ac_utimescaled ; t#__u64 ac_stimescaled ; t#__u64 cpu_scaled_run_real_total ; t#__u64 freepages_count ; t#__u64 freepages_delay_total ; t#__u64 thrashing_count ; t#__u64 thrashing_delay_total ; t#__u64 ac_btime64 ; t#__u64 compact_count ; t#__u64 compact_delay_total ; t#__u32 ac_tgid ; t#__u64 ac_tgetime __attribute__ ( ( aligned ( 8 ) ) ) ; t#__u64 ac_exe_dev ; t#__u64 ac_exe_inode ; t#__u64 wpcopy_count ; t#__u64 wpcopy_delay_total ; t#__u64 irq_count ; t#__u64 irq_delay_total ; }",
+      "lrng": "struct taskstats { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#signal_struct",
+        "s#taskstats"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#signal_struct",
+        "s#taskstats"
+      ]
+    },
+    "s#trace_eval_map": {
+      "kind": "complete_to_opaque",
+      "classic": "struct trace_eval_map { const char * system ; const char * eval_string ; unsigned long eval_value ; }",
+      "lrng": "struct trace_eval_map { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_eval_map"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_eval_map"
+      ]
+    },
+    "s#trace_event_call": {
+      "kind": "complete_to_opaque",
+      "classic": "struct trace_event_call { s#list_head list ; s#trace_event_class * class ; union { char * name ; s#tracepoint * tp ; } ; s#trace_event event ; char * print_fmt ; s#event_filter * filter ; union { void * module ; t#atomic_t refcnt ; } ; void * data ; int flags ; int perf_refcount ; s#hlist_head __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * perf_events ; s#bpf_prog_array __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * prog_array ; int ( * perf_perm ) ( s#trace_event_call * , s#perf_event * ) ; }",
+      "lrng": "struct trace_event_call { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call"
+      ]
+    },
+    "s#ucounts": {
+      "kind": "complete_to_opaque",
+      "classic": "struct ucounts { s#hlist_node node ; s#user_namespace * ns ; t#kuid_t uid ; t#atomic_t count ; t#atomic_long_t ucount [ E#UCOUNT_COUNTS ] ; t#atomic_long_t rlimit [ E#UCOUNT_RLIMIT_COUNTS ] ; }",
+      "lrng": "struct ucounts { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ucounts"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#inode_operations",
+        "s#file",
+        "s#cred",
+        "s#ucounts"
+      ]
+    },
+    "s#user_namespace": {
+      "kind": "complete_to_opaque",
+      "classic": "struct user_namespace { s#uid_gid_map uid_map ; s#uid_gid_map gid_map ; s#uid_gid_map projid_map ; s#user_namespace * parent ; int level ; t#kuid_t owner ; t#kgid_t group ; s#ns_common ns ; unsigned long flags ; t#bool parent_could_setfcap ; s#list_head keyring_name_list ; s#key * user_keyring_register ; s#rw_semaphore keyring_sem ; s#work_struct work ; s#ctl_table_set set ; s#ctl_table_header * sysctls ; s#ucounts * ucounts ; long ucount_max [ E#UCOUNT_COUNTS ] ; long rlimit_max [ E#UCOUNT_RLIMIT_COUNTS ] ; t#u64 android_kabi_reserved1 ; t#u64 android_kabi_reserved2 ; }",
+      "lrng": "struct user_namespace { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace"
+      ]
+    },
+    "s#uts_namespace": {
+      "kind": "complete_to_opaque",
+      "classic": "struct uts_namespace { s#new_utsname name ; s#user_namespace * user_ns ; s#ucounts * ucounts ; s#ns_common ns ; }",
+      "lrng": "struct uts_namespace { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#uts_namespace"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#vm_area_struct",
+        "s#mm_struct",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#uts_namespace"
+      ]
+    },
+    "s#wait_page_queue": {
+      "kind": "complete_to_opaque",
+      "classic": "struct wait_page_queue { s#folio * folio ; int bit_nr ; t#wait_queue_entry_t wait ; }",
+      "lrng": "struct wait_page_queue { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#kiocb",
+        "s#wait_page_queue"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#kiocb",
+        "s#wait_page_queue"
+      ]
+    },
+    "s#writeback_control": {
+      "kind": "complete_to_opaque",
+      "classic": "struct writeback_control { long nr_to_write ; long pages_skipped ; t#loff_t range_start ; t#loff_t range_end ; e#writeback_sync_modes sync_mode ; unsigned for_kupdate : 1 ; unsigned for_background : 1 ; unsigned tagged_writepages : 1 ; unsigned for_reclaim : 1 ; unsigned range_cyclic : 1 ; unsigned for_sync : 1 ; unsigned unpinned_fscache_wb : 1 ; unsigned no_cgroup_owner : 1 ; s#swap_iocb * * swap_plug ; s#bdi_writeback * wb ; s#inode * inode ; int wb_id ; int wb_lcand_id ; int wb_tcand_id ; t#size_t wb_bytes ; t#size_t wb_lcand_bytes ; t#size_t wb_tcand_bytes ; }",
+      "lrng": "struct writeback_control { UNKNOWN }",
+      "classic_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#writeback_control"
+      ],
+      "lrng_path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#writeback_control"
+      ]
+    }
+  },
+  "only_classic_reachable": {
+    "E#CGROUP_LSM_START": {
+      "definition": "( 0 ) + 23",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_bpf",
+        "E#MAX_CGROUP_BPF_ATTACH_TYPE",
+        "E#CGROUP_LSM_START"
+      ]
+    },
+    "E#CGROUP_SUBSYS_COUNT": {
+      "definition": "7",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "E#CGROUP_SUBSYS_COUNT"
+      ]
+    },
+    "E#MAX_CGROUP_BPF_ATTACH_TYPE": {
+      "definition": "( E#CGROUP_LSM_START + 10 - 1 ) + 1",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_bpf",
+        "E#MAX_CGROUP_BPF_ATTACH_TYPE"
+      ]
+    },
+    "E#MAX_ZONELISTS": {
+      "definition": "1",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "E#MAX_ZONELISTS"
+      ]
+    },
+    "E#MEMCG_NR_MEMORY_EVENTS": {
+      "definition": "9",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "E#MEMCG_NR_MEMORY_EVENTS"
+      ]
+    },
+    "E#MIGRATE_FALLBACKS": {
+      "definition": "3",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#per_cpu_pages",
+        "E#MIGRATE_PCPTYPES",
+        "E#MIGRATE_FALLBACKS"
+      ]
+    },
+    "E#MIGRATE_PCPTYPES": {
+      "definition": "( E#MIGRATE_FALLBACKS ) + 1",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#per_cpu_pages",
+        "E#MIGRATE_PCPTYPES"
+      ]
+    },
+    "E#MIGRATE_TYPES": {
+      "definition": "( E#MIGRATE_PCPTYPES ) + 2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#free_area",
+        "E#MIGRATE_TYPES"
+      ]
+    },
+    "E#NR_LRU_BASE": {
+      "definition": "0",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu",
+        "E#NR_VM_NODE_STAT_ITEMS",
+        "E#WORKINGSET_RESTORE_BASE",
+        "E#WORKINGSET_ACTIVATE_BASE",
+        "E#WORKINGSET_REFAULT_BASE",
+        "E#NR_LRU_BASE"
+      ]
+    },
+    "E#NR_LRU_LISTS": {
+      "definition": "( 0 + 2 + 1 ) + 2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "E#NR_LRU_LISTS"
+      ]
+    },
+    "E#NR_MM_STATS": {
+      "definition": "6",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#reclaim_state",
+        "s#lru_gen_mm_walk",
+        "E#NR_MM_STATS"
+      ]
+    },
+    "E#NR_PSI_AGGREGATORS": {
+      "definition": "( 0 ) + 2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#psi_group",
+        "E#NR_PSI_AGGREGATORS"
+      ]
+    },
+    "E#NR_PSI_RESOURCES": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "E#NR_PSI_RESOURCES"
+      ]
+    },
+    "E#NR_PSI_STATES": {
+      "definition": "8",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#psi_group",
+        "E#NR_PSI_STATES"
+      ]
+    },
+    "E#NR_PSI_TASK_COUNTS": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#psi_group",
+        "s#psi_group_cpu",
+        "E#NR_PSI_TASK_COUNTS"
+      ]
+    },
+    "E#NR_VMSCAN_THROTTLE": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "E#NR_VMSCAN_THROTTLE"
+      ]
+    },
+    "E#NR_VM_NODE_STAT_ITEMS": {
+      "definition": "( E#WORKINGSET_RESTORE_BASE ) + 28",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu",
+        "E#NR_VM_NODE_STAT_ITEMS"
+      ]
+    },
+    "E#NR_VM_ZONE_STAT_ITEMS": {
+      "definition": "( E#NR_ZONE_LRU_BASE ) + 10",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "E#NR_VM_ZONE_STAT_ITEMS"
+      ]
+    },
+    "E#NR_WB_STAT_ITEMS": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "E#NR_WB_STAT_ITEMS"
+      ]
+    },
+    "E#NR_WMARK": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "E#NR_WMARK"
+      ]
+    },
+    "E#NR_ZONE_LRU_BASE": {
+      "definition": "1",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "E#NR_VM_ZONE_STAT_ITEMS",
+        "E#NR_ZONE_LRU_BASE"
+      ]
+    },
+    "E#UCOUNT_COUNTS": {
+      "definition": "10",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "E#UCOUNT_COUNTS"
+      ]
+    },
+    "E#UCOUNT_RLIMIT_COUNTS": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "E#UCOUNT_RLIMIT_COUNTS"
+      ]
+    },
+    "E#WORKINGSET_ACTIVATE_BASE": {
+      "definition": "( E#WORKINGSET_REFAULT_BASE ) + 2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu",
+        "E#NR_VM_NODE_STAT_ITEMS",
+        "E#WORKINGSET_RESTORE_BASE",
+        "E#WORKINGSET_ACTIVATE_BASE"
+      ]
+    },
+    "E#WORKINGSET_REFAULT_BASE": {
+      "definition": "( E#NR_LRU_BASE ) + 10",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu",
+        "E#NR_VM_NODE_STAT_ITEMS",
+        "E#WORKINGSET_RESTORE_BASE",
+        "E#WORKINGSET_ACTIVATE_BASE",
+        "E#WORKINGSET_REFAULT_BASE"
+      ]
+    },
+    "E#WORKINGSET_RESTORE_BASE": {
+      "definition": "( E#WORKINGSET_ACTIVATE_BASE ) + 2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu",
+        "E#NR_VM_NODE_STAT_ITEMS",
+        "E#WORKINGSET_RESTORE_BASE"
+      ]
+    },
+    "E#ZONE_MOVABLE": {
+      "definition": "2",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "e#zone_type",
+        "E#ZONE_MOVABLE"
+      ]
+    },
+    "E#ZONE_NOMERGE": {
+      "definition": "4",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "e#zone_type",
+        "E#ZONE_NOMERGE"
+      ]
+    },
+    "e#perf_event_state": {
+      "definition": "enum perf_event_state { PERF_EVENT_STATE_DEAD = - 4 , PERF_EVENT_STATE_EXIT = - 3 , PERF_EVENT_STATE_ERROR = - 2 , PERF_EVENT_STATE_OFF = - 1 , PERF_EVENT_STATE_INACTIVE = 0 , PERF_EVENT_STATE_ACTIVE = 1 , }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "e#perf_event_state"
+      ]
+    },
+    "e#print_line_t": {
+      "definition": "enum print_line_t { TRACE_TYPE_PARTIAL_LINE = 0 , TRACE_TYPE_HANDLED = 1 , TRACE_TYPE_UNHANDLED = 2 , TRACE_TYPE_NO_CONSUME = 3 }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "e#print_line_t"
+      ]
+    },
+    "e#trace_reg": {
+      "definition": "enum trace_reg { TRACE_REG_REGISTER , TRACE_REG_UNREGISTER , TRACE_REG_PERF_REGISTER , TRACE_REG_PERF_UNREGISTER , TRACE_REG_PERF_OPEN , TRACE_REG_PERF_CLOSE , TRACE_REG_PERF_ADD , TRACE_REG_PERF_DEL , }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event_class",
+        "e#trace_reg"
+      ]
+    },
+    "e#wb_reason": {
+      "definition": "enum wb_reason { WB_REASON_BACKGROUND , WB_REASON_VMSCAN , WB_REASON_SYNC , WB_REASON_PERIODIC , WB_REASON_LAPTOP_TIMER , WB_REASON_FS_FREE_SPACE , WB_REASON_FORKER_THREAD , WB_REASON_FOREIGN_FLUSH , WB_REASON_MAX , }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "e#wb_reason"
+      ]
+    },
+    "e#writeback_sync_modes": {
+      "definition": "enum writeback_sync_modes { WB_SYNC_NONE , WB_SYNC_ALL , }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#writeback_control",
+        "e#writeback_sync_modes"
+      ]
+    },
+    "e#zone_type": {
+      "definition": "enum zone_type { ZONE_DMA32 , ZONE_NORMAL , ZONE_MOVABLE , ZONE_NOSPLIT , ZONE_NOMERGE , __MAX_NR_ZONES , LAST_PHYS_ZONE = E#ZONE_MOVABLE - 1 , LAST_VIRT_ZONE = E#ZONE_NOMERGE , }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "e#zone_type"
+      ]
+    },
+    "s#arch_hw_breakpoint": {
+      "definition": "struct arch_hw_breakpoint { t#u64 address ; t#u64 trigger ; s#arch_hw_breakpoint_ctrl ctrl ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event",
+        "s#arch_hw_breakpoint"
+      ]
+    },
+    "s#arch_hw_breakpoint_ctrl": {
+      "definition": "struct arch_hw_breakpoint_ctrl { t#u32 __reserved : 19 , len : 8 , type : 2 , privilege : 2 , enabled : 1 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event",
+        "s#arch_hw_breakpoint",
+        "s#arch_hw_breakpoint_ctrl"
+      ]
+    },
+    "s#array_buffer": {
+      "definition": "struct array_buffer { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#array_buffer"
+      ]
+    },
+    "s#bpf_prog": {
+      "definition": "struct bpf_prog { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#bpf_prog"
+      ]
+    },
+    "s#bpf_prog_array": {
+      "definition": "struct bpf_prog_array { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#bpf_prog_array"
+      ]
+    },
+    "s#cacheline_padding": {
+      "definition": "struct cacheline_padding { char x [ 0 ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cacheline_padding"
+      ]
+    },
+    "s#cftype": {
+      "definition": "struct cftype { char name [ 64 ] ; unsigned long private ; t#size_t max_write_len ; unsigned int flags ; unsigned int file_offset ; s#cgroup_subsys * ss ; s#list_head node ; s#kernfs_ops * kf_ops ; int ( * open ) ( s#kernfs_open_file * ) ; void ( * release ) ( s#kernfs_open_file * ) ; t#u64 ( * read_u64 ) ( s#cgroup_subsys_state * , s#cftype * ) ; t#s64 ( * read_s64 ) ( s#cgroup_subsys_state * , s#cftype * ) ; int ( * seq_show ) ( s#seq_file * , void * ) ; void * ( * seq_start ) ( s#seq_file * , t#loff_t * ) ; void * ( * seq_next ) ( s#seq_file * , void * , t#loff_t * ) ; void ( * seq_stop ) ( s#seq_file * , void * ) ; int ( * write_u64 ) ( s#cgroup_subsys_state * , s#cftype * , t#u64 ) ; int ( * write_s64 ) ( s#cgroup_subsys_state * , s#cftype * , t#s64 ) ; t#ssize_t ( * write ) ( s#kernfs_open_file * , char * , t#size_t , t#loff_t ) ; t#__poll_t ( * poll ) ( s#kernfs_open_file * , s#poll_table_struct * ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup_subsys",
+        "s#cftype"
+      ]
+    },
+    "s#cgroup": {
+      "definition": "struct cgroup { s#cgroup_subsys_state self ; unsigned long flags ; int level ; int max_depth ; int nr_descendants ; int nr_dying_descendants ; int max_descendants ; int nr_populated_csets ; int nr_populated_domain_children ; int nr_populated_threaded_children ; int nr_threaded_children ; s#kernfs_node * kn ; s#cgroup_file procs_file ; s#cgroup_file events_file ; s#cgroup_file psi_files [ E#NR_PSI_RESOURCES ] ; t#u16 subtree_control ; t#u16 subtree_ss_mask ; t#u16 old_subtree_control ; t#u16 old_subtree_ss_mask ; s#cgroup_subsys_state __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * subsys [ E#CGROUP_SUBSYS_COUNT ] ; s#cgroup_root * root ; s#list_head cset_links ; s#list_head e_csets [ E#CGROUP_SUBSYS_COUNT ] ; s#cgroup * dom_cgrp ; s#cgroup * old_dom_cgrp ; s#cgroup_rstat_cpu __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * rstat_cpu ; s#list_head rstat_css_list ; s#cacheline_padding _pad_ ; s#cgroup * rstat_flush_next ; s#cgroup_base_stat last_bstat ; s#cgroup_base_stat bstat ; s#prev_cputime prev_cputime ; s#list_head pidlists ; s#mutex pidlist_mutex ; t#wait_queue_head_t offline_waitq ; s#work_struct release_agent_work ; s#psi_group * psi ; s#cgroup_bpf bpf ; t#atomic_t congestion_count ; s#cgroup_freezer_state freezer ; s#bpf_local_storage __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * bpf_cgrp_storage ; t#u64 android_backport_reserved1 ; s#cgroup * ancestors [ ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup"
+      ]
+    },
+    "s#cgroup_base_stat": {
+      "definition": "struct cgroup_base_stat { s#task_cputime cputime ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_base_stat"
+      ]
+    },
+    "s#cgroup_bpf": {
+      "definition": "struct cgroup_bpf { s#bpf_prog_array __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * effective [ E#MAX_CGROUP_BPF_ATTACH_TYPE ] ; s#hlist_head progs [ E#MAX_CGROUP_BPF_ATTACH_TYPE ] ; t#u8 flags [ E#MAX_CGROUP_BPF_ATTACH_TYPE ] ; s#list_head storages ; s#bpf_prog_array * inactive ; s#percpu_ref refcnt ; s#work_struct release_work ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_bpf"
+      ]
+    },
+    "s#cgroup_file": {
+      "definition": "struct cgroup_file { s#kernfs_node * kn ; unsigned long notified_at ; s#timer_list notify_timer ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_file"
+      ]
+    },
+    "s#cgroup_freezer_state": {
+      "definition": "struct cgroup_freezer_state { t#bool freeze ; int e_freeze ; int nr_frozen_descendants ; int nr_frozen_tasks ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_freezer_state"
+      ]
+    },
+    "s#cgroup_root": {
+      "definition": "struct cgroup_root { s#kernfs_root * kf_root ; unsigned int subsys_mask ; int hierarchy_id ; s#cgroup cgrp ; s#cgroup * cgrp_ancestor_storage ; t#atomic_t nr_cgrps ; s#list_head root_list ; unsigned int flags ; char release_agent_path [ 4096 ] ; char name [ 64 ] ; t#u8 __attribute__ ( ( __aligned__ ( 8 ) ) ) android_backport_reserved1 [ E#CGROUP_SUBSYS_COUNT * sizeof ( atomic_t ) ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_root"
+      ]
+    },
+    "s#cgroup_rstat_cpu": {
+      "definition": "struct cgroup_rstat_cpu { s#u64_stats_sync bsync ; s#cgroup_base_stat bstat ; s#cgroup_base_stat last_bstat ; s#cgroup_base_stat subtree_bstat ; s#cgroup_base_stat last_subtree_bstat ; s#cgroup * updated_children ; s#cgroup * updated_next ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_rstat_cpu"
+      ]
+    },
+    "s#cgroup_subsys": {
+      "definition": "struct cgroup_subsys { s#cgroup_subsys_state * ( * css_alloc ) ( s#cgroup_subsys_state * ) ; int ( * css_online ) ( s#cgroup_subsys_state * ) ; void ( * css_offline ) ( s#cgroup_subsys_state * ) ; void ( * css_released ) ( s#cgroup_subsys_state * ) ; void ( * css_free ) ( s#cgroup_subsys_state * ) ; void ( * css_reset ) ( s#cgroup_subsys_state * ) ; void ( * css_rstat_flush ) ( s#cgroup_subsys_state * , int ) ; int ( * css_extra_stat_show ) ( s#seq_file * , s#cgroup_subsys_state * ) ; int ( * css_local_stat_show ) ( s#seq_file * , s#cgroup_subsys_state * ) ; int ( * can_attach ) ( s#cgroup_taskset * ) ; void ( * cancel_attach ) ( s#cgroup_taskset * ) ; void ( * attach ) ( s#cgroup_taskset * ) ; void ( * post_attach ) ( void ) ; int ( * can_fork ) ( s#task_struct * , s#css_set * ) ; void ( * cancel_fork ) ( s#task_struct * , s#css_set * ) ; void ( * fork ) ( s#task_struct * ) ; void ( * exit ) ( s#task_struct * ) ; void ( * release ) ( s#task_struct * ) ; void ( * bind ) ( s#cgroup_subsys_state * ) ; t#bool early_init : 1 ; t#bool implicit_on_dfl : 1 ; t#bool threaded : 1 ; int id ; const char * name ; const char * legacy_name ; s#cgroup_root * root ; s#idr css_idr ; s#list_head cfts ; s#cftype * dfl_cftypes ; s#cftype * legacy_cftypes ; unsigned int depends_on ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup_subsys"
+      ]
+    },
+    "s#cgroup_subsys_state": {
+      "definition": "struct cgroup_subsys_state { s#cgroup * cgroup ; s#cgroup_subsys * ss ; s#percpu_ref refcnt ; s#list_head sibling ; s#list_head children ; s#list_head rstat_css_node ; int id ; unsigned int flags ; t#u64 serial_nr ; t#atomic_t online_cnt ; s#work_struct destroy_work ; s#rcu_work destroy_rwork ; s#cgroup_subsys_state * parent ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state"
+      ]
+    },
+    "s#cgroup_taskset": {
+      "definition": "struct cgroup_taskset { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup_subsys",
+        "s#cgroup_taskset"
+      ]
+    },
+    "s#ctl_dir": {
+      "definition": "struct ctl_dir { s#ctl_table_header header ; s#rb_root root ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_set",
+        "s#ctl_dir"
+      ]
+    },
+    "s#ctl_node": {
+      "definition": "struct ctl_node { s#rb_node node ; s#ctl_table_header * header ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header",
+        "s#ctl_node"
+      ]
+    },
+    "s#ctl_table": {
+      "definition": "struct ctl_table { const char * procname ; void * data ; int maxlen ; t#umode_t mode ; enum { SYSCTL_TABLE_TYPE_DEFAULT , SYSCTL_TABLE_TYPE_PERMANENTLY_EMPTY } type ; t#proc_handler * proc_handler ; s#ctl_table_poll * poll ; void * extra1 ; void * extra2 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header",
+        "s#ctl_table"
+      ]
+    },
+    "s#ctl_table_header": {
+      "definition": "struct ctl_table_header { union { struct { s#ctl_table * ctl_table ; int ctl_table_size ; int used ; int count ; int nreg ; } ; s#callback_head rcu ; } ; s#completion * unregistering ; s#ctl_table * ctl_table_arg ; s#ctl_table_root * root ; s#ctl_table_set * set ; s#ctl_dir * parent ; s#ctl_node * node ; s#hlist_head inodes ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header"
+      ]
+    },
+    "s#ctl_table_poll": {
+      "definition": "struct ctl_table_poll { t#atomic_t event ; t#wait_queue_head_t wait ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header",
+        "s#ctl_table",
+        "s#ctl_table_poll"
+      ]
+    },
+    "s#ctl_table_root": {
+      "definition": "struct ctl_table_root { s#ctl_table_set default_set ; s#ctl_table_set * ( * lookup ) ( s#ctl_table_root * ) ; void ( * set_ownership ) ( s#ctl_table_header * , s#ctl_table * , t#kuid_t * , t#kgid_t * ) ; int ( * permissions ) ( s#ctl_table_header * , s#ctl_table * ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header",
+        "s#ctl_table_root"
+      ]
+    },
+    "s#ctl_table_set": {
+      "definition": "struct ctl_table_set { int ( * is_seen ) ( s#ctl_table_set * ) ; s#ctl_dir dir ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_set"
+      ]
+    },
+    "s#deferred_split": {
+      "definition": "struct deferred_split { t#spinlock_t split_queue_lock ; s#list_head split_queue ; unsigned long split_queue_len ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#deferred_split"
+      ]
+    },
+    "s#event_filter": {
+      "definition": "struct event_filter { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#event_filter"
+      ]
+    },
+    "s#eventfd_ctx": {
+      "definition": "struct eventfd_ctx { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_thresholds",
+        "s#mem_cgroup_threshold_ary",
+        "s#mem_cgroup_threshold",
+        "s#eventfd_ctx"
+      ]
+    },
+    "s#fasync_struct": {
+      "definition": "struct fasync_struct { t#rwlock_t fa_lock ; int magic ; int fa_fd ; s#fasync_struct * fa_next ; s#file * fa_file ; s#callback_head fa_rcu ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#fasync_struct"
+      ]
+    },
+    "s#fprop_global": {
+      "definition": "struct fprop_global { s#percpu_counter events ; unsigned int period ; t#seqcount_t sequence ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#wb_domain",
+        "s#fprop_global"
+      ]
+    },
+    "s#fprop_local_percpu": {
+      "definition": "struct fprop_local_percpu { s#percpu_counter events ; unsigned int period ; t#raw_spinlock_t lock ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#fprop_local_percpu"
+      ]
+    },
+    "s#free_area": {
+      "definition": "struct free_area { s#list_head free_list [ E#MIGRATE_TYPES ] ; unsigned long nr_free ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#free_area"
+      ]
+    },
+    "s#hlist_nulls_head": {
+      "definition": "struct hlist_nulls_head { s#hlist_nulls_node * first ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#lru_gen_memcg",
+        "s#hlist_nulls_head"
+      ]
+    },
+    "s#hlist_nulls_node": {
+      "definition": "struct hlist_nulls_node { s#hlist_nulls_node * next , * * pprev ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#lru_gen_folio",
+        "s#hlist_nulls_node"
+      ]
+    },
+    "s#hw_perf_event": {
+      "definition": "struct hw_perf_event { union { struct { t#u64 config ; t#u64 last_tag ; unsigned long config_base ; unsigned long event_base ; int event_base_rdpmc ; int idx ; int last_cpu ; int flags ; s#hw_perf_event_extra extra_reg ; s#hw_perf_event_extra branch_reg ; } ; struct { s#hrtimer hrtimer ; } ; struct { s#list_head tp_list ; } ; struct { t#u64 pwr_acc ; t#u64 ptsc ; } ; struct { s#arch_hw_breakpoint info ; s#rhlist_head bp_list ; } ; struct { t#u8 iommu_bank ; t#u8 iommu_cntr ; t#u16 padding ; t#u64 conf ; t#u64 conf1 ; } ; } ; s#task_struct * target ; void * addr_filters ; unsigned long addr_filters_gen ; int state ; t#local64_t prev_count ; t#u64 sample_period ; union { struct { t#u64 last_period ; t#local64_t period_left ; } ; struct { t#u64 saved_metric ; t#u64 saved_slots ; } ; } ; t#u64 interrupts_seq ; t#u64 interrupts ; t#u64 freq_time_stamp ; t#u64 freq_count_stamp ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event"
+      ]
+    },
+    "s#hw_perf_event_extra": {
+      "definition": "struct hw_perf_event_extra { t#u64 config ; unsigned int reg ; int alloc ; int idx ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event",
+        "s#hw_perf_event_extra"
+      ]
+    },
+    "s#irq_work": {
+      "definition": "struct irq_work { s#__call_single_node node ; void ( * func ) ( s#irq_work * ) ; s#rcuwait irqwait ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#irq_work"
+      ]
+    },
+    "s#lru_gen_folio": {
+      "definition": "struct lru_gen_folio { unsigned long max_seq ; unsigned long min_seq [ 2 ] ; unsigned long timestamps [ 4U ] ; s#list_head folios [ 4U ] [ 2 ] [ 5 ] ; long nr_pages [ 4U ] [ 2 ] [ 5 ] ; unsigned long avg_refaulted [ 2 ] [ 4U ] ; unsigned long avg_total [ 2 ] [ 4U ] ; unsigned long protected [ 1U ] [ 2 ] [ 4U - 1 ] ; t#atomic_long_t evicted [ 1U ] [ 2 ] [ 4U ] ; t#atomic_long_t refaulted [ 1U ] [ 2 ] [ 4U ] ; t#bool enabled ; t#u8 gen ; t#u8 seg ; s#hlist_nulls_node list ; t#u64 android_kabi_reserved1 ; t#u64 android_kabi_reserved2 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#lru_gen_folio"
+      ]
+    },
+    "s#lru_gen_memcg": {
+      "definition": "struct lru_gen_memcg { unsigned long seq ; unsigned long nr_memcgs [ 3 ] ; s#hlist_nulls_head fifo [ 3 ] [ 8 ] ; t#spinlock_t lock ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#lru_gen_memcg"
+      ]
+    },
+    "s#lru_gen_mm_list": {
+      "definition": "struct lru_gen_mm_list { s#list_head fifo ; t#spinlock_t lock ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#lru_gen_mm_list"
+      ]
+    },
+    "s#lru_gen_mm_state": {
+      "definition": "struct lru_gen_mm_state { unsigned long seq ; s#list_head * head ; s#list_head * tail ; unsigned long * filters [ 2 ] ; unsigned long stats [ 1U ] [ E#NR_MM_STATS ] ; t#u64 android_kabi_reserved1 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#lru_gen_mm_state"
+      ]
+    },
+    "s#lru_gen_mm_walk": {
+      "definition": "struct lru_gen_mm_walk { s#lruvec * lruvec ; unsigned long max_seq ; unsigned long next_addr ; int nr_pages [ 4U ] [ 2 ] [ 5 ] ; int mm_stats [ E#NR_MM_STATS ] ; int batched ; t#bool can_swap ; t#bool force_scan ; t#u64 android_kabi_reserved1 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#reclaim_state",
+        "s#lru_gen_mm_walk"
+      ]
+    },
+    "s#lruvec": {
+      "definition": "struct lruvec { s#list_head lists [ E#NR_LRU_LISTS ] ; t#spinlock_t lru_lock ; unsigned long anon_cost ; unsigned long file_cost ; t#atomic_long_t nonresident_age ; unsigned long refaults [ 2 ] ; unsigned long flags ; s#lru_gen_folio lrugen ; s#lru_gen_mm_state mm_state ; s#pglist_data * pgdat ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec"
+      ]
+    },
+    "s#lruvec_stats": {
+      "definition": "struct lruvec_stats { long state [ E#NR_VM_NODE_STAT_ITEMS ] ; long state_local [ E#NR_VM_NODE_STAT_ITEMS ] ; long state_pending [ E#NR_VM_NODE_STAT_ITEMS ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats"
+      ]
+    },
+    "s#lruvec_stats_percpu": {
+      "definition": "struct lruvec_stats_percpu { long state [ E#NR_VM_NODE_STAT_ITEMS ] ; long state_prev [ E#NR_VM_NODE_STAT_ITEMS ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec_stats_percpu"
+      ]
+    },
+    "s#mem_cgroup_id": {
+      "definition": "struct mem_cgroup_id { int id ; t#refcount_t ref ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_id"
+      ]
+    },
+    "s#mem_cgroup_per_node": {
+      "definition": "struct mem_cgroup_per_node { s#lruvec lruvec ; s#lruvec_stats_percpu __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * lruvec_stats_percpu ; s#lruvec_stats lruvec_stats ; unsigned long lru_zone_size [ 5 ] [ E#NR_LRU_LISTS ] ; s#mem_cgroup_reclaim_iter iter ; s#shrinker_info __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * shrinker_info ; s#rb_node tree_node ; unsigned long usage_in_excess ; t#bool on_tree ; s#mem_cgroup * memcg ; t#u64 android_backport_reserved1 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node"
+      ]
+    },
+    "s#mem_cgroup_reclaim_iter": {
+      "definition": "struct mem_cgroup_reclaim_iter { s#mem_cgroup * position ; unsigned int generation ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#mem_cgroup_reclaim_iter"
+      ]
+    },
+    "s#mem_cgroup_threshold": {
+      "definition": "struct mem_cgroup_threshold { s#eventfd_ctx * eventfd ; unsigned long threshold ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_thresholds",
+        "s#mem_cgroup_threshold_ary",
+        "s#mem_cgroup_threshold"
+      ]
+    },
+    "s#mem_cgroup_threshold_ary": {
+      "definition": "struct mem_cgroup_threshold_ary { int current_threshold ; unsigned int size ; s#mem_cgroup_threshold entries [ ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_thresholds",
+        "s#mem_cgroup_threshold_ary"
+      ]
+    },
+    "s#mem_cgroup_thresholds": {
+      "definition": "struct mem_cgroup_thresholds { s#mem_cgroup_threshold_ary * primary ; s#mem_cgroup_threshold_ary * spare ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_thresholds"
+      ]
+    },
+    "s#memcg_cgwb_frn": {
+      "definition": "struct memcg_cgwb_frn { t#u64 bdi_id ; int memcg_id ; t#u64 at ; s#wb_completion done ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#memcg_cgwb_frn"
+      ]
+    },
+    "s#memcg_vmstats": {
+      "definition": "struct memcg_vmstats { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#memcg_vmstats"
+      ]
+    },
+    "s#memcg_vmstats_percpu": {
+      "definition": "struct memcg_vmstats_percpu { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#memcg_vmstats_percpu"
+      ]
+    },
+    "s#new_utsname": {
+      "definition": "struct new_utsname { char sysname [ 64 + 1 ] ; char nodename [ 64 + 1 ] ; char release [ 64 + 1 ] ; char version [ 64 + 1 ] ; char machine [ 64 + 1 ] ; char domainname [ 64 + 1 ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#task_struct",
+        "s#nsproxy",
+        "s#uts_namespace",
+        "s#new_utsname"
+      ]
+    },
+    "s#obj_cgroup": {
+      "definition": "struct obj_cgroup { s#percpu_ref refcnt ; s#mem_cgroup * memcg ; t#atomic_t nr_charged_bytes ; union { s#list_head list ; s#callback_head rcu ; } ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#obj_cgroup"
+      ]
+    },
+    "s#page_counter": {
+      "definition": "struct page_counter { t#atomic_long_t usage ; s#cacheline_padding _pad1_ ; unsigned long emin ; t#atomic_long_t min_usage ; t#atomic_long_t children_min_usage ; unsigned long elow ; t#atomic_long_t low_usage ; t#atomic_long_t children_low_usage ; unsigned long watermark ; unsigned long failcnt ; s#cacheline_padding _pad2_ ; unsigned long min ; unsigned long low ; unsigned long high ; unsigned long max ; s#page_counter * parent ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#page_counter"
+      ]
+    },
+    "s#per_cpu_nodestat": {
+      "definition": "struct per_cpu_nodestat { t#s8 stat_threshold ; t#s8 vm_node_stat_diff [ E#NR_VM_NODE_STAT_ITEMS ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#per_cpu_nodestat"
+      ]
+    },
+    "s#per_cpu_pages": {
+      "definition": "struct per_cpu_pages { t#spinlock_t lock ; int count ; int high ; int batch ; short free_factor ; s#list_head lists [ ( ( E#MIGRATE_PCPTYPES * ( 3 + 1 ) ) + 1 ) ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#per_cpu_pages"
+      ]
+    },
+    "s#per_cpu_zonestat": {
+      "definition": "struct per_cpu_zonestat { t#s8 vm_stat_diff [ E#NR_VM_ZONE_STAT_ITEMS ] ; t#s8 stat_threshold ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone",
+        "s#per_cpu_zonestat"
+      ]
+    },
+    "s#percpu_cluster": {
+      "definition": "struct percpu_cluster { unsigned int next [ ( ( ( ( 12 - 3 ) * ( 4 - ( 2 ) ) + 3 ) - 12 ) + 1 ) ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#swap_info_struct",
+        "s#percpu_cluster"
+      ]
+    },
+    "s#perf_addr_filter_range": {
+      "definition": "struct perf_addr_filter_range { unsigned long start ; unsigned long size ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_addr_filter_range"
+      ]
+    },
+    "s#perf_addr_filters_head": {
+      "definition": "struct perf_addr_filters_head { s#list_head list ; t#raw_spinlock_t lock ; unsigned int nr_file_filters ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_addr_filters_head"
+      ]
+    },
+    "s#perf_branch_entry": {
+      "definition": "struct perf_branch_entry { t#__u64 from ; t#__u64 to ; t#__u64 mispred : 1 , predicted : 1 , in_tx : 1 , abort : 1 , cycles : 16 , type : 4 , spec : 2 , new_type : 4 , priv : 3 , reserved : 31 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_branch_stack",
+        "s#perf_branch_entry"
+      ]
+    },
+    "s#perf_branch_stack": {
+      "definition": "struct perf_branch_stack { t#__u64 nr ; t#__u64 hw_idx ; s#perf_branch_entry entries [ ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_branch_stack"
+      ]
+    },
+    "s#perf_buffer": {
+      "definition": "struct perf_buffer { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_buffer"
+      ]
+    },
+    "s#perf_callchain_entry": {
+      "definition": "struct perf_callchain_entry { t#__u64 nr ; t#__u64 ip [ ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_callchain_entry"
+      ]
+    },
+    "s#perf_cpu_pmu_context": {
+      "definition": "struct perf_cpu_pmu_context { s#perf_event_pmu_context epc ; s#perf_event_pmu_context * task_epc ; s#list_head sched_cb_entry ; int sched_cb_usage ; int active_oncpu ; int exclusive ; t#raw_spinlock_t hrtimer_lock ; s#hrtimer hrtimer ; t#ktime_t hrtimer_interval ; unsigned int hrtimer_active ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#pmu",
+        "s#perf_cpu_pmu_context"
+      ]
+    },
+    "s#perf_event_attr": {
+      "definition": "struct perf_event_attr { t#__u32 type ; t#__u32 size ; t#__u64 config ; union { t#__u64 sample_period ; t#__u64 sample_freq ; } ; t#__u64 sample_type ; t#__u64 read_format ; t#__u64 disabled : 1 , inherit : 1 , pinned : 1 , exclusive : 1 , exclude_user : 1 , exclude_kernel : 1 , exclude_hv : 1 , exclude_idle : 1 , mmap : 1 , comm : 1 , freq : 1 , inherit_stat : 1 , enable_on_exec : 1 , task : 1 , watermark : 1 , precise_ip : 2 , mmap_data : 1 , sample_id_all : 1 , exclude_host : 1 , exclude_guest : 1 , exclude_callchain_kernel : 1 , exclude_callchain_user : 1 , mmap2 : 1 , comm_exec : 1 , use_clockid : 1 , context_switch : 1 , write_backward : 1 , namespaces : 1 , ksymbol : 1 , bpf_event : 1 , aux_output : 1 , cgroup : 1 , text_poke : 1 , build_id : 1 , inherit_thread : 1 , remove_on_exec : 1 , sigtrap : 1 , __reserved_1 : 26 ; union { t#__u32 wakeup_events ; t#__u32 wakeup_watermark ; } ; t#__u32 bp_type ; union { t#__u64 bp_addr ; t#__u64 kprobe_func ; t#__u64 uprobe_path ; t#__u64 config1 ; } ; union { t#__u64 bp_len ; t#__u64 kprobe_addr ; t#__u64 probe_offset ; t#__u64 config2 ; } ; t#__u64 branch_sample_type ; t#__u64 sample_regs_user ; t#__u32 sample_stack_user ; t#__s32 clockid ; t#__u64 sample_regs_intr ; t#__u32 aux_watermark ; t#__u16 sample_max_stack ; t#__u16 __reserved_2 ; t#__u32 aux_sample_size ; t#__u32 __reserved_3 ; t#__u64 sig_data ; t#__u64 config3 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_event_attr"
+      ]
+    },
+    "s#perf_event_groups": {
+      "definition": "struct perf_event_groups { s#rb_root tree ; t#u64 index ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_event_context",
+        "s#perf_event_groups"
+      ]
+    },
+    "s#perf_event_pmu_context": {
+      "definition": "struct perf_event_pmu_context { s#pmu * pmu ; s#perf_event_context * ctx ; s#list_head pmu_ctx_entry ; s#list_head pinned_active ; s#list_head flexible_active ; unsigned int embedded : 1 ; unsigned int nr_events ; unsigned int nr_cgroups ; t#atomic_t refcount ; s#callback_head callback_head ; void * task_ctx_data ; int rotate_necessary ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#perf_event_pmu_context"
+      ]
+    },
+    "s#perf_output_handle": {
+      "definition": "struct perf_output_handle { s#perf_event * event ; s#perf_buffer * rb ; unsigned long wakeup ; unsigned long size ; t#u64 aux_flags ; union { void * addr ; unsigned long head ; } ; int page ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#pmu",
+        "s#perf_output_handle"
+      ]
+    },
+    "s#perf_raw_frag": {
+      "definition": "struct perf_raw_frag { union { s#perf_raw_frag * next ; unsigned long pad ; } ; t#perf_copy_f copy ; void * data ; t#u32 size ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_raw_record",
+        "s#perf_raw_frag"
+      ]
+    },
+    "s#perf_raw_record": {
+      "definition": "struct perf_raw_record { s#perf_raw_frag frag ; t#u32 size ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_raw_record"
+      ]
+    },
+    "s#perf_regs": {
+      "definition": "struct perf_regs { t#__u64 abi ; s#pt_regs * regs ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_regs"
+      ]
+    },
+    "s#perf_sample_data": {
+      "definition": "struct perf_sample_data { t#u64 sample_flags ; t#u64 period ; t#u64 dyn_size ; t#u64 type ; struct { t#u32 pid ; t#u32 tid ; } tid_entry ; t#u64 time ; t#u64 id ; struct { t#u32 cpu ; t#u32 reserved ; } cpu_entry ; t#u64 ip ; s#perf_callchain_entry * callchain ; s#perf_raw_record * raw ; s#perf_branch_stack * br_stack ; u#perf_sample_weight weight ; u#perf_mem_data_src data_src ; t#u64 txn ; s#perf_regs regs_user ; s#perf_regs regs_intr ; t#u64 stack_user_size ; t#u64 stream_id ; t#u64 cgroup ; t#u64 addr ; t#u64 phys_addr ; t#u64 data_page_size ; t#u64 code_page_size ; t#u64 aux_size ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data"
+      ]
+    },
+    "s#pglist_data": {
+      "definition": "struct pglist_data { s#zone node_zones [ 5 ] ; s#zonelist node_zonelists [ E#MAX_ZONELISTS ] ; int nr_zones ; t#spinlock_t node_size_lock ; unsigned long node_start_pfn ; unsigned long node_present_pages ; unsigned long node_spanned_pages ; int node_id ; t#wait_queue_head_t kswapd_wait ; t#wait_queue_head_t pfmemalloc_wait ; t#wait_queue_head_t reclaim_wait [ E#NR_VMSCAN_THROTTLE ] ; t#atomic_t nr_writeback_throttled ; unsigned long nr_reclaim_start ; s#mutex kswapd_lock ; s#task_struct * kswapd ; int kswapd_order ; e#zone_type kswapd_highest_zoneidx ; int kswapd_failures ; t#u64 android_oem_data1 ; int kcompactd_max_order ; e#zone_type kcompactd_highest_zoneidx ; t#wait_queue_head_t kcompactd_wait ; s#task_struct * kcompactd ; t#bool proactive_compact_trigger ; unsigned long totalreserve_pages ; s#cacheline_padding _pad1_ ; s#deferred_split deferred_split_queue ; s#lruvec __lruvec ; unsigned long flags ; s#lru_gen_mm_walk mm_walk ; s#lru_gen_memcg memcg_lru ; s#cacheline_padding _pad2_ ; s#per_cpu_nodestat __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * per_cpu_nodestats ; t#atomic_long_t vm_stat [ E#NR_VM_NODE_STAT_ITEMS ] ; t#u64 android_kabi_reserved1 ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data"
+      ]
+    },
+    "s#pmu": {
+      "definition": "struct pmu { s#list_head entry ; s#module * module ; s#device * dev ; s#device * parent ; const s#attribute_group * * attr_groups ; const s#attribute_group * * attr_update ; const char * name ; int type ; int capabilities ; int __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * pmu_disable_count ; s#perf_cpu_pmu_context __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * cpu_pmu_context ; t#atomic_t exclusive_cnt ; int task_ctx_nr ; int hrtimer_interval_ms ; unsigned int nr_addr_filters ; void ( * pmu_enable ) ( s#pmu * ) ; void ( * pmu_disable ) ( s#pmu * ) ; int ( * event_init ) ( s#perf_event * ) ; void ( * event_mapped ) ( s#perf_event * , s#mm_struct * ) ; void ( * event_unmapped ) ( s#perf_event * , s#mm_struct * ) ; int ( * add ) ( s#perf_event * , int ) ; void ( * del ) ( s#perf_event * , int ) ; void ( * start ) ( s#perf_event * , int ) ; void ( * stop ) ( s#perf_event * , int ) ; void ( * read ) ( s#perf_event * ) ; void ( * start_txn ) ( s#pmu * , unsigned int ) ; int ( * commit_txn ) ( s#pmu * ) ; void ( * cancel_txn ) ( s#pmu * ) ; int ( * event_idx ) ( s#perf_event * ) ; void ( * sched_task ) ( s#perf_event_pmu_context * , t#bool ) ; s#kmem_cache * task_ctx_cache ; void ( * swap_task_ctx ) ( s#perf_event_pmu_context * , s#perf_event_pmu_context * ) ; void * ( * setup_aux ) ( s#perf_event * , void * * , int , t#bool ) ; void ( * free_aux ) ( void * ) ; long ( * snapshot_aux ) ( s#perf_event * , s#perf_output_handle * , unsigned long ) ; int ( * addr_filters_validate ) ( s#list_head * ) ; void ( * addr_filters_sync ) ( s#perf_event * ) ; int ( * aux_output_match ) ( s#perf_event * ) ; t#bool ( * filter ) ( s#pmu * , int ) ; int ( * check_period ) ( s#perf_event * , t#u64 ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#pmu"
+      ]
+    },
+    "s#property": {
+      "definition": "struct property { char * name ; int length ; void * value ; s#property * next ; s#bin_attribute attr ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_node",
+        "s#property"
+      ]
+    },
+    "s#psi_group": {
+      "definition": "struct psi_group { s#psi_group * parent ; t#bool enabled ; s#mutex avgs_lock ; s#psi_group_cpu __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * pcpu ; t#u64 avg_total [ E#NR_PSI_STATES - 1 ] ; t#u64 avg_last_update ; t#u64 avg_next_update ; s#delayed_work avgs_work ; s#list_head avg_triggers ; t#u32 avg_nr_triggers [ E#NR_PSI_STATES - 1 ] ; t#u64 total [ E#NR_PSI_AGGREGATORS ] [ E#NR_PSI_STATES - 1 ] ; unsigned long avg [ E#NR_PSI_STATES - 1 ] [ 3 ] ; s#task_struct __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * rtpoll_task ; s#timer_list rtpoll_timer ; t#wait_queue_head_t rtpoll_wait ; t#atomic_t rtpoll_wakeup ; t#atomic_t rtpoll_scheduled ; s#mutex rtpoll_trigger_lock ; s#list_head rtpoll_triggers ; t#u32 rtpoll_nr_triggers [ E#NR_PSI_STATES - 1 ] ; t#u32 rtpoll_states ; t#u64 rtpoll_min_period ; t#u64 rtpoll_total [ E#NR_PSI_STATES - 1 ] ; t#u64 rtpoll_next_update ; t#u64 rtpoll_until ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#psi_group"
+      ]
+    },
+    "s#psi_group_cpu": {
+      "definition": "struct psi_group_cpu { t#seqcount_t seq __attribute__ ( ( __aligned__ ( ( 1 << ( 6 ) ) ) ) ) ; unsigned int tasks [ E#NR_PSI_TASK_COUNTS ] ; t#u32 state_mask ; t#u32 times [ E#NR_PSI_STATES ] ; t#u64 state_start ; t#u32 times_prev [ E#NR_PSI_AGGREGATORS ] [ E#NR_PSI_STATES ] __attribute__ ( ( __aligned__ ( ( 1 << ( 6 ) ) ) ) ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#psi_group",
+        "s#psi_group_cpu"
+      ]
+    },
+    "s#pt_regs": {
+      "definition": "struct pt_regs { union { s#user_pt_regs user_regs ; struct { t#u64 regs [ 31 ] ; t#u64 sp ; t#u64 pc ; t#u64 pstate ; } ; } ; t#u64 orig_x0 ; t#s32 syscallno ; t#u32 unused2 ; t#u64 sdei_ttbr1 ; t#u64 pmr_save ; t#u64 stackframe [ 2 ] ; t#u64 lockdep_hardirqs ; t#u64 exit_rcu ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#pt_regs"
+      ]
+    },
+    "s#rcu_work": {
+      "definition": "struct rcu_work { s#work_struct work ; s#callback_head rcu ; s#workqueue_struct * wq ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#rcu_work"
+      ]
+    },
+    "s#rhash_head": {
+      "definition": "struct rhash_head { s#rhash_head __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * next ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event",
+        "s#rhlist_head",
+        "s#rhash_head"
+      ]
+    },
+    "s#rhlist_head": {
+      "definition": "struct rhlist_head { s#rhash_head rhead ; s#rhlist_head __attribute__ ( ( btf_type_tag ( \"rcu\" ) ) ) * next ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "s#hw_perf_event",
+        "s#rhlist_head"
+      ]
+    },
+    "s#ring_buffer_iter": {
+      "definition": "struct ring_buffer_iter { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#ring_buffer_iter"
+      ]
+    },
+    "s#seq_buf": {
+      "definition": "struct seq_buf { char * buffer ; t#size_t size ; t#size_t len ; t#loff_t readpos ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#trace_seq",
+        "s#seq_buf"
+      ]
+    },
+    "s#seq_operations": {
+      "definition": "struct seq_operations { void * ( * start ) ( s#seq_file * , t#loff_t * ) ; void ( * stop ) ( s#seq_file * , void * ) ; void * ( * next ) ( s#seq_file * , void * , t#loff_t * ) ; int ( * show ) ( s#seq_file * , void * ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#seq_file",
+        "s#seq_operations"
+      ]
+    },
+    "s#shrinker_info": {
+      "definition": "struct shrinker_info { s#callback_head rcu ; t#atomic_long_t * nr_deferred ; unsigned long * map ; int map_nr_max ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#shrinker_info"
+      ]
+    },
+    "s#swap_cluster_info": {
+      "definition": "struct swap_cluster_info { t#spinlock_t lock ; unsigned int count : 12 ; unsigned int state : 3 ; unsigned int order : 4 ; unsigned int reserved : 1 ; unsigned int flags : 4 ; s#list_head list ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#address_space",
+        "s#address_space_operations",
+        "s#swap_info_struct",
+        "s#swap_cluster_info"
+      ]
+    },
+    "s#swap_iocb": {
+      "definition": "struct swap_iocb { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#writeback_control",
+        "s#swap_iocb"
+      ]
+    },
+    "s#task_cputime": {
+      "definition": "struct task_cputime { t#u64 stime ; t#u64 utime ; unsigned long long sum_exec_runtime ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_base_stat",
+        "s#task_cputime"
+      ]
+    },
+    "s#trace_array": {
+      "definition": "struct trace_array { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#trace_array"
+      ]
+    },
+    "s#trace_entry": {
+      "definition": "struct trace_entry { unsigned short type ; unsigned char flags ; unsigned char preempt_count ; int pid ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#trace_entry"
+      ]
+    },
+    "s#trace_event": {
+      "definition": "struct trace_event { s#hlist_node node ; int type ; s#trace_event_functions * funcs ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event"
+      ]
+    },
+    "s#trace_event_class": {
+      "definition": "struct trace_event_class { const char * system ; void * probe ; void * perf_probe ; int ( * reg ) ( s#trace_event_call * , e#trace_reg , void * ) ; s#trace_event_fields * fields_array ; s#list_head * ( * get_fields ) ( s#trace_event_call * ) ; s#list_head fields ; int ( * raw_init ) ( s#trace_event_call * ) ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event_class"
+      ]
+    },
+    "s#trace_event_fields": {
+      "definition": "struct trace_event_fields { const char * type ; union { struct { const char * name ; const int size ; const int align ; const int is_signed ; const int filter_type ; const int len ; } ; int ( * define_fields ) ( s#trace_event_call * ) ; } ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event_class",
+        "s#trace_event_fields"
+      ]
+    },
+    "s#trace_event_functions": {
+      "definition": "struct trace_event_functions { t#trace_print_func trace ; t#trace_print_func raw ; t#trace_print_func hex ; t#trace_print_func binary ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions"
+      ]
+    },
+    "s#trace_iterator": {
+      "definition": "struct trace_iterator { s#trace_array * tr ; s#tracer * trace ; s#array_buffer * array_buffer ; void * private ; int cpu_file ; s#mutex mutex ; s#ring_buffer_iter * * buffer_iter ; unsigned long iter_flags ; void * temp ; unsigned int temp_size ; char * fmt ; unsigned int fmt_size ; long wait_index ; s#trace_seq tmp_seq ; t#cpumask_var_t started ; t#bool snapshot ; s#trace_seq seq ; s#trace_entry * ent ; unsigned long lost_events ; int leftover ; int ent_size ; int cpu ; t#u64 ts ; t#loff_t pos ; long idx ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator"
+      ]
+    },
+    "s#trace_seq": {
+      "definition": "struct trace_seq { char buffer [ ( ( 1UL ) << 12 ) ] ; s#seq_buf seq ; int full ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#trace_seq"
+      ]
+    },
+    "s#tracer": {
+      "definition": "struct tracer { UNKNOWN }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "s#tracer"
+      ]
+    },
+    "s#u64_stats_sync": {
+      "definition": "struct u64_stats_sync { }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#backing_dev_info",
+        "s#bdi_writeback",
+        "s#cgroup_subsys_state",
+        "s#cgroup",
+        "s#cgroup_rstat_cpu",
+        "s#u64_stats_sync"
+      ]
+    },
+    "s#uid_gid_extent": {
+      "definition": "struct uid_gid_extent { t#u32 first ; t#u32 lower_first ; t#u32 count ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#uid_gid_map",
+        "s#uid_gid_extent"
+      ]
+    },
+    "s#uid_gid_map": {
+      "definition": "struct uid_gid_map { t#u32 nr_extents ; union { s#uid_gid_extent extent [ 5 ] ; struct { s#uid_gid_extent * forward ; s#uid_gid_extent * reverse ; } ; } ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#uid_gid_map"
+      ]
+    },
+    "s#user_pt_regs": {
+      "definition": "struct user_pt_regs { t#__u64 regs [ 31 ] ; t#__u64 sp ; t#__u64 pc ; t#__u64 pstate ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#pt_regs",
+        "s#user_pt_regs"
+      ]
+    },
+    "s#vmpressure": {
+      "definition": "struct vmpressure { unsigned long scanned ; unsigned long reclaimed ; unsigned long tree_scanned ; unsigned long tree_reclaimed ; t#spinlock_t sr_lock ; s#list_head events ; s#mutex events_lock ; s#work_struct work ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#vmpressure"
+      ]
+    },
+    "s#wait_queue_entry": {
+      "definition": "struct wait_queue_entry { unsigned int flags ; void * private ; t#wait_queue_func_t func ; s#list_head entry ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#kiocb",
+        "s#wait_page_queue",
+        "t#wait_queue_entry_t",
+        "s#wait_queue_entry"
+      ]
+    },
+    "s#wb_completion": {
+      "definition": "struct wb_completion { t#atomic_t cnt ; t#wait_queue_head_t * waitq ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#memcg_cgwb_frn",
+        "s#wb_completion"
+      ]
+    },
+    "s#wb_domain": {
+      "definition": "struct wb_domain { t#spinlock_t lock ; s#fprop_global completions ; s#timer_list period_timer ; unsigned long period_time ; unsigned long dirty_limit_tstamp ; unsigned long dirty_limit ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#wb_domain"
+      ]
+    },
+    "s#zone": {
+      "definition": "struct zone { unsigned long _watermark [ E#NR_WMARK ] ; unsigned long watermark_boost ; unsigned long nr_reserved_highatomic ; long lowmem_reserve [ 5 ] ; s#pglist_data * zone_pgdat ; s#per_cpu_pages __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * per_cpu_pageset ; s#per_cpu_zonestat __attribute__ ( ( btf_type_tag ( \"percpu\" ) ) ) * per_cpu_zonestats ; int pageset_high ; int pageset_batch ; unsigned long zone_start_pfn ; t#atomic_long_t managed_pages ; unsigned long spanned_pages ; unsigned long present_pages ; unsigned long present_early_pages ; unsigned long cma_pages ; const char * name ; unsigned long nr_isolate_pageblock ; t#seqlock_t span_seqlock ; int order ; int initialized ; s#cacheline_padding _pad1_ ; s#free_area free_area [ ( 10 + 1 ) ] ; unsigned long flags ; t#spinlock_t lock ; s#cacheline_padding _pad2_ ; unsigned long percpu_drift_mark ; unsigned long compact_cached_free_pfn ; unsigned long compact_cached_migrate_pfn [ 2 ] ; unsigned long compact_init_migrate_pfn ; unsigned long compact_init_free_pfn ; unsigned int compact_considered ; unsigned int compact_defer_shift ; int compact_order_failed ; t#bool compact_blockskip_flush ; t#bool contiguous ; s#cacheline_padding _pad3_ ; t#atomic_long_t vm_stat [ E#NR_VM_ZONE_STAT_ITEMS ] ; t#atomic_long_t vm_numa_event [ 0 ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zone"
+      ]
+    },
+    "s#zonelist": {
+      "definition": "struct zonelist { s#zoneref _zonerefs [ ( ( 1 << 0 ) * 5 ) + 1 ] ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zonelist"
+      ]
+    },
+    "s#zoneref": {
+      "definition": "struct zoneref { s#zone * zone ; int zone_idx ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#super_operations",
+        "s#shrink_control",
+        "s#mem_cgroup",
+        "s#mem_cgroup_per_node",
+        "s#lruvec",
+        "s#pglist_data",
+        "s#zonelist",
+        "s#zoneref"
+      ]
+    },
+    "t#cpumask_var_t": {
+      "definition": "typedef s#cpumask cpumask_var_t [ 1 ]",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func",
+        "s#trace_iterator",
+        "t#cpumask_var_t"
+      ]
+    },
+    "t#kernel_ulong_t": {
+      "definition": "typedef unsigned long kernel_ulong_t",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_driver",
+        "s#acpi_device_id",
+        "t#kernel_ulong_t"
+      ]
+    },
+    "t#local64_t": {
+      "definition": "typedef struct { t#local_t a ; } local64_t",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#local64_t"
+      ]
+    },
+    "t#local_t": {
+      "definition": "typedef struct { t#atomic_long_t a ; } local_t",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#local64_t",
+        "t#local_t"
+      ]
+    },
+    "t#perf_copy_f": {
+      "definition": "typedef unsigned long ( * perf_copy_f ) ( void * , const void * , unsigned long , unsigned long )",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "s#perf_raw_record",
+        "s#perf_raw_frag",
+        "t#perf_copy_f"
+      ]
+    },
+    "t#perf_overflow_handler_t": {
+      "definition": "typedef void ( * perf_overflow_handler_t ) ( s#perf_event * , s#perf_sample_data * , s#pt_regs * )",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t"
+      ]
+    },
+    "t#phandle": {
+      "definition": "typedef t#u32 phandle",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#device",
+        "s#device_node",
+        "t#phandle"
+      ]
+    },
+    "t#proc_handler": {
+      "definition": "typedef int proc_handler ( s#ctl_table * , int , void * , t#size_t * , t#loff_t * )",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#super_block",
+        "s#user_namespace",
+        "s#ctl_table_header",
+        "s#ctl_table",
+        "t#proc_handler"
+      ]
+    },
+    "t#trace_print_func": {
+      "definition": "typedef e#print_line_t ( * trace_print_func ) ( s#trace_iterator * , int , s#trace_event * )",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#trace_event",
+        "s#trace_event_functions",
+        "t#trace_print_func"
+      ]
+    },
+    "t#wait_queue_entry_t": {
+      "definition": "typedef s#wait_queue_entry wait_queue_entry_t",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#kiocb",
+        "s#wait_page_queue",
+        "t#wait_queue_entry_t"
+      ]
+    },
+    "t#wait_queue_func_t": {
+      "definition": "typedef int ( * wait_queue_func_t ) ( s#wait_queue_entry * , unsigned , int , void * )",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device",
+        "s#inode",
+        "s#file_operations",
+        "s#kiocb",
+        "s#wait_page_queue",
+        "t#wait_queue_entry_t",
+        "s#wait_queue_entry",
+        "t#wait_queue_func_t"
+      ]
+    },
+    "u#perf_mem_data_src": {
+      "definition": "union perf_mem_data_src { t#__u64 val ; struct { t#__u64 mem_op : 5 , mem_lvl : 14 , mem_snoop : 5 , mem_lock : 2 , mem_dtlb : 7 , mem_lvl_num : 4 , mem_remote : 1 , mem_snoopx : 2 , mem_blk : 3 , mem_hops : 3 , mem_rsvd : 18 ; } ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "u#perf_mem_data_src"
+      ]
+    },
+    "u#perf_sample_weight": {
+      "definition": "union perf_sample_weight { t#__u64 full ; struct { t#__u32 var1_dw ; t#__u16 var2_w ; t#__u16 var3_w ; } ; }",
+      "path": [
+        "add_disk_randomness",
+        "s#gendisk",
+        "s#block_device_operations",
+        "s#module",
+        "s#trace_event_call",
+        "s#perf_event",
+        "t#perf_overflow_handler_t",
+        "s#perf_sample_data",
+        "u#perf_sample_weight"
+      ]
+    }
+  },
+  "only_lrng_reachable": {},
+  "limits": [
+    "Type reachability is not the genksyms expansion order; use the original C engine for CRC replay.",
+    "A secondary node can become unreachable because its parent became opaque; only-common changes and closure additions are distinguished."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "base": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0xc8eb9e9e\n",
+    "stderr": "Export sysctl_sched_base_slice == <unsigned int sysctl_sched_base_slice >\n",
+    "symtypes": "sysctl_sched_base_slice unsigned int sysctl_sched_base_slice \n"
+  },
+  "uint": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0x096dd91d\n",
+    "stderr": "Export sysctl_sched_base_slice == <typedef unsigned int uint sysctl_sched_base_slice >\n",
+    "symtypes": "t#uint typedef unsigned int uint \nsysctl_sched_base_slice t#uint sysctl_sched_base_slice \n"
+  },
+  "section_builtin": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0x9332f20d\n",
+    "stderr": "Export sysctl_sched_base_slice == <__attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) unsigned int sysctl_sched_base_slice >\n",
+    "symtypes": "sysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) unsigned int sysctl_sched_base_slice \n"
+  },
+  "section_uint": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0xb874bc16\n",
+    "stderr": "Export sysctl_sched_base_slice == <__attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) typedef unsigned int uint sysctl_sched_base_slice >\n",
+    "symtypes": "t#uint typedef unsigned int uint \nsysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) t#uint sysctl_sched_base_slice \n"
+  },
+  "section_suffix_builtin": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0xe85fa7e1\n",
+    "stderr": "Export sysctl_sched_base_slice == <unsigned int sysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) >\n",
+    "symtypes": "sysctl_sched_base_slice unsigned int sysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) \n"
+  },
+  "section_suffix_uint": {
+    "returncode": 0,
+    "stdout": "#SYMVER sysctl_sched_base_slice 0x06c6f032\n",
+    "stderr": "Export sysctl_sched_base_slice == <typedef unsigned int uint sysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) >\n",
+    "symtypes": "t#uint typedef unsigned int uint \nsysctl_sched_base_slice t#uint sysctl_sched_base_slice __attribute__ ( ( __section__ ( \".data..read_mostly\" ) ) ) \n"
+  }
+}

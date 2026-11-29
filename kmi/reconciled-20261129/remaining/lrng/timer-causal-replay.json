@@ -1,0 +1,68 @@
+{
+  "method": "Original genksyms read_reference + export_symbol; imported nodes declared",
+  "symtypes": "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/objects/drivers/char/lrng/lrng_interface_random_kernel.symtypes",
+  "symtypes_sha256": "a00d13f86ab39a38134ad0ed02a47bab6e33ef0e5a4d29a6e24849a0aefbfea2",
+  "genksyms_source": "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/source/scripts/genksyms/genksyms.c",
+  "genksyms_source_sha256": "3f400ca3f93076a855ec75dd4793a2601664632628a04a8cae4042f4998e8360",
+  "harness_sha256": "c2cbb6bafd871e39f53e49432233d8f82de53b7f9616b3a23345a897ea122708",
+  "engine_sha256": "e8072a7e34ff870eb9862814cb4d450ea2d30f300a4492a66bb46aa7a3a2ad5e",
+  "compile_command": [
+    "gcc",
+    "-O2",
+    "-std=gnu11",
+    "-DGENKSYMS_SOURCE=\"/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/source/scripts/genksyms/genksyms.c\"",
+    "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/replay_genksyms.c",
+    "-o",
+    "/tmp/symtypes-replay-v9bt1k_i/replay_genksyms"
+  ],
+  "record_count": 568,
+  "symbol_count": 7,
+  "changed_records": {
+    "s#timer_rand_state": {
+      "before": "struct timer_rand_state { UNKNOWN }",
+      "after": "struct timer_rand_state { unsigned long last_time ; long last_delta , last_delta2 ; }"
+    }
+  },
+  "baseline": {
+    "crcs": {
+      "add_device_randomness": "0xd66c8184",
+      "add_disk_randomness": "0xf6e7347d",
+      "add_hwgenerator_randomness": "0xc64fd66a",
+      "add_input_randomness": "0x3cd06035",
+      "get_random_bytes": "0x41ed3709",
+      "rng_is_initialized": "0x3a4f9d28",
+      "wait_for_random_bytes": "0x742578a5"
+    },
+    "stdout": "#SYMVER add_device_randomness 0xd66c8184\n#SYMVER add_disk_randomness 0xf6e7347d\n#SYMVER add_hwgenerator_randomness 0xc64fd66a\n#SYMVER add_input_randomness 0x3cd06035\n#SYMVER get_random_bytes 0x41ed3709\n#SYMVER rng_is_initialized 0x3a4f9d28\n#SYMVER wait_for_random_bytes 0x742578a5\n",
+    "stderr": ""
+  },
+  "variant": {
+    "crcs": {
+      "add_device_randomness": "0xd66c8184",
+      "add_disk_randomness": "0x45100154",
+      "add_hwgenerator_randomness": "0xc64fd66a",
+      "add_input_randomness": "0x3cd06035",
+      "get_random_bytes": "0x41ed3709",
+      "rng_is_initialized": "0x3a4f9d28",
+      "wait_for_random_bytes": "0x742578a5"
+    },
+    "stdout": "#SYMVER add_device_randomness 0xd66c8184\n#SYMVER add_disk_randomness 0x45100154\n#SYMVER add_hwgenerator_randomness 0xc64fd66a\n#SYMVER add_input_randomness 0x3cd06035\n#SYMVER get_random_bytes 0x41ed3709\n#SYMVER rng_is_initialized 0x3a4f9d28\n#SYMVER wait_for_random_bytes 0x742578a5\n",
+    "stderr": ""
+  },
+  "changed_exports": {
+    "add_disk_randomness": {
+      "before": "0xf6e7347d",
+      "after": "0x45100154"
+    }
+  },
+  "baseline_verification": {
+    "reference": "/workspace/scratch/5f08af4ff8f7/icc-reconcile-20261129/remaining/evidence/home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/objects/drivers/char/lrng/.lrng_interface_random_kernel.o.cmd",
+    "sha256": "9919058ed126f58de9012a86c4bf5794ab62aa5178afb6e86b28fbbb5f61c033",
+    "checked": 7,
+    "mismatches": {}
+  },
+  "limits": [
+    "Offline token-graph replay, not code generation, linking, module loading or runtime testing.",
+    "CRC agreement alone does not establish deployability or functional equivalence."
+  ]
+}

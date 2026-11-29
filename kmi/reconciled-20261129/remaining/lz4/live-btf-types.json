@@ -1,0 +1,520 @@
+{
+  "input_sha256": "87353723e90b97cbcc77d33808cafbe5abb7fe09b2fc05382619c712bf93b4ab",
+  "method": "bpftool -j btf dump file saved-live.btf format raw; LZ4 type closure only; no new phone capture",
+  "type_ids": [
+    33928,
+    33929,
+    33931,
+    33932,
+    33985,
+    33986,
+    33987,
+    33988,
+    34001,
+    34002,
+    34004,
+    34005
+  ],
+  "types": [
+    {
+      "id": 2,
+      "kind": "INT",
+      "name": "char",
+      "size": 1,
+      "bits_offset": 0,
+      "nr_bits": 8,
+      "encoding": "(none)"
+    },
+    {
+      "id": 8,
+      "kind": "INT",
+      "name": "unsigned int",
+      "size": 4,
+      "bits_offset": 0,
+      "nr_bits": 32,
+      "encoding": "(none)"
+    },
+    {
+      "id": 10,
+      "kind": "INT",
+      "name": "unsigned long",
+      "size": 8,
+      "bits_offset": 0,
+      "nr_bits": 64,
+      "encoding": "(none)"
+    },
+    {
+      "id": 11,
+      "kind": "INT",
+      "name": "int",
+      "size": 4,
+      "bits_offset": 0,
+      "nr_bits": 32,
+      "encoding": "SIGNED"
+    },
+    {
+      "id": 18,
+      "kind": "TYPEDEF",
+      "name": "u32",
+      "type_id": 19
+    },
+    {
+      "id": 19,
+      "kind": "TYPEDEF",
+      "name": "__u32",
+      "type_id": 8
+    },
+    {
+      "id": 24,
+      "kind": "TYPEDEF",
+      "name": "u8",
+      "type_id": 25
+    },
+    {
+      "id": 25,
+      "kind": "TYPEDEF",
+      "name": "__u8",
+      "type_id": 26
+    },
+    {
+      "id": 26,
+      "kind": "INT",
+      "name": "unsigned char",
+      "size": 1,
+      "bits_offset": 0,
+      "nr_bits": 8,
+      "encoding": "(none)"
+    },
+    {
+      "id": 35,
+      "kind": "TYPEDEF",
+      "name": "size_t",
+      "type_id": 36
+    },
+    {
+      "id": 36,
+      "kind": "TYPEDEF",
+      "name": "__kernel_size_t",
+      "type_id": 37
+    },
+    {
+      "id": 37,
+      "kind": "TYPEDEF",
+      "name": "__kernel_ulong_t",
+      "type_id": 10
+    },
+    {
+      "id": 48,
+      "kind": "TYPEDEF",
+      "name": "uint32_t",
+      "type_id": 18
+    },
+    {
+      "id": 51,
+      "kind": "TYPEDEF",
+      "name": "uint8_t",
+      "type_id": 24
+    },
+    {
+      "id": 103,
+      "kind": "INT",
+      "name": "unsigned short",
+      "size": 2,
+      "bits_offset": 0,
+      "nr_bits": 16,
+      "encoding": "(none)"
+    },
+    {
+      "id": 128,
+      "kind": "TYPEDEF",
+      "name": "u16",
+      "type_id": 129
+    },
+    {
+      "id": 129,
+      "kind": "TYPEDEF",
+      "name": "__u16",
+      "type_id": 103
+    },
+    {
+      "id": 375,
+      "kind": "INT",
+      "name": "short",
+      "size": 2,
+      "bits_offset": 0,
+      "nr_bits": 16,
+      "encoding": "SIGNED"
+    },
+    {
+      "id": 753,
+      "kind": "TYPEDEF",
+      "name": "s8",
+      "type_id": 754
+    },
+    {
+      "id": 754,
+      "kind": "TYPEDEF",
+      "name": "__s8",
+      "type_id": 755
+    },
+    {
+      "id": 755,
+      "kind": "INT",
+      "name": "signed char",
+      "size": 1,
+      "bits_offset": 0,
+      "nr_bits": 8,
+      "encoding": "SIGNED"
+    },
+    {
+      "id": 1118,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 2,
+      "index_type_id": 11,
+      "nr_elems": 32
+    },
+    {
+      "id": 4074,
+      "kind": "TYPEDEF",
+      "name": "uint16_t",
+      "type_id": 128
+    },
+    {
+      "id": 33928,
+      "kind": "TYPEDEF",
+      "name": "LZ4_stream_t",
+      "type_id": 33929
+    },
+    {
+      "id": 33929,
+      "kind": "UNION",
+      "name": "LZ4_stream_u",
+      "size": 16416,
+      "vlen": 2,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 33930,
+          "bits_offset": 0
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 33931,
+          "bits_offset": 0
+        }
+      ]
+    },
+    {
+      "id": 33930,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 2,
+      "index_type_id": 11,
+      "nr_elems": 16416
+    },
+    {
+      "id": 33931,
+      "kind": "TYPEDEF",
+      "name": "LZ4_stream_t_internal",
+      "type_id": 33932
+    },
+    {
+      "id": 33932,
+      "kind": "STRUCT",
+      "name": "LZ4_stream_t_internal",
+      "size": 16416,
+      "vlen": 6,
+      "members": [
+        {
+          "name": "hashTable",
+          "type_id": 33933,
+          "bits_offset": 0
+        },
+        {
+          "name": "dictionary",
+          "type_id": 33935,
+          "bits_offset": 131072
+        },
+        {
+          "name": "dictCtx",
+          "type_id": 33938,
+          "bits_offset": 131136
+        },
+        {
+          "name": "currentOffset",
+          "type_id": 33934,
+          "bits_offset": 131200
+        },
+        {
+          "name": "tableType",
+          "type_id": 33934,
+          "bits_offset": 131232
+        },
+        {
+          "name": "dictSize",
+          "type_id": 33934,
+          "bits_offset": 131264
+        }
+      ]
+    },
+    {
+      "id": 33933,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 33934,
+      "index_type_id": 11,
+      "nr_elems": 4096
+    },
+    {
+      "id": 33934,
+      "kind": "TYPEDEF",
+      "name": "LZ4_u32",
+      "type_id": 48
+    },
+    {
+      "id": 33935,
+      "kind": "PTR",
+      "name": "(anon)",
+      "type_id": 33936
+    },
+    {
+      "id": 33936,
+      "kind": "CONST",
+      "name": "(anon)",
+      "type_id": 33937
+    },
+    {
+      "id": 33937,
+      "kind": "TYPEDEF",
+      "name": "LZ4_byte",
+      "type_id": 51
+    },
+    {
+      "id": 33938,
+      "kind": "PTR",
+      "name": "(anon)",
+      "type_id": 33939
+    },
+    {
+      "id": 33939,
+      "kind": "CONST",
+      "name": "(anon)",
+      "type_id": 33931
+    },
+    {
+      "id": 33985,
+      "kind": "TYPEDEF",
+      "name": "LZ4_streamDecode_t",
+      "type_id": 33986
+    },
+    {
+      "id": 33986,
+      "kind": "UNION",
+      "name": "LZ4_streamDecode_u",
+      "size": 32,
+      "vlen": 2,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 1118,
+          "bits_offset": 0
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 33987,
+          "bits_offset": 0
+        }
+      ]
+    },
+    {
+      "id": 33987,
+      "kind": "TYPEDEF",
+      "name": "LZ4_streamDecode_t_internal",
+      "type_id": 33988
+    },
+    {
+      "id": 33988,
+      "kind": "STRUCT",
+      "name": "(anon)",
+      "size": 32,
+      "vlen": 4,
+      "members": [
+        {
+          "name": "externalDict",
+          "type_id": 33935,
+          "bits_offset": 0
+        },
+        {
+          "name": "prefixEnd",
+          "type_id": 33935,
+          "bits_offset": 64
+        },
+        {
+          "name": "extDictSize",
+          "type_id": 35,
+          "bits_offset": 128
+        },
+        {
+          "name": "prefixSize",
+          "type_id": 35,
+          "bits_offset": 192
+        }
+      ]
+    },
+    {
+      "id": 34001,
+      "kind": "TYPEDEF",
+      "name": "LZ4_streamHC_t",
+      "type_id": 34002
+    },
+    {
+      "id": 34002,
+      "kind": "UNION",
+      "name": "LZ4_streamHC_u",
+      "size": 262200,
+      "vlen": 2,
+      "members": [
+        {
+          "name": "minStateSize",
+          "type_id": 34003,
+          "bits_offset": 0
+        },
+        {
+          "name": "internal_donotuse",
+          "type_id": 34004,
+          "bits_offset": 0
+        }
+      ]
+    },
+    {
+      "id": 34003,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 2,
+      "index_type_id": 11,
+      "nr_elems": 262200
+    },
+    {
+      "id": 34004,
+      "kind": "TYPEDEF",
+      "name": "LZ4HC_CCtx_internal",
+      "type_id": 34005
+    },
+    {
+      "id": 34005,
+      "kind": "STRUCT",
+      "name": "LZ4HC_CCtx_internal",
+      "size": 262192,
+      "vlen": 12,
+      "members": [
+        {
+          "name": "hashTable",
+          "type_id": 34006,
+          "bits_offset": 0
+        },
+        {
+          "name": "chainTable",
+          "type_id": 34007,
+          "bits_offset": 1048576
+        },
+        {
+          "name": "end",
+          "type_id": 33935,
+          "bits_offset": 2097152
+        },
+        {
+          "name": "prefixStart",
+          "type_id": 33935,
+          "bits_offset": 2097216
+        },
+        {
+          "name": "dictStart",
+          "type_id": 33935,
+          "bits_offset": 2097280
+        },
+        {
+          "name": "dictLimit",
+          "type_id": 33934,
+          "bits_offset": 2097344
+        },
+        {
+          "name": "lowLimit",
+          "type_id": 33934,
+          "bits_offset": 2097376
+        },
+        {
+          "name": "nextToUpdate",
+          "type_id": 33934,
+          "bits_offset": 2097408
+        },
+        {
+          "name": "compressionLevel",
+          "type_id": 375,
+          "bits_offset": 2097440
+        },
+        {
+          "name": "favorDecSpeed",
+          "type_id": 34009,
+          "bits_offset": 2097456
+        },
+        {
+          "name": "dirty",
+          "type_id": 34009,
+          "bits_offset": 2097464
+        },
+        {
+          "name": "dictCtx",
+          "type_id": 34011,
+          "bits_offset": 2097472
+        }
+      ]
+    },
+    {
+      "id": 34006,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 33934,
+      "index_type_id": 11,
+      "nr_elems": 32768
+    },
+    {
+      "id": 34007,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 34008,
+      "index_type_id": 11,
+      "nr_elems": 65536
+    },
+    {
+      "id": 34008,
+      "kind": "TYPEDEF",
+      "name": "LZ4_u16",
+      "type_id": 4074
+    },
+    {
+      "id": 34009,
+      "kind": "TYPEDEF",
+      "name": "LZ4_i8",
+      "type_id": 34010
+    },
+    {
+      "id": 34010,
+      "kind": "TYPEDEF",
+      "name": "int8_t",
+      "type_id": 753
+    },
+    {
+      "id": 34011,
+      "kind": "PTR",
+      "name": "(anon)",
+      "type_id": 34012
+    },
+    {
+      "id": 34012,
+      "kind": "CONST",
+      "name": "(anon)",
+      "type_id": 34004
+    }
+  ]
+}

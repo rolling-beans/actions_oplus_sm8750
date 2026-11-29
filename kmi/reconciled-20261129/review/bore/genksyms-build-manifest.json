@@ -1,0 +1,41 @@
+{
+  "source_commit": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "source_files": [
+    {
+      "name": "Makefile",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/Makefile",
+      "sha": "d6a422a63b6ad8535618b4735e9b5d6a5cacf3b7"
+    },
+    {
+      "name": "genksyms.c",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/genksyms.c",
+      "sha": "6b0eb3898e4ec7a8a3925aa400003e77c16ab45a"
+    },
+    {
+      "name": "genksyms.h",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/genksyms.h",
+      "sha": "5621533dcb8e4302dcbd4b2e333c2083e67cdc59"
+    },
+    {
+      "name": "keywords.c",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/keywords.c",
+      "sha": "b85e0979a00cecc5b3c2db0136428cc8deb904b1"
+    },
+    {
+      "name": "lex.l",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/lex.l",
+      "sha": "a4d7495eaf75ee26e1ef7c54ac2aab98199ff91d"
+    },
+    {
+      "name": "parse.y",
+      "url": "https://raw.githubusercontent.com/palazik/android_kernel_common_oneplus_sm8750/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b/scripts/genksyms/parse.y",
+      "sha": "689cb6bb40b657e4d4e6c3948d70569256ac9275"
+    }
+  ],
+  "packages": {
+    "flex_2.6.4-8.2build2_amd64.deb": "622d3959e0424ca276a01946a44a30c327d4bd6963f96b070b94e9b80b541bb8",
+    "bison_2%3a3.8.2+dfsg-1ubuntu0.26.04.1_amd64.deb": "df3c66f15d5736094da21d45506c81027091c5a28f7b8f358bbef616a261a530"
+  },
+  "genksyms_sha256": "5b774a54e6751b3f2ee57a61ab87490321082b5090441df60d4987af90633dfa",
+  "extraction_note": "GNU tar openat2 returns ENOSYS (strace); used Python tarfile with data filter without installing packages."
+}

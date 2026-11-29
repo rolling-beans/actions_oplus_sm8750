@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "run_id": 46277610731,
+  "artifact_id": 15316962378,
+  "workflow_revision": "44babbb517a273148648755e5e8f523fdb53c5c7",
+  "kernel_source_revision": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "artifact_sha256": "163fe1475ebec90669a8f4350cc3d50f956ae5a70ded086da4173a3ce8946350",
+  "artifact_size_bytes": 2275610,
+  "archive_integrity": "PASS",
+  "archive_file_count": 144,
+  "hidden_command_files_in_archive": [
+    "home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/objects/drivers/char/lrng/.lrng_interface_random_kernel.o.cmd",
+    "home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kmi-remaining-evidence/objects/lib/zstd/.zstd_compress_module.o.cmd"
+  ],
+  "objects": {
+    "lib/zstd/zstd_compress_module.o": {
+      "export_count": 25,
+      "exports": {
+        "zstd_min_clevel": "0x4f20d80b",
+        "zstd_max_clevel": "0x665e2513",
+        "zstd_default_clevel": "0xbc630e8b",
+        "zstd_compress_bound": "0xb80b4a18",
+        "zstd_get_params": "0x6315c42c",
+        "zstd_get_cparams": "0x5c931650",
+        "zstd_cctx_set_param": "0x71e960bf",
+        "zstd_cctx_workspace_bound": "0xbe6a8c96",
+        "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+        "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+        "zstd_init_cctx": "0x477f25a4",
+        "zstd_create_cctx_advanced": "0xef7ca9a8",
+        "zstd_free_cctx": "0x892eee26",
+        "zstd_create_cdict_byreference": "0x6eb92bfb",
+        "zstd_free_cdict": "0xcb3d63da",
+        "zstd_compress_cctx": "0xc752ed9d",
+        "zstd_compress_using_cdict": "0xe3ae8a15",
+        "zstd_cstream_workspace_bound": "0x9d26675e",
+        "zstd_init_cstream": "0x57e0d54d",
+        "zstd_reset_cstream": "0xb5c2062b",
+        "zstd_compress_stream": "0x98a7897c",
+        "zstd_flush_stream": "0xa873a01c",
+        "zstd_end_stream": "0x42551a1a",
+        "zstd_register_sequence_producer": "0x79e82811",
+        "zstd_compress_sequences_and_literals": "0x82e1ef31"
+      },
+      "type_record_count": 126,
+      "export_type_record_count": 25,
+      "object_format": "LLVM bitcode",
+      "saved_command_flags": [
+        "--target=aarch64-linux-gnu",
+        "-flto=thin",
+        "-mcpu=oryon-1",
+        "-fprofile-sample-use=kernel.afdo"
+      ]
+    },
+    "drivers/char/lrng/lrng_interface_random_kernel.o": {
+      "export_count": 7,
+      "exports": {
+        "add_hwgenerator_randomness": "0xc64fd66a",
+        "add_input_randomness": "0x3cd06035",
+        "add_device_randomness": "0xd66c8184",
+        "add_disk_randomness": "0xf6e7347d",
+        "get_random_bytes": "0x41ed3709",
+        "wait_for_random_bytes": "0x742578a5",
+        "rng_is_initialized": "0x3a4f9d28"
+      },
+      "type_record_count": 568,
+      "export_type_record_count": 7,
+      "object_format": "LLVM bitcode",
+      "saved_command_flags": [
+        "--target=aarch64-linux-gnu",
+        "-flto=thin",
+        "-mcpu=oryon-1",
+        "-fprofile-sample-use=kernel.afdo"
+      ]
+    }
+  },
+  "required_target_count": 6,
+  "required_targets": {
+    "add_disk_randomness": "0xf6e7347d",
+    "zstd_compress_cctx": "0xc752ed9d",
+    "zstd_compress_using_cdict": "0xe3ae8a15",
+    "zstd_create_cctx_advanced": "0xef7ca9a8",
+    "zstd_free_cctx": "0x892eee26",
+    "zstd_init_cctx": "0x477f25a4"
+  },
+  "required_targets_matched": 6,
+  "object_export_count": 32,
+  "current_linked_comparison": {
+    "reference_run": 46201481825,
+    "reference_vmlinux_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+    "compared": 32,
+    "missing": [],
+    "differences": {}
+  },
+  "config_sha256": "ca61c20ed142106393916045b3d09b88d5c86bb093015d77a2fcb1b3dac403cb",
+  "config_byte_identity": "built == resolved == previous ICC control",
+  "stg_sha256": "5f7b99b24404fa77676e0fe9c379ca5bb3b727c70a3bc2219c2857bc04628194",
+  "source_snapshot_files": 124,
+  "source_snapshot_hashes_matched": 124,
+  "source_snapshot_extra_files": [],
+  "genksyms_sha256": "3494126ff0ba8cd57163362babe8a9ffc78ff2a528a3eb85efceae44035fdbee",
+  "genksyms_source_git_blobs_verified": [
+    {
+      "path": "scripts/genksyms/genksyms.c",
+      "git_blob": "6b0eb3898e4ec7a8a3925aa400003e77c16ab45a"
+    },
+    {
+      "path": "scripts/genksyms/genksyms.h",
+      "git_blob": "5621533dcb8e4302dcbd4b2e333c2083e67cdc59"
+    },
+    {
+      "path": "scripts/genksyms/keywords.c",
+      "git_blob": "b85e0979a00cecc5b3c2db0136428cc8deb904b1"
+    },
+    {
+      "path": "scripts/genksyms/lex.l",
+      "git_blob": "a4d7495eaf75ee26e1ef7c54ac2aab98199ff91d"
+    },
+    {
+      "path": "scripts/genksyms/parse.y",
+      "git_blob": "689cb6bb40b657e4d4e6c3948d70569256ac9275"
+    }
+  ],
+  "compiler_sha256_recorded": "af0f25ca6818aed54c1cab03dc591acd549f385b8447148326a413e3e59c22b7",
+  "compiler_binary_available_for_independent_hash_check": false,
+  "object_file_sha256": {
+    "objects/lib/zstd/zstd_compress_module.o": "9e5fcc9cd48db5727b84c05ceb070331b4a5749840f289b8e96a8883f9cd6485",
+    "objects/lib/zstd/zstd_compress_module.symtypes": "f67d68626a369594a7cf98d00584b714dcd4a90900505423a01cbd8d37df8d2e",
+    "objects/lib/zstd/.zstd_compress_module.o.cmd": "95df5c175d18c0f5e6d980147184b136eb8e6b861428587c782a0941ff3769a6",
+    "objects/drivers/char/lrng/lrng_interface_random_kernel.o": "f71da8366654bc4ea2818560c17ce410c96801cfa8232995c0c2c91941251943",
+    "objects/drivers/char/lrng/lrng_interface_random_kernel.symtypes": "a00d13f86ab39a38134ad0ed02a47bab6e33ef0e5a4d29a6e24849a0aefbfea2",
+    "objects/drivers/char/lrng/.lrng_interface_random_kernel.o.cmd": "9919058ed126f58de9012a86c4bf5794ab62aa5178afb6e86b28fbbb5f61c033"
+  },
+  "limits": [
+    "The original genksyms engine independently reproduces all32 current object CRCs from their captured .symtypes; this remains an offline token-graph replay, not compilation, linking or a runtime test.",
+    "The Clang executable hash is recorded by CI; the compiler executable is not in this archive and cannot be rehashed from these files.",
+    "The source archive digest and dependency revisions identify observed inputs; only the 124 captured source files were independently rehashed here.",
+    "This is a two-object evidence probe, not a full Image, module load test, runtime test or proof of full firmware ABI compatibility."
+  ],
+  "symtypes_crc_replay": {
+    "status": "PASS",
+    "method": "Pinned original genksyms read_reference/export_symbol engine; imported captured nodes marked declared; no CRC algorithm reimplementation",
+    "current_object_records_checked": 32,
+    "current_object_mismatches": {},
+    "additional_tool_validation": {
+      "icc_control_records": 22,
+      "icc_variant_records": 22,
+      "mismatches": {}
+    },
+    "engine_sha256": "e8072a7e34ff870eb9862814cb4d450ea2d30f300a4492a66bb46aa7a3a2ad5e",
+    "harness_sha256": "c2cbb6bafd871e39f53e49432233d8f82de53b7f9616b3a23345a897ea122708",
+    "details": "replay-validation.json"
+  }
+}

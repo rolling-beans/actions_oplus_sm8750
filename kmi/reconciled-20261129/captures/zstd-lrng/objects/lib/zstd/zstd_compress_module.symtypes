@@ -1,0 +1,126 @@
+zstd_min_clevel int zstd_min_clevel ( void ) 
+zstd_max_clevel int zstd_max_clevel ( void ) 
+zstd_default_clevel int zstd_default_clevel ( void ) 
+t#__kernel_ulong_t typedef unsigned long __kernel_ulong_t 
+t#__kernel_size_t typedef t#__kernel_ulong_t __kernel_size_t 
+t#size_t typedef t#__kernel_size_t size_t 
+zstd_compress_bound t#size_t zstd_compress_bound ( t#size_t ) 
+t#ZSTD_strategy typedef enum { ZSTD_fast = 1 , ZSTD_dfast = 2 , ZSTD_greedy = 3 , ZSTD_lazy = 4 , ZSTD_lazy2 = 5 , ZSTD_btlazy2 = 6 , ZSTD_btopt = 7 , ZSTD_btultra = 8 , ZSTD_btultra2 = 9 } ZSTD_strategy 
+t#ZSTD_compressionParameters typedef struct { unsigned windowLog ; unsigned chainLog ; unsigned hashLog ; unsigned searchLog ; unsigned minMatch ; unsigned targetLength ; t#ZSTD_strategy strategy ; } ZSTD_compressionParameters 
+t#ZSTD_frameParameters typedef struct { int contentSizeFlag ; int checksumFlag ; int noDictIDFlag ; } ZSTD_frameParameters 
+t#ZSTD_parameters typedef struct { t#ZSTD_compressionParameters cParams ; t#ZSTD_frameParameters fParams ; } ZSTD_parameters 
+t#zstd_parameters typedef t#ZSTD_parameters zstd_parameters 
+zstd_get_params t#zstd_parameters zstd_get_params ( int , unsigned long long ) 
+t#zstd_compression_parameters typedef t#ZSTD_compressionParameters zstd_compression_parameters 
+zstd_get_cparams t#zstd_compression_parameters zstd_get_cparams ( int , unsigned long long , t#size_t ) 
+t#ZSTD_compressionStage_e typedef enum { ZSTDcs_created = 0 , ZSTDcs_init , ZSTDcs_ongoing , ZSTDcs_ending } ZSTD_compressionStage_e 
+t#ZSTD_format_e typedef enum { ZSTD_f_zstd1 = 0 , ZSTD_f_zstd1_magicless = 1 } ZSTD_format_e 
+t#ZSTD_dictAttachPref_e typedef enum { ZSTD_dictDefaultAttach = 0 , ZSTD_dictForceAttach = 1 , ZSTD_dictForceCopy = 2 , ZSTD_dictForceLoad = 3 } ZSTD_dictAttachPref_e 
+t#ZSTD_ParamSwitch_e typedef enum { ZSTD_ps_auto = 0 , ZSTD_ps_enable = 1 , ZSTD_ps_disable = 2 } ZSTD_ParamSwitch_e 
+t#__u32 typedef unsigned int __u32 
+t#u32 typedef t#__u32 u32 
+t#uint32_t typedef t#u32 uint32_t 
+t#U32 typedef t#uint32_t U32 
+t#ldmParams_t typedef struct { t#ZSTD_ParamSwitch_e enableLdm ; t#U32 hashLog ; t#U32 bucketSizeLog ; t#U32 minMatchLength ; t#U32 hashRateLog ; t#U32 windowLog ; } ldmParams_t 
+t#ZSTD_bufferMode_e typedef enum { ZSTD_bm_buffered = 0 , ZSTD_bm_stable = 1 } ZSTD_bufferMode_e 
+t#ZSTD_SequenceFormat_e typedef enum { ZSTD_sf_noBlockDelimiters = 0 , ZSTD_sf_explicitBlockDelimiters = 1 } ZSTD_SequenceFormat_e 
+t#ZSTD_allocFunction typedef void * ( * ZSTD_allocFunction ) ( void * , t#size_t ) 
+t#ZSTD_freeFunction typedef void ( * ZSTD_freeFunction ) ( void * , void * ) 
+t#ZSTD_customMem typedef struct { t#ZSTD_allocFunction customAlloc ; t#ZSTD_freeFunction customFree ; void * opaque ; } ZSTD_customMem 
+t#ZSTD_Sequence typedef struct { unsigned int offset ; unsigned int litLength ; unsigned int matchLength ; unsigned int rep ; } ZSTD_Sequence 
+t#ZSTD_sequenceProducer_F typedef t#size_t ( * ZSTD_sequenceProducer_F ) ( void * , t#ZSTD_Sequence * , t#size_t , const void * , t#size_t , const void * , t#size_t , int , t#size_t ) 
+s#ZSTD_CCtx_params_s struct ZSTD_CCtx_params_s { t#ZSTD_format_e format ; t#ZSTD_compressionParameters cParams ; t#ZSTD_frameParameters fParams ; int compressionLevel ; int forceWindow ; t#size_t targetCBlockSize ; int srcSizeHint ; t#ZSTD_dictAttachPref_e attachDictPref ; t#ZSTD_ParamSwitch_e literalCompressionMode ; int nbWorkers ; t#size_t jobSize ; int overlapLog ; int rsyncable ; t#ldmParams_t ldmParams ; int enableDedicatedDictSearch ; t#ZSTD_bufferMode_e inBufferMode ; t#ZSTD_bufferMode_e outBufferMode ; t#ZSTD_SequenceFormat_e blockDelimiters ; int validateSequences ; t#ZSTD_ParamSwitch_e postBlockSplitter ; int preBlockSplitter_level ; t#size_t maxBlockSize ; t#ZSTD_ParamSwitch_e useRowMatchFinder ; int deterministicRefPrefix ; t#ZSTD_customMem customMem ; t#ZSTD_ParamSwitch_e prefetchCDictTables ; int enableMatchFinderFallback ; void * extSeqProdState ; t#ZSTD_sequenceProducer_F extSeqProdFunc ; t#ZSTD_ParamSwitch_e searchForExternalRepcodes ; } 
+t#ZSTD_CCtx_params typedef s#ZSTD_CCtx_params_s ZSTD_CCtx_params 
+t#__u8 typedef unsigned char __u8 
+t#u8 typedef t#__u8 u8 
+t#uint8_t typedef t#u8 uint8_t 
+t#BYTE typedef t#uint8_t BYTE 
+t#ZSTD_cwksp_alloc_phase_e typedef enum { ZSTD_cwksp_alloc_objects , ZSTD_cwksp_alloc_aligned_init_once , ZSTD_cwksp_alloc_aligned , ZSTD_cwksp_alloc_buffers } ZSTD_cwksp_alloc_phase_e 
+t#ZSTD_cwksp_static_alloc_e typedef enum { ZSTD_cwksp_dynamic_alloc , ZSTD_cwksp_static_alloc } ZSTD_cwksp_static_alloc_e 
+t#ZSTD_cwksp typedef struct { void * workspace ; void * workspaceEnd ; void * objectEnd ; void * tableEnd ; void * tableValidEnd ; void * allocStart ; void * initOnceStart ; t#BYTE allocFailed ; int workspaceOversizedDuration ; t#ZSTD_cwksp_alloc_phase_e phase ; t#ZSTD_cwksp_static_alloc_e isStatic ; } ZSTD_cwksp 
+t#__u64 __extension__ typedef unsigned long long __u64 
+t#u64 typedef t#__u64 u64 
+t#uint64_t typedef t#u64 uint64_t 
+s#xxh64_state struct xxh64_state { t#uint64_t total_len ; t#uint64_t v1 ; t#uint64_t v2 ; t#uint64_t v3 ; t#uint64_t v4 ; t#uint64_t mem64 [ 4 ] ; t#uint32_t memsize ; } 
+s#POOL_ctx_s struct POOL_ctx_s { UNKNOWN } 
+t#ZSTD_threadPool typedef s#POOL_ctx_s ZSTD_threadPool 
+t#SeqCollector typedef struct { int collectSequences ; t#ZSTD_Sequence * seqStart ; t#size_t seqIndex ; t#size_t maxSequences ; } SeqCollector 
+t#__u16 typedef unsigned short __u16 
+t#u16 typedef t#__u16 u16 
+t#uint16_t typedef t#u16 uint16_t 
+t#U16 typedef t#uint16_t U16 
+s#SeqDef_s struct SeqDef_s { t#U32 offBase ; t#U16 litLength ; t#U16 mlBase ; } 
+t#SeqDef typedef s#SeqDef_s SeqDef 
+t#ZSTD_longLengthType_e typedef enum { ZSTD_llt_none = 0 , ZSTD_llt_literalLength = 1 , ZSTD_llt_matchLength = 2 } ZSTD_longLengthType_e 
+t#SeqStore_t typedef struct { t#SeqDef * sequencesStart ; t#SeqDef * sequences ; t#BYTE * litStart ; t#BYTE * lit ; t#BYTE * llCode ; t#BYTE * mlCode ; t#BYTE * ofCode ; t#size_t maxNbSeq ; t#size_t maxNbLit ; t#ZSTD_longLengthType_e longLengthType ; t#U32 longLengthPos ; } SeqStore_t 
+t#ZSTD_window_t typedef struct { t#BYTE const * nextSrc ; t#BYTE const * base ; t#BYTE const * dictBase ; t#U32 dictLimit ; t#U32 lowLimit ; t#U32 nbOverflowCorrections ; } ZSTD_window_t 
+t#ldmEntry_t typedef struct { t#U32 offset ; t#U32 checksum ; } ldmEntry_t 
+t#ldmMatchCandidate_t typedef struct { t#BYTE const * split ; t#U32 hash ; t#U32 checksum ; t#ldmEntry_t * bucket ; } ldmMatchCandidate_t 
+t#ldmState_t typedef struct { t#ZSTD_window_t window ; t#ldmEntry_t * hashTable ; t#U32 loadedDictEnd ; t#BYTE * bucketOffsets ; t#size_t splitIndices [ 64 ] ; t#ldmMatchCandidate_t matchCandidates [ 64 ] ; } ldmState_t 
+t#rawSeq typedef struct { t#U32 offset ; t#U32 litLength ; t#U32 matchLength ; } rawSeq 
+t#RawSeqStore_t typedef struct { t#rawSeq * seq ; t#size_t pos ; t#size_t posInSequence ; t#size_t size ; t#size_t capacity ; } RawSeqStore_t 
+t#HUF_CElt typedef t#size_t HUF_CElt 
+t#HUF_repeat typedef enum { HUF_repeat_none , HUF_repeat_check , HUF_repeat_valid } HUF_repeat 
+t#ZSTD_hufCTables_t typedef struct { t#HUF_CElt CTable [ ( ( 255 ) + 2 ) ] ; t#HUF_repeat repeatMode ; } ZSTD_hufCTables_t 
+t#FSE_CTable typedef unsigned FSE_CTable 
+t#FSE_repeat typedef enum { FSE_repeat_none , FSE_repeat_check , FSE_repeat_valid } FSE_repeat 
+t#ZSTD_fseCTables_t typedef struct { t#FSE_CTable offcodeCTable [ ( 1 + ( 1 << ( ( 8 ) - 1 ) ) + ( ( ( 31 ) + 1 ) * 2 ) ) ] ; t#FSE_CTable matchlengthCTable [ ( 1 + ( 1 << ( ( 9 ) - 1 ) ) + ( ( ( 52 ) + 1 ) * 2 ) ) ] ; t#FSE_CTable litlengthCTable [ ( 1 + ( 1 << ( ( 9 ) - 1 ) ) + ( ( ( 35 ) + 1 ) * 2 ) ) ] ; t#FSE_repeat offcode_repeatMode ; t#FSE_repeat matchlength_repeatMode ; t#FSE_repeat litlength_repeatMode ; } ZSTD_fseCTables_t 
+t#ZSTD_entropyCTables_t typedef struct { t#ZSTD_hufCTables_t huf ; t#ZSTD_fseCTables_t fse ; } ZSTD_entropyCTables_t 
+t#ZSTD_compressedBlockState_t typedef struct { t#ZSTD_entropyCTables_t entropy ; t#U32 rep [ 3 ] ; } ZSTD_compressedBlockState_t 
+t#U64 typedef t#uint64_t U64 
+t#ZSTD_match_t typedef struct { t#U32 off ; t#U32 len ; } ZSTD_match_t 
+t#ZSTD_optimal_t typedef struct { int price ; t#U32 off ; t#U32 mlen ; t#U32 litlen ; t#U32 rep [ 3 ] ; } ZSTD_optimal_t 
+t#ZSTD_OptPrice_e typedef enum { zop_dynamic = 0 , zop_predef } ZSTD_OptPrice_e 
+t#optState_t typedef struct { unsigned * litFreq ; unsigned * litLengthFreq ; unsigned * matchLengthFreq ; unsigned * offCodeFreq ; t#ZSTD_match_t * matchTable ; t#ZSTD_optimal_t * priceTable ; t#U32 litSum ; t#U32 litLengthSum ; t#U32 matchLengthSum ; t#U32 offCodeSum ; t#U32 litSumBasePrice ; t#U32 litLengthSumBasePrice ; t#U32 matchLengthSumBasePrice ; t#U32 offCodeSumBasePrice ; t#ZSTD_OptPrice_e priceType ; const t#ZSTD_entropyCTables_t * symbolCosts ; t#ZSTD_ParamSwitch_e literalCompressionMode ; } optState_t 
+s#ZSTD_MatchState_t struct ZSTD_MatchState_t { t#ZSTD_window_t window ; t#U32 loadedDictEnd ; t#U32 nextToUpdate ; t#U32 hashLog3 ; t#U32 rowHashLog ; t#BYTE * tagTable ; t#U32 hashCache [ 8 ] ; t#U64 hashSalt ; t#U32 hashSaltEntropy ; t#U32 * hashTable ; t#U32 * hashTable3 ; t#U32 * chainTable ; int forceNonContiguous ; int dedicatedDictSearch ; t#optState_t opt ; const t#ZSTD_MatchState_t * dictMatchState ; t#ZSTD_compressionParameters cParams ; const t#RawSeqStore_t * ldmSeqStore ; int prefetchCDictTables ; int lazySkipping ; } 
+t#ZSTD_MatchState_t typedef s#ZSTD_MatchState_t ZSTD_MatchState_t 
+t#ZSTD_blockState_t typedef struct { t#ZSTD_compressedBlockState_t * prevCBlock ; t#ZSTD_compressedBlockState_t * nextCBlock ; t#ZSTD_MatchState_t matchState ; } ZSTD_blockState_t 
+t#ZSTD_buffered_policy_e typedef enum { ZSTDb_not_buffered , ZSTDb_buffered } ZSTD_buffered_policy_e 
+t#ZSTD_cStreamStage typedef enum { zcss_init = 0 , zcss_load , zcss_flush } ZSTD_cStreamStage 
+s#ZSTD_inBuffer_s struct ZSTD_inBuffer_s { const void * src ; t#size_t size ; t#size_t pos ; } 
+t#ZSTD_inBuffer typedef s#ZSTD_inBuffer_s ZSTD_inBuffer 
+t#ZSTD_dictContentType_e typedef enum { ZSTD_dct_auto = 0 , ZSTD_dct_rawContent = 1 , ZSTD_dct_fullDict = 2 } ZSTD_dictContentType_e 
+s#ZSTD_CDict_s struct ZSTD_CDict_s { UNKNOWN } 
+t#ZSTD_CDict typedef s#ZSTD_CDict_s ZSTD_CDict 
+t#ZSTD_localDict typedef struct { void * dictBuffer ; void const * dict ; t#size_t dictSize ; t#ZSTD_dictContentType_e dictContentType ; t#ZSTD_CDict * cdict ; } ZSTD_localDict 
+s#ZSTD_prefixDict_s struct ZSTD_prefixDict_s { const void * dict ; t#size_t dictSize ; t#ZSTD_dictContentType_e dictContentType ; } 
+t#ZSTD_prefixDict typedef s#ZSTD_prefixDict_s ZSTD_prefixDict 
+t#SymbolEncodingType_e typedef enum { set_basic , set_rle , set_compressed , set_repeat } SymbolEncodingType_e 
+t#ZSTD_hufCTablesMetadata_t typedef struct { t#SymbolEncodingType_e hType ; t#BYTE hufDesBuffer [ 128 ] ; t#size_t hufDesSize ; } ZSTD_hufCTablesMetadata_t 
+t#ZSTD_fseCTablesMetadata_t typedef struct { t#SymbolEncodingType_e llType ; t#SymbolEncodingType_e ofType ; t#SymbolEncodingType_e mlType ; t#BYTE fseTablesBuffer [ ( ( ( 52 + 1 ) * 9 + ( 35 + 1 ) * 9 + ( 31 + 1 ) * 8 + 7 ) / 8 ) ] ; t#size_t fseTablesSize ; t#size_t lastCountSize ; } ZSTD_fseCTablesMetadata_t 
+t#ZSTD_entropyCTablesMetadata_t typedef struct { t#ZSTD_hufCTablesMetadata_t hufMetadata ; t#ZSTD_fseCTablesMetadata_t fseMetadata ; } ZSTD_entropyCTablesMetadata_t 
+t#ZSTD_blockSplitCtx typedef struct { t#SeqStore_t fullSeqStoreChunk ; t#SeqStore_t firstHalfSeqStore ; t#SeqStore_t secondHalfSeqStore ; t#SeqStore_t currSeqStore ; t#SeqStore_t nextSeqStore ; t#U32 partitions [ 196 ] ; t#ZSTD_entropyCTablesMetadata_t entropyMetadata ; } ZSTD_blockSplitCtx 
+s#ZSTD_CCtx_s struct ZSTD_CCtx_s { t#ZSTD_compressionStage_e stage ; int cParamsChanged ; int bmi2 ; t#ZSTD_CCtx_params requestedParams ; t#ZSTD_CCtx_params appliedParams ; t#ZSTD_CCtx_params simpleApiParams ; t#U32 dictID ; t#size_t dictContentSize ; t#ZSTD_cwksp workspace ; t#size_t blockSizeMax ; unsigned long long pledgedSrcSizePlusOne ; unsigned long long consumedSrcSize ; unsigned long long producedCSize ; s#xxh64_state xxhState ; t#ZSTD_customMem customMem ; t#ZSTD_threadPool * pool ; t#size_t staticSize ; t#SeqCollector seqCollector ; int isFirstBlock ; int initialized ; t#SeqStore_t seqStore ; t#ldmState_t ldmState ; t#rawSeq * ldmSequences ; t#size_t maxNbLdmSequences ; t#RawSeqStore_t externSeqStore ; t#ZSTD_blockState_t blockState ; void * tmpWorkspace ; t#size_t tmpWkspSize ; t#ZSTD_buffered_policy_e bufferedPolicy ; char * inBuff ; t#size_t inBuffSize ; t#size_t inToCompress ; t#size_t inBuffPos ; t#size_t inBuffTarget ; char * outBuff ; t#size_t outBuffSize ; t#size_t outBuffContentSize ; t#size_t outBuffFlushedSize ; t#ZSTD_cStreamStage streamStage ; t#U32 frameEnded ; t#ZSTD_inBuffer expectedInBuffer ; t#size_t stableIn_notConsumed ; t#size_t expectedOutBufferSize ; t#ZSTD_localDict localDict ; const t#ZSTD_CDict * cdict ; t#ZSTD_prefixDict prefixDict ; t#ZSTD_blockSplitCtx blockSplitCtx ; t#ZSTD_Sequence * extSeqBuf ; t#size_t extSeqBufCapacity ; } 
+t#ZSTD_CCtx typedef s#ZSTD_CCtx_s ZSTD_CCtx 
+t#zstd_cctx typedef t#ZSTD_CCtx zstd_cctx 
+t#ZSTD_cParameter typedef enum { ZSTD_c_compressionLevel = 100 , ZSTD_c_windowLog = 101 , ZSTD_c_hashLog = 102 , ZSTD_c_chainLog = 103 , ZSTD_c_searchLog = 104 , ZSTD_c_minMatch = 105 , ZSTD_c_targetLength = 106 , ZSTD_c_strategy = 107 , ZSTD_c_targetCBlockSize = 130 , ZSTD_c_enableLongDistanceMatching = 160 , ZSTD_c_ldmHashLog = 161 , ZSTD_c_ldmMinMatch = 162 , ZSTD_c_ldmBucketSizeLog = 163 , ZSTD_c_ldmHashRateLog = 164 , ZSTD_c_contentSizeFlag = 200 , ZSTD_c_checksumFlag = 201 , ZSTD_c_dictIDFlag = 202 , ZSTD_c_nbWorkers = 400 , ZSTD_c_jobSize = 401 , ZSTD_c_overlapLog = 402 , ZSTD_c_experimentalParam1 = 500 , ZSTD_c_experimentalParam2 = 10 , ZSTD_c_experimentalParam3 = 1000 , ZSTD_c_experimentalParam4 = 1001 , ZSTD_c_experimentalParam5 = 1002 , ZSTD_c_experimentalParam7 = 1004 , ZSTD_c_experimentalParam8 = 1005 , ZSTD_c_experimentalParam9 = 1006 , ZSTD_c_experimentalParam10 = 1007 , ZSTD_c_experimentalParam11 = 1008 , ZSTD_c_experimentalParam12 = 1009 , ZSTD_c_experimentalParam13 = 1010 , ZSTD_c_experimentalParam14 = 1011 , ZSTD_c_experimentalParam15 = 1012 , ZSTD_c_experimentalParam16 = 1013 , ZSTD_c_experimentalParam17 = 1014 , ZSTD_c_experimentalParam18 = 1015 , ZSTD_c_experimentalParam19 = 1016 , ZSTD_c_experimentalParam20 = 1017 } ZSTD_cParameter 
+t#zstd_cparameter typedef t#ZSTD_cParameter zstd_cparameter 
+zstd_cctx_set_param t#size_t zstd_cctx_set_param ( t#zstd_cctx * , t#zstd_cparameter , int ) 
+zstd_cctx_workspace_bound t#size_t zstd_cctx_workspace_bound ( const t#zstd_compression_parameters * ) 
+zstd_cctx_workspace_bound_with_ext_seq_prod t#size_t zstd_cctx_workspace_bound_with_ext_seq_prod ( const t#zstd_compression_parameters * ) 
+zstd_cstream_workspace_bound_with_ext_seq_prod t#size_t zstd_cstream_workspace_bound_with_ext_seq_prod ( const t#zstd_compression_parameters * ) 
+zstd_init_cctx t#zstd_cctx * zstd_init_cctx ( void * , t#size_t ) 
+t#zstd_custom_mem typedef t#ZSTD_customMem zstd_custom_mem 
+zstd_create_cctx_advanced t#zstd_cctx * zstd_create_cctx_advanced ( t#zstd_custom_mem ) 
+zstd_free_cctx t#size_t zstd_free_cctx ( t#zstd_cctx * ) 
+t#zstd_cdict typedef t#ZSTD_CDict zstd_cdict 
+zstd_create_cdict_byreference t#zstd_cdict * zstd_create_cdict_byreference ( const void * , t#size_t , t#zstd_compression_parameters , t#zstd_custom_mem ) 
+zstd_free_cdict t#size_t zstd_free_cdict ( t#zstd_cdict * ) 
+zstd_compress_cctx t#size_t zstd_compress_cctx ( t#zstd_cctx * , void * , t#size_t , const void * , t#size_t , const t#zstd_parameters * ) 
+zstd_compress_using_cdict t#size_t zstd_compress_using_cdict ( t#zstd_cctx * , void * , t#size_t , const void * , t#size_t , const t#zstd_cdict * ) 
+zstd_cstream_workspace_bound t#size_t zstd_cstream_workspace_bound ( const t#zstd_compression_parameters * ) 
+t#ZSTD_CStream typedef t#ZSTD_CCtx ZSTD_CStream 
+t#zstd_cstream typedef t#ZSTD_CStream zstd_cstream 
+zstd_init_cstream t#zstd_cstream * zstd_init_cstream ( const t#zstd_parameters * , unsigned long long , void * , t#size_t ) 
+zstd_reset_cstream t#size_t zstd_reset_cstream ( t#zstd_cstream * , unsigned long long ) 
+s#ZSTD_outBuffer_s struct ZSTD_outBuffer_s { void * dst ; t#size_t size ; t#size_t pos ; } 
+t#ZSTD_outBuffer typedef s#ZSTD_outBuffer_s ZSTD_outBuffer 
+t#zstd_out_buffer typedef t#ZSTD_outBuffer zstd_out_buffer 
+t#zstd_in_buffer typedef t#ZSTD_inBuffer zstd_in_buffer 
+zstd_compress_stream t#size_t zstd_compress_stream ( t#zstd_cstream * , t#zstd_out_buffer * , t#zstd_in_buffer * ) 
+zstd_flush_stream t#size_t zstd_flush_stream ( t#zstd_cstream * , t#zstd_out_buffer * ) 
+zstd_end_stream t#size_t zstd_end_stream ( t#zstd_cstream * , t#zstd_out_buffer * ) 
+t#zstd_sequence_producer_f typedef t#ZSTD_sequenceProducer_F zstd_sequence_producer_f 
+zstd_register_sequence_producer void zstd_register_sequence_producer ( t#zstd_cctx * , void * , t#zstd_sequence_producer_f ) 
+t#zstd_sequence typedef t#ZSTD_Sequence zstd_sequence 
+zstd_compress_sequences_and_literals t#size_t zstd_compress_sequences_and_literals ( t#zstd_cctx * , void * , t#size_t , const t#zstd_sequence * , t#size_t , const void * , t#size_t , t#size_t , t#size_t ) 

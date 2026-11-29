@@ -1,0 +1,8 @@
+{
+  "uint": "typedef unsigned int uint;\nuint sysctl_sched_base_slice = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n",
+  "section_builtin": "__attribute__((__section__(\".data..read_mostly\"))) unsigned int sysctl_sched_base_slice = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n",
+  "section_uint": "typedef unsigned int uint;\n__attribute__((__section__(\".data..read_mostly\"))) uint sysctl_sched_base_slice = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n",
+  "section_suffix_uint": "typedef unsigned int uint;\nuint sysctl_sched_base_slice __attribute__((__section__(\".data..read_mostly\"))) = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n",
+  "section_suffix_builtin": "unsigned int sysctl_sched_base_slice __attribute__((__section__(\".data..read_mostly\"))) = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n",
+  "base": "unsigned int sysctl_sched_base_slice = 700000ULL;\n__GENKSYMS_EXPORT_SYMBOL(sysctl_sched_base_slice);\n"
+}

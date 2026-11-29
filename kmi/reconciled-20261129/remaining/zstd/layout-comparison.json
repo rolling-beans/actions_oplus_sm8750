@@ -1,0 +1,821 @@
+{
+  "source": "Palazik STG vs previously saved runtime D BTF; not a new device capture",
+  "saved_btf_sha256": "87353723e90b97cbcc77d33808cafbe5abb7fe09b2fc05382619c712bf93b4ab",
+  "rows": [
+    {
+      "type": "ZSTD_CCtx_params_s",
+      "stg_size": 176,
+      "saved_D_size": 224,
+      "stg_member_count": 23,
+      "saved_D_member_count": 30,
+      "removed_members": [
+        "useBlockSplitter"
+      ],
+      "added_members": [
+        "enableMatchFinderFallback",
+        "extSeqProdFunc",
+        "extSeqProdState",
+        "maxBlockSize",
+        "postBlockSplitter",
+        "preBlockSplitter_level",
+        "prefetchCDictTables",
+        "searchForExternalRepcodes"
+      ],
+      "changed_offsets": {
+        "customMem": {
+          "stg_bit_offset": 1216,
+          "saved_D_bit_offset": 1344
+        },
+        "deterministicRefPrefix": {
+          "stg_bit_offset": 1184,
+          "saved_D_bit_offset": 1312
+        },
+        "format": {
+          "stg_bit_offset": null,
+          "saved_D_bit_offset": 0
+        },
+        "useRowMatchFinder": {
+          "stg_bit_offset": 1152,
+          "saved_D_bit_offset": 1280
+        }
+      },
+      "stg_members": [
+        {
+          "name": "format",
+          "bit_offset": null
+        },
+        {
+          "name": "cParams",
+          "bit_offset": 32
+        },
+        {
+          "name": "fParams",
+          "bit_offset": 256
+        },
+        {
+          "name": "compressionLevel",
+          "bit_offset": 352
+        },
+        {
+          "name": "forceWindow",
+          "bit_offset": 384
+        },
+        {
+          "name": "targetCBlockSize",
+          "bit_offset": 448
+        },
+        {
+          "name": "srcSizeHint",
+          "bit_offset": 512
+        },
+        {
+          "name": "attachDictPref",
+          "bit_offset": 544
+        },
+        {
+          "name": "literalCompressionMode",
+          "bit_offset": 576
+        },
+        {
+          "name": "nbWorkers",
+          "bit_offset": 608
+        },
+        {
+          "name": "jobSize",
+          "bit_offset": 640
+        },
+        {
+          "name": "overlapLog",
+          "bit_offset": 704
+        },
+        {
+          "name": "rsyncable",
+          "bit_offset": 736
+        },
+        {
+          "name": "ldmParams",
+          "bit_offset": 768
+        },
+        {
+          "name": "enableDedicatedDictSearch",
+          "bit_offset": 960
+        },
+        {
+          "name": "inBufferMode",
+          "bit_offset": 992
+        },
+        {
+          "name": "outBufferMode",
+          "bit_offset": 1024
+        },
+        {
+          "name": "blockDelimiters",
+          "bit_offset": 1056
+        },
+        {
+          "name": "validateSequences",
+          "bit_offset": 1088
+        },
+        {
+          "name": "useBlockSplitter",
+          "bit_offset": 1120
+        },
+        {
+          "name": "useRowMatchFinder",
+          "bit_offset": 1152
+        },
+        {
+          "name": "deterministicRefPrefix",
+          "bit_offset": 1184
+        },
+        {
+          "name": "customMem",
+          "bit_offset": 1216
+        }
+      ],
+      "saved_D_members": [
+        {
+          "name": "format",
+          "bit_offset": 0
+        },
+        {
+          "name": "cParams",
+          "bit_offset": 32
+        },
+        {
+          "name": "fParams",
+          "bit_offset": 256
+        },
+        {
+          "name": "compressionLevel",
+          "bit_offset": 352
+        },
+        {
+          "name": "forceWindow",
+          "bit_offset": 384
+        },
+        {
+          "name": "targetCBlockSize",
+          "bit_offset": 448
+        },
+        {
+          "name": "srcSizeHint",
+          "bit_offset": 512
+        },
+        {
+          "name": "attachDictPref",
+          "bit_offset": 544
+        },
+        {
+          "name": "literalCompressionMode",
+          "bit_offset": 576
+        },
+        {
+          "name": "nbWorkers",
+          "bit_offset": 608
+        },
+        {
+          "name": "jobSize",
+          "bit_offset": 640
+        },
+        {
+          "name": "overlapLog",
+          "bit_offset": 704
+        },
+        {
+          "name": "rsyncable",
+          "bit_offset": 736
+        },
+        {
+          "name": "ldmParams",
+          "bit_offset": 768
+        },
+        {
+          "name": "enableDedicatedDictSearch",
+          "bit_offset": 960
+        },
+        {
+          "name": "inBufferMode",
+          "bit_offset": 992
+        },
+        {
+          "name": "outBufferMode",
+          "bit_offset": 1024
+        },
+        {
+          "name": "blockDelimiters",
+          "bit_offset": 1056
+        },
+        {
+          "name": "validateSequences",
+          "bit_offset": 1088
+        },
+        {
+          "name": "postBlockSplitter",
+          "bit_offset": 1120
+        },
+        {
+          "name": "preBlockSplitter_level",
+          "bit_offset": 1152
+        },
+        {
+          "name": "maxBlockSize",
+          "bit_offset": 1216
+        },
+        {
+          "name": "useRowMatchFinder",
+          "bit_offset": 1280
+        },
+        {
+          "name": "deterministicRefPrefix",
+          "bit_offset": 1312
+        },
+        {
+          "name": "customMem",
+          "bit_offset": 1344
+        },
+        {
+          "name": "prefetchCDictTables",
+          "bit_offset": 1536
+        },
+        {
+          "name": "enableMatchFinderFallback",
+          "bit_offset": 1568
+        },
+        {
+          "name": "extSeqProdState",
+          "bit_offset": 1600
+        },
+        {
+          "name": "extSeqProdFunc",
+          "bit_offset": 1664
+        },
+        {
+          "name": "searchForExternalRepcodes",
+          "bit_offset": 1728
+        }
+      ]
+    },
+    {
+      "type": "ZSTD_CCtx_s",
+      "stg_size": 5056,
+      "saved_D_size": 5264,
+      "stg_member_count": 45,
+      "saved_D_member_count": 49,
+      "removed_members": [
+        "blockSize",
+        "entropyWorkspace"
+      ],
+      "added_members": [
+        "blockSizeMax",
+        "extSeqBuf",
+        "extSeqBufCapacity",
+        "stableIn_notConsumed",
+        "tmpWkspSize",
+        "tmpWorkspace"
+      ],
+      "changed_offsets": {
+        "appliedParams": {
+          "stg_bit_offset": 1536,
+          "saved_D_bit_offset": 1920
+        },
+        "blockSplitCtx": {
+          "stg_bit_offset": 28480,
+          "saved_D_bit_offset": 30016
+        },
+        "blockState": {
+          "stg_bit_offset": 24512,
+          "saved_D_bit_offset": 25728
+        },
+        "bufferedPolicy": {
+          "stg_bit_offset": 26944,
+          "saved_D_bit_offset": 28416
+        },
+        "cdict": {
+          "stg_bit_offset": 28224,
+          "saved_D_bit_offset": 29760
+        },
+        "consumedSrcSize": {
+          "stg_bit_offset": 5120,
+          "saved_D_bit_offset": 6336
+        },
+        "customMem": {
+          "stg_bit_offset": 5888,
+          "saved_D_bit_offset": 7104
+        },
+        "dictContentSize": {
+          "stg_bit_offset": 4416,
+          "saved_D_bit_offset": 5568
+        },
+        "dictID": {
+          "stg_bit_offset": 4352,
+          "saved_D_bit_offset": 5504
+        },
+        "expectedInBuffer": {
+          "stg_bit_offset": 27648,
+          "saved_D_bit_offset": 29120
+        },
+        "expectedOutBufferSize": {
+          "stg_bit_offset": 27840,
+          "saved_D_bit_offset": 29376
+        },
+        "externSeqStore": {
+          "stg_bit_offset": 24192,
+          "saved_D_bit_offset": 25408
+        },
+        "frameEnded": {
+          "stg_bit_offset": 27616,
+          "saved_D_bit_offset": 29088
+        },
+        "inBuff": {
+          "stg_bit_offset": 27008,
+          "saved_D_bit_offset": 28480
+        },
+        "inBuffPos": {
+          "stg_bit_offset": 27200,
+          "saved_D_bit_offset": 28672
+        },
+        "inBuffSize": {
+          "stg_bit_offset": 27072,
+          "saved_D_bit_offset": 28544
+        },
+        "inBuffTarget": {
+          "stg_bit_offset": 27264,
+          "saved_D_bit_offset": 28736
+        },
+        "inToCompress": {
+          "stg_bit_offset": 27136,
+          "saved_D_bit_offset": 28608
+        },
+        "initialized": {
+          "stg_bit_offset": 6496,
+          "saved_D_bit_offset": 7712
+        },
+        "isFirstBlock": {
+          "stg_bit_offset": 6464,
+          "saved_D_bit_offset": 7680
+        },
+        "ldmSequences": {
+          "stg_bit_offset": 24064,
+          "saved_D_bit_offset": 25280
+        },
+        "ldmState": {
+          "stg_bit_offset": 7168,
+          "saved_D_bit_offset": 8384
+        },
+        "localDict": {
+          "stg_bit_offset": 27904,
+          "saved_D_bit_offset": 29440
+        },
+        "maxNbLdmSequences": {
+          "stg_bit_offset": 24128,
+          "saved_D_bit_offset": 25344
+        },
+        "outBuff": {
+          "stg_bit_offset": 27328,
+          "saved_D_bit_offset": 28800
+        },
+        "outBuffContentSize": {
+          "stg_bit_offset": 27456,
+          "saved_D_bit_offset": 28928
+        },
+        "outBuffFlushedSize": {
+          "stg_bit_offset": 27520,
+          "saved_D_bit_offset": 28992
+        },
+        "outBuffSize": {
+          "stg_bit_offset": 27392,
+          "saved_D_bit_offset": 28864
+        },
+        "pledgedSrcSizePlusOne": {
+          "stg_bit_offset": 5056,
+          "saved_D_bit_offset": 6272
+        },
+        "pool": {
+          "stg_bit_offset": 6080,
+          "saved_D_bit_offset": 7296
+        },
+        "prefixDict": {
+          "stg_bit_offset": 28288,
+          "saved_D_bit_offset": 29824
+        },
+        "producedCSize": {
+          "stg_bit_offset": 5184,
+          "saved_D_bit_offset": 6400
+        },
+        "seqCollector": {
+          "stg_bit_offset": 6208,
+          "saved_D_bit_offset": 7424
+        },
+        "seqStore": {
+          "stg_bit_offset": 6528,
+          "saved_D_bit_offset": 7744
+        },
+        "simpleApiParams": {
+          "stg_bit_offset": 2944,
+          "saved_D_bit_offset": 3712
+        },
+        "stage": {
+          "stg_bit_offset": null,
+          "saved_D_bit_offset": 0
+        },
+        "staticSize": {
+          "stg_bit_offset": 6144,
+          "saved_D_bit_offset": 7360
+        },
+        "streamStage": {
+          "stg_bit_offset": 27584,
+          "saved_D_bit_offset": 29056
+        },
+        "workspace": {
+          "stg_bit_offset": 4480,
+          "saved_D_bit_offset": 5632
+        },
+        "xxhState": {
+          "stg_bit_offset": 5248,
+          "saved_D_bit_offset": 6464
+        }
+      },
+      "stg_members": [
+        {
+          "name": "stage",
+          "bit_offset": null
+        },
+        {
+          "name": "cParamsChanged",
+          "bit_offset": 32
+        },
+        {
+          "name": "bmi2",
+          "bit_offset": 64
+        },
+        {
+          "name": "requestedParams",
+          "bit_offset": 128
+        },
+        {
+          "name": "appliedParams",
+          "bit_offset": 1536
+        },
+        {
+          "name": "simpleApiParams",
+          "bit_offset": 2944
+        },
+        {
+          "name": "dictID",
+          "bit_offset": 4352
+        },
+        {
+          "name": "dictContentSize",
+          "bit_offset": 4416
+        },
+        {
+          "name": "workspace",
+          "bit_offset": 4480
+        },
+        {
+          "name": "blockSize",
+          "bit_offset": 4992
+        },
+        {
+          "name": "pledgedSrcSizePlusOne",
+          "bit_offset": 5056
+        },
+        {
+          "name": "consumedSrcSize",
+          "bit_offset": 5120
+        },
+        {
+          "name": "producedCSize",
+          "bit_offset": 5184
+        },
+        {
+          "name": "xxhState",
+          "bit_offset": 5248
+        },
+        {
+          "name": "customMem",
+          "bit_offset": 5888
+        },
+        {
+          "name": "pool",
+          "bit_offset": 6080
+        },
+        {
+          "name": "staticSize",
+          "bit_offset": 6144
+        },
+        {
+          "name": "seqCollector",
+          "bit_offset": 6208
+        },
+        {
+          "name": "isFirstBlock",
+          "bit_offset": 6464
+        },
+        {
+          "name": "initialized",
+          "bit_offset": 6496
+        },
+        {
+          "name": "seqStore",
+          "bit_offset": 6528
+        },
+        {
+          "name": "ldmState",
+          "bit_offset": 7168
+        },
+        {
+          "name": "ldmSequences",
+          "bit_offset": 24064
+        },
+        {
+          "name": "maxNbLdmSequences",
+          "bit_offset": 24128
+        },
+        {
+          "name": "externSeqStore",
+          "bit_offset": 24192
+        },
+        {
+          "name": "blockState",
+          "bit_offset": 24512
+        },
+        {
+          "name": "entropyWorkspace",
+          "bit_offset": 26880
+        },
+        {
+          "name": "bufferedPolicy",
+          "bit_offset": 26944
+        },
+        {
+          "name": "inBuff",
+          "bit_offset": 27008
+        },
+        {
+          "name": "inBuffSize",
+          "bit_offset": 27072
+        },
+        {
+          "name": "inToCompress",
+          "bit_offset": 27136
+        },
+        {
+          "name": "inBuffPos",
+          "bit_offset": 27200
+        },
+        {
+          "name": "inBuffTarget",
+          "bit_offset": 27264
+        },
+        {
+          "name": "outBuff",
+          "bit_offset": 27328
+        },
+        {
+          "name": "outBuffSize",
+          "bit_offset": 27392
+        },
+        {
+          "name": "outBuffContentSize",
+          "bit_offset": 27456
+        },
+        {
+          "name": "outBuffFlushedSize",
+          "bit_offset": 27520
+        },
+        {
+          "name": "streamStage",
+          "bit_offset": 27584
+        },
+        {
+          "name": "frameEnded",
+          "bit_offset": 27616
+        },
+        {
+          "name": "expectedInBuffer",
+          "bit_offset": 27648
+        },
+        {
+          "name": "expectedOutBufferSize",
+          "bit_offset": 27840
+        },
+        {
+          "name": "localDict",
+          "bit_offset": 27904
+        },
+        {
+          "name": "cdict",
+          "bit_offset": 28224
+        },
+        {
+          "name": "prefixDict",
+          "bit_offset": 28288
+        },
+        {
+          "name": "blockSplitCtx",
+          "bit_offset": 28480
+        }
+      ],
+      "saved_D_members": [
+        {
+          "name": "stage",
+          "bit_offset": 0
+        },
+        {
+          "name": "cParamsChanged",
+          "bit_offset": 32
+        },
+        {
+          "name": "bmi2",
+          "bit_offset": 64
+        },
+        {
+          "name": "requestedParams",
+          "bit_offset": 128
+        },
+        {
+          "name": "appliedParams",
+          "bit_offset": 1920
+        },
+        {
+          "name": "simpleApiParams",
+          "bit_offset": 3712
+        },
+        {
+          "name": "dictID",
+          "bit_offset": 5504
+        },
+        {
+          "name": "dictContentSize",
+          "bit_offset": 5568
+        },
+        {
+          "name": "workspace",
+          "bit_offset": 5632
+        },
+        {
+          "name": "blockSizeMax",
+          "bit_offset": 6208
+        },
+        {
+          "name": "pledgedSrcSizePlusOne",
+          "bit_offset": 6272
+        },
+        {
+          "name": "consumedSrcSize",
+          "bit_offset": 6336
+        },
+        {
+          "name": "producedCSize",
+          "bit_offset": 6400
+        },
+        {
+          "name": "xxhState",
+          "bit_offset": 6464
+        },
+        {
+          "name": "customMem",
+          "bit_offset": 7104
+        },
+        {
+          "name": "pool",
+          "bit_offset": 7296
+        },
+        {
+          "name": "staticSize",
+          "bit_offset": 7360
+        },
+        {
+          "name": "seqCollector",
+          "bit_offset": 7424
+        },
+        {
+          "name": "isFirstBlock",
+          "bit_offset": 7680
+        },
+        {
+          "name": "initialized",
+          "bit_offset": 7712
+        },
+        {
+          "name": "seqStore",
+          "bit_offset": 7744
+        },
+        {
+          "name": "ldmState",
+          "bit_offset": 8384
+        },
+        {
+          "name": "ldmSequences",
+          "bit_offset": 25280
+        },
+        {
+          "name": "maxNbLdmSequences",
+          "bit_offset": 25344
+        },
+        {
+          "name": "externSeqStore",
+          "bit_offset": 25408
+        },
+        {
+          "name": "blockState",
+          "bit_offset": 25728
+        },
+        {
+          "name": "tmpWorkspace",
+          "bit_offset": 28288
+        },
+        {
+          "name": "tmpWkspSize",
+          "bit_offset": 28352
+        },
+        {
+          "name": "bufferedPolicy",
+          "bit_offset": 28416
+        },
+        {
+          "name": "inBuff",
+          "bit_offset": 28480
+        },
+        {
+          "name": "inBuffSize",
+          "bit_offset": 28544
+        },
+        {
+          "name": "inToCompress",
+          "bit_offset": 28608
+        },
+        {
+          "name": "inBuffPos",
+          "bit_offset": 28672
+        },
+        {
+          "name": "inBuffTarget",
+          "bit_offset": 28736
+        },
+        {
+          "name": "outBuff",
+          "bit_offset": 28800
+        },
+        {
+          "name": "outBuffSize",
+          "bit_offset": 28864
+        },
+        {
+          "name": "outBuffContentSize",
+          "bit_offset": 28928
+        },
+        {
+          "name": "outBuffFlushedSize",
+          "bit_offset": 28992
+        },
+        {
+          "name": "streamStage",
+          "bit_offset": 29056
+        },
+        {
+          "name": "frameEnded",
+          "bit_offset": 29088
+        },
+        {
+          "name": "expectedInBuffer",
+          "bit_offset": 29120
+        },
+        {
+          "name": "stableIn_notConsumed",
+          "bit_offset": 29312
+        },
+        {
+          "name": "expectedOutBufferSize",
+          "bit_offset": 29376
+        },
+        {
+          "name": "localDict",
+          "bit_offset": 29440
+        },
+        {
+          "name": "cdict",
+          "bit_offset": 29760
+        },
+        {
+          "name": "prefixDict",
+          "bit_offset": 29824
+        },
+        {
+          "name": "blockSplitCtx",
+          "bit_offset": 30016
+        },
+        {
+          "name": "extSeqBuf",
+          "bit_offset": 41984
+        },
+        {
+          "name": "extSeqBufCapacity",
+          "bit_offset": 42048
+        }
+      ]
+    }
+  ]
+}
