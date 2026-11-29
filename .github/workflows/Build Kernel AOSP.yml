@@ -1,5 +1,5 @@
 name: OP13 Kernel AOSP Build
-run-name: KMI remaining type evidence (${{ inputs.ksu_type }})
+run-name: KMI LRNG classic type comparison (${{ inputs.ksu_type }})
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
@@ -1145,7 +1145,7 @@ jobs:
           set -euo pipefail
           ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
 
-      - name: Collect unchanged KMI type evidence
+      - name: Compare classic and LRNG type evidence
         run: |
           WORKDIR="$(pwd)"
           export MAP="-fdebug-prefix-map=${GITHUB_WORKSPACE}=. -fmacro-prefix-map=${GITHUB_WORKSPACE}=. -ffile-prefix-map=${GITHUB_WORKSPACE}=."
@@ -1274,27 +1274,61 @@ jobs:
             exit 1
           fi
 
-          # Evidence collection only: do not alter source types or exported CRCs.
+          # Compare the two existing random implementations without changing their source or config.
           set -euo pipefail
-          E="$GITHUB_WORKSPACE/kmi-remaining-evidence"
+          E="$GITHUB_WORKSPACE/kmi-lrng-classic-evidence"
           mkdir -p "$E"
           cp "$CFG" "$E/resolved.config"
           cp android/abi_gki_aarch64.stg "$E/palazik.stg"
           "$CLANG_DIR/clang" --version > "$E/clang-version.txt"
           sha256sum "$CLANG_DIR/clang" > "$E/compiler.sha256"
-          for symbol in MODVERSIONS CC_HAS_COUNTED_BY LRNG LRNG_RANDOM_IF ZSTD_COMPRESS; do
+          for symbol in MODVERSIONS CC_HAS_COUNTED_BY LRNG LRNG_RANDOM_IF; do
             grep -qx "CONFIG_${symbol}=y" "$CFG"
           done
-          output="$GITHUB_WORKSPACE/kmi-remaining-out"
+          output="$GITHUB_WORKSPACE/kmi-lrng-classic-out"
           mkdir -p "$output"
           cp "$CFG" "$output/.config"
           flags="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}"
           args=( -j2 ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu-
                  CC=clang LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper"
                  O="$output" "${AUTOFDO_MAKE_ARGS[@]}" KCFLAGS="$flags" )
-          objects=( lib/zstd/zstd_compress_module.o
+          objects=( drivers/char/random.o
                     drivers/char/lrng/lrng_interface_random_kernel.o )
           printf '%s\n' "${objects[@]}" > "$E/objects.txt"
+          # Snapshot source before compilation so a rejected classic target still leaves useful evidence.
+          python3 - "$E" <<'PY_SOURCE'
+          from pathlib import Path
+          import hashlib, json, os, subprocess, sys
+          e=Path(sys.argv[1]); source=Path.cwd()
+          files=set()
+          for directory in ['drivers/char/lrng','scripts/genksyms']:
+              files.update(p for p in Path(directory).rglob('*') if p.is_file() and p.suffix in {'.c','.h','.y','.l'})
+          for file in ['drivers/char/random.c','include/linux/random.h','include/linux/blkdev.h','include/linux/types.h','include/linux/compiler_attributes.h','include/linux/compiler_types.h','include/linux/compiler.h','kernel/module/version.c','scripts/mod/modpost.c']:
+              files.add(Path(file))
+          hashes={}
+          for p in sorted(files):
+              data=p.read_bytes(); dest=e/'source'/p
+              dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
+              hashes[str(p)]=hashlib.sha256(data).hexdigest()
+          (e/'source-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n')
+          dependencies=[]
+          workspace=Path(os.environ['GITHUB_WORKSPACE'])/'kernel_workspace'
+          for p in sorted(workspace.iterdir()):
+              if p.is_dir() and (p/'.git').exists():
+                  sha=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()
+                  dependencies.append({'path':str(p.relative_to(workspace)),'revision':sha})
+          for name in ['KernelSU','NoMount','Baseband-guard']:
+              p=source/name
+              if (p/'.git').exists():
+                  sha=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()
+                  dependencies.append({'path':'common/'+name,'revision':sha})
+          (e/'git-dependencies.json').write_text(json.dumps(dependencies,indent=2)+'\n')
+          (e/'report.json').write_text(json.dumps({'status':'BUILD_NOT_COMPLETED',
+              'objects':(e/'objects.txt').read_text().splitlines(),
+              'workflow_revision':os.environ['GITHUB_SHA'],
+              'purpose':'Read-only comparison of classic random.c and LRNG type graphs under the same LRNG config; consult build.log if compilation fails.',
+              'compiler_type_filter_added':False,'linked_image_built':False,'device_modified':False},indent=2)+'\n')
+          PY_SOURCE
           (
             timeout 180s make "${args[@]}" olddefconfig
             timeout 300s make "${args[@]}" prepare scripts
@@ -1308,9 +1342,9 @@ jobs:
           for object in "${objects[@]}"; do
             folder="${object%/*}"
             leaf="${object##*/}"
-            test -s "$output/$object"
-            test -s "$output/${object%.o}.symtypes"
-            test -s "$output/$folder/.$leaf.cmd"
+            for file in "$output/$object" "$output/${object%.o}.symtypes" "$output/$folder/.$leaf.cmd"; do
+              test -s "$file"
+            done
             mkdir -p "$E/objects/$folder"
             cp "$output/$object" "$E/objects/$object"
             cp "$output/${object%.o}.symtypes" "$E/objects/${object%.o}.symtypes"
@@ -1321,60 +1355,67 @@ jobs:
           sha256sum "$E/genksyms" > "$E/genksyms.sha256"
           python3 - "$E" <<'PY_EVIDENCE'
           from pathlib import Path
-          import hashlib, json, os, re, shutil, subprocess, sys
-          e=Path(sys.argv[1]); source=Path.cwd()
-          expected={'add_disk_randomness': '0xf6e7347d', 'zstd_compress_cctx': '0xc752ed9d', 'zstd_compress_using_cdict': '0xe3ae8a15', 'zstd_create_cctx_advanced': '0xef7ca9a8', 'zstd_free_cctx': '0x892eee26', 'zstd_init_cctx': '0x477f25a4'}
-          records={}; by_object={}; duplicates=[]
-          for line in (e/'objects.txt').read_text().splitlines():
-              obj=Path(line); cmd=e/'objects'/obj.parent/('.'+obj.name+'.cmd')
-              exports={n:f'0x{int(c,16):08x}' for n,c in re.findall(r'^#SYMVER\s+(\w+)\s+(0x[0-9a-fA-F]+)$',cmd.read_text(),re.M)}
-              if not exports: raise RuntimeError(f'no exported CRC records: {obj}')
-              for n,c in exports.items():
-                  if n in records: duplicates.append(n)
-                  records[n]=c
-              by_object[str(obj)]=exports
-          rows=[{'symbol':n,'expected_current':c,'actual':records.get(n),'matches':records.get(n)==c} for n,c in sorted(expected.items())]
-          snapshot_files=set()
-          for directory in ['lib/zstd','drivers/char/lrng','scripts/genksyms']:
-              snapshot_files.update(p for p in Path(directory).rglob('*') if p.is_file() and p.suffix in {'.c','.h','.y','.l'})
-          for file in ['include/linux/zstd.h','include/linux/zstd_lib.h','include/linux/zstd_errors.h','include/linux/types.h','include/linux/compiler_attributes.h','include/linux/random.h','include/linux/blkdev.h','drivers/char/random.c','kernel/module/version.c','scripts/mod/modpost.c']:
-              snapshot_files.add(Path(file))
-          hashes={}
-          for p in sorted(snapshot_files):
-              data=p.read_bytes(); dest=e/'source'/p; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
-              hashes[str(p)]=hashlib.sha256(data).hexdigest()
-          dependencies=[]
-          workspace=Path(os.environ['GITHUB_WORKSPACE'])/'kernel_workspace'
-          for p in sorted(workspace.iterdir()):
-              if p.is_dir() and (p/'.git').exists():
-                  sha=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()
-                  dependencies.append({'path':str(p.relative_to(workspace)),'revision':sha})
-          for name in ['KernelSU','NoMount','Baseband-guard']:
-              p=source/name
-              if (p/'.git').exists():
-                  sha=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()
-                  dependencies.append({'path':'common/'+name,'revision':sha})
-          result={'status':'CURRENT_CRCS_REPRODUCED' if all(x['matches'] for x in rows) and not duplicates else 'NOT_REPRODUCED',
-                  'target_count':len(rows),'matched_targets':sum(x['matches'] for x in rows),'rows':rows,
-                  'object_export_count':len(records),'exports_by_object':by_object,'duplicate_exports':duplicates,
+          import hashlib, json, os, re, sys
+          e=Path(sys.argv[1])
+          classic='drivers/char/random.o'
+          lrng='drivers/char/lrng/lrng_interface_random_kernel.o'
+          objects=(e/'objects.txt').read_text().splitlines()
+          assert objects==[classic,lrng], objects
+          expected_lrng='0xf6e7347d'; expected_stg='0x09626c97'
+          stg={}
+          for block in re.findall(r'(?m)^elf_symbol \{\n.*?^\}',(e/'palazik.stg').read_text(),re.S):
+              n=re.search(r'\n  name: "([^"]+)"',block); c=re.search(r'\n  crc: (0x[0-9a-f]+)',block)
+              if n and c: stg[n[1]]=f'0x{int(c[1],16):08x}'
+          assert stg.get('add_disk_randomness')==expected_stg, stg.get('add_disk_randomness')
+          per_object={}
+          for name in objects:
+              obj=Path(name); folder=e/'objects'/obj.parent
+              paths={'object':e/'objects'/obj,'symtypes':e/'objects'/obj.with_suffix('.symtypes'),'cmd':folder/('.'+obj.name+'.cmd')}
+              assert all(p.is_file() and p.stat().st_size for p in paths.values()), name
+              entries=re.findall(r'^#SYMVER\s+(\w+)\s+(0x[0-9a-fA-F]+)$',paths['cmd'].read_text(),re.M)
+              assert entries and len(entries)==len(dict(entries)), name
+              exports={n:f'0x{int(c,16):08x}' for n,c in entries}
+              per_object[name]={'export_count':len(exports),'exports':exports,
+                                'files_sha256':{k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in paths.items()}}
+          shared_names=sorted(set(per_object[classic]['exports'])&set(per_object[lrng]['exports']))
+          shared={n:{name:per_object[name]['exports'][n] for name in objects} for n in shared_names}
+          classic_crc=per_object[classic]['exports'].get('add_disk_randomness')
+          lrng_crc=per_object[lrng]['exports'].get('add_disk_randomness')
+          source_hashes=json.loads((e/'source-hashes.json').read_text())
+          changed_sources=[p for p,h in source_hashes.items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=h]
+          lrng_gate=lrng_crc==expected_lrng
+          classic_measured=classic_crc is not None
+          classic_matches=classic_crc==expected_stg
+          if not lrng_gate: status='LRNG_CURRENT_CRC_NOT_REPRODUCED'
+          elif not classic_measured: status='CLASSIC_EXPORT_UNAVAILABLE'
+          elif changed_sources: status='SOURCE_CHANGED_DURING_PROBE'
+          elif classic_matches: status='CLASSIC_MATCHES_STG'
+          else: status='CLASSIC_DIFFERS_FROM_STG'
+          result={'status':status,'object_count':len(per_object),'objects':per_object,
+                  'shared_export_names':shared_names,'shared_exports_by_object':shared,
+                  'comparison':{'symbol':'add_disk_randomness','lrng_current_expected':expected_lrng,'lrng_actual':lrng_crc,
+                                'lrng_current_gate_passed':lrng_gate,'classic_actual':classic_crc,'classic_stg_expected':expected_stg,
+                                'classic_measured':classic_measured,'classic_matches_stg':classic_matches,
+                                'classic_equals_lrng':classic_measured and classic_crc==lrng_crc},
                   'config_sha256':hashlib.sha256((e/'built.config').read_bytes()).hexdigest(),
-                  'source_hashes':hashes,'git_dependencies':dependencies,
-                  'kernel_source_revision':'7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b',
-                  'workflow_revision':os.environ['GITHUB_SHA'],
+                  'config_byte_identical':(e/'built.config').read_bytes()==(e/'resolved.config').read_bytes(),
+                  'source_hashes':source_hashes,'source_changed_during_probe':changed_sources,
+                  'git_dependencies':json.loads((e/'git-dependencies.json').read_text()),
+                  'kernel_source_revision':'7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b','workflow_revision':os.environ['GITHUB_SHA'],
                   'compiler_type_filter_added':False,'linked_image_built':False,'device_modified':False,
-                  'purpose':'Capture unchanged type graphs for the remaining source-STG mismatches; not an integration or structural ABI acceptance test.'}
+                  'purpose':'Measure classic random.c and LRNG separately with unchanged source and identical LRNG config; shared export names are expected and are not flattened.'}
           (e/'report.json').write_text(json.dumps(result,indent=2)+'\n')
-          print(json.dumps({k:result[k] for k in ['status','target_count','matched_targets','object_export_count','config_sha256']},indent=2))
-          if result['status']!='CURRENT_CRCS_REPRODUCED': raise SystemExit(1)
+          print(json.dumps({k:result[k] for k in ['status','object_count','comparison','config_sha256','config_byte_identical']},indent=2))
+          if not (lrng_gate and classic_measured and not changed_sources and result['config_byte_identical']): raise SystemExit(1)
           PY_EVIDENCE
 
-      - name: Preserve remaining type evidence
+      - name: Preserve classic and LRNG type evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kmi-remaining-types-${{ github.run_id }}
+          name: kmi-lrng-classic-types-${{ github.run_id }}
           path: |
-            kmi-remaining-evidence/
+            kmi-lrng-classic-evidence/
             kernel-source-archive.sha256
             kernel-source-revision.txt
             resolved-kernel.config
