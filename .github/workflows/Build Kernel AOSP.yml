@@ -1,5 +1,5 @@
-name: OP13 Kernel AOSP Build
-run-name: ${{ inputs.ksu_type }} OP13 AOSP Build
+name: VPNHide v3 KMI experiment
+run-name: VPNHide v3 KMI experiment (${{ inputs.ksu_type }})
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
@@ -171,9 +171,6 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    outputs:
-      ksuver: ${{ steps.ksu_version.outputs.ksuver }}
-      ak3name: ${{ steps.create_zip.outputs.ak3name }}
     permissions:
       actions: write
       contents: read
@@ -217,8 +214,10 @@ jobs:
             libelf-dev dos2unix pahole cmake &
 
           echo "Cloning source repository..."
-          curl -L https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/refs/heads/${{ env.KERNEL_FULL_VERSION }}_oneplus13_coloros16.zip \
+          curl -L https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b.zip \
             -o common.zip &&
+          sha256sum common.zip > "$GITHUB_WORKSPACE/kernel-source-archive.sha256" &&
+          printf '%s\n' 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b > "$GITHUB_WORKSPACE/kernel-source-revision.txt" &&
           unzip -q common.zip &&
           mv android_kernel_common_oneplus_sm8750-* common &&
           rm -f common.zip &
@@ -1140,13 +1139,13 @@ jobs:
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
           echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
 
-      - name: Integrate VPNHide Next with tested KMI header fix
+      - name: Integrate pinned VPNHide v3 for paired KMI probe
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          BACKEND_SHA=bc55448046fd120c25ab110697deccec74681eaa
+          BACKEND_SHA=b8b73c31e686db7795fd430318ddc28369a75860
           BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
-          PATCH="$GITHUB_WORKSPACE/ci-tools/patches/vpnhide-kmi-upstream-bc554480.patch"
+          PATCH="$GITHUB_WORKSPACE/ci-tools/patches/vpnhide-kmi-upstream-b8b73c31.patch"
           git init "$BACKEND_DIR"
           git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
@@ -1155,6 +1154,14 @@ jobs:
           git -C "$BACKEND_DIR" apply --check "$PATCH"
           git -C "$BACKEND_DIR" apply "$PATCH"
           git -C "$BACKEND_DIR" diff --check
+          cp "$BACKEND_DIR/kpatch/include/linux/vpnhide.h" "$GITHUB_WORKSPACE/vpnhide-lean.h"
+          cp "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide.h" "$GITHUB_WORKSPACE/vpnhide-lean-private.h"
+          git -C "$BACKEND_DIR" apply --reverse --check "$PATCH"
+          git -C "$BACKEND_DIR" apply --reverse "$PATCH"
+          test -z "$(git -C "$BACKEND_DIR" status --porcelain)"
+          grep -qx '#define VPNHIDE_VERSION_CODE 30000' "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide_uapi.h"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/test_kmi_vpnhide_v3_compare.py"
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_v3_probe.sh" snapshot v3-b8b73c31
           bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
           ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
           # Stock module CRC compatibility; apply after all other configuration steps.
@@ -1292,6 +1299,8 @@ jobs:
             exit 1
           fi
 
+          bash "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_v3_probe.sh" run v3-b8b73c31
+
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
             CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
@@ -1311,6 +1320,10 @@ jobs:
           test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
           test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
           test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_linked.py" \
+            "$GITHUB_WORKSPACE/vpnhide-kmi-evidence" "$GITHUB_WORKSPACE/kout"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/kmi_vpnhide_v3_reference.py" \
+            "$GITHUB_WORKSPACE/vpnhide-kmi-evidence" "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
 
           echo "Kernel Compilation Complete!"
           ccache -c
@@ -1335,331 +1348,19 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
-      - name: 🧩 Build Kasumi LKM
-        if: inputs.ksumi_lkm
-        run: |
-          set -e
-          cd $GITHUB_WORKSPACE/kernel_workspace
-
-          echo "📦 Cloning Kasumi..."
-          rm -rf kasumi
-          git clone --depth=1 https://github.com/Rouyashiki/Kasumi.git kasumi
-
-          echo "🔧 Preparing the same AOSP toolchain used for the 6.6.143 kernel..."
-          export PATH="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH"
-          CLANG_DIR="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin"
-          echo "Clang: $($CLANG_DIR/clang --version | head -n 1)"
-          echo "LLD:   $($CLANG_DIR/ld.lld --version | head -n 1)"
-
-          # Each GitHub Actions step has its own shell, so the ld-wrapper
-          # created by the kernel build step is not guaranteed to exist here.
-          cat > "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" <<'EOF'
-          #!/bin/bash
-          exec ld.lld "$@" --thinlto-cache-dir=$LDCACHE_DIR --thinlto-jobs=$(($(nproc --all) / 2))
-          EOF
-          chmod +x "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper"
-
-          # The Image build may leave generated ARM64 UAPI wrapper headers in
-          # the source tree (arch/arm64/include/generated). Linux 6.6 refuses
-          # modules_prepare when this source-tree path exists. It was absent
-          # after source extraction, so remove only this generated directory.
-          echo "🧹 Removing generated ARM64 headers from source tree..."
-          rm -rf "$GITHUB_WORKSPACE/kernel_workspace/common/arch/arm64/include/generated"
-
-          # Prepare the output tree for an external module; Linux 6.6 generates
-          # scripts/module.lds through modules_prepare, required by the final link.
-          echo "🔧 Preparing kernel tree for external modules..."
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="ccache clang" \
-            O=$GITHUB_WORKSPACE/kout \
-            modules_prepare
-
-          if [ ! -s "$GITHUB_WORKSPACE/kout/scripts/module.lds" ]; then
-            echo "::error::kout/scripts/module.lds was not generated by modules_prepare"
-            exit 1
-          fi
-
-          # The kernel workflow does not build in-tree modules, so the external
-          # module's Module.symvers is absent. vmlinux.symvers is generated
-          # during the vmlinux link and contains the exported kernel symbols
-          # required by modpost for Kasumi.
-          if [ ! -s "$GITHUB_WORKSPACE/kout/Module.symvers" ]; then
-            if [ ! -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers" ]; then
-              echo "::error::Neither kout/Module.symvers nor kout/vmlinux.symvers exists"
-              exit 1
-            fi
-            cp "$GITHUB_WORKSPACE/kout/vmlinux.symvers" \
-               "$GITHUB_WORKSPACE/kout/Module.symvers"
-            echo "✅ Prepared kout/Module.symvers from kout/vmlinux.symvers"
-          fi
-
-          echo "🔧 Building Kasumi against the prepared 6.6.143 kernel..."
-          set -o pipefail
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="ccache clang" \
-            LD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            HOSTLD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            O=$GITHUB_WORKSPACE/kout \
-            M=$GITHUB_WORKSPACE/kernel_workspace/kasumi/src \
-            modules 2>&1 | tee -a /tmp/kasumi-kbuild.log
-
-          KASUMI_KO="$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/kasumi_lkm.ko"
-          if [ ! -f "$KASUMI_KO" ]; then
-            echo "::error::Kasumi module was not produced: $KASUMI_KO"
-            find "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src" -maxdepth 1 -type f -name '*.ko' -print
-            exit 1
-          fi
-
-          mkdir -p "$GITHUB_WORKSPACE/kasumi-artifact"
-          cp "$KASUMI_KO" "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-          cp "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/Module.symvers" "$GITHUB_WORKSPACE/kasumi-artifact/" 2>/dev/null || true
-
-          echo "✅ Kasumi LKM built successfully:"
-          ls -lh "$GITHUB_WORKSPACE/kasumi-artifact/"
-          file "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-
-      - name: 📦 Save New CCache
-        if: success()
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 📦 Save LTO CCache
-        if: success() && inputs.lto_type == 'thin'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 🧠 Package AK3 ZIP
-        id: create_zip
-        run: |
-          cd kernel_workspace
-          git clone https://github.com/palazik/AnyKernel3 --depth=1
-          rm -rf ./AnyKernel3/.git
-          cd AnyKernel3
-          cp $GITHUB_WORKSPACE/kout/arch/arm64/boot/Image ./Image
-          if [[ ! -f ./Image ]]; then
-            echo "Kernel Image not found, build may have failed."
-            exit 1
-          fi
-          case "${{ inputs.ksu_type }}" in
-            "SukiSU Ultra") KSU_TYPENAME="SukiSU-Ultra" ;;
-            "KernelSU Next") KSU_TYPENAME="KSUNext" ;;
-            *) KSU_TYPENAME="${{ inputs.ksu_type }}" ;;
-          esac
-          if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
-            wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
-          fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts.zip
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          zip -r ../$AK3_NAME ./*
-          echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
-
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "Author: $GITHUB_ACTOR" > ./ak3.log
-          echo "Repo: $GITHUB_REPOSITORY" >> ./ak3.log
-          echo "Branch: $GITHUB_REF_NAME" >> ./ak3.log
-          echo "Run ID: $GITHUB_RUN_ID" >> ./ak3.log
-          echo "Commit: $GITHUB_SHA" >> ./ak3.log
-          echo "Time: $TIME_NOW" >> ./ak3.log
-          echo "Kernel Ver: $FULL_VERSION" >> ./ak3.log
-          echo "KSU Branch: ${KSU_TYPENAME}" >> ./ak3.log
-          echo "KSU Ver: ${KSUVER}" >> ./ak3.log
-          echo "SuSFS: ${{ github.event.inputs.SUSFS }}" >> ./ak3.log
-          echo "LZ4: ${{ github.event.inputs.lz4_enable }}" >> ./ak3.log
-          echo "LZ4KD: ${{ github.event.inputs.lz4kd_enable }}" >> ./ak3.log
-          echo "BBR&Brutal: ${{ github.event.inputs.bbr_enable }}" >> ./ak3.log
-          echo "BBRv3: true (stock)" >> ./ak3.log
-          echo "ADIOS: ${{ github.event.inputs.adios_enable }}" >> ./ak3.log
-          echo "Re-Kernel: ${{ github.event.inputs.rekernel_enable }}" >> ./ak3.log
-          echo "BBG: ${{ github.event.inputs.baseband_guard }}" >> ./ak3.log
-          echo "NTSync: ${{ github.event.inputs.ntsync_enable }}" >> ./ak3.log
-          echo "Droidspaces: ${{ github.event.inputs.droidspaces_enable }}" >> ./ak3.log
-          echo "IP_SET+IPv6NAT: ${{ github.event.inputs.ip_set_enable }}" >> ./ak3.log
-          echo "TTL: ${{ github.event.inputs.ttl_enable }}" >> ./ak3.log
-          echo "MemOpt: ${{ github.event.inputs.mem_opt_patches }}" >> ./ak3.log
-          echo "BORE: ${{ github.event.inputs.bore_enable }}" >> ./ak3.log
-          zip -z ../$AK3_NAME < ./ak3.log
-
-      - name: 📤 Upload Kasumi LKM
-        if: inputs.ksumi_lkm
+      - name: Preserve VPNHide v3 KMI evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kasumi-lkm-${{ env.KERNEL_FULL_VERSION }}
+          name: vpnhide-v3-kmi-${{ github.run_id }}
           path: |
-            ${{ github.workspace }}/kasumi-artifact/kasumi_lkm.ko
-            ${{ github.workspace }}/kasumi-artifact/Module.symvers
-
-      - name: 📤 Upload AnyKernel3
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.create_zip.outputs.ak3name }}
-          path: ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip
-
-      - name: 📝 Make ZRAM module
-        run: |
-          ZRAM_KO=$(find $GITHUB_WORKSPACE/kout -name "zram.ko" | head -1)
-          if [ -z "$ZRAM_KO" ]; then
-            echo "⚠️ zram.ko not found, skipping"
-            exit 0
-          fi
-          curl -L "https://github.com/cctv18/oppo_oplus_realme_sm8750/raw/refs/heads/main/zram.zip" -o zram.zip
-          unzip -q zram.zip -d zram
-          find zram -name "zram.ko" -exec cp "$ZRAM_KO" {} \;
-          rm -f zram.zip
-          echo "✅ Done!"
-
-      - name: 📤 Upload zram.zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: zram-module
-          path: ./zram/*
-
-      - name: Send Telegram Notification (Success)
-        if: success()
-        continue-on-error: true
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_HASH=$(echo "${{ github.sha }}" | cut -c1-8)
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-
-
-          CAPTION="✅ <b>Kernel Build Successful!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$COMMIT_HASH</a>
-          🔧 <b>Kernel features:</b> see workflow configuration"
-
-          ZIP_PATH=$(ls ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip | head -n 1)
-          curl --silent --show-error --fail-with-body \
-            --retry 4 --retry-all-errors --retry-delay 2 \
-            --connect-timeout 15 --max-time 180 \
-            -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-            -F chat_id="$TELEGRAM_CHAT_ID" \
-            -F document="@$ZIP_PATH" \
-            -F caption="$CAPTION" \
-            -F parse_mode="HTML"
-
-      - name: Send Telegram Notification (Failure)
-        if: failure()
-        continue-on-error: true
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          CAPTION="❌ <b>Kernel Build Failed!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$(echo "${{ github.sha }}" | cut -c1-8)</a>"
-
-          if [ -s /tmp/kbuild.log ]; then
-            tail -n 3000 /tmp/kbuild.log > /tmp/kbuild_tail.log
-            curl --silent --show-error --fail-with-body \
-              --retry 4 --retry-all-errors --retry-delay 2 \
-              --connect-timeout 15 --max-time 180 \
-              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-              -F chat_id="$TELEGRAM_CHAT_ID" \
-              -F document="@/tmp/kbuild_tail.log" \
-              -F caption="$CAPTION" \
-              -F parse_mode="HTML"
-          else
-            curl --silent --show-error --fail-with-body \
-              --retry 4 --retry-all-errors --retry-delay 2 \
-              --connect-timeout 15 --max-time 180 \
-              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
-              -d chat_id="$TELEGRAM_CHAT_ID" \
-              -d text="$CAPTION" \
-              -d parse_mode="HTML"
-          fi
-
-  release:
-    needs: build
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
-      actions: read
-
-    steps:
-      - name: Download ZIP Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.build.outputs.ak3name }}
-          path: ./release_zips
-
-      - name: Set Environment Variables
-        run: |
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          echo "FULL_VERSION=$FULL_VERSION" >> $GITHUB_ENV
-          TIME="$(TZ='Asia/Shanghai' date +'%y%m%d%H%M%S')"
-          TIME_FORM="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "TIME=$TIME" >> $GITHUB_ENV
-          echo "TIME_FORM=$TIME_FORM" >> $GITHUB_ENV
-          TAG_HEAD="OPPO-OPlus-Realme-build"
-          echo "TAG_HEAD=$TAG_HEAD" >> $GITHUB_ENV
-          echo "KSU_TYPENAME=${{ inputs.ksu_type }}" >> $GITHUB_ENV
-
-      - name: Create Release
-        if: ${{ github.event.inputs.github_release == 'true' }}
-        id: create_release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cat << 'EOF' > release_notes.md
-          ### 📱 OnePlus 13 ${{ inputs.ksu_type }} SM8750 AOSP Clang
-          > ⚠️ **ROM Compatibility:** Built with **AOSP Clang** for **AOSP-based ROMs** only. To flash on **ColorOS / OxygenOS**, run the `OP13 Kernel Build` workflow yourself (ZyCromerZ Clang builds are for ColorOS / OxygenOS only).
-
-          - **Kernel Version:** ${{ env.FULL_VERSION }}
-          - **Build Time:** ${{ env.TIME_FORM }}
-          - **KSU Branch:** ${{ inputs.ksu_type }}
-          - **SuSFS:** ${{ github.event.inputs.SUSFS }}
-          - **NTSync:** ${{ github.event.inputs.ntsync_enable }}
-          - **Droidspaces:** ${{ github.event.inputs.droidspaces_enable }}
-          - **IP_SET + IPv6 NAT:** ${{ github.event.inputs.ip_set_enable }}
-          - **TTL Target:** ${{ github.event.inputs.ttl_enable }}
-          - **Memory & Scheduler Optimizations:** ${{ github.event.inputs.mem_opt_patches }}
-          - **Multi-Manager:** true
-          - **LZ4:** ${{ github.event.inputs.lz4_enable }}
-          - **LZ4KD:** ${{ github.event.inputs.lz4kd_enable }}
-          - **BTF + eBPF + FUSE-BPF:** ${{ github.event.inputs.bpf_stack_enable }}
-          - **BBR/Brutal:** ${{ github.event.inputs.bbr_enable }}
-          - **BBRv3:** true (stock)
-          - **ADIOS IO:** ${{ github.event.inputs.adios_enable }}
-          - **Baseband Guard:** ${{ github.event.inputs.baseband_guard }}
-          - **Fengchi:** ${{ github.event.inputs.fengchi }}
-          - **Oryon CPU Optimizations:** ${{ github.event.inputs.cpu_opt }}
-          - **Unicode Fix:** true (stock)
-          - **BORE Scheduler:** ${{ github.event.inputs.bore_enable }}
-          - **WireGuard:** ${{ github.event.inputs.wireguard }}
-          - **LRNG v60:** ${{ github.event.inputs.lrng_enable }}
-          - **Wakelock Blocker:** ${{ github.event.inputs.wakelock_blocker }}
-          EOF
-
-          gh release create "${{ env.TAG_HEAD }}-${{ env.TIME }}" \
-            --repo "${{ github.repository }}" \
-            --title "${{ env.TAG_HEAD }}-${{ env.FULL_VERSION }}" \
-            --notes-file release_notes.md \
-            release_zips/AnyKernel3_*.zip
+            vpnhide-kmi-evidence/
+            kernel-source-archive.sha256
+            kernel-source-revision.txt
+            vpnhide-backend-revision.txt
+            kout/.config
+            kout/vmlinux.symvers
+            /tmp/kbuild.log
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,79 @@
+{
+  "profile": "v3-b8b73c31",
+  "backend_sha": "b8b73c31e686db7795fd430318ddc28369a75860",
+  "kernel_sha": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "kernel_c_files": [
+    "kernel/bpf/syscall.c",
+    "net/core/dev_ioctl.c",
+    "net/core/fib_rules.c",
+    "net/core/neighbour.c",
+    "net/core/net-procfs.c",
+    "net/core/rtnetlink.c",
+    "net/core/sock.c",
+    "net/ethtool/netlink.c",
+    "net/ipv4/devinet.c",
+    "net/ipv4/fib_semantics.c",
+    "net/ipv4/fib_trie.c",
+    "net/ipv4/ip_sockglue.c",
+    "net/ipv4/route.c",
+    "net/ipv4/udp.c",
+    "net/ipv6/addrconf.c",
+    "net/ipv6/addrlabel.c",
+    "net/ipv6/af_inet6.c",
+    "net/ipv6/datagram.c",
+    "net/ipv6/ip6_fib.c",
+    "net/ipv6/ipv6_sockglue.c",
+    "net/ipv6/route.c",
+    "net/ipv6/udp.c",
+    "net/sched/cls_api.c",
+    "net/sched/sch_api.c",
+    "net/socket.c"
+  ],
+  "backend_exports_by_object": {
+    "security/vpnhide/core": [
+      "vpnhide_should_hide_ifname"
+    ],
+    "security/vpnhide/hook_fs": [
+      "vpnhide_bpf_lookup_elem",
+      "vpnhide_bpf_lookup_batch"
+    ],
+    "security/vpnhide/hook_netlink": [
+      "vpnhide_rewrite_getroute",
+      "vpnhide_hidden_route_reply",
+      "vpnhide_should_hide_dev_hook",
+      "vpnhide_should_hide_ifindex",
+      "vpnhide_point_route_hidden",
+      "vpnhide_point_query_error",
+      "vpnhide_netconf_missing_error",
+      "vpnhide_should_hide_ioctl_name",
+      "vpnhide_should_hide_ioctl",
+      "vpnhide_should_hide_ifconf",
+      "vpnhide_should_hide_qdisc",
+      "vpnhide_should_hide_dev",
+      "vpnhide_skip_fib_rule"
+    ],
+    "security/vpnhide/hook_socket": [
+      "vpnhide_setsockopt_sock",
+      "vpnhide_should_hide_sock_ifindex",
+      "vpnhide_pktoptions_hidden",
+      "vpnhide_deny_bind_index",
+      "vpnhide_getsockopt_post",
+      "vpnhide_pktinfo4_post",
+      "vpnhide_pktinfo6_post",
+      "vpnhide_connect_pre",
+      "vpnhide_bind_pre",
+      "vpnhide_bind_post",
+      "vpnhide_listen_post",
+      "vpnhide_getname_post",
+      "vpnhide_inet6_bind_ll",
+      "vpnhide_udpv6_sendmsg_ll",
+      "vpnhide_udp_sendmsg",
+      "vpnhide_udp_sendmsg_pre",
+      "vpnhide_bind",
+      "vpnhide_connect",
+      "vpnhide_getname",
+      "vpnhide_setsockopt",
+      "vpnhide_getsockopt"
+    ]
+  }
+}

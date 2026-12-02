@@ -1,0 +1,9 @@
+{
+  "source_run": 46201481825,
+  "artifact_id": 15286650728,
+  "source_backend": "bc55448046fd120c25ab110697deccec74681eaa",
+  "source_symvers_sha256": "3d6e95d80de6611bd319a421425a04c78f4ae3f1b2c224401d4f8f8c9f2a3fe3",
+  "non_vpnhide_count": 17416,
+  "canonical_sha256": "a3d6843d157ff2b1400991e083ac7221175b7ad0092ddee189263e36850aa4f4",
+  "canonical_format": "sort by symbol name; name, normalized CRC, remaining vmlinux.symvers fields separated by tabs, newline per record; exclude vpnhide_ prefix"
+}
