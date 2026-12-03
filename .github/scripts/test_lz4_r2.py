@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 import lz4_r2 as l
+from lz4_port_adapter import fix_kernel_macro_collisions
 from dependency_kmi_gate import compare, REQUIRED_CONFIG
 
 class Gates(unittest.TestCase):
@@ -21,7 +22,7 @@ class Gates(unittest.TestCase):
             l.dump(p/'lz4-source.json',rows)
             (p/'source-files.sha256').write_text(''.join(f'{v}  {n}\n' for n,v in rows.items() if not n.endswith('.S'))+'0'*64+'  kernel/other.c\n')
         l.dump(self.b/'lz4-port.json',{'status':'APPLIED_FOR_RESEARCH','upstream_commit':self.c['upstream_commit'],'host_tests_passed':True,'changed_paths':self.c['changed_paths'],'unreviewed_internal_state_or_removed_helper_hits':[]})
-        l.dump(self.b/'lz4-host-tests.json',{'status':'PASS'})
+        l.dump(self.b/'lz4-host-tests.json',{'status':'PASS','kernel_macro_collision_stubs':['current','noinline']})
     def check(self):return l.paired_source_checks(self.a,self.b)[0]
     def test_exact(self):self.assertTrue(all(self.check().values()))
     def test_assembly_drift(self):
@@ -36,6 +37,21 @@ class Gates(unittest.TestCase):
     def test_host_test_fail(self):
         l.dump(self.b/'lz4-host-tests.json',{'status':'FAIL'})
         self.assertFalse(self.check()['lz4_preflight_and_host_tests_passed'])
+    def test_missing_macro_stub_evidence(self):
+        l.dump(self.b/'lz4-host-tests.json',{'status':'PASS'})
+        self.assertFalse(self.check()['lz4_preflight_and_host_tests_passed'])
+    def test_kernel_macro_token_rename(self):
+        original = ('U32 const current = 0;\n' * 2 +
+                    'current += 1;\n' * 15 +
+                    '/* current */\n// current\n"current";\n' +
+                    'static __attribute__((noinline))')
+        actual=fix_kernel_macro_collisions(original)
+        self.assertEqual(actual.count('lz4CurrentIndex'),17)
+        self.assertIn('/* current */\n// current\n"current";',actual)
+        self.assertIn('static __attribute__((__noinline__))',actual)
+    def test_kernel_macro_anchor_drift(self):
+        with self.assertRaises(AssertionError):
+            fix_kernel_macro_collisions('U32 const current = 0;')
     def test_strict_crc(self):
         cfg=dict(REQUIRED_CONFIG)
         self.assertFalse(compare({'x':['0x00000000','vmlinux','EXPORT_SYMBOL']},{'x':['0x00000001','vmlinux','EXPORT_SYMBOL']},cfg,cfg,'lz4-1111')['pass'])

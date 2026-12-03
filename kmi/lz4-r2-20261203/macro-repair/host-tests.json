@@ -1,0 +1,41 @@
+{
+  "block_decode_checks": 2560,
+  "destsize_cross_checks": 16,
+  "dictionary_cross_checks": 8,
+  "encoded_blocks": 320,
+  "hc_allocation_checks": 9,
+  "input_mode_cases": 160,
+  "kernel_macro_collision_stubs": [
+    "current",
+    "noinline"
+  ],
+  "limits": [
+    "host x86_64 C paths only",
+    "ARM64 wrappers tested without NEON acceleration",
+    "canary checks are not sanitizer or full memory-safety proof"
+  ],
+  "max_static_or_bounded_host_stack_frame": {
+    "baseline": 496,
+    "candidate": 528
+  },
+  "ring_wraps": 60,
+  "status": "PASS",
+  "stream_blocks": 1152,
+  "stream_cases": 12,
+  "versions": [
+    11000,
+    11101
+  ],
+  "workspaces": [
+    {
+      "fast": 16416,
+      "hc": 262200,
+      "ring_margin": 14
+    },
+    {
+      "fast": 16416,
+      "hc": 262200,
+      "ring_margin": 64
+    }
+  ]
+}

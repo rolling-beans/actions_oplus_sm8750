@@ -209,3 +209,13 @@ Fresh CI and separate boot authorization still required.
 ### R2 LZ4 1.11.1 independent preflight
 
 Pinned upstream aa4647fa, host cross-version preflight passed. The new lz4-1111 profile runs strict independent ARM64/KMI comparison with exact four-file source scope, explicit assembly hashes, object-level CRC evidence and required LZ4 BTF coverage. No ZSTD exception and no flashable output. [Preflight evidence](../kmi/lz4-r2-20261203/preflight/README.md). Fresh CI and device tests pending.
+
+### R2 LZ4 first ARM64 attempt: compiler macro repair
+
+Run 47178204507: control PASS; LZ4 candidate failed at object compilation
+because of the kernel current and noinline macros. Reproduced both errors
+locally using the exact artifact-matching source and actual macro
+definitions in the test stubs. The fix is limited to 17 identifier
+renames and the reserved __noinline__ attribute spelling in lz4.c. Full
+host preflight and all 52 tests PASS; the strict KMI gate is unchanged.
+[Repair evidence](../kmi/lz4-r2-20261203/macro-repair/README.md).

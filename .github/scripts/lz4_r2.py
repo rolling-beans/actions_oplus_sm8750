@@ -68,7 +68,7 @@ def host_headers(root):
     # Test-only stand-ins. They are never placed in the kernel tree.
     headers={
       'linux/types.h':'#ifndef HOST_LINUX_TYPES\n#define HOST_LINUX_TYPES\n#include <stdint.h>\n#include <stddef.h>\n#include <stdbool.h>\n#include <sys/types.h>\ntypedef uint8_t u8;\ntypedef uint16_t u16;\ntypedef uint32_t u32;\ntypedef uint64_t u64;\n#endif\n',
-      'linux/compiler.h':'#ifndef HOST_LINUX_COMPILER\n#define HOST_LINUX_COMPILER\n#define likely(x) __builtin_expect(!!(x),1)\n#define unlikely(x) __builtin_expect(!!(x),0)\n#define asmlinkage\n#define __read_mostly\n#endif\n',
+      'linux/compiler.h':'#ifndef HOST_LINUX_COMPILER\n#define HOST_LINUX_COMPILER\n#define likely(x) __builtin_expect(!!(x),1)\n#define unlikely(x) __builtin_expect(!!(x),0)\n#define asmlinkage\n#define __read_mostly\nstruct task_struct;\nstatic inline struct task_struct *get_current(void) { return (struct task_struct *)0; }\n#define current get_current()\n#define noinline __attribute__((__noinline__))\n#endif\n',
       'linux/errno.h':'#include_next <linux/errno.h>\n',
       'linux/export.h':'#define EXPORT_SYMBOL(s)\n',
       'linux/limits.h':'#include <limits.h>\n',
@@ -87,7 +87,7 @@ def run_host(old,new,work,evidence):
             objs=[]
             for stem in ('lz4','lz4hc'):
                 obj=out/(stem+'.o')
-                cmd=['gcc','-O2','-g','-fPIC','-fstack-usage','-DLZ4_FREESTANDING=1','-DLZ4_FAST_DEC_LOOP=1','-Werror=implicit-function-declaration','-Werror=incompatible-pointer-types','-Werror=frame-larger-than=8192','-I'+str(hdr),'-c',str(root/'lib/lz4'/f'{stem}.c'),'-o',str(obj)]
+                cmd=['gcc','-O2','-g','-fPIC','-fstack-usage','-DLZ4_FREESTANDING=1','-DLZ4_FAST_DEC_LOOP=1','-Werror=implicit-function-declaration','-Werror=incompatible-pointer-types','-Werror=frame-larger-than=8192','-Werror=attributes','-Werror=strict-prototypes','-I'+str(hdr),'-c',str(root/'lib/lz4'/f'{stem}.c'),'-o',str(obj)]
                 subprocess.run(cmd,check=True,stdout=log,stderr=subprocess.STDOUT);objs.append(obj)
             vals=[]
             for p in out.glob('*.su'):
@@ -103,6 +103,7 @@ def run_host(old,new,work,evidence):
     tests=json.loads(subprocess.check_output([sys.executable,str(HERE/'test_lz4_port.py'),*map(str,libs)],text=True))
     assert tests['status']=='PASS'
     tests['max_static_or_bounded_host_stack_frame']=max_stack
+    tests['kernel_macro_collision_stubs']=['current','noinline']
     dump(evidence/'lz4-host-tests.json',tests)
     return tests
 
@@ -145,7 +146,7 @@ def paired_source_checks(a,b):
     checks={
       'lz4_exact_sources_including_assembly':json.loads((a/'lz4-source.json').read_text())==c['baseline'] and json.loads((b/'lz4-source.json').read_text())==c['candidate'],
       'only_four_reviewed_lz4_source_files_changed':set(delta)==set(c['changed_paths']) and all(delta[k]==[c['baseline'][k],c['candidate'][k]] for k in delta),
-      'lz4_preflight_and_host_tests_passed':report=={'status':'APPLIED_FOR_RESEARCH','upstream_commit':c['upstream_commit'],'host_tests_passed':True,'changed_paths':c['changed_paths'],'unreviewed_internal_state_or_removed_helper_hits':[]} and tests['status']=='PASS',
+      'lz4_preflight_and_host_tests_passed':report=={'status':'APPLIED_FOR_RESEARCH','upstream_commit':c['upstream_commit'],'host_tests_passed':True,'changed_paths':c['changed_paths'],'unreviewed_internal_state_or_removed_helper_hits':[]} and tests['status']=='PASS' and tests.get('kernel_macro_collision_stubs')==['current','noinline'],
     }
     return checks,delta
 

@@ -19,7 +19,7 @@
     "fs/incfs/data_mgmt.c": "efc2d79f9833f09b79a02495a62d7b773b04d64f34eac04417ab5264447709aa",
     "include/linux/lz4.h": "2cbb41b944724a8b5efb121fd874a13a7c767bec68cc720ffb365ed8a28ff4fb",
     "lib/lz4/Makefile": "de0cfbad589b719d1a2cdf61551e21492276d0e25ea46a7143992b51d26aed3b",
-    "lib/lz4/lz4.c": "4cd04f42b61d4e7b8f5667fa5675472076457ca9754889d069da81a6ccd4837d",
+    "lib/lz4/lz4.c": "8dcba60ab895fb64a10bf45526de313e1a91ab4c91be0d9f473648e8d663cbef",
     "lib/lz4/lz4.h": "31918058568810502f24b420ca9b9be4299623f87a159e58dd99c9b11dec2781",
     "lib/lz4/lz4armv8/lz4accel.c": "c9c12814fd447d0f92947b9968432bafffab44298b72833dd2de04627ba9dc3e",
     "lib/lz4/lz4armv8/lz4accel.h": "e7ad3b96e7b8e58a3176ea6cc93c071846a6fca8e37d09aec2b406658457b2b1",

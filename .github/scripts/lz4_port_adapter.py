@@ -36,6 +36,25 @@ def decl(s,name):
 def drop_between(s,start,end):
     a=s.index(start);b=s.index(end,a);return s[:a]+s[b:]
 
+# Match C comments and literals as indivisible tokens so the rename changes
+# only actual identifier tokens, not commentary or string content.
+CURRENT_TOKEN = re.compile(
+    r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|\bcurrent\b", re.S
+)
+
+def fix_kernel_macro_collisions(s):
+    # Both local index declarations and their references are new in 1.11.1.
+    # This is deliberately tied to the exact pinned upstream input.
+    assert s.count("U32 const current = ") == 2
+    assert not re.search(r"\blz4CurrentIndex\b", s)
+    count = sum(m.group() == "current" for m in CURRENT_TOKEN.finditer(s))
+    assert count == 17, count
+    s = CURRENT_TOKEN.sub(lambda m: "lz4CurrentIndex" if m.group() == "current" else m.group(), s)
+    # Linux compiler_attributes.h defines the bare token noinline as a
+    # macro; the reserved attribute spelling is not macro-expanded.
+    return once(s, "static __attribute__((noinline))",
+                   "static __attribute__((__noinline__))")
+
 def generate(old,new):
     outputs={}
     b={n:(old/n).read_text() for n in ('lz4.c','lz4.h','lz4hc.c','lz4hc.h')}
@@ -73,7 +92,7 @@ def generate(old,new):
     hc=once(hc,decl(hc,'LZ4_compress_HC'),decl(b['lz4hc.h'],'LZ4_compress_HC'))
     outputs['lz4hc.h']=hc
 
-    c=u['lz4.c']
+    c=fix_kernel_macro_collisions(u['lz4.c'])
     c=once(c,'#  define LZ4_HEAPMODE 0','#  define LZ4_HEAPMODE 1')
     c=once(c,'#  include <string.h>   /* memset, memcpy */','#  include <linux/string.h>   /* memset, memcpy */')
     c=once(c,'#include <limits.h>','#include <linux/limits.h>')
