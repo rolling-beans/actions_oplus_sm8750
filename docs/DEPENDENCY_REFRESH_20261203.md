@@ -233,3 +233,16 @@ and tool provenance checks are required. Offline comparison with
 the reused control reproduces the original strict rejection; 66 tests
 PASS. Fresh reuse CI not yet tested. No ABI exception introduced.
 [Linked review and control reuse](../kmi/lz4-r2-20261203/linked-review/README.md).
+
+### R2 LZ4 exact reviewed delta admission
+
+Owner-approved LZ4-only rule binds exactly the three measured HC CRC pairs,
+two measured BTF shapes (35 selected layouts total), both complete linked
+tables, 19 object CRCs, genksyms type tables, exact source/tool/config
+and caller evidence, unchanged recipe, and hash-pinned consumer replay.
+All 34,360 stored module imports match both linked tables, including the
+separately resolved first-stage cohorts. Re-evaluation of run 47185917933:
+44/44 original-pair and 45/45 pinned-control checks PASS; 12 real artifact
+mutations rejected. All 88 infrastructure tests PASS and ZSTD remains 41/41.
+No fresh CI compilation, device or flash action. Strict equality remains
+false and visible. [Admission evidence](../kmi/lz4-r2-20261203/admission/README.md).

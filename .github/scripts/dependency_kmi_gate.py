@@ -91,6 +91,7 @@ def historical(ref,candidate,out,profile):
     cmp=compare(old,new,config(c),config(candidate/".config"),profile)
     accepted=cmp["pass"]
     admission="STRICT_IDENTICAL"
+    review_run=None
     if profile=="zstd-160":
         from zstd_reviewed_admission import read_review, linked_checks, consumer_checks, REVIEW_RUN
         review,audit=read_review()
@@ -99,10 +100,21 @@ def historical(ref,candidate,out,profile):
         checks["review_candidate_exact_config_bytes"]=digest(candidate/".config")==review["candidate"]["evidence_files_sha256"]["effective.config"]
         accepted=all(checks.values())
         admission="REVIEWED_ZSTD_LINKED_DELTA_PENDING_PAIRED"
+        review_run=REVIEW_RUN
+    elif profile=="lz4-1111":
+        from lz4_reviewed_admission import read_review, linked_checks, consumer_checks, recipe_checks, REVIEW_RUN
+        review,audit=read_review()
+        checks.update(linked_checks(review,old,new,cmp))
+        checks.update(consumer_checks(review,audit))
+        checks.update(recipe_checks(review))
+        checks["lz4_review_candidate_exact_config_bytes"]=digest(candidate/".config")==review["candidate"]["evidence_files_sha256"]["effective.config"]
+        accepted=all(checks.values())
+        admission="REVIEWED_LZ4_LINKED_DELTA_PENDING_PAIRED"
+        review_run=REVIEW_RUN
     return finish(out/"historical-report.json",{"status":"PASS" if all(checks.values()) and accepted else "FAIL",
           "reference_run":REFERENCE_RUN,"profile":profile,"reference_checks":checks,"comparison":cmp,
           "admission":admission,"strict_identical":cmp["pass"],
-          "reviewed_consumer_snapshot_run":REVIEW_RUN if profile=="zstd-160" else None,
+          "reviewed_consumer_snapshot_run":review_run,
           "module_imports_independently_rechecked":False,"boot_tested":False})
 
 def unique_evidence(root,profile):
@@ -168,6 +180,8 @@ def paired(root,profile,out,reuse_lz4_control=False):
     checks["selected_btf_present"]=not la["missing_required"] and not lb["missing_required"]
     checks["selected_btf_layouts_identical"]=not layouts
     checks["linked_exports_and_config"]=cmp["pass"]
+    admission="STRICT_EQUALITY"
+    review_run=None
     if profile == "zstd-160":
         zstd_required={"ZSTD_CCtx_s","ZSTD_CCtx_params_s","ZSTD_CDict_s","ZSTD_DCtx_s",
                        "ZSTD_DDict_s","ZSTD_MatchState_t","ZSTD_inBuffer_s","ZSTD_outBuffer_s","zstd_ctx"}
@@ -181,13 +195,23 @@ def paired(root,profile,out,reuse_lz4_control=False):
         checks.pop("selected_btf_layouts_identical")
         checks.pop("linked_exports_and_config")
         checks.update(paired_checks(review,audit,a,b,old,new,cmp,la,lb,layouts,obj_a,obj_b))
+        admission="REVIEWED_ZSTD_DELTA"
+        review_run=REVIEW_RUN
         changed=bool(source_delta)
     elif profile == "lz4-1111":
         from lz4_r2 import LZ4_REQUIRED
         checks["lz4_btf_coverage"]=LZ4_REQUIRED<=la["layouts"].keys() and LZ4_REQUIRED<=lb["layouts"].keys()
         obj_a,obj_b=[json.loads((p/"lz4-kmi/linked-report.json").read_text()) for p in (a,b)]
         checks["lz4_objects_match_linked"]=obj_a["status"]==obj_b["status"]=="PASS" and len(obj_a["object_crc"])==len(obj_b["object_crc"])==19
-        checks["lz4_object_crcs_identical"]=obj_a["object_crc"]==obj_b["object_crc"]
+        # Only the exact version-specific review replaces equality; no
+        # blanket LZ4 prefix whitelist or global CRC/type relaxation.
+        from lz4_reviewed_admission import read_review, paired_checks, REVIEW_RUN
+        review,audit=read_review()
+        checks.pop("selected_btf_layouts_identical")
+        checks.pop("linked_exports_and_config")
+        checks.update(paired_checks(review,audit,a,b,old,new,cmp,la,lb,layouts,obj_a,obj_b))
+        admission="REVIEWED_LZ4_DELTA"
+        review_run=REVIEW_RUN
         changed=bool(source_delta)
     else:
         changed=bool(tool_deltas[expected])
@@ -196,11 +220,11 @@ def paired(root,profile,out,reuse_lz4_control=False):
                        "layout_delta":layouts,"source_delta":source_delta,"comparison":cmp,
                        "strict_identical_exports_and_config":cmp["pass"],
                        "strict_identical_selected_btf":not layouts,
-                       "admission":"REVIEWED_ZSTD_DELTA" if profile=="zstd-160" else "STRICT_EQUALITY",
-                       "reviewed_consumer_snapshot_run":REVIEW_RUN if profile=="zstd-160" else None,
+                       "admission":admission,
+                       "reviewed_consumer_snapshot_run":review_run,
                        "boot_tested":False,"flash_authorized":False,
                        "control_reference":control_reference,
-                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; source/tool comparison; pinned control reuse is explicit; reviewed ZSTD exception is snapshot-bound, not proof of bootability"})
+                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; source/tool comparison; pinned control reuse is explicit; reviewed library exceptions are snapshot-bound, not proof of bootability"})
 
 if __name__=="__main__":
     if sys.argv[1]=="historical":

@@ -91,6 +91,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_reviewed_admission.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_r2.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_pinned_lz4_control.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_reviewed_admission.py
 
       - name: Verify pinned LZ4 control before allocating build resources
         if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control

@@ -1,0 +1,215 @@
+{
+  "artifact_sha256": {
+    "candidate": "2c3e1b26f26cd82f56d992b97b25d5e8d5f0a8fc1c418caee14f4bd35ed8d927",
+    "control": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+    "paired": "53da3626e89419db5f31af7933e52c3f58ca011b2699cf5f49a0ef143ba67365"
+  },
+  "boot_tested": false,
+  "comparison": {
+    "changed_exports": {
+      "LZ4_compress_HC_continue": [
+        [
+          "0x817590ab",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf1e19247",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "LZ4_loadDictHC": [
+        [
+          "0xd2afc8f7",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x5bc8d85e",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "LZ4_saveDictHC": [
+        [
+          "0xa3a1312e",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xb3f4c597",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ]
+    },
+    "config_delta": {},
+    "new_export_count": 17453,
+    "old_export_count": 17453,
+    "pass": false,
+    "required_config_failures": {},
+    "unapproved_config_delta": {}
+  },
+  "consumer_replay_sha256": "9851c4ed52fef470050e9a9ab434a3c19cf8d53493be3efc6c2cf4bf6271e7ef",
+  "consumer_snapshot_refreshed": false,
+  "control_reference": {
+    "archive_sha256": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+    "artifact_id": 15766539176,
+    "fresh_same_run": false,
+    "head_sha": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+    "job_id": 144537711915,
+    "mode": "PINNED_CONTROL",
+    "run_id": 47185917933
+  },
+  "flash_authorized": false,
+  "fresh_same_run_evidence_checks": {
+    "candidate_historical_pass": true,
+    "control_build_tools_pin": true,
+    "control_compiler_invocation": true,
+    "control_ecs_identity": true,
+    "control_historical_pass": true,
+    "identical_afdo-sha256.txt": true,
+    "identical_source-revisions.txt": true,
+    "identical_source-top-level.sha256": true,
+    "identical_vpnhide-backend-revision.txt": true,
+    "lz4-1111_build_tools_pin": true,
+    "lz4-1111_compiler_invocation": true,
+    "lz4-1111_ecs_identity": true,
+    "lz4_btf_coverage": true,
+    "lz4_exact_sources_including_assembly": true,
+    "lz4_objects_match_linked": true,
+    "lz4_preflight_and_host_tests_passed": true,
+    "lz4_review_all_imports_match": true,
+    "lz4_review_candidate_exact_genksyms": true,
+    "lz4_review_candidate_exact_objects": true,
+    "lz4_review_candidate_exact_selected_btf": true,
+    "lz4_review_candidate_exact_sources_config_tools": true,
+    "lz4_review_config_unchanged": true,
+    "lz4_review_consumer_coverage": true,
+    "lz4_review_consumer_exact_tables": true,
+    "lz4_review_consumer_identity": true,
+    "lz4_review_consumer_parse_coverage": true,
+    "lz4_review_control_exact_genksyms": true,
+    "lz4_review_control_exact_objects": true,
+    "lz4_review_control_exact_selected_btf": true,
+    "lz4_review_control_exact_sources_config_tools": true,
+    "lz4_review_exact_btf_delta_names": true,
+    "lz4_review_exact_build_recipe": true,
+    "lz4_review_exact_crc_pairs": true,
+    "lz4_review_exact_export_count": true,
+    "lz4_review_exact_linked_tables": true,
+    "lz4_review_exact_port_contract": true,
+    "lz4_review_full_host_tests": true,
+    "lz4_review_no_direct_consumers": true,
+    "lz4_review_no_unreviewed_source_consumers": true,
+    "only_four_reviewed_lz4_source_files_changed": true,
+    "selected_btf_present": true,
+    "unchanged_build-tools": true,
+    "unchanged_ccache": true,
+    "unchanged_clang": true
+  },
+  "layout_delta_names": [
+    "LZ4HC_CCtx_internal",
+    "LZ4_streamHC_u"
+  ],
+  "negative_real_artifact_mutations": {
+    "Kconfig": "lz4_review_config_unchanged",
+    "added_export": "lz4_review_exact_export_count",
+    "changed_type_record": "lz4_review_candidate_exact_genksyms",
+    "compiler_hash": "lz4_review_candidate_exact_sources_config_tools",
+    "extra_BTF_change": "lz4_review_exact_btf_delta_names",
+    "extra_source": "lz4_review_candidate_exact_sources_config_tools",
+    "host_test_count": "lz4_review_full_host_tests",
+    "object_CRC_record": "lz4_review_candidate_exact_objects",
+    "pinned_control_mutation": "verify_evidence",
+    "source_caller": "lz4_review_no_unreviewed_source_consumers",
+    "wrong_reviewed_BTF_shape": "lz4_review_candidate_exact_selected_btf",
+    "wrong_reviewed_crc": "lz4_review_exact_crc_pairs"
+  },
+  "new_compilation": false,
+  "pinned_control_ci_workflow_executed": false,
+  "reused_control_checks": {
+    "candidate_historical_pass": true,
+    "control_build_tools_pin": true,
+    "control_compiler_invocation": true,
+    "control_ecs_identity": true,
+    "control_historical_pass": true,
+    "identical_afdo-sha256.txt": true,
+    "identical_source-revisions.txt": true,
+    "identical_source-top-level.sha256": true,
+    "identical_vpnhide-backend-revision.txt": true,
+    "lz4-1111_build_tools_pin": true,
+    "lz4-1111_compiler_invocation": true,
+    "lz4-1111_ecs_identity": true,
+    "lz4_btf_coverage": true,
+    "lz4_exact_sources_including_assembly": true,
+    "lz4_objects_match_linked": true,
+    "lz4_preflight_and_host_tests_passed": true,
+    "lz4_review_all_imports_match": true,
+    "lz4_review_candidate_exact_genksyms": true,
+    "lz4_review_candidate_exact_objects": true,
+    "lz4_review_candidate_exact_selected_btf": true,
+    "lz4_review_candidate_exact_sources_config_tools": true,
+    "lz4_review_config_unchanged": true,
+    "lz4_review_consumer_coverage": true,
+    "lz4_review_consumer_exact_tables": true,
+    "lz4_review_consumer_identity": true,
+    "lz4_review_consumer_parse_coverage": true,
+    "lz4_review_control_exact_genksyms": true,
+    "lz4_review_control_exact_objects": true,
+    "lz4_review_control_exact_selected_btf": true,
+    "lz4_review_control_exact_sources_config_tools": true,
+    "lz4_review_exact_btf_delta_names": true,
+    "lz4_review_exact_build_recipe": true,
+    "lz4_review_exact_crc_pairs": true,
+    "lz4_review_exact_export_count": true,
+    "lz4_review_exact_linked_tables": true,
+    "lz4_review_exact_port_contract": true,
+    "lz4_review_full_host_tests": true,
+    "lz4_review_no_direct_consumers": true,
+    "lz4_review_no_unreviewed_source_consumers": true,
+    "only_four_reviewed_lz4_source_files_changed": true,
+    "pinned_control_preflight_pass": true,
+    "selected_btf_present": true,
+    "unchanged_build-tools": true,
+    "unchanged_ccache": true,
+    "unchanged_clang": true
+  },
+  "schema": 1,
+  "source_commit": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+  "source_delta": {
+    "lib/lz4/lz4.c": [
+      "eecb84678ba0c0e87231b444d1d648fd0d0d28f4b73f0122868174a36af0b4ea",
+      "8dcba60ab895fb64a10bf45526de313e1a91ab4c91be0d9f473648e8d663cbef"
+    ],
+    "lib/lz4/lz4.h": [
+      "b9e49a2039db91dd527e6587e5d17ced39cc397de43013649637d9224293dc25",
+      "31918058568810502f24b420ca9b9be4299623f87a159e58dd99c9b11dec2781"
+    ],
+    "lib/lz4/lz4hc.c": [
+      "e6581efa20808e3100210d91590b1d9f74f03b2ebd2dcd7034467d4baf8305ae",
+      "af1f7442a1535ce5a46fc3fddb1608f11c9f535e8819332fd255b3fce7f32ebb"
+    ],
+    "lib/lz4/lz4hc.h": [
+      "d047a42cfd9407d65821aaf526d07c3a87920c8aaabc01fcfe1c07a24db50e64",
+      "9ed327190890156a50c680dcae75bced6367b2b4f724d1fa6788efe1ea1a9810"
+    ]
+  },
+  "source_run": 47185917933,
+  "source_scope": "exact previously built independent LZ4 candidate; no fresh CI compilation",
+  "status": "OFFLINE_REVIEWED_LZ4_DELTA_PASS",
+  "strict_control_profile_rejected_candidate": true,
+  "strict_identical_exports_and_config": false,
+  "strict_identical_selected_btf": false,
+  "tests": {
+    "generic": 13,
+    "lz4_reviewed": 22,
+    "lz4_source": 13,
+    "pinned_control": 14,
+    "total": 88,
+    "zstd_reviewed": 19,
+    "zstd_source": 7
+  },
+  "zstd_previous_artifact_replay": "41/41 PASS"
+}

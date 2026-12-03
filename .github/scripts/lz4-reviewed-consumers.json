@@ -1,0 +1,250 @@
+{
+  "all_19_lz4_export_consumers": {
+    "LZ4_arm64_decompress_safe": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_arm64_decompress_safe_partial": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_compress_HC": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_compress_HC_continue": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_compress_default": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_compress_destSize": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_compress_fast": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_fast": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_fast_continue": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_fast_usingDict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_safe": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_safe_continue": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_safe_partial": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_decompress_safe_usingDict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_loadDict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_loadDictHC": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_saveDict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_saveDictHC": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_setStreamDecode": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    }
+  },
+  "all_import_comparison": {
+    "currently_loaded": {
+      "baseline": {
+        "counts": {
+          "matched_module": 3987,
+          "matched_vmlinux": 27825
+        },
+        "modules": 570,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 3987,
+          "matched_vmlinux": 27825
+        },
+        "modules": 570,
+        "nonmatching": 0
+      }
+    },
+    "normal_unique": {
+      "baseline": {
+        "counts": {
+          "matched_module": 4460,
+          "matched_vmlinux": 29900
+        },
+        "modules": 593,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 4460,
+          "matched_vmlinux": 29900
+        },
+        "modules": 593,
+        "nonmatching": 0
+      }
+    },
+    "vendor_boot_all": {
+      "baseline": {
+        "counts": {
+          "matched_module": 2120,
+          "matched_vmlinux": 17022
+        },
+        "modules": 399,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 2120,
+          "matched_vmlinux": 17022
+        },
+        "modules": 399,
+        "nonmatching": 0
+      }
+    },
+    "vendor_boot_normal_load_closure": {
+      "baseline": {
+        "counts": {
+          "matched_module": 606,
+          "matched_vmlinux": 4833
+        },
+        "modules": 125,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 606,
+          "matched_vmlinux": 4833
+        },
+        "modules": 125,
+        "nonmatching": 0
+      }
+    }
+  },
+  "all_lz4_prefix_references": {},
+  "baseline_symvers_sha256": "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9",
+  "boot_tested": false,
+  "candidate_symvers_sha256": "a6c16ab309b7633dd6bd19abb06fbdbe0135b75786bae323483f71ac934e0a91",
+  "changed_symbol_consumers": {
+    "LZ4_compress_HC_continue": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_loadDictHC": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "LZ4_saveDictHC": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    }
+  },
+  "coverage": {
+    "actual_import_count": 34360,
+    "boot_ramdisk_duplicate_matches": 399,
+    "currently_loaded_modules": 570,
+    "exact_filesystem_inventory_matches_archive": true,
+    "incomplete_module_count": 0,
+    "independent_kmod_import_export_checks": 593,
+    "loaded_not_in_capture": 0,
+    "nonregular_module_members": 0,
+    "same_boot_id_and_active_slot_through_capture": true,
+    "source_counts": {
+      "init_boot": 0,
+      "odm": 0,
+      "odm_dlkm": 0,
+      "system_dlkm": 95,
+      "vendor_boot": 399,
+      "vendor_dlkm": 498
+    },
+    "undefined_symbol_entries": 33767,
+    "undefined_symbol_table_checked": 593,
+    "unique_binary_modules": 593,
+    "unversioned_undefined_symbol_entries": 0,
+    "vendor_boot_normal_load_dependency_closure": 125,
+    "vendor_boot_normal_load_list": 123,
+    "vendor_boot_normal_load_unresolved_dependency_count": 0,
+    "vendor_boot_recovery_load_list": 399
+  },
+  "flash_authorized": false,
+  "prior_audit_sha256": "7441b9ccef1976774df292db02e4b0ead6112ca7232c3513d168ce5468ac134c",
+  "reference_run": 47185917933,
+  "schema": 1,
+  "snapshot_date": "2026-12-03",
+  "snapshot_refreshed": false,
+  "status": "REPLAYED_SNAPSHOT_CONSUMER_COMPATIBILITY"
+}

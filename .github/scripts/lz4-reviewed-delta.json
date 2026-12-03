@@ -1,0 +1,149 @@
+{
+  "artifact_sha256": {
+    "candidate": "2c3e1b26f26cd82f56d992b97b25d5e8d5f0a8fc1c418caee14f4bd35ed8d927",
+    "control": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+    "paired": "53da3626e89419db5f31af7933e52c3f58ca011b2699cf5f49a0ef143ba67365"
+  },
+  "audit_sha256": "9851c4ed52fef470050e9a9ab434a3c19cf8d53493be3efc6c2cf4bf6271e7ef",
+  "build_recipe_sha256": "44a3d601eeafc5718aa400c9a57e94e84acf86d366f804f07baa98cf065e9902",
+  "candidate": {
+    "evidence_files_sha256": {
+      "afdo-sha256.txt": "c01ede04dc3d238385f17c35e38a7cec4aacc42d7e6f3d241c4c5c2904e39e3b",
+      "build-tools-files.sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1",
+      "build-tools-revision.txt": "774ffd0f62878273462265033af1769f1cc41d71300c29289c7ebe9174d0dc32",
+      "ccache-binary.sha256": "361c5821ba43c97e2773b5a032e8602a3fc30a74f1ace5c0dcc6ff82bc58efc5",
+      "ccache-source-revision.txt": "361c5821ba43c97e2773b5a032e8602a3fc30a74f1ace5c0dcc6ff82bc58efc5",
+      "ccache-version.txt": "162c95b84a053f2a6e08b9476b6a263a48b775bbda14af4aca566ff31327c1d4",
+      "clang-binaries.sha256": "509ee95e6e72b570bcd397954c92874fef629c09040b3bce5d4a1e9163c5811e",
+      "clang-version.txt": "37719c9eea5469281c30dbec2544262c4a416a155640a4dd42d9b73e472fe62c",
+      "compiler-invocation.txt": "542aa76d383f9cc3310eb0ab1a4876787a0a1e82b3f69f837818d68d21a32787",
+      "effective.config": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+      "lz4-callers.json": "51e8a62172491f7306a8b19447626ceafa10ce65907e42435375c1ddcd40d00a",
+      "lz4-port.json": "c13f8282ce06d87e0a9b6eff7688beddd5432a063bdc007018c7ca351a19f798",
+      "lz4-source.json": "31591c5d64ef310f234201a0b5ba019c2a2ddea0868bb237cc4eb2004e99369f",
+      "source-files.sha256": "f4e299399f83bcb9fd39a2fe65a78bd8f5d8c2c0ee7724d204e950aead6fe65e",
+      "source-revisions.txt": "a13685f0bce8d60c2ead3f7bf099888c6ae969bc856653d800fe6ce6ae66cfe0",
+      "source-top-level.sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2",
+      "vpnhide-backend-revision.txt": "9387eea79457951f716676bf7570a3c45d7ed27ead946f7c9213132e80eb3619"
+    },
+    "linked_raw_reference_sha256": "a6c16ab309b7633dd6bd19abb06fbdbe0135b75786bae323483f71ac934e0a91",
+    "linked_table_sha256": "ed11d7564764869358a17499ea4f8aa018a0498c5ecc146cf6502968e8a95920",
+    "missing_optional": [
+      "LZ4_streamDecode_t_internal",
+      "LZ4_streamHC_t_internal"
+    ],
+    "missing_required": [],
+    "multiple_definitions": [],
+    "object_crc_sha256": "b30bc9f22e6b696505139dae294202c9eaabdc9828764dd6ce433b45e2cc365a",
+    "object_export_counts": {
+      "lz4": 15,
+      "lz4hc": 4
+    },
+    "reviewed_layout_sha256": {
+      "LZ4HC_CCtx_internal": "a06b642f7cf62e4df3368d7239af13f3e380e2f97e9e08573932e34001c59efc",
+      "LZ4_streamHC_u": "8ed13491ee905756bf7bfffac373b4ca6342d16ff6958a868aa562fb8f12a26c"
+    },
+    "selected_layout_count": 35,
+    "selected_layouts_sha256": "110a2004064d9311f3e8066eb68ad5fa3568b58c43029d124b9c1c3244f9ffd8",
+    "symtypes_sha256": {
+      "lz4": "7482cdfb788d952f86b38a51f5fe25d4e455a2b7eefa75e85b27429295ec408c",
+      "lz4hc": "407804fc05f8447e38c8702c868539a6dc1562cedd89044ce5f813481e2206ef"
+    }
+  },
+  "causal_review_sha256": "1a0a808c56df8ae3f3196910965bbc48cf8df2467523f22b4fc1076b309f6749",
+  "changed_exports": {
+    "LZ4_compress_HC_continue": [
+      [
+        "0x817590ab",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf1e19247",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_loadDictHC": [
+      [
+        "0xd2afc8f7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x5bc8d85e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_saveDictHC": [
+      [
+        "0xa3a1312e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb3f4c597",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "control": {
+    "evidence_files_sha256": {
+      "afdo-sha256.txt": "c01ede04dc3d238385f17c35e38a7cec4aacc42d7e6f3d241c4c5c2904e39e3b",
+      "build-tools-files.sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1",
+      "build-tools-revision.txt": "774ffd0f62878273462265033af1769f1cc41d71300c29289c7ebe9174d0dc32",
+      "ccache-binary.sha256": "361c5821ba43c97e2773b5a032e8602a3fc30a74f1ace5c0dcc6ff82bc58efc5",
+      "ccache-source-revision.txt": "361c5821ba43c97e2773b5a032e8602a3fc30a74f1ace5c0dcc6ff82bc58efc5",
+      "ccache-version.txt": "162c95b84a053f2a6e08b9476b6a263a48b775bbda14af4aca566ff31327c1d4",
+      "clang-binaries.sha256": "509ee95e6e72b570bcd397954c92874fef629c09040b3bce5d4a1e9163c5811e",
+      "clang-version.txt": "37719c9eea5469281c30dbec2544262c4a416a155640a4dd42d9b73e472fe62c",
+      "compiler-invocation.txt": "542aa76d383f9cc3310eb0ab1a4876787a0a1e82b3f69f837818d68d21a32787",
+      "effective.config": "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f",
+      "lz4-source.json": "3ef790024d1614acea6bda5c21a22395f2e7212f5de7aa9dd3049033034225bc",
+      "source-files.sha256": "c88080c74c3d9e77f19747a360d36b650b6fc1c9f6e02294756e50ef5b77d620",
+      "source-revisions.txt": "a13685f0bce8d60c2ead3f7bf099888c6ae969bc856653d800fe6ce6ae66cfe0",
+      "source-top-level.sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2",
+      "vpnhide-backend-revision.txt": "9387eea79457951f716676bf7570a3c45d7ed27ead946f7c9213132e80eb3619"
+    },
+    "linked_raw_reference_sha256": "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9",
+    "linked_table_sha256": "0dc4d3b6760524f07bec38be272eb0450ce127d4ea3ace303ed9b04a6d908ec9",
+    "missing_optional": [
+      "LZ4_streamDecode_t_internal",
+      "LZ4_streamHC_t_internal"
+    ],
+    "missing_required": [],
+    "multiple_definitions": [],
+    "object_crc_sha256": "140568179b8727655727447ae0647d478fe904b3e3fa4d20046b85202a993f55",
+    "object_export_counts": {
+      "lz4": 15,
+      "lz4hc": 4
+    },
+    "reviewed_layout_sha256": {
+      "LZ4HC_CCtx_internal": "b3835692514631e61b6babf24e495d4b82300ba808e30e3546d32069a6109bed",
+      "LZ4_streamHC_u": "7d36032a4edd96b0b690d30b05cc876423c1f07affdfe52d2cce4480630cdebb"
+    },
+    "selected_layout_count": 35,
+    "selected_layouts_sha256": "b93a617fa530468c76f210191dc8edf60e5f57fb350302ff584e306ad604cd3d",
+    "symtypes_sha256": {
+      "lz4": "7482cdfb788d952f86b38a51f5fe25d4e455a2b7eefa75e85b27429295ec408c",
+      "lz4hc": "696d1e90ae101421f43c577baed05a391953d3a5b498389ced560d2eac421c78"
+    }
+  },
+  "export_count": 17453,
+  "host_test_semantic_sha256": "33030adb0d21efd940bb4d01348808689de7c9af389ce0d57ee5964762594bcb",
+  "layout_delta_names": [
+    "LZ4HC_CCtx_internal",
+    "LZ4_streamHC_u"
+  ],
+  "lz4_commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5",
+  "port_contract_sha256": "95163ecca84eab42643e2c975a043c69b7fa24e0a776a00382d1e38587a2ebf8",
+  "prior_audit_sha256": "7441b9ccef1976774df292db02e4b0ead6112ca7232c3513d168ce5468ac134c",
+  "profile": "lz4-1111",
+  "review_run": 47185917933,
+  "review_source_commit": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+  "schema": 1,
+  "scope": "exact measured CI delta and previously captured active firmware snapshot; not boot or flash authorization",
+  "source_caller_count": 15
+}
