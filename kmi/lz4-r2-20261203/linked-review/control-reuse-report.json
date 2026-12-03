@@ -1,0 +1,131 @@
+{
+  "boot_tested": false,
+  "changed_exports": {
+    "LZ4_compress_HC_continue": [
+      [
+        "0x817590ab",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf1e19247",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_loadDictHC": [
+      [
+        "0xd2afc8f7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x5bc8d85e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_saveDictHC": [
+      [
+        "0xa3a1312e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb3f4c597",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "consumer_snapshot": {
+    "comparison": {
+      "candidate": {
+        "module": 4460,
+        "vmlinux": 29900
+      },
+      "control": {
+        "module": 4460,
+        "vmlinux": 29900
+      }
+    },
+    "direct_LZ4_imports_and_undefined_references": 0,
+    "early_boot_duplicate_count": 399,
+    "imports": 34360,
+    "prior_audit_sha256": "7441b9ccef1976774df292db02e4b0ead6112ca7232c3513d168ce5468ac134c",
+    "snapshot_scope": "active firmware captured on 2026-12-03, not refreshed in this turn",
+    "unique_module_count": 593,
+    "unresolved_imports": 0
+  },
+  "control_reference": {
+    "archive_sha256": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+    "artifact_id": 15766539176,
+    "fresh_same_run": false,
+    "head_sha": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+    "job_id": 144537711915,
+    "mode": "PINNED_CONTROL",
+    "run_id": 47185917933
+  },
+  "flash_authorized": false,
+  "fresh_reuse_ci_tested": false,
+  "identical_to_original_fresh_paired_comparison": true,
+  "layout_delta_names": [
+    "LZ4HC_CCtx_internal",
+    "LZ4_streamHC_u"
+  ],
+  "preflight_checks": {
+    "identical_afdo-sha256.txt": true,
+    "identical_build-tools-files.sha256": true,
+    "identical_build-tools-revision.txt": true,
+    "identical_ccache-binary.sha256": true,
+    "identical_ccache-source-revision.txt": true,
+    "identical_ccache-version.txt": true,
+    "identical_clang-binaries.sha256": true,
+    "identical_clang-version.txt": true,
+    "identical_compiler-invocation.txt": true,
+    "identical_source-revisions.txt": true,
+    "identical_source-top-level.sha256": true,
+    "identical_vpnhide-backend-revision.txt": true,
+    "lz4_exact_sources_including_assembly": true,
+    "lz4_preflight_and_host_tests_passed": true,
+    "only_four_reviewed_lz4_source_files_changed": true
+  },
+  "regression_tests": {
+    "generic": 13,
+    "lz4": 13,
+    "pinned_control": 14,
+    "total": 66,
+    "zstd_reviewed": 19,
+    "zstd_source": 7
+  },
+  "source_run": 47185917933,
+  "status": "CONTROL_REUSE_VALIDATED_LZ4_STRICT_REJECTED",
+  "strict_checks": {
+    "candidate_historical_pass": false,
+    "control_build_tools_pin": true,
+    "control_compiler_invocation": true,
+    "control_ecs_identity": true,
+    "control_historical_pass": true,
+    "identical_afdo-sha256.txt": true,
+    "identical_source-revisions.txt": true,
+    "identical_source-top-level.sha256": true,
+    "identical_vpnhide-backend-revision.txt": true,
+    "linked_exports_and_config": false,
+    "lz4-1111_build_tools_pin": true,
+    "lz4-1111_compiler_invocation": true,
+    "lz4-1111_ecs_identity": true,
+    "lz4_btf_coverage": true,
+    "lz4_exact_sources_including_assembly": true,
+    "lz4_object_crcs_identical": false,
+    "lz4_objects_match_linked": true,
+    "lz4_preflight_and_host_tests_passed": true,
+    "only_four_reviewed_lz4_source_files_changed": true,
+    "pinned_control_preflight_pass": true,
+    "selected_btf_layouts_identical": false,
+    "selected_btf_present": true,
+    "unchanged_build-tools": true,
+    "unchanged_ccache": true,
+    "unchanged_clang": true
+  },
+  "unrelated_source_mutation_rejected": true
+}

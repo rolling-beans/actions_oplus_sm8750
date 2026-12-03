@@ -26,6 +26,11 @@ on:
           - ccache-refresh
           - zstd-160
           - lz4-1111
+      reuse_lz4_control:
+        description: "LZ4 only: use the exact audited control (disable to rebuild it)"
+        type: boolean
+        required: true
+        default: true
 
 jobs:
   build:
@@ -35,7 +40,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        profile: ${{ fromJSON(inputs.experiment == 'control' && '["control"]' || format('["control","{0}"]', inputs.experiment)) }}
+        profile: ${{ fromJSON(inputs.experiment == 'control' && '["control"]' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control) && '["lz4-1111"]' || format('["control","{0}"]', inputs.experiment)) }}
     permissions:
       actions: read
       contents: read
@@ -61,6 +66,7 @@ jobs:
           path: ci-tools
           sparse-checkout: |
             .github/scripts
+            .github/workflows
             patches
             lib
             kmi/zstd-r2-20261203/live-consumers
@@ -84,6 +90,15 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_r2.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_reviewed_admission.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_r2.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_pinned_lz4_control.py
+
+      - name: Verify pinned LZ4 control before allocating build resources
+        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/pinned_lz4_control.py fetch ci-tools pinned-control
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
@@ -978,6 +993,15 @@ jobs:
           test -s "$GITHUB_WORKSPACE/experiment-evidence/source-files.sha256"
           sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$GITHUB_WORKSPACE/experiment-evidence/source-top-level.sha256"
 
+      - name: Preflight reused LZ4 control provenance
+        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        run: |
+          set -euo pipefail
+          (cd "kernel_workspace/$CLANG_REV/bin" && sha256sum clang ld.lld) > experiment-evidence/clang-binaries.sha256
+          cp clang-version.txt ccache-version.txt ccache-source-revision.txt ccache-binary.sha256 compiler-invocation.txt build-tools-revision.txt afdo-sha256.txt vpnhide-backend-revision.txt experiment-evidence/
+          find kernel_workspace/build-tools/linux-x86/bin -type f -print0 | sort -z | xargs -0 sha256sum > experiment-evidence/build-tools-files.sha256
+          python3 ci-tools/.github/scripts/pinned_lz4_control.py preflight pinned-control experiment-evidence
+
       - name: 🔨 Build Kernel
         id: kernel_build
         run: |
@@ -1239,10 +1263,19 @@ jobs:
         with:
           pattern: dependency-refresh-*
           path: paired-evidence
+      - name: Retrieve the same pinned control
+        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/pinned_lz4_control.py fetch . paired-evidence/pinned-control
       - name: Paired KMI and BTF gate
         run: |
           set -euo pipefail
-          python3 .github/scripts/dependency_kmi_gate.py paired paired-evidence "${{ inputs.experiment }}" paired-report.json
+          EXTRA=()
+          if [[ "${{ inputs.experiment }}" == lz4-1111 && "${{ inputs.reuse_lz4_control }}" == true ]]; then EXTRA+=(--pinned-lz4); fi
+          python3 .github/scripts/dependency_kmi_gate.py paired paired-evidence "${{ inputs.experiment }}" paired-report.json "${EXTRA[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -111,7 +111,7 @@ def unique_evidence(root,profile):
         raise ValueError(f"expected exactly one evidence directory for {profile}; got {len(hits)}")
     return hits[0]
 
-def paired(root,profile,out):
+def paired(root,profile,out,reuse_lz4_control=False):
     assert profile in PROFILES-{"control"}
     a,b=unique_evidence(root,"control"),unique_evidence(root,profile)
     historical = {p.name: json.loads((p/"historical-report.json").read_text())["status"] for p in (a,b)}
@@ -121,6 +121,15 @@ def paired(root,profile,out):
         raise ValueError(f"historical gate not passed: {historical}")
     checks={"control_historical_pass": control_historical=="PASS",
             "candidate_historical_pass": candidate_historical=="PASS"}
+    control_reference={"mode":"FRESH_SAME_RUN","fresh_same_run":True}
+    if reuse_lz4_control:
+        if profile!="lz4-1111":
+            raise ValueError("pinned LZ4 control can only be used for lz4-1111")
+        from pinned_lz4_control import read_pin, verify_evidence, check_preflight, reference_record
+        pin=read_pin()
+        verify_evidence(a,pin)
+        checks["pinned_control_preflight_pass"]=check_preflight(b,pin)
+        control_reference=reference_record()
     source_delta = {}
     for path, kind in ((a, "control"), (b, profile)):
         uses_ecs = kind == "ccache-refresh"
@@ -190,12 +199,16 @@ def paired(root,profile,out):
                        "admission":"REVIEWED_ZSTD_DELTA" if profile=="zstd-160" else "STRICT_EQUALITY",
                        "reviewed_consumer_snapshot_run":REVIEW_RUN if profile=="zstd-160" else None,
                        "boot_tested":False,"flash_authorized":False,
-                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; same-run source/tool evidence; reviewed ZSTD exception is snapshot-bound, not proof of bootability"})
+                       "control_reference":control_reference,
+                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; source/tool comparison; pinned control reuse is explicit; reviewed ZSTD exception is snapshot-bound, not proof of bootability"})
 
 if __name__=="__main__":
     if sys.argv[1]=="historical":
         sys.exit(historical(*map(Path,sys.argv[2:5]),sys.argv[5]))
     elif sys.argv[1]=="paired":
-        sys.exit(paired(Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4])))
+        extra=sys.argv[5:]
+        if extra not in ([],["--pinned-lz4"]):
+            raise SystemExit("unknown paired control option")
+        sys.exit(paired(Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]),bool(extra)))
     else:
         sys.exit("usage: historical REF OUT EVIDENCE PROFILE | paired ROOT PROFILE REPORT")

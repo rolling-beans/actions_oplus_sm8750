@@ -219,3 +219,17 @@ definitions in the test stubs. The fix is limited to 17 identifier
 renames and the reserved __noinline__ attribute spelling in lz4.c. Full
 host preflight and all 52 tests PASS; the strict KMI gate is unchanged.
 [Repair evidence](../kmi/lz4-r2-20261203/macro-repair/README.md).
+
+### R2 LZ4 linked result and control reuse
+
+Run 47185917933 built both Images; three HC CRCs and two BTF shapes
+fail the strict gate. Original genksyms replay reproduces 38/38 CRCs,
+with the single LZ4HC_CCtx_internal record sufficient to reproduce
+the delta in both directions. All 34,360 captured firmware imports
+match both linked tables. Minimum HC allocation remains unchanged.
+The LZ4-only reuse_lz4_control input defaults true and pins verified
+control artifact 15766539176; 28 evidence hashes, recipe and source
+and tool provenance checks are required. Offline comparison with
+the reused control reproduces the original strict rejection; 66 tests
+PASS. Fresh reuse CI not yet tested. No ABI exception introduced.
+[Linked review and control reuse](../kmi/lz4-r2-20261203/linked-review/README.md).
