@@ -1144,14 +1144,15 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          BACKEND_SHA=bc55448046fd120c25ab110697deccec74681eaa
+          BACKEND_SHA=e10c7fbed1c854fcc054626c88003195206ccea8
           BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
-          PATCH="$GITHUB_WORKSPACE/ci-tools/patches/vpnhide-kmi-upstream-bc554480.patch"
+          PATCH="$GITHUB_WORKSPACE/ci-tools/patches/vpnhide-kmi-upstream-e10c7fbe.patch"
           git init "$BACKEND_DIR"
           git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
           git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
           test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
+          grep -qx '#define VPNHIDE_VERSION_CODE 30001' "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide_uapi.h"
           git -C "$BACKEND_DIR" apply --check "$PATCH"
           git -C "$BACKEND_DIR" apply "$PATCH"
           git -C "$BACKEND_DIR" diff --check
