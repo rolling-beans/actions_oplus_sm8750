@@ -1,0 +1,514 @@
+{
+  "active_boot_header": {
+    "format": 4,
+    "ramdisk_size": 0
+  },
+  "active_vendor_boot": {
+    "format": 4,
+    "platform_fragment": true,
+    "ramdisk_fragment_count": 1
+  },
+  "actual_import_count": 34360,
+  "all_48_zstd_wrapper_consumers": {
+    "FSE_readNCount": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "HUF_readStats": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "HUF_readStats_wksp": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "ZSTD_getErrorCode": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "ZSTD_getErrorName": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "ZSTD_isError": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_cctx_set_param": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_cctx_workspace_bound": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_cctx_workspace_bound_with_ext_seq_prod": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_bound": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_sequences_and_literals": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_using_cdict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_create_cctx_advanced": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_create_cdict_byreference": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_create_dctx_advanced": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_create_ddict_byreference": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_cstream_workspace_bound": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_cstream_workspace_bound_with_ext_seq_prod": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_dctx_workspace_bound": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_decompress_dctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_decompress_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_decompress_using_ddict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_default_clevel": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_dstream_workspace_bound": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_end_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_find_frame_compressed_size": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_flush_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_free_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_free_cdict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_free_dctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_free_ddict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_get_cparams": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_get_error_code": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_get_error_name": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_get_frame_header": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_get_params": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_cstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_dctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_dstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_is_error": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_max_clevel": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_min_clevel": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_register_sequence_producer": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_reset_cstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_reset_dstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    }
+  },
+  "all_import_comparison": {
+    "currently_loaded": {
+      "baseline": {
+        "counts": {
+          "matched_module": 3987,
+          "matched_vmlinux": 27825
+        },
+        "modules": 570,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 3987,
+          "matched_vmlinux": 27825
+        },
+        "modules": 570,
+        "nonmatching": 0
+      }
+    },
+    "normal_unique": {
+      "baseline": {
+        "counts": {
+          "matched_module": 4460,
+          "matched_vmlinux": 29900
+        },
+        "modules": 593,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 4460,
+          "matched_vmlinux": 29900
+        },
+        "modules": 593,
+        "nonmatching": 0
+      }
+    },
+    "vendor_boot_all": {
+      "baseline": {
+        "counts": {
+          "matched_module": 2120,
+          "matched_vmlinux": 17022
+        },
+        "modules": 399,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 2120,
+          "matched_vmlinux": 17022
+        },
+        "modules": 399,
+        "nonmatching": 0
+      }
+    },
+    "vendor_boot_normal_load_closure": {
+      "baseline": {
+        "counts": {
+          "matched_module": 606,
+          "matched_vmlinux": 4833
+        },
+        "modules": 125,
+        "nonmatching": 0
+      },
+      "candidate": {
+        "counts": {
+          "matched_module": 606,
+          "matched_vmlinux": 4833
+        },
+        "modules": 125,
+        "nonmatching": 0
+      }
+    }
+  },
+  "all_zstd_fse_huf_symbol_references": {},
+  "baseline_symvers_sha256": "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9",
+  "boot_ramdisk_duplicate_matches": 399,
+  "boot_tested": false,
+  "candidate_symvers_sha256": "25c0fe6840332d99df0d88da9ac25154621d019d375ecd97caef7d3d64590786",
+  "changed_kernel_exports": 13,
+  "changed_symbol_consumers": {
+    "zstd_cctx_set_param": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_sequences_and_literals": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_compress_using_cdict": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_create_cctx_advanced": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_end_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_flush_stream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_free_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_cctx": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_init_cstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_register_sequence_producer": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    },
+    "zstd_reset_cstream": {
+      "early_importers": 0,
+      "loaded_importers": 0,
+      "undefined_references": 0,
+      "versioned_imports": 0
+    }
+  },
+  "collector_sha256": "1290168f25ee7cbc2e11d91a1df410e88d31e7c36d36c68072ba372ed6aa6751",
+  "collector_source_commit": "11e6d18501ba8159e35038689f06bcc9beacd9be",
+  "currently_loaded_modules": 570,
+  "exact_filesystem_inventory_matches_archive": true,
+  "firmware_paths_hashes_and_identifiers_redacted": true,
+  "flash_authorized": false,
+  "full_private_snapshot_retained_locally": true,
+  "historical_import_count": 34353,
+  "historical_unique_module_count": 593,
+  "incomplete_module_count": 0,
+  "independent_kmod_import_export_checks": 593,
+  "kmod_version": "34.2",
+  "limits": [
+    "Snapshot of current active firmware standard module roots and active vendor_boot/init_boot ramdisks.",
+    "No inactive slot or arbitrary future/external modules examined.",
+    "CRC and undefined symbol compatibility does not prove indirect behavior or boot safety.",
+    "No phone modifications or module insertion."
+  ],
+  "loaded_not_in_capture": 0,
+  "nonregular_module_members": 0,
+  "reference_run": 47107506419,
+  "same_boot_id_and_active_slot_through_capture": true,
+  "scanned_filesystem_roots": {
+    "/odm": 0,
+    "/odm_dlkm": 0,
+    "/product": 0,
+    "/system": 0,
+    "/system_dlkm": 95,
+    "/system_ext": 0,
+    "/vendor": 0,
+    "/vendor_dlkm": 498
+  },
+  "schema": 1,
+  "source_counts": {
+    "init_boot": 0,
+    "odm": 0,
+    "odm_dlkm": 0,
+    "system_dlkm": 95,
+    "vendor_boot": 399,
+    "vendor_dlkm": 498
+  },
+  "status": "MEASURED_LIVE_MODULE_CONSUMER_COMPATIBILITY",
+  "strict_ci_gate_changed": false,
+  "undefined_symbol_entries": 33767,
+  "undefined_symbol_table_checked": 593,
+  "unique_binary_modules": 593,
+  "unversioned_undefined_symbol_entries": 0,
+  "vendor_boot_normal_load_dependency_closure": 125,
+  "vendor_boot_normal_load_list": 123,
+  "vendor_boot_normal_load_unresolved_dependency_count": 0,
+  "vendor_boot_recovery_load_list": 399,
+  "vermagic_distinct_count": 1
+}

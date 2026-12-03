@@ -177,3 +177,19 @@ compatibility are not yet established.
 ## R2-ZSTD result: 47107506419
 
 The candidate ARM64 Image built; strict admission intentionally failed (13 compression CRC changes, two real private type layout changes, no config change). Offline causal replay reproduced 96/96 object CRCs and the exact delta using only two measured changed type records. Historical 593-module aggregate matches all affected names and old CRCs, zero observed importers; no fresh scan because device was offline. Host cross-version/dictionary tests: 108 cases, 216 encodes, 432 decodes PASS; compression workspace +8 bytes, DDict +8 bytes. See [R2 diagnosis and reproducible evidence](../kmi/zstd-r2-20261203/README.md). Strict gate unchanged; no admission or flash authorization.
+
+### R2-ZSTD fresh firmware consumer coverage
+
+Authorized read-only capture of the currently active firmware found 498
+vendor_dlkm and 95 system_dlkm modules, plus 399 vendor_boot copies that
+were all byte-identical to their normal-file counterparts. Active boot has
+no ramdisk; init_boot and scanned ODM contain no modules. All 593 distinct
+ELF binaries independently checked against kmod: 34,360 required CRC
+records, zero mismatch in either linked table. All 33,767 undefined symbol
+references versioned, no direct ZSTD/FSE/HUF references. First-stage
+normal load dependency closure 125 modules, 5,439 CRC records, zero
+unresolved/mismatched; all 399 ramdisk modules 19,142 records, zero
+mismatch. All 570 loaded names accounted for. See
+[live consumer audit](../kmi/zstd-r2-20261203/live-consumers/README.md).
+Coverage is the current active firmware, not future modules or inactive
+slot. Strict historical gate unchanged; no boot test or flash authorization.
