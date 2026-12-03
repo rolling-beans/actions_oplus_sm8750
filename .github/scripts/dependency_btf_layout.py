@@ -93,18 +93,19 @@ def shape(btf, i, trail=(), pointer=False):
         return [k, name, shape(btf, t, trail, pointer=pointer)]
     raise ValueError(f"unhandled reachable BTF kind {k}")
 
-def snapshot(raw):
+def snapshot(raw, extra_required=()):
+    required = REQUIRED | set(extra_required)
     btf = BTF(raw)
     by_name = {}
     for i, r in enumerate(btf.types):
-        if r and r["kind"] in (4, 5) and r["name"] in REQUIRED | OPTIONAL:
+        if r and r["kind"] in (4, 5) and r["name"] in required | OPTIONAL:
             key = r["name"]
             layout = shape(btf, i)
             canonical = json.dumps(layout, ensure_ascii=False, separators=(",", ":"))
             by_name.setdefault(key, {})[canonical] = layout
     result = {name: [vals[k] for k in sorted(vals)] for name, vals in sorted(by_name.items())}
     return {"schema": 1, "btf_sha256": hashlib.sha256(raw).hexdigest(),
-            "type_count": len(btf.types)-1, "missing_required": sorted(REQUIRED-result.keys()),
+            "type_count": len(btf.types)-1, "missing_required": sorted(required-result.keys()),
             "missing_optional": sorted(OPTIONAL-result.keys()),
             "multiple_definitions": sorted(k for k,v in result.items() if len(v)>1),
             "layouts": result, "scope": "selected named aggregate layouts and inline fields; not complete ABI or runtime proof"}
@@ -113,7 +114,13 @@ def main():
     elf, raw_out, output = map(Path, sys.argv[1:4])
     raw = read_btf(elf)
     raw_out.write_bytes(raw)
-    data = snapshot(raw)
+    extra = ()
+    if len(sys.argv) == 5 and sys.argv[4] == "--lz4":
+        from lz4_r2 import LZ4_REQUIRED
+        extra = LZ4_REQUIRED
+    elif len(sys.argv) != 4:
+        raise ValueError("unexpected BTF selection argument")
+    data = snapshot(raw, extra)
     output.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n")
     print("BTF selected structures:", len(data["layouts"]), "missing required:", data["missing_required"])
     return 1 if data["missing_required"] else 0

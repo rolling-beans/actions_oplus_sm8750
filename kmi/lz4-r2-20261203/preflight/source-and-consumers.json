@@ -1,0 +1,29 @@
+{
+  "arm64_build_tested": false,
+  "arm64_neon_execution_tested": false,
+  "assembly_historical_hash_missing": true,
+  "assembly_reconstructed_sha256": "83a28faf39a422dc104d321102fec63d4634c266348c0d7d589d3985ebade0ef",
+  "baseline_run": 47107506419,
+  "binary_consumers": {
+    "lz4_prefix_references": 0,
+    "scope": "2026-12-03 live consumer snapshot, no future modules",
+    "unique_modules": 593
+  },
+  "boot_tested": false,
+  "candidate_assembly_unchanged": true,
+  "changed_files": [
+    "lib/lz4/lz4.c",
+    "lib/lz4/lz4.h",
+    "lib/lz4/lz4hc.c",
+    "lib/lz4/lz4hc.h"
+  ],
+  "flash_authorized": false,
+  "historical_source_hash_matches": 11,
+  "kernel_revision": "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+  "patch_revision": "bb66b906b0c4e2be0682dd488ccbedfe50a183bf",
+  "patch_sha256": "8d0f2f5c196baa9f027116d4e0e99ab6f9257fc3477ec835bbfceaaa1e125f9a",
+  "schema": 1,
+  "source_export_count": 19,
+  "upstream_baseline": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+  "upstream_candidate": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+}

@@ -11,7 +11,7 @@ REFERENCE_COUNT = 17453
 REFERENCE_SYMVERS = "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9"
 REFERENCE_CONFIG = "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f"
 REFERENCE_BACKEND = "e10c7fbed1c854fcc054626c88003195206ccea8"
-PROFILES = {"control", "clang-r614150", "ccache-refresh", "zstd-160"}
+PROFILES = {"control", "clang-r614150", "ccache-refresh", "zstd-160", "lz4-1111"}
 ECS_SHA = "4be18dd2caa0679363f46b6b8676ea4f5a881847"
 BUILD_TOOLS_SHA = "434f141b6d22a773a163fa9c707b19b4d254d989"
 COMPILER_ID = {"CONFIG_CC_VERSION_TEXT", "CONFIG_CLANG_VERSION", "CONFIG_AS_VERSION", "CONFIG_LLD_VERSION"}
@@ -117,7 +117,7 @@ def paired(root,profile,out):
     historical = {p.name: json.loads((p/"historical-report.json").read_text())["status"] for p in (a,b)}
     control_historical = json.loads((a/"historical-report.json").read_text())["status"]
     candidate_historical = json.loads((b/"historical-report.json").read_text())["status"]
-    if control_historical != "PASS" or (profile != "zstd-160" and candidate_historical != "PASS"):
+    if control_historical != "PASS" or (profile not in {"zstd-160","lz4-1111"} and candidate_historical != "PASS"):
         raise ValueError(f"historical gate not passed: {historical}")
     checks={"control_historical_pass": control_historical=="PASS",
             "candidate_historical_pass": candidate_historical=="PASS"}
@@ -138,12 +138,16 @@ def paired(root,profile,out):
             from zstd_r2 import paired_source_checks
             extra, source_delta = paired_source_checks(a,b)
             checks.update(extra)
+        elif profile == "lz4-1111" and file == "source-files.sha256":
+            from lz4_r2 import paired_source_checks
+            extra, source_delta = paired_source_checks(a,b)
+            checks.update(extra)
         else:
             checks["identical_"+file]=digest(a/file)==digest(b/file)
     components={"clang":["clang-version.txt","clang-binaries.sha256"],
                 "ccache":["ccache-binary.sha256","ccache-version.txt","ccache-source-revision.txt","compiler-invocation.txt"],
                 "build-tools":["build-tools-revision.txt","build-tools-files.sha256"]}
-    expected={"clang-r614150":"clang","ccache-refresh":"ccache","zstd-160":None}[profile]
+    expected={"clang-r614150":"clang","ccache-refresh":"ccache","zstd-160":None,"lz4-1111":None}[profile]
     tool_deltas={group:[f for f in files if digest(a/f)!=digest(b/f)] for group,files in components.items()}
     for group in components:
         if group!=expected:
@@ -168,6 +172,13 @@ def paired(root,profile,out):
         checks.pop("selected_btf_layouts_identical")
         checks.pop("linked_exports_and_config")
         checks.update(paired_checks(review,audit,a,b,old,new,cmp,la,lb,layouts,obj_a,obj_b))
+        changed=bool(source_delta)
+    elif profile == "lz4-1111":
+        from lz4_r2 import LZ4_REQUIRED
+        checks["lz4_btf_coverage"]=LZ4_REQUIRED<=la["layouts"].keys() and LZ4_REQUIRED<=lb["layouts"].keys()
+        obj_a,obj_b=[json.loads((p/"lz4-kmi/linked-report.json").read_text()) for p in (a,b)]
+        checks["lz4_objects_match_linked"]=obj_a["status"]==obj_b["status"]=="PASS" and len(obj_a["object_crc"])==len(obj_b["object_crc"])==19
+        checks["lz4_object_crcs_identical"]=obj_a["object_crc"]==obj_b["object_crc"]
         changed=bool(source_delta)
     else:
         changed=bool(tool_deltas[expected])
