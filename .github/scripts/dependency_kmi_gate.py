@@ -11,7 +11,7 @@ REFERENCE_COUNT = 17453
 REFERENCE_SYMVERS = "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9"
 REFERENCE_CONFIG = "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f"
 REFERENCE_BACKEND = "e10c7fbed1c854fcc054626c88003195206ccea8"
-PROFILES = {"control", "clang-r614150", "ccache-refresh", "zstd-160", "lz4-1111"}
+PROFILES = {"control", "clang-r614150", "ccache-refresh", "zstd-160", "lz4-1111", "combined-r2"}
 ECS_SHA = "4be18dd2caa0679363f46b6b8676ea4f5a881847"
 BUILD_TOOLS_SHA = "434f141b6d22a773a163fa9c707b19b4d254d989"
 COMPILER_ID = {"CONFIG_CC_VERSION_TEXT", "CONFIG_CLANG_VERSION", "CONFIG_AS_VERSION", "CONFIG_LLD_VERSION"}
@@ -82,6 +82,9 @@ def finish(output, report):
 
 def historical(ref,candidate,out,profile):
     assert profile in PROFILES
+    if profile=="combined-r2":
+        from combined_admission import historical as combined_historical
+        return combined_historical(ref,candidate,out)
     a=ref/"kout/vmlinux.symvers"; c=ref/"kout/.config"
     checks={"reference_symvers_hash":digest(a)==REFERENCE_SYMVERS,
             "reference_config_hash":digest(c)==REFERENCE_CONFIG,
@@ -125,6 +128,12 @@ def unique_evidence(root,profile):
 
 def paired(root,profile,out,reuse_lz4_control=False):
     assert profile in PROFILES-{"control"}
+    if profile=="combined-r2":
+        import os
+        from combined_admission import paired as combined_paired
+        if reuse_lz4_control:
+            raise ValueError("combined profile uses its own explicit pinned control")
+        return combined_paired(root,out,os.environ["GITHUB_SHA"])
     a,b=unique_evidence(root,"control"),unique_evidence(root,profile)
     historical = {p.name: json.loads((p/"historical-report.json").read_text())["status"] for p in (a,b)}
     control_historical = json.loads((a/"historical-report.json").read_text())["status"]

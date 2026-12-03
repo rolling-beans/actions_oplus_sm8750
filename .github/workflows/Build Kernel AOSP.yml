@@ -26,6 +26,7 @@ on:
           - ccache-refresh
           - zstd-160
           - lz4-1111
+          - combined-r2
       reuse_lz4_control:
         description: "LZ4 only: use the exact audited control (disable to rebuild it)"
         type: boolean
@@ -40,15 +41,15 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        profile: ${{ fromJSON(inputs.experiment == 'control' && '["control"]' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control) && '["lz4-1111"]' || format('["control","{0}"]', inputs.experiment)) }}
+        profile: ${{ fromJSON(inputs.experiment == 'control' && '["control"]' || inputs.experiment == 'combined-r2' && '["combined-r2"]' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control) && '["lz4-1111"]' || format('["control","{0}"]', inputs.experiment)) }}
     permissions:
       actions: read
       contents: read
     env:
       EXP_PROFILE: ${{ matrix.profile }}
-      EXPERIMENT_CC: ${{ matrix.profile == 'ccache-refresh' && '/usr/local/bin/ccache clang' || 'clang' }}
-      CLANG_REV: ${{ matrix.profile == 'clang-r614150' && 'clang-r614150' || 'clang-r563880c' }}
-      CLANG_GIT: ${{ matrix.profile == 'clang-r614150' && 'f2a51799ed27862d57ebe4e6411f4d6b41f89dd7' || '9916fb51ccb914d62d35ad9a7b9b21d2ef046928' }}
+      EXPERIMENT_CC: ${{ (matrix.profile == 'ccache-refresh' || matrix.profile == 'combined-r2') && '/usr/local/bin/ccache clang' || 'clang' }}
+      CLANG_REV: ${{ (matrix.profile == 'clang-r614150' || matrix.profile == 'combined-r2') && 'clang-r614150' || 'clang-r563880c' }}
+      CLANG_GIT: ${{ (matrix.profile == 'clang-r614150' || matrix.profile == 'combined-r2') && 'f2a51799ed27862d57ebe4e6411f4d6b41f89dd7' || '9916fb51ccb914d62d35ad9a7b9b21d2ef046928' }}
       KERNEL_SHA: 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b
       BAKA_SHA: 8f80c0678b562177ebd96ac7a5b5310e6a21cb72
       SUSFS_SHA: 27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5
@@ -92,9 +93,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_r2.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_pinned_lz4_control.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_reviewed_admission.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_combined_admission.py
 
       - name: Verify pinned LZ4 control before allocating build resources
-        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        if: inputs.experiment == 'combined-r2' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -231,7 +233,7 @@ jobs:
       - name: Select compiler invocation
         run: |
           set -euo pipefail
-          if [[ "$EXP_PROFILE" == ccache-refresh ]]; then
+          if [[ "$EXP_PROFILE" == ccache-refresh || "$EXP_PROFILE" == combined-r2 ]]; then
             git clone https://github.com/cctv18/ccache-ECS.git /tmp/ccache-ecs
             git -C /tmp/ccache-ecs checkout --detach "$ECS_SHA"
             test "$(git -C /tmp/ccache-ecs rev-parse HEAD)" = "$ECS_SHA"
@@ -264,7 +266,7 @@ jobs:
 
 
       - name: Init and Config CCache
-        if: matrix.profile == 'ccache-refresh'
+        if: matrix.profile == 'ccache-refresh' || matrix.profile == 'combined-r2'
         run: |
           export CCACHE_DIR="${{ env.CCACHE_DIR }}"
           mkdir -p "$CCACHE_DIR"
@@ -926,7 +928,7 @@ jobs:
           printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
 
       - name: Prepare and test ZSTD 1.6.0 kernel port
-        if: matrix.profile == 'zstd-160'
+        if: matrix.profile == 'zstd-160' || matrix.profile == 'combined-r2'
         run: |
           set -euo pipefail
           W="$GITHUB_WORKSPACE"
@@ -958,7 +960,7 @@ jobs:
           python3 "$W/ci-tools/.github/scripts/zstd_r2.py" apply "$K" "$N/linux" "$E"
 
       - name: Prepare and test LZ4 1.11.1 kernel port
-        if: matrix.profile == 'lz4-1111'
+        if: matrix.profile == 'lz4-1111' || matrix.profile == 'combined-r2'
         run: |
           set -euo pipefail
           W="$GITHUB_WORKSPACE"
@@ -971,10 +973,10 @@ jobs:
           python3 "$W/ci-tools/.github/scripts/lz4_r2.py" prepare "$W/kernel_workspace/common" "$U" "$W/kernel_workspace/lz4-port-work" "$W/experiment-evidence"
 
       - name: Record exact LZ4 source identity (includes assembly)
-        if: inputs.experiment == 'lz4-1111'
+        if: inputs.experiment == 'lz4-1111' || inputs.experiment == 'combined-r2'
         run: |
           set -euo pipefail
-          python3 ci-tools/.github/scripts/lz4_r2.py record kernel_workspace/common experiment-evidence "$EXP_PROFILE"
+          python3 ci-tools/.github/scripts/lz4_r2.py record kernel_workspace/common experiment-evidence "${{ matrix.profile == 'combined-r2' && 'lz4-1111' || matrix.profile }}"
 
       - name: Record actual source and tool provenance
         run: |
@@ -995,13 +997,17 @@ jobs:
           sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$GITHUB_WORKSPACE/experiment-evidence/source-top-level.sha256"
 
       - name: Preflight reused LZ4 control provenance
-        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        if: inputs.experiment == 'combined-r2' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control)
         run: |
           set -euo pipefail
           (cd "kernel_workspace/$CLANG_REV/bin" && sha256sum clang ld.lld) > experiment-evidence/clang-binaries.sha256
           cp clang-version.txt ccache-version.txt ccache-source-revision.txt ccache-binary.sha256 compiler-invocation.txt build-tools-revision.txt afdo-sha256.txt vpnhide-backend-revision.txt experiment-evidence/
           find kernel_workspace/build-tools/linux-x86/bin -type f -print0 | sort -z | xargs -0 sha256sum > experiment-evidence/build-tools-files.sha256
-          python3 ci-tools/.github/scripts/pinned_lz4_control.py preflight pinned-control experiment-evidence
+          if [[ "$EXP_PROFILE" == combined-r2 ]]; then
+            python3 ci-tools/.github/scripts/combined_admission.py preflight pinned-control experiment-evidence
+          else
+            python3 ci-tools/.github/scripts/pinned_lz4_control.py preflight pinned-control experiment-evidence
+          fi
 
       - name: 🔨 Build Kernel
         id: kernel_build
@@ -1122,6 +1128,10 @@ jobs:
           grep -qx 'CONFIG_VPNHIDE=y' "$CFG" || { echo "::error::VPNHIDE is not built in"; exit 1; }
           grep -qx 'CONFIG_MODVERSIONS=y' "$CFG" || { echo "::error::MODVERSIONS is not enabled"; exit 1; }
 
+          if [[ "$EXP_PROFILE" == combined-r2 ]]; then
+            python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/combined_admission.py" config "$CFG"
+          fi
+
           # Check the resolved configuration and pass the profile via the
           # documented Kbuild variable, not via KCFLAGS.
           AUTOFDO_MAKE_ARGS=()
@@ -1135,7 +1145,7 @@ jobs:
             exit 1
           fi
 
-          if [[ "${{ inputs.experiment }}" == zstd-160 ]]; then
+          if [[ "${{ inputs.experiment }}" == zstd-160 || "${{ inputs.experiment }}" == combined-r2 ]]; then
             ZSTD_E="$GITHUB_WORKSPACE/experiment-evidence/zstd-kmi"
             mkdir -p "$ZSTD_E"
             zstd_args=(-j"$(nproc --all)" LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
@@ -1152,7 +1162,7 @@ jobs:
             done
           fi
 
-          if [[ "${{ inputs.experiment }}" == lz4-1111 ]]; then
+          if [[ "${{ inputs.experiment }}" == lz4-1111 || "${{ inputs.experiment }}" == combined-r2 ]]; then
             LZ4_E="$GITHUB_WORKSPACE/experiment-evidence/lz4-kmi"
             mkdir -p "$LZ4_E"
             lz4_args=(-j"$(nproc --all)" LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
@@ -1190,7 +1200,7 @@ jobs:
           test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
 
           echo "Kernel Compilation Complete!"
-          if [[ "$EXP_PROFILE" == ccache-refresh ]]; then
+          if [[ "$EXP_PROFILE" == ccache-refresh || "$EXP_PROFILE" == combined-r2 ]]; then
             echo "CCache Status:"
             /usr/local/bin/ccache -s
           fi
@@ -1199,10 +1209,10 @@ jobs:
       - name: Check linked export CRCs and configuration
         run: |
           set -euo pipefail
-          if [[ "${{ inputs.experiment }}" == zstd-160 ]]; then
+          if [[ "${{ inputs.experiment }}" == zstd-160 || "${{ inputs.experiment }}" == combined-r2 ]]; then
             python3 ci-tools/.github/scripts/zstd_r2.py linked experiment-evidence/zstd-kmi kout/vmlinux.symvers
           fi
-          if [[ "${{ inputs.experiment }}" == lz4-1111 ]]; then
+          if [[ "${{ inputs.experiment }}" == lz4-1111 || "${{ inputs.experiment }}" == combined-r2 ]]; then
             python3 ci-tools/.github/scripts/lz4_r2.py linked experiment-evidence/lz4-kmi kout/vmlinux.symvers
           fi
           python3 ci-tools/.github/scripts/dependency_kmi_gate.py historical \
@@ -1215,7 +1225,7 @@ jobs:
           test -s kout/vmlinux
           mkdir -p experiment-evidence
           BTF_EXTRA=()
-          if [[ "${{ inputs.experiment }}" == lz4-1111 ]]; then BTF_EXTRA+=(--lz4); fi
+          if [[ "${{ inputs.experiment }}" == lz4-1111 || "${{ inputs.experiment }}" == combined-r2 ]]; then BTF_EXTRA+=(--lz4); fi
           python3 ci-tools/.github/scripts/dependency_btf_layout.py kout/vmlinux experiment-evidence/vmlinux.btf experiment-evidence/btf-layouts.json "${BTF_EXTRA[@]}"
           (cd "kernel_workspace/$CLANG_REV/bin" && sha256sum clang ld.lld) > experiment-evidence/clang-binaries.sha256
           sha256sum kout/arch/arm64/boot/Image > experiment-evidence/image.sha256
@@ -1225,6 +1235,9 @@ jobs:
           printf '%s\n' "$EXP_PROFILE" > experiment-evidence/profile.txt
           find kernel_workspace/build-tools/linux-x86/bin -type f -print0 | sort -z | xargs -0 sha256sum > experiment-evidence/build-tools-files.sha256
           test -s experiment-evidence/build-tools-files.sha256
+          if [[ "$EXP_PROFILE" == combined-r2 ]]; then
+            sha256sum --check experiment-evidence/ccache-binary.sha256
+          fi
 
       - name: Preserve experiment evidence
         if: always()
@@ -1265,7 +1278,7 @@ jobs:
           pattern: dependency-refresh-*
           path: paired-evidence
       - name: Retrieve the same pinned control
-        if: inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control
+        if: inputs.experiment == 'combined-r2' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

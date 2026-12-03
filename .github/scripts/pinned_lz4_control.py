@@ -39,7 +39,7 @@ def read_pin():
         raise ValueError("unexpected control pin identity")
     return p
 
-def recipe_fingerprint(text):
+def raw_recipe_fingerprint(text):
     # Exclude orchestration additions, not the original build recipe.
     # The explicitly isolated preflight step must be before Build Kernel.
     if PREBUILD in text:
@@ -61,6 +61,10 @@ def recipe_fingerprint(text):
                 "      - name: Preserve experiment evidence\n"),
     ]
     return hashlib.sha256("\0".join(parts).encode()).hexdigest()
+
+def recipe_fingerprint(text):
+    from combined_recipe import legacy_text
+    return raw_recipe_fingerprint(legacy_text(text))
 
 def verify_checkout(repo, pin):
     if recipe_fingerprint((repo / WORKFLOW).read_text()) != pin["build_recipe_sha256"]:

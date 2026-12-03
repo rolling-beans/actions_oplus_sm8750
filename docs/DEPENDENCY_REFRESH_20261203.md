@@ -246,3 +246,17 @@ separately resolved first-stage cohorts. Re-evaluation of run 47185917933:
 mutations rejected. All 88 infrastructure tests PASS and ZSTD remains 41/41.
 No fresh CI compilation, device or flash action. Strict equality remains
 false and visible. [Admission evidence](../kmi/lz4-r2-20261203/admission/README.md).
+
+### R2 combined candidate-only experiment
+
+Profile combined-r2 composes independently reviewed Clang r614150,
+ECS 4be18dd, ZSTD 1.6.0 and LZ4 1.11.1. Expected disjoint changes:
+16 CRC pairs, four BTF shapes, 37 source files, four compiler identity
+config values. Full recorded source/linked/BTF tables and 67 object CRCs
+are predicted and bound to the exact prior artifact evidence. All 34360
+stored firmware imports match the predicted table. Reuse immutable LZ4
+control artifact 15766539176; no new control build. ECS source and
+version/feature provenance fixed, actual binary hash recorded because
+the workflow head is embedded in its version. 109 tests, 32 predicted
+fixture checks, actionlint, original ZSTD 41/41 and LZ4 45/45 replays PASS.
+Actual combined ARM64 build pending. [Composition evidence](../kmi/combined-r2-20261204/README.md).
