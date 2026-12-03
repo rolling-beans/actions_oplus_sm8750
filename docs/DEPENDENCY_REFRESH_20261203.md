@@ -260,3 +260,14 @@ version/feature provenance fixed, actual binary hash recorded because
 the workflow head is embedded in its version. 109 tests, 32 predicted
 fixture checks, actionlint, original ZSTD 41/41 and LZ4 45/45 replays PASS.
 Actual combined ARM64 build pending. [Composition evidence](../kmi/combined-r2-20261204/README.md).
+
+### R2 combined candidate: actual CI PASS
+
+Run 47209903321 (331b8c4a) passed all 37 paired, 18 historical and 18
+preflight predicates. Candidate-only execution 27m55s; reused control
+15766539176. Actual linked table is byte-identical to prediction:
+17,453 exports, exactly 16 reviewed CRC pairs, four BTF changes, 37
+source deltas and four compiler identity config changes. Local replay
+reproduces the full CI report; all 34,360 retained firmware imports
+match the actual table. [Actual CI evidence](../kmi/combined-r2-20261204/actual-ci/README.md).
+No flashable artifact, fresh device snapshot, boot test or production merge.

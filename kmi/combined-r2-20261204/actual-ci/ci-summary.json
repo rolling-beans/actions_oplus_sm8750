@@ -1,0 +1,470 @@
+{
+  "actual_linked_table_matches_prediction_byte_for_byte": true,
+  "artifacts": {
+    "candidate": {
+      "id": 15778082693,
+      "sha256": "790b37977814be639f2c11e7e59e62b74486dca6c06baeb0d71b55f9eaf834e0"
+    },
+    "paired": {
+      "id": 15777859747,
+      "sha256": "d8f837370452a7cf9c1d481d60b28b72722cfba3d0810ff206429e4fb0c1d675"
+    }
+  },
+  "boot_tested": false,
+  "changed_exports": {
+    "LZ4_compress_HC_continue": [
+      [
+        "0x817590ab",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf1e19247",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_loadDictHC": [
+      [
+        "0xd2afc8f7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x5bc8d85e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_saveDictHC": [
+      [
+        "0xa3a1312e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb3f4c597",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_cctx_set_param": [
+      [
+        "0x71e960bf",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf8f21772",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_cctx": [
+      [
+        "0xc752ed9d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf6bc406f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_sequences_and_literals": [
+      [
+        "0x82e1ef31",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf411fdf7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_stream": [
+      [
+        "0x98a7897c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf320baec",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_using_cdict": [
+      [
+        "0xe3ae8a15",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf158663f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_create_cctx_advanced": [
+      [
+        "0xef7ca9a8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xbb43688a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_end_stream": [
+      [
+        "0x42551a1a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x6af6373f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_flush_stream": [
+      [
+        "0xa873a01c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9c3f654f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_free_cctx": [
+      [
+        "0x892eee26",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x11ed0663",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cctx": [
+      [
+        "0x477f25a4",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x2b56d1e8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cstream": [
+      [
+        "0x57e0d54d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb96cdc14",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_register_sequence_producer": [
+      [
+        "0x79e82811",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9d956072",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_reset_cstream": [
+      [
+        "0xb5c2062b",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x01f7e925",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "checks": {
+    "candidate_actual_BTF_matches_report": true,
+    "combined_ecs_binary_hash_recorded": true,
+    "combined_ecs_version_and_features": true,
+    "combined_exact_btf_delta_names": true,
+    "combined_exact_btf_layouts": true,
+    "combined_exact_clang_binaries_and_version": true,
+    "combined_exact_compiler_config_delta": true,
+    "combined_exact_config": true,
+    "combined_exact_config_bytes": true,
+    "combined_exact_crc_pairs": true,
+    "combined_exact_ecs_source_and_invocation": true,
+    "combined_exact_export_count": true,
+    "combined_exact_library_port_and_caller_evidence": true,
+    "combined_exact_linked_tables": true,
+    "combined_exact_raw_recipe": true,
+    "combined_exact_source_delta": true,
+    "combined_exact_source_manifests": true,
+    "combined_historical_gate_pass": true,
+    "combined_legacy_recipe_unchanged": true,
+    "combined_lz4_host_semantics": true,
+    "combined_preflight_reproduced": true,
+    "combined_shared_source_tool_fingerprints": true,
+    "control_actual_BTF_matches_report": true,
+    "lz4_exact_genksyms_lz4": true,
+    "lz4_exact_genksyms_lz4hc": true,
+    "lz4_exact_object_and_linked_CRCs": true,
+    "lz4_port_contract_pinned": true,
+    "lz4_review_contract_pinned": true,
+    "predicted_all_imports_match": true,
+    "predicted_consumer_evidence_bound": true,
+    "predicted_no_direct_library_imports": true,
+    "zstd_exact_genksyms_zstd_common_module": true,
+    "zstd_exact_genksyms_zstd_compress_module": true,
+    "zstd_exact_genksyms_zstd_decompress_module": true,
+    "zstd_exact_object_and_linked_CRCs": true,
+    "zstd_port_contract_pinned": true,
+    "zstd_review_contract_pinned": true
+  },
+  "config_delta": {
+    "CONFIG_AS_VERSION": [
+      "210000",
+      "230001"
+    ],
+    "CONFIG_CC_VERSION_TEXT": [
+      "\"Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)\"",
+      "\"Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\""
+    ],
+    "CONFIG_CLANG_VERSION": [
+      "210000",
+      "230001"
+    ],
+    "CONFIG_LLD_VERSION": [
+      "210000",
+      "230001"
+    ]
+  },
+  "consumer_replay_sha256": "2184b1756fc47e71d071c0379f158297afee7bcb29ca0e050abfc898e642b735",
+  "consumer_snapshot_date": "2026-12-03",
+  "consumer_snapshot_refreshed": false,
+  "control_reference": {
+    "archive_sha256": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+    "artifact_id": 15766539176,
+    "fresh_same_run": false,
+    "head_sha": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+    "job_id": 144537711915,
+    "mode": "PINNED_CONTROL",
+    "run_id": 47185917933
+  },
+  "export_count": 17453,
+  "fingerprints": {
+    "btf_sha256": "c01886fd75996f6d7965c421cd0de8d7fbb81f76fa1ac7b54c5eb8afbabdd5ee",
+    "ecs_binary_sha256_recorded_by_ci": "f67a9f762ebb85db0e0c0c7517c3f022deb6fc8df990ff0572d9f9acfb496280",
+    "effective_config_sha256": "a40725b92621e908c978398b64787ac7d8a9c09bfd90e0983fdf19d3fdf8e7b9",
+    "image_sha256_recorded_by_ci": "c5d83e1f74b19a77bf46d54d4938eb328f5e0d509a2055e5c95fbb512a904f36",
+    "source_manifest_sha256": "45e242af862e74a30e65656b02afed7100e86f16b42aa09f301cb11bf869eb9d",
+    "symvers_sha256": "80dccc24f56fd30b4599b3967726abf55b08dbccb945e9e1639305310e5b8eeb"
+  },
+  "flash_authorized": false,
+  "head_sha": "331b8c4aef4a29a7bc8d8cbd25ffee1cb23c0feb",
+  "historical_checks": 18,
+  "image_binary_in_experiment_artifact": false,
+  "independent_exact_report_replay": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "duration_seconds": 1658,
+      "id": 144624209770,
+      "name": "build (combined-r2)"
+    },
+    {
+      "conclusion": "success",
+      "duration_seconds": 8,
+      "id": 144641662306,
+      "name": "compare"
+    }
+  ],
+  "layout_delta_names": [
+    "LZ4HC_CCtx_internal",
+    "LZ4_streamHC_u",
+    "ZSTD_CCtx_s",
+    "ZSTD_DDict_s"
+  ],
+  "object_export_counts": {
+    "lz4": 19,
+    "zstd": 48
+  },
+  "preflight_checks": 18,
+  "run_duration_seconds": 1675,
+  "run_id": 47209903321,
+  "schema": 1,
+  "source_delta": {
+    "include/linux/zstd.h": [
+      "3a5bbf654cdd9f921dfea078cc3902271cee22405937fa81f04a3fca184f9b75",
+      "e329b67503d85e8ad3b7532874759c32d8d6c783bbad95ad6fba2a18d139ffc6"
+    ],
+    "include/linux/zstd_errors.h": [
+      "bbd9a0859d2cc9c94f274c5988653d2498c938923f84f5c6de6ebfa29511f0aa",
+      "3841e07bb6a889424a25d9e4f081e65a7205e778d899dd7c58b59fe8f078be4c"
+    ],
+    "include/linux/zstd_lib.h": [
+      "e635376759eca8824995db1eafbcfb9227c391a0c5e427497a60101217c05f0b",
+      "e11f3c5948591c2ca22ad2f895f595366d611471619b05076a781045a515433f"
+    ],
+    "lib/lz4/lz4.c": [
+      "eecb84678ba0c0e87231b444d1d648fd0d0d28f4b73f0122868174a36af0b4ea",
+      "8dcba60ab895fb64a10bf45526de313e1a91ab4c91be0d9f473648e8d663cbef"
+    ],
+    "lib/lz4/lz4.h": [
+      "b9e49a2039db91dd527e6587e5d17ced39cc397de43013649637d9224293dc25",
+      "31918058568810502f24b420ca9b9be4299623f87a159e58dd99c9b11dec2781"
+    ],
+    "lib/lz4/lz4hc.c": [
+      "e6581efa20808e3100210d91590b1d9f74f03b2ebd2dcd7034467d4baf8305ae",
+      "af1f7442a1535ce5a46fc3fddb1608f11c9f535e8819332fd255b3fce7f32ebb"
+    ],
+    "lib/lz4/lz4hc.h": [
+      "d047a42cfd9407d65821aaf526d07c3a87920c8aaabc01fcfe1c07a24db50e64",
+      "9ed327190890156a50c680dcae75bced6367b2b4f724d1fa6788efe1ea1a9810"
+    ],
+    "lib/zstd/common/allocations.h": [
+      "06ae0fa61a2e2af2bf051d51239f4918bfc32ea20bb8bd7d79751604fbedd9dd",
+      "2b7cb2fd8e909b570b243c674e61be0727adb662edb6e1525ccfc161998a4412"
+    ],
+    "lib/zstd/common/bits.h": [
+      "a297f5c2c467f6b83837c31e926deeffc598f917a2c1aa7dac96efa2c0cec96a",
+      "5f431028dcc4eca524bca0f32ac162f48bff1abcebc38c467b24a0e7d40e31f1"
+    ],
+    "lib/zstd/common/bitstream.h": [
+      "51025bbf02f490452153c5a6a0a609fcc75069c911025d67f56e297eff0d735b",
+      "9ff36791873d32bbb78c63f17ef400d18a76c66d49d9006bf74f9cbb26ab3a1c"
+    ],
+    "lib/zstd/common/bmi2.h": [
+      null,
+      "3db8dabfbe84df9965fb93937d5226cf80f32f62deb9ea543b30829d768939b6"
+    ],
+    "lib/zstd/common/compiler.h": [
+      "4bb8aa63545711c4289a4784fc00a49d14ede1f5aec4cab33440b329c7a75242",
+      "0793cfb15e979b5fccbadb7ad6804ac0cdea01bb60fc7790bb9d256b559a051b"
+    ],
+    "lib/zstd/common/entropy_common.c": [
+      "31ea17a569c2c3a23d0afa8adf08db7a16fd01887e69a02205842f286eed2be5",
+      "b5ebab2f99d32e6ba2d3be3b2e92a90633697773120a86adb64a8025d6e1593d"
+    ],
+    "lib/zstd/common/fse_decompress.c": [
+      "8c655126c76c15c763e2c6c63d90fcea99bbca6b81e5c7184a98ef257fefc8ad",
+      "ffb5ae65bc34fc4724cf63d1de864dbb1dc5f30d2bd1b06fc17ae0077b3b4ae2"
+    ],
+    "lib/zstd/common/portability_macros.h": [
+      "2a7c47fa9933386382dd81a6ebaa682ebae6cabd1af1e1893345d8a0c57e6bb3",
+      "6f38cab485336aa34467cd8ee1b8f9cc0c0a6648c1d63c4ac7e0d71664d6d371"
+    ],
+    "lib/zstd/common/zstd_common.c": [
+      "a680583fc50dcd537f870945783a7ab4035a2bdf0c1f331d6460e65b19f36db6",
+      "f6b44f2907d0b0da5607ba6b17ff17ecada8942db33a4b4efa64639b8cde2d19"
+    ],
+    "lib/zstd/common/zstd_internal.h": [
+      "ac5a7ec7d5507b219236a1be9dc242fde851198ea2832f2aecf2df0612a17973",
+      "0044d09d1d9564f7e0d14bf299530654ec87d2045172bac29878dac7a814c568"
+    ],
+    "lib/zstd/compress/hist.c": [
+      "15d48db72737f09a6664449445971ba223ebb9c0b0be929a6d2432a6e105cc2d",
+      "4314381da7dd7c9702a047fa51b6d4754e07969dfbcecf93cfe3e2abb55d6e59"
+    ],
+    "lib/zstd/compress/hist.h": [
+      "6523e8c9aced5d0cad7f061a2796653bc4150c7b1ea7ddb199355425e13cc307",
+      "ef29a90ea42c28242760ce8b82af149eeca53f3dcb4d8fd28d0566a10da7eb24"
+    ],
+    "lib/zstd/compress/huf_compress.c": [
+      "29542777364c52d0dc62473f56c6830f9049b493bab5e7a523e632360e76725c",
+      "87da7c5cd819fbb1d1a3bd8118eaac7022e965cfa601a08b59a9bcd5b3363d67"
+    ],
+    "lib/zstd/compress/zstd_compress.c": [
+      "88223a47f2d2a1725f3db47a535256cfc24c4d6837a544c34527ede34d7d3882",
+      "e183522f0d80a5779bef4fd862e82796f1434ca423659a774fcfdf8980be589b"
+    ],
+    "lib/zstd/compress/zstd_compress_internal.h": [
+      "95875ac88184a1cb34952a6d9b33ef1748fc5af317c6ff377a99cf30fefa5f00",
+      "128621e33ca39acb649f01dcea390d23d8863f4d9273ce93d66dc08995cdf428"
+    ],
+    "lib/zstd/compress/zstd_compress_sequences.c": [
+      "882a3b53997b279832fd25b95ef020a22a739ba959ddb3aaeacc200bc89aa78f",
+      "4b1c95599263154add1d3502f3bf6aaed1f910c304f4195cff78f034da65594b"
+    ],
+    "lib/zstd/compress/zstd_compress_superblock.c": [
+      "96efd65719719076bc97accc0426ebda963680160172e975f5d794d81f88a01e",
+      "7a482d52c8c226e4de079f40fc9d76bb98f52fe302f4611933cd4cdff9bbb4c1"
+    ],
+    "lib/zstd/compress/zstd_double_fast.c": [
+      "87dc4474f1cc1d6a5c8f03eba7a82be6ea9b116b876cf9f08c44261f8aaab2cf",
+      "c0ba868b3ba60aec6e3961fbdad05fe13255b37847d4f8d2459396000f7581d5"
+    ],
+    "lib/zstd/compress/zstd_fast.c": [
+      "d8d8ef79951672d2db7b6abb9b0fda944055f58d9561254a12848f516124023a",
+      "7b78882cc6df4d871972e926eca85540de5463b25dace636f6c777d032779d07"
+    ],
+    "lib/zstd/compress/zstd_lazy.c": [
+      "74c953d8bd139077b329a34c765e8d07b2c58096ec0aeb38e0021c32e00b86fa",
+      "d12fd9657f25e001e5f9429d199d11628b9a7fbaf86af5473faaf525201d1214"
+    ],
+    "lib/zstd/compress/zstd_ldm.c": [
+      "2c6a51f81f8f7ad6f9ef811a41a40a9feddc414b4a2a5fdc4bb1e564a8cc8be0",
+      "4a275367e0c57c9c368c0ba36cc57ce1eaa10c0535c18527321d5b1d5d896950"
+    ],
+    "lib/zstd/compress/zstd_ldm.h": [
+      "5fbf3439f3bb5447fb7b1301b3e8d1ac1f55deb9f9610e8b205ecbe1ef1d4cd3",
+      "aec376f2dcf3fcc5122dcc25487ac3fc6394dc72fbc9f2f6ae0d40dc1c877e19"
+    ],
+    "lib/zstd/compress/zstd_opt.c": [
+      "015d97e901d6e1bc5bf17739a19644661a42ea8f3e4549819af97ca91cefe807",
+      "5c2ffbd571029c109fd0928a1b658e071ecf7d1e43d3d3ae1abf112150dc715a"
+    ],
+    "lib/zstd/compress/zstd_preSplit.c": [
+      "daab8cf059168388fb04146aa554d2ba1df6a6257feebab5e623cda262105739",
+      "6797b391b76217ad2614350b86c642bd24bb4e012bf7492e847942b9beaa055a"
+    ],
+    "lib/zstd/decompress/huf_decompress.c": [
+      "79593f34fb4eb08190482c483c6c029fe55ffe3c8f49186d1e397cf24baded3c",
+      "eda2c5f00c511c65a6a86cab0ab01446593c832df0abb24ce2935ed2558a8cd0"
+    ],
+    "lib/zstd/decompress/zstd_ddict.c": [
+      "ad928162e8238ad1ce8166821095e8192d03ea28d66cdca8d2eccb0b5d6f1f18",
+      "61c32be0a16798239ac2749717a11f59d385df8ddb4d6942e7e0bd8996e42687"
+    ],
+    "lib/zstd/decompress/zstd_ddict.h": [
+      "e5c682ae422846cd933aa8df71ded4088c8d465d04a6986c8102a58a0f1f8b80",
+      "af20954ce71ab0ee996e63f6afceb530703acefbcf38fbde8a91364ad8c10db5"
+    ],
+    "lib/zstd/decompress/zstd_decompress.c": [
+      "dce5aff654798d0974d1081a83ba97ec217bf9714175cd256cf4edbde01e7b94",
+      "379714e53665b086046390af24f06f1a48e03f628d643f9cc615bdb29668c029"
+    ],
+    "lib/zstd/decompress/zstd_decompress_block.c": [
+      "85ebb43f48ea98e929236bda5d452fb9c0a862e64d5a7539ad8e94daee9ff147",
+      "a1c821fa13cbe3804f324758bec21f76c3bf98531f5921602c512eea6fb640ba"
+    ],
+    "lib/zstd/decompress/zstd_decompress_internal.h": [
+      "d309964363482cc15cb8d805c4413e4455804e6f424c8ee7275789ba278b7a14",
+      "36b8115baa6e0dcd7fb90a5c176a841465c32bf2853f291c6090622631675fa0"
+    ]
+  },
+  "status": "ACTUAL_COMBINED_BUILD_AND_KMI_PASS"
+}
