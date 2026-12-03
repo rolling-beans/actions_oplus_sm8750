@@ -86,11 +86,23 @@ def historical(ref,candidate,out,profile):
     checks={"reference_symvers_hash":digest(a)==REFERENCE_SYMVERS,
             "reference_config_hash":digest(c)==REFERENCE_CONFIG,
             "reference_backend":(ref/"vpnhide-backend-revision.txt").read_text().strip()==REFERENCE_BACKEND}
-    old=symvers(a)
+    old,new=symvers(a),symvers(candidate/"vmlinux.symvers")
     checks["reference_export_count"]=len(old)==REFERENCE_COUNT
-    cmp=compare(old,symvers(candidate/"vmlinux.symvers"),config(c),config(candidate/".config"),profile)
-    return finish(out/"historical-report.json",{"status":"PASS" if all(checks.values()) and cmp["pass"] else "FAIL",
+    cmp=compare(old,new,config(c),config(candidate/".config"),profile)
+    accepted=cmp["pass"]
+    admission="STRICT_IDENTICAL"
+    if profile=="zstd-160":
+        from zstd_reviewed_admission import read_review, linked_checks, consumer_checks, REVIEW_RUN
+        review,audit=read_review()
+        checks.update(linked_checks(review,old,new,cmp))
+        checks.update(consumer_checks(review,audit))
+        checks["review_candidate_exact_config_bytes"]=digest(candidate/".config")==review["candidate"]["evidence_files_sha256"]["effective.config"]
+        accepted=all(checks.values())
+        admission="REVIEWED_ZSTD_LINKED_DELTA_PENDING_PAIRED"
+    return finish(out/"historical-report.json",{"status":"PASS" if all(checks.values()) and accepted else "FAIL",
           "reference_run":REFERENCE_RUN,"profile":profile,"reference_checks":checks,"comparison":cmp,
+          "admission":admission,"strict_identical":cmp["pass"],
+          "reviewed_consumer_snapshot_run":REVIEW_RUN if profile=="zstd-160" else None,
           "module_imports_independently_rechecked":False,"boot_tested":False})
 
 def unique_evidence(root,profile):
@@ -136,8 +148,8 @@ def paired(root,profile,out):
     for group in components:
         if group!=expected:
             checks["unchanged_"+group]=not tool_deltas[group]
-    cmp=compare(symvers(a/"vmlinux.symvers"),symvers(b/"vmlinux.symvers"),
-                config(a/"effective.config"),config(b/"effective.config"),profile)
+    old,new=symvers(a/"vmlinux.symvers"),symvers(b/"vmlinux.symvers")
+    cmp=compare(old,new,config(a/"effective.config"),config(b/"effective.config"),profile)
     la,lb=[json.loads((p/"btf-layouts.json").read_text()) for p in (a,b)]
     layouts=diff(la["layouts"],lb["layouts"])
     checks["selected_btf_present"]=not la["missing_required"] and not lb["missing_required"]
@@ -149,14 +161,25 @@ def paired(root,profile,out):
         checks["zstd_btf_coverage"] = zstd_required <= la["layouts"].keys() and zstd_required <= lb["layouts"].keys()
         obj_a,obj_b=[json.loads((p/"zstd-kmi/linked-report.json").read_text()) for p in (a,b)]
         checks["zstd_objects_match_linked"] = obj_a["status"]==obj_b["status"]=="PASS"
-        checks["zstd_object_crcs_unchanged"] = obj_a["object_crc"]==obj_b["object_crc"]
+        # Only the version-specific reviewed result replaces the three strict
+        # equality predicates; the original comparison remains in the report.
+        from zstd_reviewed_admission import read_review, paired_checks, REVIEW_RUN
+        review,audit=read_review()
+        checks.pop("selected_btf_layouts_identical")
+        checks.pop("linked_exports_and_config")
+        checks.update(paired_checks(review,audit,a,b,old,new,cmp,la,lb,layouts,obj_a,obj_b))
         changed=bool(source_delta)
     else:
         changed=bool(tool_deltas[expected])
     status=("PASS" if changed else "NO_CHANGE") if all(checks.values()) else "FAIL"
     return finish(out,{"status":status,"profile":profile,"checks":checks,"tool_deltas":tool_deltas,
-                       "layout_delta":layouts,"source_delta":source_delta,"comparison":cmp,"boot_tested":False,
-                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; same-run source and tool evidence, not proof of bootability"})
+                       "layout_delta":layouts,"source_delta":source_delta,"comparison":cmp,
+                       "strict_identical_exports_and_config":cmp["pass"],
+                       "strict_identical_selected_btf":not layouts,
+                       "admission":"REVIEWED_ZSTD_DELTA" if profile=="zstd-160" else "STRICT_EQUALITY",
+                       "reviewed_consumer_snapshot_run":REVIEW_RUN if profile=="zstd-160" else None,
+                       "boot_tested":False,"flash_authorized":False,
+                       "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; same-run source/tool evidence; reviewed ZSTD exception is snapshot-bound, not proof of bootability"})
 
 if __name__=="__main__":
     if sys.argv[1]=="historical":

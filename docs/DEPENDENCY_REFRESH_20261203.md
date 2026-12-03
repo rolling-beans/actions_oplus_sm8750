@@ -193,3 +193,15 @@ mismatch. All 570 loaded names accounted for. See
 [live consumer audit](../kmi/zstd-r2-20261203/live-consumers/README.md).
 Coverage is the current active firmware, not future modules or inactive
 slot. Strict historical gate unchanged; no boot test or flash authorization.
+
+### R2-ZSTD reviewed delta admission
+
+Owner-approved version-specific gate binds the exact 13 observed CRC pairs,
+both complete linked export tables, 31 selected BTF shapes including the two
+measured differences, 48 object exports and normalized genksyms tables,
+source/tool/config fingerprints, and hash-pinned current-firmware consumer
+report. No generic change to strict compare(); raw strict mismatch remains
+visible. Offline replay of run 47107506419: 41/41 paired checks PASS under the
+reviewed rule, four real-artifact mutations rejected; 19 new unit tests PASS.
+[Admission evidence](../kmi/zstd-r2-20261203/admission/README.md).
+Fresh CI and separate boot authorization still required.

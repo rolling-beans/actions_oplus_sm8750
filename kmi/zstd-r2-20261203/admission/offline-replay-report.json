@@ -1,0 +1,239 @@
+{
+  "admission": "REVIEWED_ZSTD_DELTA",
+  "boot_tested": false,
+  "checks": {
+    "all_other_captured_source_files_unchanged": true,
+    "candidate_historical_pass": true,
+    "control_build_tools_pin": true,
+    "control_compiler_invocation": true,
+    "control_ecs_identity": true,
+    "control_historical_pass": true,
+    "identical_afdo-sha256.txt": true,
+    "identical_source-revisions.txt": true,
+    "identical_source-top-level.sha256": true,
+    "identical_vpnhide-backend-revision.txt": true,
+    "review_btf_exact_delta_names": true,
+    "review_candidate_exact_genksyms": true,
+    "review_candidate_exact_objects": true,
+    "review_candidate_exact_selected_btf": true,
+    "review_candidate_exact_sources_config_tools": true,
+    "review_consumer_all_imports_match": true,
+    "review_consumer_coverage": true,
+    "review_consumer_independent_parse": true,
+    "review_consumer_linked_reference": true,
+    "review_consumer_no_direct_zstd_refs": true,
+    "review_consumer_run": true,
+    "review_control_exact_genksyms": true,
+    "review_control_exact_objects": true,
+    "review_control_exact_selected_btf": true,
+    "review_control_exact_sources_config_tools": true,
+    "review_linked_config_unchanged": true,
+    "review_linked_exact_count": true,
+    "review_linked_exact_crc_pairs": true,
+    "review_linked_exact_tables": true,
+    "selected_btf_present": true,
+    "unchanged_build-tools": true,
+    "unchanged_ccache": true,
+    "unchanged_clang": true,
+    "zstd-160_build_tools_pin": true,
+    "zstd-160_compiler_invocation": true,
+    "zstd-160_ecs_identity": true,
+    "zstd_btf_coverage": true,
+    "zstd_candidate_exact_reviewed_source": true,
+    "zstd_control_exact_historical_source": true,
+    "zstd_objects_match_linked": true,
+    "zstd_preflight_and_caller_gate": true
+  },
+  "comparison": {
+    "changed_exports": {
+      "zstd_cctx_set_param": [
+        [
+          "0x71e960bf",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf8f21772",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_compress_cctx": [
+        [
+          "0xc752ed9d",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf6bc406f",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_compress_sequences_and_literals": [
+        [
+          "0x82e1ef31",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf411fdf7",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_compress_stream": [
+        [
+          "0x98a7897c",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf320baec",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_compress_using_cdict": [
+        [
+          "0xe3ae8a15",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xf158663f",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_create_cctx_advanced": [
+        [
+          "0xef7ca9a8",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xbb43688a",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_end_stream": [
+        [
+          "0x42551a1a",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x6af6373f",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_flush_stream": [
+        [
+          "0xa873a01c",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x9c3f654f",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_free_cctx": [
+        [
+          "0x892eee26",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x11ed0663",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_init_cctx": [
+        [
+          "0x477f25a4",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x2b56d1e8",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_init_cstream": [
+        [
+          "0x57e0d54d",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0xb96cdc14",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_register_sequence_producer": [
+        [
+          "0x79e82811",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x9d956072",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ],
+      "zstd_reset_cstream": [
+        [
+          "0xb5c2062b",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ],
+        [
+          "0x01f7e925",
+          "vmlinux",
+          "EXPORT_SYMBOL"
+        ]
+      ]
+    },
+    "config_delta": {},
+    "new_export_count": 17453,
+    "old_export_count": 17453,
+    "pass": false,
+    "required_config_failures": {},
+    "unapproved_config_delta": {}
+  },
+  "flash_authorized": false,
+  "fresh_ci_run": false,
+  "layout_delta_names": [
+    "ZSTD_CCtx_s",
+    "ZSTD_DDict_s"
+  ],
+  "profile": "zstd-160",
+  "replayed_captured_run": 47107506419,
+  "reviewed_consumer_snapshot_run": 47107506419,
+  "scope": "full vmlinux export CRCs and metadata; selected BTF layouts; same-run source/tool evidence; reviewed ZSTD exception is snapshot-bound, not proof of bootability",
+  "source_delta_count": 33,
+  "status": "PASS",
+  "strict_identical_exports_and_config": false,
+  "strict_identical_selected_btf": false,
+  "tests": {
+    "existing_gate": 13,
+    "real_artifact_mutations_rejected": 4,
+    "reviewed_delta": 19,
+    "strict_other_profile_rejected_candidate": true,
+    "zstd_source": 7
+  },
+  "tool_deltas": {
+    "build-tools": [],
+    "ccache": [],
+    "clang": []
+  }
+}

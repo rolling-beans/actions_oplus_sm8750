@@ -62,6 +62,7 @@ jobs:
             .github/scripts
             patches
             lib
+            kmi/zstd-r2-20261203/live-consumers
           persist-credentials: false
       - name: Download exact previous linked reference
         env:
@@ -80,6 +81,7 @@ jobs:
           )
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_dependency_kmi.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_r2.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_reviewed_admission.py
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
