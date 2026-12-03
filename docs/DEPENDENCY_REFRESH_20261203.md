@@ -1,0 +1,91 @@
+# Актуализация зависимостей OP13 — R0/R1
+
+Статус: подготовлено для CI, не прошито; master остаётся неизменным.
+База: 553f6ba0c671d80dbad25db8a4198818245eafe2. Последний успешный
+master run 47049443563, artifact 15692434689. Артефакт 3.0.1 проверен
+по фактическим файлам: все 17453 строки vmlinux.symvers побайтово совпали
+с run 46900146268 (3.0.0). Это 17416 штатных + 37 VPNHide экспортов.
+В эталоне CONFIG_SWAP=y и CONFIG_HZ=300; не менять настройки попутно.
+Наличие successful build не является доказательством загрузки устройства.
+
+## Проверенные кандидаты
+
+| Компонент | Текущая сборка | Цель / вывод | Этап |
+|---|---|---|---|
+| AOSP Clang | r563880c, 21.0.0 | r614150, 23.0.1, Gitiles f2a51799ed27862d57ebe4e6411f4d6b41f89dd7, android17-qpr2-release | R1 |
+| ccache-ECS | cached master.28f9d3b4, фактический вывод из журнала | 4be18dd2caa0679363f46b6b8676ea4f5a881847 | R1 |
+| Codelinaro build-tools | старый cache key; фактический SHA не сохранён в историческом отчёте | 434f141b6d22a773a163fa9c707b19b4d254d989, та же ветка | R1 |
+| LZ4 | 1.10.0 | 1.11.1, aa4647fad575d01a874aaaadcdbe8e6a40e072f5 | R2, отдельный kernel port |
+| ZSTD | 1.5.7 | 1.6.0, 916e8e70b33317d469a41ee837e47317807815c8, официальный contrib/linux-kernel generator | R2, отдельно от LZ4 |
+| BORE | 5.9.7 (с Android KABI adaptation) | stable 7.0.0; upstream 575c13bd2d8a0d96a2d445a87d5a71d20890b631; нет готового актуального 6.6 patch в просмотренном дереве; CachyOS 6.6 patch 5.7.3 старее нашего | R3, осознанный порт |
+| LRNG | v60 | v60 — последний опубликованный upstream release на момент проверки | R3, обновление версии не требуется |
+| Palazik kernel | 6.6.144 | 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b, последняя найденная совместимая ветка 6.6.x OnePlus 13 | сохранить на R1; LTS/новая ветка отдельное исследование |
+| VPNHide | 3.0.1 | e10c7fbed1c854fcc054626c88003195206ccea8, собственный KMI-патч, upstream PR #38 открыт | сохранить |
+| GitHub Actions | v4 | на R1 оставить прежние major; checkout/cache/upload pinned to exact refs used by baseline; investigate upgrade separately | R4 |
+
+Sources: official release APIs/repos lz4/lz4, meta/zstd, firelzrd/bore-scheduler,
+smuellerDD/lrng, cctv18/ccache-ECS; Google Gitiles Android Clang prebuilts.
+These are candidates, not proven Android/GKI-compatible ports.
+
+## R0/R1: one variable per paired run
+
+Select this research branch in existing Build Kernel AOSP workflow and choose
+experiment=control first. The fixed build options are the previous ReSukiSU,
+ThinLTO+AutoFDO profile with SUSFS, BORE, compression, NoMount and Droidspaces.
+After a successful control choose clang-r614150, ccache-refresh, or
+build-tools-refresh individually. Each candidate run builds a fresh control
+and one variant serially; no release or flashable ZIP is produced.
+
+Other source refs are temporarily pinned to the snapshot inspected on
+2026-12-03, not claimed as permanent dependency policy or proven historical
+identities of every dependency. They are identical across each paired run.
+Historical cache keys for the old Clang, old ECS and old build-tools are used
+read-only and fail if absent; the ECS full source SHA could not be resolved
+from the reported short version. Refresh profiles independently fetch
+the inspected candidate, not an arbitrary moving branch. Old object and
+ThinLTO caches are not restored/saved; compiler_check=content and no sloppiness.
+The exact AutoFDO profile is pinned to Gitiles dcc8e08642a58534aec94343b89a2a2a584f597b,
+SHA256 2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f.
+
+## Gate
+
+1. Download exact historical artifact, verify SHA256 of full config and
+   vmlinux.symvers and backend revision before the expensive build.
+2. Build full Image with intended config, no old object/LTO cache.
+3. Require equality of all 17453 linked export records, including CRC,
+   export class and namespace, not merely an equal count. Any difference
+   is retained for analysis. No automatic allowlist or CRC override.
+4. Require exact effective Kconfig selections; for Clang only four
+   compiler-identity fields may change automatically. Other changes fail.
+   MODVERSIONS, VPNHIDE, BTF, ThinLTO/AutoFDO required; parser, CFS bandwidth
+   and PIDs controller disabled as in reference.
+5. Extract BTF from ELF read-only, save raw section and normalized layouts of
+   selected scheduler, task, cgroup, networking, BPF, block, memory and
+   compression structures. The paired gate compares selected layouts,
+   requires expected source identities/content hashes and unchanged other
+   tools. BTF IDs are not treated as layout identities.
+6. Only a selected tool actually differing from control can be reported
+   PASS; unchanged tool is NO_CHANGE. Neither result authorizes flashing.
+
+The historical artifact is retained by GitHub temporarily; expiration or
+cache miss is a blocker, not permission to substitute a different reference.
+Module-import compatibility is inferred only relative to the equal linked
+table and earlier 593-module/34353-import evidence, not a fresh independent
+module scan. Selected BTF comparison is not complete nested KMI/ABI proof.
+A later device-admission gate must cover actual firmware consumers, relevant
+layout gaps, boot-critical behavior and a separate user-approved boot test.
+
+## R2/R3: source ports
+
+Do not replace kernel libraries with user-space source tarballs. For ZSTD,
+use official contrib/linux-kernel/Makefile, compare generated 1.6.0 kernel
+sources to our 1.5.7 wrapper and Android changes, run its tests, build
+affected objects, then full Image. For LZ4, inspect API, allocator/workspace
+contracts and kernel-specific consumers; prior 1.10.0 experiment proved
+real stream-layout changes, so CRC equality alone is insufficient.
+For BORE, preserve Android KABI reserved slots and check scheduler/ICC and
+module consumers; do not apply 6.12/6.18 BORE patch blindly to 6.6.
+Future profiles and pins are subject to measured results. R2/R3 ports
+are not implemented or admitted by the current R1 workflow.
+
+No phone access or system change is part of this experiment.
