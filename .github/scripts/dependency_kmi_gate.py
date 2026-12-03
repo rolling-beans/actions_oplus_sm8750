@@ -11,7 +11,9 @@ REFERENCE_COUNT = 17453
 REFERENCE_SYMVERS = "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9"
 REFERENCE_CONFIG = "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f"
 REFERENCE_BACKEND = "e10c7fbed1c854fcc054626c88003195206ccea8"
-PROFILES = {"control", "clang-r614150", "ccache-refresh", "build-tools-refresh"}
+PROFILES = {"control", "clang-r614150", "ccache-refresh"}
+ECS_SHA = "4be18dd2caa0679363f46b6b8676ea4f5a881847"
+BUILD_TOOLS_SHA = "434f141b6d22a773a163fa9c707b19b4d254d989"
 COMPILER_ID = {"CONFIG_CC_VERSION_TEXT", "CONFIG_CLANG_VERSION", "CONFIG_AS_VERSION", "CONFIG_LLD_VERSION"}
 REQUIRED_CONFIG = {"CONFIG_MODVERSIONS":"y", "CONFIG_VPNHIDE":"y",
                    "CONFIG_BPF_STREAM_PARSER":"n", "CONFIG_CFS_BANDWIDTH":"n",
@@ -104,13 +106,23 @@ def paired(root,profile,out):
         if json.loads((p/"historical-report.json").read_text())["status"]!="PASS":
             raise ValueError(f"historical gate not passed: {p}")
     checks={}
+    for path, kind in ((a, "control"), (b, profile)):
+        uses_ecs = kind == "ccache-refresh"
+        checks[f"{kind}_compiler_invocation"] = (
+            (path/"compiler-invocation.txt").read_text().strip() ==
+            ("/usr/local/bin/ccache clang" if uses_ecs else "clang"))
+        checks[f"{kind}_ecs_identity"] = (
+            (path/"ccache-source-revision.txt").read_text().strip() ==
+            (ECS_SHA if uses_ecs else "NOT_USED"))
+        checks[f"{kind}_build_tools_pin"] = (
+            (path/"build-tools-revision.txt").read_text().strip() == BUILD_TOOLS_SHA)
     shared=["source-revisions.txt","source-files.sha256","source-top-level.sha256","afdo-sha256.txt","vpnhide-backend-revision.txt"]
     for file in shared:
         checks["identical_"+file]=digest(a/file)==digest(b/file)
     components={"clang":["clang-version.txt","clang-binaries.sha256"],
-                "ccache":["ccache-binary.sha256","ccache-version.txt","ccache-source-revision.txt"],
+                "ccache":["ccache-binary.sha256","ccache-version.txt","ccache-source-revision.txt","compiler-invocation.txt"],
                 "build-tools":["build-tools-revision.txt","build-tools-files.sha256"]}
-    expected={"clang-r614150":"clang","ccache-refresh":"ccache","build-tools-refresh":"build-tools"}[profile]
+    expected={"clang-r614150":"clang","ccache-refresh":"ccache"}[profile]
     tool_deltas={group:[f for f in files if digest(a/f)!=digest(b/f)] for group,files in components.items()}
     for group in components:
         if group!=expected:

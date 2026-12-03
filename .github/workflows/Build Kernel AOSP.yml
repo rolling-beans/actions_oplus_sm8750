@@ -24,7 +24,6 @@ on:
           - control
           - clang-r614150
           - ccache-refresh
-          - build-tools-refresh
 
 jobs:
   build:
@@ -40,6 +39,7 @@ jobs:
       contents: read
     env:
       EXP_PROFILE: ${{ matrix.profile }}
+      EXPERIMENT_CC: ${{ matrix.profile == 'ccache-refresh' && '/usr/local/bin/ccache clang' || 'clang' }}
       CLANG_REV: ${{ matrix.profile == 'clang-r614150' && 'clang-r614150' || 'clang-r563880c' }}
       CLANG_GIT: ${{ matrix.profile == 'clang-r614150' && 'f2a51799ed27862d57ebe4e6411f4d6b41f89dd7' || '9916fb51ccb914d62d35ad9a7b9b21d2ef046928' }}
       KERNEL_SHA: 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b
@@ -87,26 +87,9 @@ jobs:
           sudo swapon /mnt/swap_lto
           echo "── swap after ──"; free -h
 
-      - name: Restore historical Clang
-        id: clang-cache
-        if: matrix.profile != 'clang-r614150'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: kernel_workspace/clang-r563880c
-          key: Linux-aosp-clang-clang-r563880c
-          fail-on-cache-miss: true
-
-      - name: Restore historical build-tools
-        id: buildtools-cache
-        if: matrix.profile != 'build-tools-refresh'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: kernel_workspace/build-tools
-          key: codelinaro-build-tools-ks-kernel-lnx-4.0
-          fail-on-cache-miss: true
-
       - name: Install dependencies & Init Source
         run: |
+          set -euo pipefail
           echo "Relocating heavy folders for background deletion..."
           sudo mv /usr/share/dotnet /usr/share/dotnet_trash 2>/dev/null || true
           sudo mv /usr/local/lib/android /usr/local/lib/android_trash 2>/dev/null || true
@@ -130,24 +113,21 @@ jobs:
           rm -f common.zip &
           source_pid=$!
 
-          if [[ "$EXP_PROFILE" == clang-r614150 ]]; then
-            aria2c -x16 -s16 -k1M -j16 --retry-wait=5 --max-tries=10 \
-              -d /tmp -o "$CLANG_REV.tar.gz" \
-              "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$CLANG_GIT/$CLANG_REV.tar.gz"
-            sha256sum "/tmp/$CLANG_REV.tar.gz" > "$GITHUB_WORKSPACE/clang-archive.sha256"
-            tar -C "$CLANG_REV" -zxf "/tmp/$CLANG_REV.tar.gz"
-            rm -f "/tmp/$CLANG_REV.tar.gz"
-          fi
+          # Cold toolchain downloads: immutable inputs, independent of Actions cache.
+          aria2c -x16 -s16 -k1M -j16 --retry-wait=5 --max-tries=10 \
+            -d /tmp -o "$CLANG_REV.tar.gz" \
+            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$CLANG_GIT/$CLANG_REV.tar.gz"
+          sha256sum "/tmp/$CLANG_REV.tar.gz" > "$GITHUB_WORKSPACE/clang-archive.sha256"
+          tar -C "$CLANG_REV" -zxf "/tmp/$CLANG_REV.tar.gz"
+          rm -f "/tmp/$CLANG_REV.tar.gz"
           test -x "$CLANG_REV/bin/clang"
           grep -Fq "based on ${CLANG_REV#clang-}" "$CLANG_REV/AndroidVersion.txt"
           "$CLANG_REV/bin/clang" --version | tee "$GITHUB_WORKSPACE/clang-version.txt"
-          if [[ "$EXP_PROFILE" == build-tools-refresh ]]; then
-            git init build-tools
-            git -C build-tools remote add origin https://git.codelinaro.org/clo/la/kernel/prebuilts/build-tools.git
-            git -C build-tools fetch --depth=1 origin "$BUILD_TOOLS_SHA"
-            git -C build-tools checkout --detach FETCH_HEAD
-            test "$(git -C build-tools rev-parse HEAD)" = "$BUILD_TOOLS_SHA"
-          fi
+          git init build-tools
+          git -C build-tools remote add origin https://git.codelinaro.org/clo/la/kernel/prebuilts/build-tools.git
+          git -C build-tools fetch --depth=1 origin "$BUILD_TOOLS_SHA"
+          git -C build-tools checkout --detach FETCH_HEAD
+          test "$(git -C build-tools rev-parse HEAD)" = "$BUILD_TOOLS_SHA"
           test -d build-tools/linux-x86/bin
           git -C build-tools rev-parse HEAD > "$GITHUB_WORKSPACE/build-tools-revision.txt"
           wait "$deps_pid"
@@ -226,15 +206,7 @@ jobs:
 
           echo "Source and tools initialized successfully!"
 
-      - name: Restore historical ccache-ECS binary
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        if: matrix.profile != 'ccache-refresh'
-        with:
-          path: /tmp/ccache-ecs-bin
-          key: ccache-ecs-${{ runner.os }}-084a7620
-          fail-on-cache-miss: true
-
-      - name: Build or install ccache-ECS
+      - name: Select compiler invocation
         run: |
           set -euo pipefail
           if [[ "$EXP_PROFILE" == ccache-refresh ]]; then
@@ -242,23 +214,24 @@ jobs:
             git -C /tmp/ccache-ecs checkout --detach "$ECS_SHA"
             test "$(git -C /tmp/ccache-ecs rev-parse HEAD)" = "$ECS_SHA"
             (cd /tmp/ccache-ecs && ./ci/build-binary)
-            mkdir -p /tmp/ccache-ecs-bin
-            cp /tmp/ccache-ecs/install/ccache /tmp/ccache-ecs-bin/ccache
+            test -x /tmp/ccache-ecs/install/ccache
+            sudo install -m 755 /tmp/ccache-ecs/install/ccache /usr/local/bin/ccache
+            /usr/local/bin/ccache --version > "$GITHUB_WORKSPACE/ccache-version.txt"
             printf '%s\n' "$ECS_SHA" > "$GITHUB_WORKSPACE/ccache-source-revision.txt"
+            sha256sum /usr/local/bin/ccache > "$GITHUB_WORKSPACE/ccache-binary.sha256"
+            test "$EXPERIMENT_CC" = "/usr/local/bin/ccache clang"
+          else
+            # The deleted historical ECS binary has no attested source SHA.
+            # Do not silently substitute a new binary into the control.
+            test "$EXPERIMENT_CC" = clang
+            printf '%s\n' 'direct Clang; ccache not used' > "$GITHUB_WORKSPACE/ccache-version.txt"
+            printf '%s\n' 'NOT_USED' > "$GITHUB_WORKSPACE/ccache-source-revision.txt"
+            printf '%s\n' 'NOT_USED' > "$GITHUB_WORKSPACE/ccache-binary.sha256"
           fi
-          test -x /tmp/ccache-ecs-bin/ccache
-          sudo install -m 755 /tmp/ccache-ecs-bin/ccache /usr/local/bin/ccache
-          /usr/local/bin/ccache --version > "$GITHUB_WORKSPACE/ccache-version.txt"
-          if [[ "$EXP_PROFILE" != ccache-refresh ]]; then
-            grep -Fq 'master.28f9d3b4' "$GITHUB_WORKSPACE/ccache-version.txt"
-            printf '%s\n' 'historical cache; reported master.28f9d3b4; full source SHA unverified' > "$GITHUB_WORKSPACE/ccache-source-revision.txt"
-          fi
-          sha256sum /usr/local/bin/ccache > "$GITHUB_WORKSPACE/ccache-binary.sha256"
-          echo "/usr/local/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$EXPERIMENT_CC" > "$GITHUB_WORKSPACE/compiler-invocation.txt"
 
-      - name: Configure CCache Directory
+      - name: Configure fresh experiment cache directories
         run: |
-          echo "CCACHE_KEY=ccache-neov4-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
           echo "CCACHE_DIR=$HOME/.ccache-experiment-$GITHUB_RUN_ID-$EXP_PROFILE" >> $GITHUB_ENV
           echo "LDCACHE_DIR=$GITHUB_WORKSPACE/ldcache-experiment-$GITHUB_RUN_ID-$EXP_PROFILE" >> $GITHUB_ENV
           mkdir -p "$GITHUB_WORKSPACE/ldcache-experiment-$GITHUB_RUN_ID-$EXP_PROFILE"
@@ -269,21 +242,22 @@ jobs:
 
 
       - name: Init and Config CCache
+        if: matrix.profile == 'ccache-refresh'
         run: |
           export CCACHE_DIR="${{ env.CCACHE_DIR }}"
           mkdir -p "$CCACHE_DIR"
 
-          ccache -M "${{ env.CCACHE_MAXSIZE }}"
-          ccache -o compression=true
-          ccache -o compiler_check=content
-          ccache -o hash_dir=false
-          ccache -o direct_mode=true
-          ccache -o depend_mode=false
-          ccache -o base_dir="${{ github.workspace }}"
-          ccache -o sloppiness=
+          /usr/local/bin/ccache -M "${{ env.CCACHE_MAXSIZE }}"
+          /usr/local/bin/ccache -o compression=true
+          /usr/local/bin/ccache -o compiler_check=content
+          /usr/local/bin/ccache -o hash_dir=false
+          /usr/local/bin/ccache -o direct_mode=true
+          /usr/local/bin/ccache -o depend_mode=false
+          /usr/local/bin/ccache -o base_dir="${{ github.workspace }}"
+          /usr/local/bin/ccache -o sloppiness=
 
           echo "Initial CCache status:"
-          ccache -s
+          /usr/local/bin/ccache -s
 
           echo "Updating atime to achieve cache eviction..."
           find "${{ env.CCACHE_DIR }}" -type f -exec touch -t $(date -d "1 day ago" +%Y%m%d%H%M) {} + || true
@@ -948,6 +922,7 @@ jobs:
           sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$GITHUB_WORKSPACE/experiment-evidence/source-top-level.sha256"
 
       - name: 🔨 Build Kernel
+        id: kernel_build
         run: |
           WORKDIR="$(pwd)"
           export MAP="-fdebug-prefix-map=${GITHUB_WORKSPACE}=. -fmacro-prefix-map=${GITHUB_WORKSPACE}=. -ffile-prefix-map=${GITHUB_WORKSPACE}=."
@@ -991,7 +966,7 @@ jobs:
           export PRELOAD_LIBS="$SO_DIR/libfakestat.so $SO_DIR/libfaketimeMT.so"
 
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-            CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
+            CC="$EXPERIMENT_CC" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
             KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option"\
             gki_defconfig 2>&1 | tee -a /tmp/kbuild.log
@@ -1079,7 +1054,7 @@ jobs:
           fi
 
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-            CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
+            CC="$EXPERIMENT_CC" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
             "${AUTOFDO_MAKE_ARGS[@]}" \
             KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}" \
@@ -1099,10 +1074,10 @@ jobs:
           test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
 
           echo "Kernel Compilation Complete!"
-          ccache -c
-          ccache --evict-older-than 10800s
-          echo "CCache Status:"
-          ccache -s
+          if [[ "$EXP_PROFILE" == ccache-refresh ]]; then
+            echo "CCache Status:"
+            /usr/local/bin/ccache -s
+          fi
           df -h
 
       - name: Check linked export CRCs and configuration
@@ -1112,7 +1087,7 @@ jobs:
             experiment-reference kout experiment-evidence "$EXP_PROFILE"
 
       - name: Capture BTF and build-tool identities
-        if: always()
+        if: ${{ always() && steps.kernel_build.outcome == 'success' }}
         run: |
           set -euo pipefail
           test -s kout/vmlinux
@@ -1122,7 +1097,7 @@ jobs:
           sha256sum kout/arch/arm64/boot/Image > experiment-evidence/image.sha256
           cp kout/.config experiment-evidence/effective.config
           cp kout/vmlinux.symvers experiment-evidence/vmlinux.symvers
-          cp clang-version.txt ccache-version.txt ccache-source-revision.txt ccache-binary.sha256 build-tools-revision.txt afdo-sha256.txt vpnhide-backend-revision.txt experiment-evidence/
+          cp clang-version.txt ccache-version.txt ccache-source-revision.txt ccache-binary.sha256 compiler-invocation.txt build-tools-revision.txt afdo-sha256.txt vpnhide-backend-revision.txt experiment-evidence/
           printf '%s\n' "$EXP_PROFILE" > experiment-evidence/profile.txt
           find kernel_workspace/build-tools/linux-x86/bin -type f -print0 | sort -z | xargs -0 sha256sum > experiment-evidence/build-tools-files.sha256
           test -s experiment-evidence/build-tools-files.sha256
@@ -1140,6 +1115,12 @@ jobs:
             /tmp/kbuild.log
             clang-version.txt
             clang-archive.sha256
+            build-tools-revision.txt
+            compiler-invocation.txt
+            ccache-version.txt
+            ccache-source-revision.txt
+            ccache-binary.sha256
+            afdo-sha256.txt
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30

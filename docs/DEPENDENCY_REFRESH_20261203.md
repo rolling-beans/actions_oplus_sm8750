@@ -32,18 +32,31 @@ These are candidates, not proven Android/GKI-compatible ports.
 Select this research branch in existing Build Kernel AOSP workflow and choose
 experiment=control first. The fixed build options are the previous ReSukiSU,
 ThinLTO+AutoFDO profile with SUSFS, BORE, compression, NoMount and Droidspaces.
-After a successful control choose clang-r614150, ccache-refresh, or
-build-tools-refresh individually. Each candidate run builds a fresh control
-and one variant serially; no release or flashable ZIP is produced.
+After a successful control choose clang-r614150 or ccache-refresh individually.
+Each candidate run builds a fresh control and one variant serially; no release
+or flashable ZIP is produced. The refreshed build-tools revision is now common
+to all profiles and is checked against the historical linked reference in
+control, not claimed as an independently isolated old/new tool comparison.
 
 Other source refs are temporarily pinned to the snapshot inspected on
 2026-12-03, not claimed as permanent dependency policy or proven historical
 identities of every dependency. They are identical across each paired run.
-Historical cache keys for the old Clang, old ECS and old build-tools are used
-read-only and fail if absent; the ECS full source SHA could not be resolved
-from the reported short version. Refresh profiles independently fetch
-the inspected candidate, not an arbitrary moving branch. Old object and
-ThinLTO caches are not restored/saved; compiler_check=content and no sloppiness.
+Run 47056745623 (job 144081917897) stopped before compilation: the historical
+Clang and build-tools caches restored, but the ECS cache key
+ccache-ecs-Linux-084a7620 was absent and fail-on-cache-miss=true aborted the job.
+The later BTF capture also failed because there was no vmlinux.
+
+Cold recovery protocol: no Actions cache is required or restored.
+The historical ECS binary's full source SHA was not attested and cannot
+reliably be reconstructed from master.28f9d3b4. The new control explicitly
+invokes Clang directly, downloads the pinned r563880c archive and fetches
+build-tools at 434f141b6d22a773a163fa9c707b19b4d254d989. The clang profile
+changes only Clang; the ccache-refresh profile enables the pinned current
+ECS wrapper. That comparison tests the new wrapper versus direct compilation,
+not old versus new ECS performance. Compiler invocation and ECS identity
+are recorded and enforced. The previous historical linked/config reference
+and all KMI/BTF gates remain unchanged. No object or ThinLTO cache is restored
+or saved; compiler_check=content and no sloppiness for the ECS profile.
 The exact AutoFDO profile is pinned to Gitiles dcc8e08642a58534aec94343b89a2a2a584f597b,
 SHA256 2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f.
 
@@ -67,8 +80,9 @@ SHA256 2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f.
 6. Only a selected tool actually differing from control can be reported
    PASS; unchanged tool is NO_CHANGE. Neither result authorizes flashing.
 
-The historical artifact is retained by GitHub temporarily; expiration or
-cache miss is a blocker, not permission to substitute a different reference.
+The historical artifact is retained by GitHub temporarily; its expiration
+is a blocker, not permission to substitute a different reference.
+Cache deletion is no longer a blocker; immutable source downloads must succeed.
 Module-import compatibility is inferred only relative to the equal linked
 table and earlier 593-module/34353-import evidence, not a fresh independent
 module scan. Selected BTF comparison is not complete nested KMI/ABI proof.

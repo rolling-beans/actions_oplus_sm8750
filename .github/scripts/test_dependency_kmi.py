@@ -3,7 +3,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
-from dependency_kmi_gate import compare, config, symvers, REQUIRED_CONFIG, paired
+from dependency_kmi_gate import compare, config, symvers, REQUIRED_CONFIG, paired, ECS_SHA, BUILD_TOOLS_SHA
 from dependency_btf_layout import shape, read_btf
 from dependency_btf_parser import BTF
 
@@ -55,8 +55,20 @@ class Gate(unittest.TestCase):
                 (p/"btf-layouts.json").write_text(json.dumps({"missing_required":[],"layouts":{"task_struct":[[4,"task_struct",10,[]]]}}))
                 for f in ("source-revisions.txt","source-files.sha256","source-top-level.sha256","afdo-sha256.txt","vpnhide-backend-revision.txt","clang-version.txt","clang-binaries.sha256","ccache-version.txt","ccache-source-revision.txt","ccache-binary.sha256","build-tools-revision.txt","build-tools-files.sha256"):
                     (p/f).write_text(profile if f.startswith("ccache") else "same")
+                (p/"compiler-invocation.txt").write_text("clang" if profile=="control" else "/usr/local/bin/ccache clang")
+                (p/"ccache-source-revision.txt").write_text("NOT_USED" if profile=="control" else ECS_SHA)
+                (p/"build-tools-revision.txt").write_text(BUILD_TOOLS_SHA)
             out=root/"report.json"
             self.assertEqual(paired(root,"ccache-refresh",out),0)
+            (root/"control"/"compiler-invocation.txt").write_text("/usr/local/bin/ccache clang")
+            self.assertEqual(paired(root,"ccache-refresh",out),1)
+            (root/"control"/"compiler-invocation.txt").write_text("clang")
+            (root/"ccache-refresh"/"ccache-source-revision.txt").write_text("unknown")
+            self.assertEqual(paired(root,"ccache-refresh",out),1)
+            (root/"ccache-refresh"/"ccache-source-revision.txt").write_text(ECS_SHA)
+            (root/"ccache-refresh"/"build-tools-revision.txt").write_text("unknown")
+            self.assertEqual(paired(root,"ccache-refresh",out),1)
+            (root/"ccache-refresh"/"build-tools-revision.txt").write_text(BUILD_TOOLS_SHA)
             (root/"ccache-refresh"/"source-files.sha256").write_text("drift")
             self.assertEqual(paired(root,"ccache-refresh",out),1)
             (root/"ccache-refresh"/"source-files.sha256").write_text("same")
