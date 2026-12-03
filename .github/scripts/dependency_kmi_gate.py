@@ -11,7 +11,7 @@ REFERENCE_COUNT = 17453
 REFERENCE_SYMVERS = "b1d4cb0183a466fc18ace212ee380be2b889cc58f29b584329beaaafcb8564c9"
 REFERENCE_CONFIG = "574d8d03716bb63946ae177fc0c33f9ddb39f4a28dc95b570acdb282e8cd301f"
 REFERENCE_BACKEND = "e10c7fbed1c854fcc054626c88003195206ccea8"
-PROFILES = {"control", "clang-r614150", "ccache-refresh"}
+PROFILES = {"control", "clang-r614150", "ccache-refresh", "zstd-160"}
 ECS_SHA = "4be18dd2caa0679363f46b6b8676ea4f5a881847"
 BUILD_TOOLS_SHA = "434f141b6d22a773a163fa9c707b19b4d254d989"
 COMPILER_ID = {"CONFIG_CC_VERSION_TEXT", "CONFIG_CLANG_VERSION", "CONFIG_AS_VERSION", "CONFIG_LLD_VERSION"}
@@ -102,10 +102,14 @@ def unique_evidence(root,profile):
 def paired(root,profile,out):
     assert profile in PROFILES-{"control"}
     a,b=unique_evidence(root,"control"),unique_evidence(root,profile)
-    for p in (a,b):
-        if json.loads((p/"historical-report.json").read_text())["status"]!="PASS":
-            raise ValueError(f"historical gate not passed: {p}")
-    checks={}
+    historical = {p.name: json.loads((p/"historical-report.json").read_text())["status"] for p in (a,b)}
+    control_historical = json.loads((a/"historical-report.json").read_text())["status"]
+    candidate_historical = json.loads((b/"historical-report.json").read_text())["status"]
+    if control_historical != "PASS" or (profile != "zstd-160" and candidate_historical != "PASS"):
+        raise ValueError(f"historical gate not passed: {historical}")
+    checks={"control_historical_pass": control_historical=="PASS",
+            "candidate_historical_pass": candidate_historical=="PASS"}
+    source_delta = {}
     for path, kind in ((a, "control"), (b, profile)):
         uses_ecs = kind == "ccache-refresh"
         checks[f"{kind}_compiler_invocation"] = (
@@ -118,11 +122,16 @@ def paired(root,profile,out):
             (path/"build-tools-revision.txt").read_text().strip() == BUILD_TOOLS_SHA)
     shared=["source-revisions.txt","source-files.sha256","source-top-level.sha256","afdo-sha256.txt","vpnhide-backend-revision.txt"]
     for file in shared:
-        checks["identical_"+file]=digest(a/file)==digest(b/file)
+        if profile == "zstd-160" and file == "source-files.sha256":
+            from zstd_r2 import paired_source_checks
+            extra, source_delta = paired_source_checks(a,b)
+            checks.update(extra)
+        else:
+            checks["identical_"+file]=digest(a/file)==digest(b/file)
     components={"clang":["clang-version.txt","clang-binaries.sha256"],
                 "ccache":["ccache-binary.sha256","ccache-version.txt","ccache-source-revision.txt","compiler-invocation.txt"],
                 "build-tools":["build-tools-revision.txt","build-tools-files.sha256"]}
-    expected={"clang-r614150":"clang","ccache-refresh":"ccache"}[profile]
+    expected={"clang-r614150":"clang","ccache-refresh":"ccache","zstd-160":None}[profile]
     tool_deltas={group:[f for f in files if digest(a/f)!=digest(b/f)] for group,files in components.items()}
     for group in components:
         if group!=expected:
@@ -134,10 +143,19 @@ def paired(root,profile,out):
     checks["selected_btf_present"]=not la["missing_required"] and not lb["missing_required"]
     checks["selected_btf_layouts_identical"]=not layouts
     checks["linked_exports_and_config"]=cmp["pass"]
-    changed=bool(tool_deltas[expected])
+    if profile == "zstd-160":
+        zstd_required={"ZSTD_CCtx_s","ZSTD_CCtx_params_s","ZSTD_CDict_s","ZSTD_DCtx_s",
+                       "ZSTD_DDict_s","ZSTD_MatchState_t","ZSTD_inBuffer_s","ZSTD_outBuffer_s","zstd_ctx"}
+        checks["zstd_btf_coverage"] = zstd_required <= la["layouts"].keys() and zstd_required <= lb["layouts"].keys()
+        obj_a,obj_b=[json.loads((p/"zstd-kmi/linked-report.json").read_text()) for p in (a,b)]
+        checks["zstd_objects_match_linked"] = obj_a["status"]==obj_b["status"]=="PASS"
+        checks["zstd_object_crcs_unchanged"] = obj_a["object_crc"]==obj_b["object_crc"]
+        changed=bool(source_delta)
+    else:
+        changed=bool(tool_deltas[expected])
     status=("PASS" if changed else "NO_CHANGE") if all(checks.values()) else "FAIL"
     return finish(out,{"status":status,"profile":profile,"checks":checks,"tool_deltas":tool_deltas,
-                       "layout_delta":layouts,"comparison":cmp,"boot_tested":False,
+                       "layout_delta":layouts,"source_delta":source_delta,"comparison":cmp,"boot_tested":False,
                        "scope":"full vmlinux export CRCs and metadata; selected BTF layouts; same-run source and tool evidence, not proof of bootability"})
 
 if __name__=="__main__":

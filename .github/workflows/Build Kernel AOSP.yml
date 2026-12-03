@@ -24,6 +24,7 @@ on:
           - control
           - clang-r614150
           - ccache-refresh
+          - zstd-160
 
 jobs:
   build:
@@ -78,6 +79,7 @@ jobs:
             grep -qx e10c7fbed1c854fcc054626c88003195206ccea8 vpnhide-backend-revision.txt
           )
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_dependency_kmi.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_zstd_r2.py
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
@@ -903,6 +905,38 @@ jobs:
           ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
           printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
 
+      - name: Prepare and test ZSTD 1.6.0 kernel port
+        if: matrix.profile == 'zstd-160'
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"
+          E="$W/experiment-evidence"
+          K="$W/kernel_workspace/common"
+          U="$W/kernel_workspace/zstd-upstream"
+          ZSTD_SHA=916e8e70b33317d469a41ee837e47317807815c8
+          mkdir -p "$E"
+          git init "$U"
+          git -C "$U" remote add origin https://github.com/meta/zstd.git
+          git -C "$U" fetch --depth=1 origin "$ZSTD_SHA"
+          git -C "$U" checkout --detach FETCH_HEAD
+          test "$(git -C "$U" rev-parse HEAD)" = "$ZSTD_SHA"
+          N="$U/contrib/linux-kernel"
+          make -C "$N" libzstd > "$E/zstd-generator.log" 2>&1 || { tail -80 "$E/zstd-generator.log"; exit 1; }
+          python3 "$W/ci-tools/.github/scripts/zstd_r2.py" prepare "$K" "$N/linux" "$E"
+          # Host-only alias for the Android 6.6 header name; not imported into Linux.
+          mkdir -p "$N/test/include/asm"
+          printf '#include <linux/unaligned.h>\n' > "$N/test/include/asm/unaligned.h"
+          make -C "$N/test" -j2 run-test \
+            'CFLAGS=-O3 -Wall -Wextra -Wcast-qual -Wcast-align -Wshadow -Wstrict-aliasing=1 -Wswitch-enum -Wdeclaration-after-statement -Wstrict-prototypes -Wundef -Wpointer-arith -Wvla -Wformat=2 -Wredundant-decls -Wmissing-prototypes -Wc++-compat -Wimplicit-fallthrough -Werror' \
+            > "$E/zstd-host-tests.log" 2>&1 || { tail -80 "$E/zstd-host-tests.log"; exit 1; }
+          tail -25 "$E/zstd-host-tests.log"
+          gcc -O2 -Wall -Wextra -Werror -Wno-deprecated-declarations \
+            -I"$N/linux/include" -I"$N/test/include" \
+            "$W/ci-tools/.github/scripts/zstd-r2-literal-test.c" "$N/test/liblinuxzstd.a" -o "$N/test/r2-literal-test"
+          "$N/test/r2-literal-test" | tee "$E/zstd-literal-capacity.log"
+          printf '%s\n' "$ZSTD_SHA" > "$E/zstd-host-tests.ok"
+          python3 "$W/ci-tools/.github/scripts/zstd_r2.py" apply "$K" "$N/linux" "$E"
+
       - name: Record actual source and tool provenance
         run: |
           set -euo pipefail
@@ -1053,6 +1087,23 @@ jobs:
             exit 1
           fi
 
+          if [[ "${{ inputs.experiment }}" == zstd-160 ]]; then
+            ZSTD_E="$GITHUB_WORKSPACE/experiment-evidence/zstd-kmi"
+            mkdir -p "$ZSTD_E"
+            zstd_args=(-j"$(nproc --all)" LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
+              CC="$EXPERIMENT_CC" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper"
+              O="$GITHUB_WORKSPACE/kout" "${AUTOFDO_MAKE_ARGS[@]}" KBUILD_SYMTYPES=1
+              KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}")
+            make "${zstd_args[@]}" prepare scripts 2>&1 | tee "$ZSTD_E/prepare.log"
+            make "${zstd_args[@]}" lib/zstd/zstd_common_module.o lib/zstd/zstd_compress_module.o lib/zstd/zstd_decompress_module.o \
+              2>&1 | tee "$ZSTD_E/objects.log"
+            for stem in zstd_common_module zstd_compress_module zstd_decompress_module; do
+              test -s "$GITHUB_WORKSPACE/kout/lib/zstd/.$stem.o.cmd"
+              test -s "$GITHUB_WORKSPACE/kout/lib/zstd/$stem.symtypes"
+              cp "$GITHUB_WORKSPACE/kout/lib/zstd/.$stem.o.cmd" "$GITHUB_WORKSPACE/kout/lib/zstd/$stem.symtypes" "$ZSTD_E/"
+            done
+          fi
+
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
             CC="$EXPERIMENT_CC" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
@@ -1083,6 +1134,9 @@ jobs:
       - name: Check linked export CRCs and configuration
         run: |
           set -euo pipefail
+          if [[ "${{ inputs.experiment }}" == zstd-160 ]]; then
+            python3 ci-tools/.github/scripts/zstd_r2.py linked experiment-evidence/zstd-kmi kout/vmlinux.symvers
+          fi
           python3 ci-tools/.github/scripts/dependency_kmi_gate.py historical \
             experiment-reference kout experiment-evidence "$EXP_PROFILE"
 
@@ -1126,7 +1180,7 @@ jobs:
           retention-days: 30
 
   compare:
-    if: inputs.experiment != 'control'
+    if: ${{ always() && !cancelled() && inputs.experiment != 'control' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

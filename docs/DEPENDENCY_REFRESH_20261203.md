@@ -99,7 +99,77 @@ contracts and kernel-specific consumers; prior 1.10.0 experiment proved
 real stream-layout changes, so CRC equality alone is insufficient.
 For BORE, preserve Android KABI reserved slots and check scheduler/ICC and
 module consumers; do not apply 6.12/6.18 BORE patch blindly to 6.6.
-Future profiles and pins are subject to measured results. R2/R3 ports
-are not implemented or admitted by the current R1 workflow.
+Future profiles and pins are subject to measured results. R2-ZSTD is now
+implemented as an experimental candidate below; no port is admitted for flashing.
 
 No phone access or system change is part of this experiment.
+
+## R1 results (2026-12-03)
+
+- Control: run 47060356735, PASS; historical 17,453 linked records and config.
+- Clang r614150: run 47083113626, paired report artifact 15711170851, PASS.
+- Current ECS wrapper: run 47092188023, paired report artifact 15715338358,
+  PASS, all 17,453 exports and selected BTF layouts unchanged. This compares
+  ECS against direct Clang, not old vs new ECS or warm-cache performance.
+- Build-tools 434f141b validated in control, not a separate A/B of old tools.
+- Neither simultaneous Clang+ECS nor device boot has yet been tested.
+
+## R2-ZSTD: 1.6.0 source-only preflight and independent CI profile
+
+The new `zstd-160` profile retains the R1 direct Clang 21 control and other
+sources/tools unchanged. It performs two builds, not a combined upgrade.
+The candidate imports the official Meta kernel generator output at
+916e8e70b33317d469a41ee837e47317807815c8, not the userspace library.
+The existing ZSTD 1.5.7 patch is first applied unchanged by the workflow
+to preserve the crypto wrapper's compression level and other existing changes.
+
+The actual 1.5.7 tree was reconstructed from 57 source files verified
+against the pinned kernel Git blobs, and the same adapted patch from
+mrcxlinux/kernel_patches@bb66b906. The 61 resulting relevant file hashes
+matched the successful R1 control artifact 15712463648 exactly.
+The reviewed candidate has 62 files including crypto/zstd.c unchanged;
+33 files differ including one added file (bmi2.h), no deletions.
+The common/compress/decompress kernel wrappers and lib/zstd/Makefile are
+byte-identical to the current port. The public wrapper declarations are
+unchanged; documentation now specifies a stricter literal buffer contract.
+The two deliberate adaptations are the existing 6.6 asm/unaligned.h
+include and the existing ZSTD_NO_INLINE block in zstd_opt.c. The new
+upstream BMI2 handling is retained rather than copying the old x86-only
+header; native arm64 compile is still required. Upstream now checks CDict
+allocation before initialization itself; the older redundant guard is not
+transplanted to the refactored implementation. Crypto wrapper unchanged.
+
+Exact hashes for original baseline, official generated output and adapted
+candidate are in .github/scripts/zstd-r2-contract.json. The adapter rejects
+unreviewed inputs, file-set or content drift, and changes outside the scoped
+ZSTD files. Source scan blocks any unreviewed external C/H reference to
+zstd_compress_sequences_and_literals or ZSTD_compressSequencesAndLiterals
+(excluding library implementation and its headers) because 1.6.0 requires
+litCapacity >= litSize + 8. This does not inspect proprietary binary modules,
+nor prove no unobserved runtime consumer; no flashable artifact is emitted.
+
+Local evidence on VPS:
+- Official generation and host kernel-wrapper tests (native host and x86
+  configuration, F2FS, Btrfs, unzstd, macro and static tests): PASS.
+- The same tests on adapted candidate using a host-only asm/unaligned.h stub:
+  PASS. Host tests are not arm64 kernel tests.
+- Literal contract regression via public wrappers: 0 and 7 extra bytes
+  rejected with workSpace_tooSmall, 8 bytes accepted, 4096 bytes round-trip.
+- Clean generator -> adapter reproduction and local scoped source apply: PASS.
+- Expanded BTF layout reader verified against the real R1 reference raw BTF:
+  31 selected types, all 9 required ZSTD structures found.
+- Strict gates and source tests plus workflow lint checked locally.
+
+CI repeats generation, source hashes and host tests, scans callers in the
+fully prepared kernel tree, compiles all three exporting ZSTD objects with
+KBUILD_SYMTYPES=1, retains .cmd/.symtypes, and verifies all 48 source-defined
+object exports against the final linked records. Both builds capture nine
+ZSTD layouts and all previously selected types. The paired compare requires
+exact source-scope delta and all unrelated source/tool inputs identical.
+The prior historical CRC/config gate is unchanged: any new difference,
+including a plausible private-type change, is FAIL until independently
+investigated. A paired report is attempted even when the candidate's
+historical comparison fails, so object/BTF/CRC evidence is not discarded.
+No allowlist, CRC manipulation or ABI override. R2-LZ4 and R3-BORE remain
+separate future ports. Kernel 1.6.0 CI, actual module consumers and boot
+compatibility are not yet established.

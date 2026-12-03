@@ -10,7 +10,8 @@ from dependency_btf_parser import BTF, MAX_SOURCE_BYTES
 REQUIRED = {"task_struct", "sched_entity", "rq", "cfs_rq", "task_group", "cgroup",
             "module", "sk_buff", "net_device", "sock", "bpf_map", "bpf_prog",
             "gendisk", "file", "inode", "mm_struct", "vm_area_struct", "cred"}
-OPTIONAL = {"icc_path", "bio", "request", "ZSTD_CCtx_s", "ZSTD_CCtx_params_s",
+OPTIONAL = {"icc_path", "bio", "request", "ZSTD_CCtx_s", "ZSTD_CCtx_params_s", "ZSTD_CDict_s", "ZSTD_DCtx_s",
+            "ZSTD_DDict_s", "ZSTD_MatchState_t", "ZSTD_inBuffer_s", "ZSTD_outBuffer_s", "zstd_ctx",
             "LZ4_stream_t_internal", "LZ4_streamHC_t_internal", "LZ4_streamDecode_t_internal"}
 
 def read_btf(elf):
