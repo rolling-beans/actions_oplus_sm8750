@@ -1,0 +1,540 @@
+{
+  "all_export_count": 17453,
+  "artifact_sha256": {
+    "candidate": "985c53825680f7db106b3015226382ebc3cf9d428b7b38457737f69a759ebb34",
+    "control": "e3d2c05c47f471c6dcfeb2e6274bb18662091500ad08929858d8fae3c6eacf79",
+    "paired": "0e36bf29298ac02786a54a118a4ac89bfb319cc506d39ab279aad57d01cd05d7"
+  },
+  "artifacts": {
+    "candidate": 15724495254,
+    "control": 15721850600,
+    "paired": 15724067150
+  },
+  "changed_export_count": 13,
+  "changed_exports": {
+    "zstd_cctx_set_param": [
+      [
+        "0x71e960bf",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf8f21772",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_cctx": [
+      [
+        "0xc752ed9d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf6bc406f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_sequences_and_literals": [
+      [
+        "0x82e1ef31",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf411fdf7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_stream": [
+      [
+        "0x98a7897c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf320baec",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_using_cdict": [
+      [
+        "0xe3ae8a15",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf158663f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_create_cctx_advanced": [
+      [
+        "0xef7ca9a8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xbb43688a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_end_stream": [
+      [
+        "0x42551a1a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x6af6373f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_flush_stream": [
+      [
+        "0xa873a01c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9c3f654f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_free_cctx": [
+      [
+        "0x892eee26",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x11ed0663",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cctx": [
+      [
+        "0x477f25a4",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x2b56d1e8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cstream": [
+      [
+        "0x57e0d54d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb96cdc14",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_register_sequence_producer": [
+      [
+        "0x79e82811",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9d956072",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_reset_cstream": [
+      [
+        "0xb5c2062b",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x01f7e925",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "changed_type_records": [
+    "s#ZSTD_CCtx_s",
+    "t#ZSTD_blockSplitCtx"
+  ],
+  "config_delta": {},
+  "device_probe": {
+    "fresh_module_scan_performed": false,
+    "ssh": "timeout",
+    "tailscale_peer_online": false
+  },
+  "flash_authorized": false,
+  "historical_import_comparison": {
+    "coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+    "fresh_firmware_scan": false,
+    "historical_crc_matches_all": true,
+    "importing_modules_for_changed_exports": {
+      "zstd_cctx_set_param": 0,
+      "zstd_compress_cctx": 0,
+      "zstd_compress_sequences_and_literals": 0,
+      "zstd_compress_stream": 0,
+      "zstd_compress_using_cdict": 0,
+      "zstd_create_cctx_advanced": 0,
+      "zstd_end_stream": 0,
+      "zstd_flush_stream": 0,
+      "zstd_free_cctx": 0,
+      "zstd_init_cctx": 0,
+      "zstd_init_cstream": 0,
+      "zstd_register_sequence_producer": 0,
+      "zstd_reset_cstream": 0
+    },
+    "module_count": 593,
+    "observed_required_import_count": 34353
+  },
+  "host_tests": {
+    "bounds": {
+      "cstream_workspace": {
+        "changed_cases": 108,
+        "delta_max": 8,
+        "delta_min": 8,
+        "old_max": 3277447,
+        "old_min": 86103
+      },
+      "cworkspace": {
+        "changed_cases": 108,
+        "delta_max": 8,
+        "delta_min": 8,
+        "old_max": 2883718,
+        "old_min": 73736
+      },
+      "dstream_workspace": {
+        "changed_cases": 0,
+        "delta_max": 0,
+        "delta_min": 0,
+        "old_max": 620312,
+        "old_min": 112408
+      },
+      "dworkspace": {
+        "changed_cases": 0,
+        "delta_max": 0,
+        "delta_min": 0,
+        "old_max": 95960,
+        "old_min": 95960
+      }
+    },
+    "by_dictionary": {
+      "none": {
+        "cases": 96,
+        "decodes": 384,
+        "encodes": 192,
+        "input_sizes": [
+          4096,
+          16384,
+          65536,
+          131072
+        ],
+        "levels": [
+          1,
+          3,
+          7,
+          12,
+          19,
+          22
+        ]
+      },
+      "raw": {
+        "cases": 6,
+        "decodes": 24,
+        "encodes": 12,
+        "input_sizes": [
+          4096,
+          16384
+        ],
+        "levels": [
+          1,
+          3,
+          7
+        ]
+      },
+      "trained": {
+        "cases": 6,
+        "decodes": 24,
+        "encodes": 12,
+        "input_sizes": [
+          4096,
+          16384
+        ],
+        "levels": [
+          1,
+          3,
+          7
+        ]
+      }
+    },
+    "case_count": 108,
+    "ddict_size_by_version": {
+      "157": [
+        27352
+      ],
+      "160": [
+        27360
+      ]
+    },
+    "decode_count": 432,
+    "encode_count": 216,
+    "full_report_uncompressed_sha256": "43cd97e36959e061532e88f81b1dd2ab8d793ecc0427cfef7da5accaa696015a",
+    "scope": "host execution of exact kernel wrapper sources; not device or ARM64 runtime evidence",
+    "trained_dictionary_sha256": "1f9cc3171b25e02d316b9a1d546a02c65531c3813c6babb950484e60ffc3a00d",
+    "trainer_version": 10507
+  },
+  "image_build_passed": true,
+  "no_admission_gate_change": true,
+  "no_crc_override": true,
+  "object_crcs_reproduced": 96,
+  "run": 47107506419,
+  "selected_layout_delta": {
+    "ZSTD_CCtx_s": {
+      "added": [],
+      "member_bit_offset_changes": {
+        "appliedParams": [
+          1920,
+          1856
+        ],
+        "blockSizeMax": [
+          6208,
+          6144
+        ],
+        "blockSplitCtx": [
+          30016,
+          29952
+        ],
+        "blockState": [
+          25728,
+          25664
+        ],
+        "bufferedPolicy": [
+          28416,
+          28352
+        ],
+        "cdict": [
+          29760,
+          29696
+        ],
+        "consumedSrcSize": [
+          6336,
+          6272
+        ],
+        "customMem": [
+          7104,
+          7040
+        ],
+        "dictContentSize": [
+          5568,
+          5504
+        ],
+        "dictID": [
+          5504,
+          5440
+        ],
+        "expectedInBuffer": [
+          29120,
+          29056
+        ],
+        "expectedOutBufferSize": [
+          29376,
+          29312
+        ],
+        "externSeqStore": [
+          25408,
+          25344
+        ],
+        "frameEnded": [
+          29088,
+          29024
+        ],
+        "inBuff": [
+          28480,
+          28416
+        ],
+        "inBuffPos": [
+          28672,
+          28608
+        ],
+        "inBuffSize": [
+          28544,
+          28480
+        ],
+        "inBuffTarget": [
+          28736,
+          28672
+        ],
+        "inToCompress": [
+          28608,
+          28544
+        ],
+        "initialized": [
+          7712,
+          7648
+        ],
+        "isFirstBlock": [
+          7680,
+          7616
+        ],
+        "ldmSequences": [
+          25280,
+          25216
+        ],
+        "ldmState": [
+          8384,
+          8320
+        ],
+        "localDict": [
+          29440,
+          29376
+        ],
+        "maxNbLdmSequences": [
+          25344,
+          25280
+        ],
+        "outBuff": [
+          28800,
+          28736
+        ],
+        "outBuffContentSize": [
+          28928,
+          28864
+        ],
+        "outBuffFlushedSize": [
+          28992,
+          28928
+        ],
+        "outBuffSize": [
+          28864,
+          28800
+        ],
+        "pledgedSrcSizePlusOne": [
+          6272,
+          6208
+        ],
+        "pool": [
+          7296,
+          7232
+        ],
+        "prefixDict": [
+          29824,
+          29760
+        ],
+        "producedCSize": [
+          6400,
+          6336
+        ],
+        "requestedParams": [
+          128,
+          64
+        ],
+        "seqCollector": [
+          7424,
+          7360
+        ],
+        "seqStore": [
+          7744,
+          7680
+        ],
+        "simpleApiParams": [
+          3712,
+          3648
+        ],
+        "stableIn_notConsumed": [
+          29312,
+          29248
+        ],
+        "staticSize": [
+          7360,
+          7296
+        ],
+        "streamStage": [
+          29056,
+          28992
+        ],
+        "tmpWkspSize": [
+          28352,
+          28288
+        ],
+        "tmpWorkspace": [
+          28288,
+          28224
+        ],
+        "workspace": [
+          5632,
+          5568
+        ],
+        "xxhState": [
+          6464,
+          6400
+        ]
+      },
+      "member_count": [
+        49,
+        48
+      ],
+      "member_type_changes": [
+        "blockSplitCtx"
+      ],
+      "removed": [
+        "bmi2"
+      ],
+      "size_bytes": [
+        5264,
+        5264
+      ]
+    },
+    "ZSTD_DDict_s": {
+      "added": [
+        "dictHeaderSize"
+      ],
+      "member_bit_offset_changes": {
+        "cMem": [
+          218624,
+          218688
+        ],
+        "dictID": [
+          218528,
+          218592
+        ],
+        "entropy": [
+          192,
+          256
+        ],
+        "entropyPresent": [
+          218560,
+          218624
+        ]
+      },
+      "member_count": [
+        7,
+        8
+      ],
+      "member_type_changes": [],
+      "removed": [],
+      "size_bytes": [
+        27352,
+        27360
+      ]
+    }
+  },
+  "source_revision": "9c5a6e912b5e0441a6b5a232e5fc32fa96d03f7c",
+  "status": "DIAGNOSED_KMI_REJECTED_PENDING_CONSUMER_COVERAGE",
+  "strict_kmi_gate_passed": false,
+  "unchanged_export_count": 17440
+}

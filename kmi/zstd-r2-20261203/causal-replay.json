@@ -1,0 +1,570 @@
+{
+  "analysis_only": true,
+  "artifact_sha256": {
+    "candidate": "985c53825680f7db106b3015226382ebc3cf9d428b7b38457737f69a759ebb34",
+    "control": "e3d2c05c47f471c6dcfeb2e6274bb18662091500ad08929858d8fae3c6eacf79",
+    "paired": "0e36bf29298ac02786a54a118a4ac89bfb319cc506d39ab279aad57d01cd05d7"
+  },
+  "engine_inputs_sha256": {
+    "genksyms.c": "3f400ca3f93076a855ec75dd4793a2601664632628a04a8cae4042f4998e8360",
+    "genksyms.h": "2846e71d05ee7b45e6b7d9fd818df1211cd092b5ba2e05302518c6ea01bc0c66",
+    "replay_genksyms": "d96e5af23778cc8169033cc5fbfd17ba83f27819e3e7b7f21a86b90774e0cf1a",
+    "replay_genksyms.c": "c2cbb6bafd871e39f53e49432233d8f82de53b7f9616b3a23345a897ea122708",
+    "replay_symtypes.py": "b90aeb7b667e67c8950a00f07f291564cc2182be2b943b8a228c444ad0ff445a"
+  },
+  "historical_import_comparison": {
+    "coverage": "UNVERIFIED_FOR_FIRST_STAGE_VENDOR_BOOT_ODM",
+    "fresh_firmware_scan": false,
+    "historical_crc_matches_all": true,
+    "importing_modules_for_changed_exports": {
+      "zstd_cctx_set_param": 0,
+      "zstd_compress_cctx": 0,
+      "zstd_compress_sequences_and_literals": 0,
+      "zstd_compress_stream": 0,
+      "zstd_compress_using_cdict": 0,
+      "zstd_create_cctx_advanced": 0,
+      "zstd_end_stream": 0,
+      "zstd_flush_stream": 0,
+      "zstd_free_cctx": 0,
+      "zstd_init_cctx": 0,
+      "zstd_init_cstream": 0,
+      "zstd_register_sequence_producer": 0,
+      "zstd_reset_cstream": 0
+    },
+    "module_count": 593,
+    "observed_required_import_count": 34353
+  },
+  "linked_changed_exports": {
+    "zstd_cctx_set_param": [
+      [
+        "0x71e960bf",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf8f21772",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_cctx": [
+      [
+        "0xc752ed9d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf6bc406f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_sequences_and_literals": [
+      [
+        "0x82e1ef31",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf411fdf7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_stream": [
+      [
+        "0x98a7897c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf320baec",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_using_cdict": [
+      [
+        "0xe3ae8a15",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf158663f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_create_cctx_advanced": [
+      [
+        "0xef7ca9a8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xbb43688a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_end_stream": [
+      [
+        "0x42551a1a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x6af6373f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_flush_stream": [
+      [
+        "0xa873a01c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9c3f654f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_free_cctx": [
+      [
+        "0x892eee26",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x11ed0663",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cctx": [
+      [
+        "0x477f25a4",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x2b56d1e8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cstream": [
+      [
+        "0x57e0d54d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb96cdc14",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_register_sequence_producer": [
+      [
+        "0x79e82811",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9d956072",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_reset_cstream": [
+      [
+        "0xb5c2062b",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x01f7e925",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "objects": {
+    "zstd_common_module": {
+      "actual_changed_symbols": [],
+      "baseline_reproduced": 12,
+      "cmd_sha256": [
+        "4ebd1953fb86daded716a5b5f89566af41ae95061b780fddb3ce7064ec8b9c75",
+        "5026109d6271e903e609d57386372d2c88a0a387165e0624597207624ba04c27"
+      ],
+      "record_count": [
+        18,
+        18
+      ],
+      "record_delta": {},
+      "symtypes_sha256": [
+        "0503cca89198db59efb4d8a3e7dfdaa8d07544a53fd7d1203acf528f31f8c16d",
+        "0503cca89198db59efb4d8a3e7dfdaa8d07544a53fd7d1203acf528f31f8c16d"
+      ]
+    },
+    "zstd_compress_module": {
+      "actual_changed_symbols": [
+        "zstd_cctx_set_param",
+        "zstd_compress_cctx",
+        "zstd_compress_sequences_and_literals",
+        "zstd_compress_stream",
+        "zstd_compress_using_cdict",
+        "zstd_create_cctx_advanced",
+        "zstd_end_stream",
+        "zstd_flush_stream",
+        "zstd_free_cctx",
+        "zstd_init_cctx",
+        "zstd_init_cstream",
+        "zstd_register_sequence_producer",
+        "zstd_reset_cstream"
+      ],
+      "baseline_reproduced": 50,
+      "cmd_sha256": [
+        "95df5c175d18c0f5e6d980147184b136eb8e6b861428587c782a0941ff3769a6",
+        "a5bd66c35e648fad9cb784b0db90c26b207339d6522731aeb538a19cb0621780"
+      ],
+      "record_count": [
+        126,
+        126
+      ],
+      "record_delta": {
+        "s#ZSTD_CCtx_s": [
+          "struct ZSTD_CCtx_s { t#ZSTD_compressionStage_e stage ; int cParamsChanged ; int bmi2 ; t#ZSTD_CCtx_params requestedParams ; t#ZSTD_CCtx_params appliedParams ; t#ZSTD_CCtx_params simpleApiParams ; t#U32 dictID ; t#size_t dictContentSize ; t#ZSTD_cwksp workspace ; t#size_t blockSizeMax ; unsigned long long pledgedSrcSizePlusOne ; unsigned long long consumedSrcSize ; unsigned long long producedCSize ; s#xxh64_state xxhState ; t#ZSTD_customMem customMem ; t#ZSTD_threadPool * pool ; t#size_t staticSize ; t#SeqCollector seqCollector ; int isFirstBlock ; int initialized ; t#SeqStore_t seqStore ; t#ldmState_t ldmState ; t#rawSeq * ldmSequences ; t#size_t maxNbLdmSequences ; t#RawSeqStore_t externSeqStore ; t#ZSTD_blockState_t blockState ; void * tmpWorkspace ; t#size_t tmpWkspSize ; t#ZSTD_buffered_policy_e bufferedPolicy ; char * inBuff ; t#size_t inBuffSize ; t#size_t inToCompress ; t#size_t inBuffPos ; t#size_t inBuffTarget ; char * outBuff ; t#size_t outBuffSize ; t#size_t outBuffContentSize ; t#size_t outBuffFlushedSize ; t#ZSTD_cStreamStage streamStage ; t#U32 frameEnded ; t#ZSTD_inBuffer expectedInBuffer ; t#size_t stableIn_notConsumed ; t#size_t expectedOutBufferSize ; t#ZSTD_localDict localDict ; const t#ZSTD_CDict * cdict ; t#ZSTD_prefixDict prefixDict ; t#ZSTD_blockSplitCtx blockSplitCtx ; t#ZSTD_Sequence * extSeqBuf ; t#size_t extSeqBufCapacity ; }",
+          "struct ZSTD_CCtx_s { t#ZSTD_compressionStage_e stage ; int cParamsChanged ; t#ZSTD_CCtx_params requestedParams ; t#ZSTD_CCtx_params appliedParams ; t#ZSTD_CCtx_params simpleApiParams ; t#U32 dictID ; t#size_t dictContentSize ; t#ZSTD_cwksp workspace ; t#size_t blockSizeMax ; unsigned long long pledgedSrcSizePlusOne ; unsigned long long consumedSrcSize ; unsigned long long producedCSize ; s#xxh64_state xxhState ; t#ZSTD_customMem customMem ; t#ZSTD_threadPool * pool ; t#size_t staticSize ; t#SeqCollector seqCollector ; int isFirstBlock ; int initialized ; t#SeqStore_t seqStore ; t#ldmState_t ldmState ; t#rawSeq * ldmSequences ; t#size_t maxNbLdmSequences ; t#RawSeqStore_t externSeqStore ; t#ZSTD_blockState_t blockState ; void * tmpWorkspace ; t#size_t tmpWkspSize ; t#ZSTD_buffered_policy_e bufferedPolicy ; char * inBuff ; t#size_t inBuffSize ; t#size_t inToCompress ; t#size_t inBuffPos ; t#size_t inBuffTarget ; char * outBuff ; t#size_t outBuffSize ; t#size_t outBuffContentSize ; t#size_t outBuffFlushedSize ; t#ZSTD_cStreamStage streamStage ; t#U32 frameEnded ; t#ZSTD_inBuffer expectedInBuffer ; t#size_t stableIn_notConsumed ; t#size_t expectedOutBufferSize ; t#ZSTD_localDict localDict ; const t#ZSTD_CDict * cdict ; t#ZSTD_prefixDict prefixDict ; t#ZSTD_blockSplitCtx blockSplitCtx ; t#ZSTD_Sequence * extSeqBuf ; t#size_t extSeqBufCapacity ; }"
+        ],
+        "t#ZSTD_blockSplitCtx": [
+          "typedef struct { t#SeqStore_t fullSeqStoreChunk ; t#SeqStore_t firstHalfSeqStore ; t#SeqStore_t secondHalfSeqStore ; t#SeqStore_t currSeqStore ; t#SeqStore_t nextSeqStore ; t#U32 partitions [ 196 ] ; t#ZSTD_entropyCTablesMetadata_t entropyMetadata ; } ZSTD_blockSplitCtx",
+          "typedef struct { t#SeqStore_t fullSeqStoreChunk ; t#SeqStore_t firstHalfSeqStore ; t#SeqStore_t secondHalfSeqStore ; t#SeqStore_t currSeqStore ; t#SeqStore_t nextSeqStore ; t#U32 partitions [ 196 + 1 ] ; t#ZSTD_entropyCTablesMetadata_t entropyMetadata ; } ZSTD_blockSplitCtx"
+        ]
+      },
+      "replays": {
+        "0_s#ZSTD_CCtx_s": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0x2d6bb22e",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xc22aba01",
+            "zstd_compress_sequences_and_literals": "0x41082780",
+            "zstd_compress_stream": "0xe2db00e9",
+            "zstd_compress_using_cdict": "0xd8e9138e",
+            "zstd_create_cctx_advanced": "0xd7bd6e6e",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0xb55080ae",
+            "zstd_flush_stream": "0xa6a3d743",
+            "zstd_free_cctx": "0xe90497e8",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x0221a752",
+            "zstd_init_cstream": "0xc9d02e43",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0x0b663e46",
+            "zstd_reset_cstream": "0x63d66837"
+          },
+          "direction": "old_to_new",
+          "matches_target": 12,
+          "replacements": [
+            "s#ZSTD_CCtx_s"
+          ]
+        },
+        "0_s#ZSTD_CCtx_s_t#ZSTD_blockSplitCtx": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0xf8f21772",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xf6bc406f",
+            "zstd_compress_sequences_and_literals": "0xf411fdf7",
+            "zstd_compress_stream": "0xf320baec",
+            "zstd_compress_using_cdict": "0xf158663f",
+            "zstd_create_cctx_advanced": "0xbb43688a",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0x6af6373f",
+            "zstd_flush_stream": "0x9c3f654f",
+            "zstd_free_cctx": "0x11ed0663",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x2b56d1e8",
+            "zstd_init_cstream": "0xb96cdc14",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0x9d956072",
+            "zstd_reset_cstream": "0x01f7e925"
+          },
+          "direction": "old_to_new",
+          "matches_target": 25,
+          "replacements": [
+            "s#ZSTD_CCtx_s",
+            "t#ZSTD_blockSplitCtx"
+          ]
+        },
+        "0_t#ZSTD_blockSplitCtx": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0x186b97fb",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xff552137",
+            "zstd_compress_sequences_and_literals": "0x43b2c85f",
+            "zstd_compress_stream": "0xa40025ad",
+            "zstd_compress_using_cdict": "0x67e8b303",
+            "zstd_create_cctx_advanced": "0x86660704",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0x56cc402e",
+            "zstd_flush_stream": "0x386fec76",
+            "zstd_free_cctx": "0xfe8661f9",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x486492b8",
+            "zstd_init_cstream": "0x28d3bfa6",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0xc8ef2d7e",
+            "zstd_reset_cstream": "0x186f479c"
+          },
+          "direction": "old_to_new",
+          "matches_target": 12,
+          "replacements": [
+            "t#ZSTD_blockSplitCtx"
+          ]
+        },
+        "1_s#ZSTD_CCtx_s": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0x186b97fb",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xff552137",
+            "zstd_compress_sequences_and_literals": "0x43b2c85f",
+            "zstd_compress_stream": "0xa40025ad",
+            "zstd_compress_using_cdict": "0x67e8b303",
+            "zstd_create_cctx_advanced": "0x86660704",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0x56cc402e",
+            "zstd_flush_stream": "0x386fec76",
+            "zstd_free_cctx": "0xfe8661f9",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x486492b8",
+            "zstd_init_cstream": "0x28d3bfa6",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0xc8ef2d7e",
+            "zstd_reset_cstream": "0x186f479c"
+          },
+          "direction": "new_to_old",
+          "matches_target": 12,
+          "replacements": [
+            "s#ZSTD_CCtx_s"
+          ]
+        },
+        "1_s#ZSTD_CCtx_s_t#ZSTD_blockSplitCtx": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0x71e960bf",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xc752ed9d",
+            "zstd_compress_sequences_and_literals": "0x82e1ef31",
+            "zstd_compress_stream": "0x98a7897c",
+            "zstd_compress_using_cdict": "0xe3ae8a15",
+            "zstd_create_cctx_advanced": "0xef7ca9a8",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0x42551a1a",
+            "zstd_flush_stream": "0xa873a01c",
+            "zstd_free_cctx": "0x892eee26",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x477f25a4",
+            "zstd_init_cstream": "0x57e0d54d",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0x79e82811",
+            "zstd_reset_cstream": "0xb5c2062b"
+          },
+          "direction": "new_to_old",
+          "matches_target": 25,
+          "replacements": [
+            "s#ZSTD_CCtx_s",
+            "t#ZSTD_blockSplitCtx"
+          ]
+        },
+        "1_t#ZSTD_blockSplitCtx": {
+          "changed_symbols": [
+            "zstd_cctx_set_param",
+            "zstd_compress_cctx",
+            "zstd_compress_sequences_and_literals",
+            "zstd_compress_stream",
+            "zstd_compress_using_cdict",
+            "zstd_create_cctx_advanced",
+            "zstd_end_stream",
+            "zstd_flush_stream",
+            "zstd_free_cctx",
+            "zstd_init_cctx",
+            "zstd_init_cstream",
+            "zstd_register_sequence_producer",
+            "zstd_reset_cstream"
+          ],
+          "crcs": {
+            "zstd_cctx_set_param": "0x2d6bb22e",
+            "zstd_cctx_workspace_bound": "0xbe6a8c96",
+            "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+            "zstd_compress_bound": "0xb80b4a18",
+            "zstd_compress_cctx": "0xc22aba01",
+            "zstd_compress_sequences_and_literals": "0x41082780",
+            "zstd_compress_stream": "0xe2db00e9",
+            "zstd_compress_using_cdict": "0xd8e9138e",
+            "zstd_create_cctx_advanced": "0xd7bd6e6e",
+            "zstd_create_cdict_byreference": "0x6eb92bfb",
+            "zstd_cstream_workspace_bound": "0x9d26675e",
+            "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+            "zstd_default_clevel": "0xbc630e8b",
+            "zstd_end_stream": "0xb55080ae",
+            "zstd_flush_stream": "0xa6a3d743",
+            "zstd_free_cctx": "0xe90497e8",
+            "zstd_free_cdict": "0xcb3d63da",
+            "zstd_get_cparams": "0x5c931650",
+            "zstd_get_params": "0x6315c42c",
+            "zstd_init_cctx": "0x0221a752",
+            "zstd_init_cstream": "0xc9d02e43",
+            "zstd_max_clevel": "0x665e2513",
+            "zstd_min_clevel": "0x4f20d80b",
+            "zstd_register_sequence_producer": "0x0b663e46",
+            "zstd_reset_cstream": "0x63d66837"
+          },
+          "direction": "new_to_old",
+          "matches_target": 12,
+          "replacements": [
+            "t#ZSTD_blockSplitCtx"
+          ]
+        }
+      },
+      "symtypes_sha256": [
+        "f67d68626a369594a7cf98d00584b714dcd4a90900505423a01cbd8d37df8d2e",
+        "5ec6339d4123d727089bcbf3e42802ec5edb1c2b89dae5a24ce0bacaf43423e9"
+      ]
+    },
+    "zstd_decompress_module": {
+      "actual_changed_symbols": [],
+      "baseline_reproduced": 34,
+      "cmd_sha256": [
+        "75787f0abf3e01c8c7384fb6c650e1f0c7540408cb163cbd95cb3f3e01298a55",
+        "75787f0abf3e01c8c7384fb6c650e1f0c7540408cb163cbd95cb3f3e01298a55"
+      ],
+      "record_count": [
+        43,
+        43
+      ],
+      "record_delta": {},
+      "symtypes_sha256": [
+        "8dcc93167b447ab467ada1c5a3f52fc0479e5ee497b48f5b209d9b49e828a1c7",
+        "8dcc93167b447ab467ada1c5a3f52fc0479e5ee497b48f5b209d9b49e828a1c7"
+      ]
+    }
+  },
+  "run": 47107506419
+}

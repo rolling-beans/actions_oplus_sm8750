@@ -173,3 +173,7 @@ historical comparison fails, so object/BTF/CRC evidence is not discarded.
 No allowlist, CRC manipulation or ABI override. R2-LZ4 and R3-BORE remain
 separate future ports. Kernel 1.6.0 CI, actual module consumers and boot
 compatibility are not yet established.
+
+## R2-ZSTD result: 47107506419
+
+The candidate ARM64 Image built; strict admission intentionally failed (13 compression CRC changes, two real private type layout changes, no config change). Offline causal replay reproduced 96/96 object CRCs and the exact delta using only two measured changed type records. Historical 593-module aggregate matches all affected names and old CRCs, zero observed importers; no fresh scan because device was offline. Host cross-version/dictionary tests: 108 cases, 216 encodes, 432 decodes PASS; compression workspace +8 bytes, DDict +8 bytes. See [R2 diagnosis and reproducible evidence](../kmi/zstd-r2-20261203/README.md). Strict gate unchanged; no admission or flash authorization.
