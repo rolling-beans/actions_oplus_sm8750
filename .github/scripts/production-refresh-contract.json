@@ -39,8 +39,8 @@
   },
   "ecs_sha": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
   "ecs_version_tail_sha256": "b6e56e602026c48f3c9ddefec71626999c30870d7177320224a37abe11f2a8ec",
-  "expected_source_count": 45413,
-  "expected_source_sha256": "040d42aec3dd1db9b7f902c3d201c9852c90ed7790d48445d0adaec5efff8f31",
+  "expected_source_count": 45412,
+  "expected_source_sha256": "6a24a5a32e63d10aeb09ac5546546f0768e57769bceb2cc4842bdfea574a0c12",
   "export_count": 17453,
   "layout_count": 35,
   "layout_sha256": "0fa790c2ed130332d931cd9d9b5e1ff14167b1e836bed5db87334da9863b1339",
@@ -173,6 +173,10 @@
     "kernel/Makefile": [
       "47e652fab4624987d1080145009b26384c2b8c276ebc5e5c7574dde7870c7602",
       "7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28"
+    ],
+    "kernel/Makefile.orig": [
+      "7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28",
+      null
     ]
   },
   "symvers_canonical_sha256": "53b465511356a35f4f59ed5780c02bcb2030a2a6a0657d9e202c5d80564807fb",

@@ -67,6 +67,51 @@ class Production(unittest.TestCase):
     def test_duplicate_ikconfig(self):
         f=self.make_nonbootable_fixture(self.sample_config(),duplicate=True)
         with self.assertRaises(ValueError):p.embedded_config(f)
+    def test_exact_source_transition_scope(self):
+        self.assertEqual(self.c['expected_source_count'],45412)
+        self.assertEqual(set(self.c['source_transition']),{'kernel/Makefile','kernel/Makefile.orig'})
+        self.assertEqual(self.c['source_transition']['kernel/Makefile.orig'],
+                         [self.c['source_transition']['kernel/Makefile'][1],None])
+    def test_removed_backup_is_not_ignored_by_manifest(self):
+        c=copy.deepcopy(self.c)
+        e=self.root/'evidence';e.mkdir()
+        makefile=self.root/'Makefile';makefile.write_text('reviewed original')
+        h=p.digest(makefile)
+        rows={'kernel/Makefile':h,'unrelated/Makefile':'f'*64}
+        c.update(expected_source_count=2,expected_source_sha256=p.canonical(rows))
+        c['source_transition']['kernel/Makefile'][1]=h
+        for name,key in (('source-revisions.txt','source_revisions_sha256'),
+                         ('source-top-level.sha256','source_top_level_sha256')):
+            (e/name).write_text(name);c[key]=p.digest(e/name)
+        f=e/'source-files.sha256'
+        def write(entries):
+            f.write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
+        write(rows)
+        self.assertTrue(all(p.source_checks(c,e,makefile).values()))
+        write({**rows,'kernel/Makefile.orig':h})
+        checks=p.source_checks(c,e,makefile)
+        self.assertFalse(checks['exact_prepared_source_manifest'])
+        self.assertFalse(checks['ipv6_nat_patch_backup_absent'])
+        write(rows)
+        (self.root/'Makefile.orig').write_text('unexpected backup')
+        self.assertFalse(p.source_checks(c,e,makefile)['ipv6_nat_patch_backup_absent'])
+    def test_unrelated_missing_or_added_source_rejected(self):
+        c=copy.deepcopy(self.c)
+        e=self.root/'evidence';e.mkdir()
+        makefile=self.root/'Makefile';makefile.write_text('reviewed original')
+        h=p.digest(makefile)
+        rows={'kernel/Makefile':h,'unrelated/Makefile':'f'*64}
+        c.update(expected_source_count=2,expected_source_sha256=p.canonical(rows))
+        c['source_transition']['kernel/Makefile'][1]=h
+        for name,key in (('source-revisions.txt','source_revisions_sha256'),
+                         ('source-top-level.sha256','source_top_level_sha256')):
+            (e/name).write_text(name);c[key]=p.digest(e/name)
+        f=e/'source-files.sha256'
+        for mutated in ({'kernel/Makefile':h},
+                        {**rows,'unrelated/Makefile.orig':'a'*64},
+                        {'kernel/Makefile':h,'unrelated/Makefile':'a'*64}):
+            f.write_text(''.join(f'{v}  {k}\n' for k,v in sorted(mutated.items())))
+            self.assertFalse(p.source_checks(c,e,makefile)['exact_prepared_source_manifest'])
     def test_type_records_duplicates(self):
         f=self.root/'types';f.write_text('foo a\nfoo b\n')
         with self.assertRaises(ValueError):p.type_records(f)

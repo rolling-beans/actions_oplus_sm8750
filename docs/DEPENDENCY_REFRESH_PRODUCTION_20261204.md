@@ -36,8 +36,12 @@ Independently retrieved kernel/Makefile at the pinned kernel revision.
 Its SHA-256 is 7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28.
 Applying the original pinned IPv6_NAT_FIX.patch reproduces the exact
 RC2 source SHA-256 47e652fab4624987d1080145009b26384c2b8c276ebc5e5c7574dde7870c7602.
-Thus the expected production source manifest is the actual RC2 manifest
-with this single file hash replaced. The expected build config, all
+The initial projection replaced this file hash but overlooked
+`kernel/Makefile.orig`, a backup emitted by patch because the hunk applied
+at an offset of -1 line. That backup is included by the existing Makefile*
+manifest glob. The corrected production source manifest replaces the
+one Makefile hash and removes exactly that backup entry. The expected
+build config, all
 17,453 linked export records, selected 35 BTF layouts and 67 library
 object CRCs remain unchanged. The expected new Image must expose the
 actual build .config byte-for-byte, with CONFIG_IP6_NF_NAT=y for the
@@ -47,7 +51,7 @@ default configuration. No CRC substitution or new ABI exception.
 
 production-refresh-contract.json binds the actual RC2 build
 [47328871879](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/47328871879)
-and the projected single-file change. This avoids depending on
+and the exact two-entry source transition. This avoids depending on
 expiring historical Actions artifacts or rebuilding the control.
 The default profile is classified from all kernel-affecting input
 values; publication and external Kasumi LKM inputs do not change the
@@ -88,3 +92,22 @@ References: [RC2 evidence](https://github.com/rolling-beans/actions_oplus_sm8750
 The research and RC branches stay intact. The new production Image
 has not yet been boot-tested. Runtime compression/long-duration
 stability are not established by this admission.
+
+## First production CI: preflight correction
+
+Run 47372115329, commit 7733f79, failed before Image compilation.
+23/24 preflight predicates passed; only exact_prepared_source_manifest
+failed. Diagnostic artifact 15861810991 (SHA256
+a3884fcf23dec4de4bb7d60fbc5d3f519af9f1dc3d634e3714709ceeeee19fdc)
+was downloaded and verified. Comparing the complete actual RC2 and
+production manifests gives exactly two differences: restored
+kernel/Makefile, and disappearance of kernel/Makefile.orig. The latter
+was independently reproduced by applying the original pinned patch
+to the original Makefile; its backup SHA256 equals the original
+Makefile SHA256. The predicted corrected manifest matches every
+actual file and hash (45,412 entries, canonical SHA256
+6a24a5a32e63d10aeb09ac5546546f0768e57769bceb2cc4842bdfea574a0c12).
+The gate still checks all files, including unrelated backups. It also
+requires absence of this specific obsolete backup. No changes to
+workflow, toolchain, kernel configuration, linked CRC/BTF/object
+contracts, or compilation parameters. Fresh CI still required.

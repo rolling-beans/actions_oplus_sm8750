@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Production integrity gate, with an exact RC2-derived default-profile contract.
 
-The only newly admitted source delta is the independently reconstructed
-removal of the IKCONFIG reporting patch. The linked export/config/layout
+The only newly admitted source deltas are the independently reconstructed
+removal of the IKCONFIG reporting patch and disappearance of its generated
+Makefile.orig backup. The linked export/config/layout
 contracts are unchanged. Other manual input combinations retain ordinary
 build functionality but are explicitly not covered by this RC2 ABI review.
 """
@@ -35,11 +36,15 @@ def dump(path, data):
 
 def read_contract():
     c = json.loads(CONTRACT.read_text())
-    if (c['schema'], c['reviewed_run'], c['export_count'], c['expected_source_count'], c['layout_count']) != (1, 47328871879, 17453, 45413, 35):
+    if (c['schema'], c['reviewed_run'], c['export_count'], c['expected_source_count'], c['layout_count']) != (1, 47328871879, 17453, 45412, 35):
         raise ValueError('unexpected production contract identity')
-    if set(c['source_transition']) != {'kernel/Makefile'} or c['source_transition']['kernel/Makefile'] != [
-        '47e652fab4624987d1080145009b26384c2b8c276ebc5e5c7574dde7870c7602',
-        '7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28']:
+    if c['source_transition'] != {
+        'kernel/Makefile': [
+            '47e652fab4624987d1080145009b26384c2b8c276ebc5e5c7574dde7870c7602',
+            '7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28'],
+        'kernel/Makefile.orig': [
+            '7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28', None],
+    }:
         raise ValueError('unexpected IKCONFIG source transition')
     if set(c['non_kernel_inputs']) != {'github_release', 'ksumi_lkm'} or len(c['default_inputs']) != 25:
         raise ValueError('unexpected input contract')
@@ -94,6 +99,9 @@ def source_checks(c, e, makefile):
     return {
         'exact_prepared_source_manifest': len(rows) == c['expected_source_count'] and canonical(rows) == c['expected_source_sha256'],
         'exact_restored_kernel_makefile': digest(makefile) == rows.get('kernel/Makefile') == c['source_transition']['kernel/Makefile'][1],
+        'ipv6_nat_patch_backup_absent': 'kernel/Makefile.orig' not in rows
+            and not makefile.with_name('Makefile.orig').exists()
+            and not makefile.with_name('Makefile.orig').is_symlink(),
         'exact_source_revisions': digest(e/'source-revisions.txt') == c['source_revisions_sha256'],
         'exact_top_level_inputs': digest(e/'source-top-level.sha256') == c['source_top_level_sha256'],
     }
