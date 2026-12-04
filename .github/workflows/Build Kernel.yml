@@ -751,13 +751,7 @@ jobs:
           CONFIG_IP6_NF_TARGET_MASQUERADE=y
           EOF
 
-          IPNAT_FIX="../wildkernels_patches/common/IPv6_NAT_FIX.patch"
-          if [ -f "$IPNAT_FIX" ]; then
-            patch -p1 -F 3 < "$IPNAT_FIX" || true
-            echo "✅ IPv6 NAT fix applied"
-          else
-            echo "⚠️ IPv6_NAT_FIX.patch not found, skipping"
-          fi
+          # Keep actual Kconfig in IKCONFIG; do not apply IPv6_NAT_FIX.patch.
           echo "✅ IP_SET + IPv6 NAT enabled"
 
       - name: Add TTL/HL Target Support

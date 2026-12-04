@@ -1,0 +1,180 @@
+{
+  "afdo_sha": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+  "backend_sha": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8",
+  "build_tools_manifest_sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1",
+  "build_tools_sha": "434f141b6d22a773a163fa9c707b19b4d254d989",
+  "clang_files": {
+    "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+    "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+  },
+  "clang_version_sha256": "6b28403a86a3d8e8086fc524962446217683be4cc522f73e59d107cf70dce673",
+  "config_canonical_sha256": "9aed7aaed5218c37fe8c8e8ad3f3f9bc25f05714994ea58c6b7099c819915498",
+  "config_raw_sha256": "a40725b92621e908c978398b64787ac7d8a9c09bfd90e0983fdf19d3fdf8e7b9",
+  "default_inputs": {
+    "SUSFS": true,
+    "adios_enable": true,
+    "baseband_guard": true,
+    "bbr_enable": "default",
+    "bore_enable": true,
+    "bpf_stack_enable": true,
+    "cpu_opt": true,
+    "droidspaces_enable": true,
+    "f2fs_opt": true,
+    "fengchi": true,
+    "github_release": false,
+    "ip_set_enable": true,
+    "ksu_type": "ReSukiSU",
+    "ksumi_lkm": false,
+    "lrng_enable": true,
+    "lto_type": "thin",
+    "lz4_enable": true,
+    "lz4kd_enable": true,
+    "mem_opt_patches": true,
+    "netfilter_full": false,
+    "ntsync_enable": true,
+    "rekernel_enable": true,
+    "ttl_enable": true,
+    "wakelock_blocker": true,
+    "wireguard": true
+  },
+  "ecs_sha": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+  "ecs_version_tail_sha256": "b6e56e602026c48f3c9ddefec71626999c30870d7177320224a37abe11f2a8ec",
+  "expected_source_count": 45413,
+  "expected_source_sha256": "040d42aec3dd1db9b7f902c3d201c9852c90ed7790d48445d0adaec5efff8f31",
+  "export_count": 17453,
+  "layout_count": 35,
+  "layout_sha256": "0fa790c2ed130332d931cd9d9b5e1ff14167b1e836bed5db87334da9863b1339",
+  "lz4_host_semantic_sha256": "33030adb0d21efd940bb4d01348808689de7c9af389ce0d57ee5964762594bcb",
+  "missing_optional": [
+    "LZ4_streamDecode_t_internal",
+    "LZ4_streamHC_t_internal"
+  ],
+  "multiple_definitions": [],
+  "non_kernel_inputs": [
+    "github_release",
+    "ksumi_lkm"
+  ],
+  "objects": {
+    "lz4": {
+      "object_crc": {
+        "LZ4_arm64_decompress_safe": "0x3a21fff8",
+        "LZ4_arm64_decompress_safe_partial": "0xd5bf6340",
+        "LZ4_compress_HC": "0x927798f2",
+        "LZ4_compress_HC_continue": "0xf1e19247",
+        "LZ4_compress_default": "0x1f46eb66",
+        "LZ4_compress_destSize": "0x4d49cdbd",
+        "LZ4_compress_fast": "0x768466b5",
+        "LZ4_decompress_fast": "0xc4e5f5ba",
+        "LZ4_decompress_fast_continue": "0x9f22f1ac",
+        "LZ4_decompress_fast_usingDict": "0x22a05c45",
+        "LZ4_decompress_safe": "0xcaacb0bf",
+        "LZ4_decompress_safe_continue": "0x475a734c",
+        "LZ4_decompress_safe_partial": "0x3daaefd8",
+        "LZ4_decompress_safe_usingDict": "0x4f22a3de",
+        "LZ4_loadDict": "0xfb35b0d5",
+        "LZ4_loadDictHC": "0x5bc8d85e",
+        "LZ4_saveDict": "0x83ed0f76",
+        "LZ4_saveDictHC": "0xb3f4c597",
+        "LZ4_setStreamDecode": "0xab7b3309"
+      },
+      "object_export_counts": {
+        "lz4": 15,
+        "lz4hc": 4
+      },
+      "symtypes_sha256": {
+        "lz4": "7482cdfb788d952f86b38a51f5fe25d4e455a2b7eefa75e85b27429295ec408c",
+        "lz4hc": "407804fc05f8447e38c8702c868539a6dc1562cedd89044ce5f813481e2206ef"
+      }
+    },
+    "zstd": {
+      "object_crc": {
+        "FSE_readNCount": "0xe58eb9d7",
+        "HUF_readStats": "0xb55139f6",
+        "HUF_readStats_wksp": "0x20a4e01a",
+        "ZSTD_getErrorCode": "0x2cd28c56",
+        "ZSTD_getErrorName": "0xf6ecc31d",
+        "ZSTD_isError": "0xb08bea7f",
+        "zstd_cctx_set_param": "0xf8f21772",
+        "zstd_cctx_workspace_bound": "0xbe6a8c96",
+        "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+        "zstd_compress_bound": "0xb80b4a18",
+        "zstd_compress_cctx": "0xf6bc406f",
+        "zstd_compress_sequences_and_literals": "0xf411fdf7",
+        "zstd_compress_stream": "0xf320baec",
+        "zstd_compress_using_cdict": "0xf158663f",
+        "zstd_create_cctx_advanced": "0xbb43688a",
+        "zstd_create_cdict_byreference": "0x6eb92bfb",
+        "zstd_create_dctx_advanced": "0x77856e63",
+        "zstd_create_ddict_byreference": "0x33cf7944",
+        "zstd_cstream_workspace_bound": "0x9d26675e",
+        "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+        "zstd_dctx_workspace_bound": "0x8c30bf67",
+        "zstd_decompress_dctx": "0xca1648d4",
+        "zstd_decompress_stream": "0xdfc12ef1",
+        "zstd_decompress_using_ddict": "0x273b1906",
+        "zstd_default_clevel": "0xbc630e8b",
+        "zstd_dstream_workspace_bound": "0x3f34644d",
+        "zstd_end_stream": "0x6af6373f",
+        "zstd_find_frame_compressed_size": "0xf8d2bc2c",
+        "zstd_flush_stream": "0x9c3f654f",
+        "zstd_free_cctx": "0x11ed0663",
+        "zstd_free_cdict": "0xcb3d63da",
+        "zstd_free_dctx": "0x5752e7d6",
+        "zstd_free_ddict": "0xf7bd965b",
+        "zstd_get_cparams": "0x5c931650",
+        "zstd_get_error_code": "0xe028b4b3",
+        "zstd_get_error_name": "0xe9dc12a4",
+        "zstd_get_frame_header": "0x133c7429",
+        "zstd_get_params": "0x6315c42c",
+        "zstd_init_cctx": "0x2b56d1e8",
+        "zstd_init_cstream": "0xb96cdc14",
+        "zstd_init_dctx": "0x3ae34aeb",
+        "zstd_init_dstream": "0x3cbb940b",
+        "zstd_is_error": "0xafc6c68e",
+        "zstd_max_clevel": "0x665e2513",
+        "zstd_min_clevel": "0x4f20d80b",
+        "zstd_register_sequence_producer": "0x9d956072",
+        "zstd_reset_cstream": "0x01f7e925",
+        "zstd_reset_dstream": "0xf1a65f7b"
+      },
+      "object_export_counts": {
+        "zstd_common_module": 6,
+        "zstd_compress_module": 25,
+        "zstd_decompress_module": 17
+      },
+      "symtypes_sha256": {
+        "zstd_common_module": "186b9b94b42cd1a7a1559383f19e14e2d81575a6557920656a9129a2047f3493",
+        "zstd_compress_module": "614d72b799dd3a5b900e320791bb453d3cb1751ba3b4e93bf8b8cbcea409fe5f",
+        "zstd_decompress_module": "42ff2e647ed0a1134fd80f420f2175ba727b9e410b76b0414e76f5aa7c254d39"
+      }
+    }
+  },
+  "port_contract_sha256": {
+    "lz4": "95163ecca84eab42643e2c975a043c69b7fa24e0a776a00382d1e38587a2ebf8",
+    "zstd": "b2bb95fbe883361f11f9e94c6c9ee7724624b00ecab5974cd0bf75ac5cedc6c3"
+  },
+  "port_file_sha256": {
+    "lz4-callers.json": "51e8a62172491f7306a8b19447626ceafa10ce65907e42435375c1ddcd40d00a",
+    "lz4-port.json": "c13f8282ce06d87e0a9b6eff7688beddd5432a063bdc007018c7ca351a19f798",
+    "lz4-source.json": "31591c5d64ef310f234201a0b5ba019c2a2ddea0868bb237cc4eb2004e99369f",
+    "zstd-host-tests.ok": "483194a39d8b8939e08c5e7e53d860abbdd0de78ea5377aba6111cba3acdc12a",
+    "zstd-literal-capacity.log": "42bc64812b92ce9d87a25a33ee928ab64b67191d08b07e50df1488712e9cfd7b",
+    "zstd-port.json": "c7e2fbabe8d00bc6995963e50568a248498b8f7532c983cf9038ef785772b816",
+    "zstd-preflight.json": "050c22951d5458e33480bc6961c6d68efd9d8afb9291b5e4591b9b2a4707de76"
+  },
+  "rc2_source_sha256": "d647751603007b57eca2528be0cbddd0335371e6fcd410e20b96110980a40f0d",
+  "reference_status": "RC2_BOOTED_NOMOUNT_RECOVERED_STOCK_SPMI_REPRODUCED",
+  "reviewed_build_head": "7e6c6b7d42a95bf8dfbe2144ecdab1e358e92dfa",
+  "reviewed_run": 47328871879,
+  "schema": 1,
+  "source_revisions_sha256": "f0c84e70748cc6f828a66c8a824a8c3335bba10ca747cbfb0aef22ce6833dea7",
+  "source_top_level_sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2",
+  "source_transition": {
+    "kernel/Makefile": [
+      "47e652fab4624987d1080145009b26384c2b8c276ebc5e5c7574dde7870c7602",
+      "7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28"
+    ]
+  },
+  "symvers_canonical_sha256": "53b465511356a35f4f59ed5780c02bcb2030a2a6a0657d9e202c5d80564807fb",
+  "symvers_raw_sha256": "80dccc24f56fd30b4599b3967726abf55b08dbccb945e9e1639305310e5b8eeb"
+}

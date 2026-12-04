@@ -34,7 +34,7 @@ on:
         type: boolean
         default: true
       lz4_enable:
-        description: 'Install LZ4 1.10.0 + ZSTD 1.5.7 Patch'
+        description: 'Install reviewed LZ4 1.11.1 + ZSTD 1.6.0 kernel ports'
         required: false
         type: boolean
         default: true
@@ -172,12 +172,44 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
-      ksuver: ${{ steps.ksu_version.outputs.ksuver }}
       ak3name: ${{ steps.create_zip.outputs.ak3name }}
     permissions:
       actions: write
       contents: read
+    env:
+      CLANG_REV: clang-r614150
+      CLANG_GIT: f2a51799ed27862d57ebe4e6411f4d6b41f89dd7
+      KERNEL_SHA: 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b
+      BAKA_SHA: 8f80c0678b562177ebd96ac7a5b5310e6a21cb72
+      SUSFS_SHA: 27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5
+      MRCPATCH_SHA: bb66b906b0c4e2be0682dd488ccbedfe50a183bf
+      SUKIPATCH_SHA: 4ee085a39e3c95e44c9cac7af040e83bf926e6fa
+      WILDPATCH_SHA: 060d753ed9a088bfcc3f7408690eeaa591291d61
+      NOMOUNT_SHA: e9f0d77b700a584624fe5d32af0cf7868987e78f
+      BBG_SHA: a5b57f15d6b597a1bd157c42330fe80020b1d628
+      ECS_SHA: 4be18dd2caa0679363f46b6b8676ea4f5a881847
+      BUILD_TOOLS_SHA: 434f141b6d22a773a163fa9c707b19b4d254d989
+      BUILD_INPUTS_JSON: ${{ toJSON(inputs) }}
     steps:
+      - name: 📥 Checkout CI patch helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: ci-tools
+          sparse-checkout: |
+            .github/scripts
+            patches
+            lib
+          persist-credentials: false
+
+
+      - name: Check reviewed dependency profile
+        run: |
+          set -euo pipefail
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py; do
+            PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
+          done
+          python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
+
       - name: 🧠 Add swap space (for LTO link)
         run: |
           sudo fallocate -l 16G /mnt/swap_lto || sudo dd if=/dev/zero of=/mnt/swap_lto bs=1M count=16384
@@ -186,22 +218,9 @@ jobs:
           sudo swapon /mnt/swap_lto
           echo "── swap after ──"; free -h
 
-      - name: Cache Clang
-        id: clang-cache
-        uses: actions/cache@v4
-        with:
-          path: kernel_workspace/clang-r563880c
-          key: Linux-aosp-clang-clang-r563880c
-
-      - name: Cache build-tools
-        id: buildtools-cache
-        uses: actions/cache@v4
-        with:
-          path: kernel_workspace/build-tools
-          key: codelinaro-build-tools-ks-kernel-lnx-4.0
-
       - name: Install dependencies & Init Source
         run: |
+          set -euo pipefail
           echo "Relocating heavy folders for background deletion..."
           sudo mv /usr/share/dotnet /usr/share/dotnet_trash 2>/dev/null || true
           sudo mv /usr/local/lib/android /usr/local/lib/android_trash 2>/dev/null || true
@@ -210,40 +229,42 @@ jobs:
           (sudo nice -n 19 ionice -c 3 rm -rf /usr/share/dotnet_trash /usr/local/lib/android_trash /opt/ghc_trash /usr/lib/jvm_trash) &
 
           rm -rf kernel_workspace/common kernel_workspace/out 2>/dev/null || true
-          mkdir -p kernel_workspace/clang-r563880c kernel_workspace/build-tools
+          mkdir -p "kernel_workspace/$CLANG_REV" kernel_workspace/build-tools
           cd kernel_workspace
 
           sudo apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
             libelf-dev dos2unix pahole cmake &
+          deps_pid=$!
 
           echo "Cloning source repository..."
-          curl -L https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/refs/heads/${{ env.KERNEL_FULL_VERSION }}_oneplus13_coloros16.zip \
+          curl -fL https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/${KERNEL_SHA}.zip \
             -o common.zip &&
           unzip -q common.zip &&
           mv android_kernel_common_oneplus_sm8750-* common &&
           rm -f common.zip &
+          source_pid=$!
 
-          if [ "${{ steps.clang-cache.outputs.cache-hit }}" != "true" ]; then
-            echo "Cache miss — downloading clang-r563880c..."
-            mkdir -p clang-r563880c
-            aria2c -x16 -s16 -k1M -j16 --retry-wait=5 --max-tries=10 \
-              -d /tmp -o clang-r563880c.tar.gz \
-              "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android16-qpr2-release/clang-r563880c.tar.gz"
-            tar -C clang-r563880c -zxf /tmp/clang-r563880c.tar.gz
-            rm -f /tmp/clang-r563880c.tar.gz
-          else
-            echo "Clang restored from cache, skipping download."
-          fi &
-
-          if [ "${{ steps.buildtools-cache.outputs.cache-hit }}" != "true" ]; then
-            echo "Cache miss — cloning build-tools..."
-            git clone --depth=1 -b ks-kernel.lnx.4.0.r1-rel \
-              https://git.codelinaro.org/clo/la/kernel/prebuilts/build-tools.git build-tools
-          else
-            echo "build-tools restored from cache, skipping clone."
-          fi &
-
-          wait
+          # Cold toolchain downloads: immutable inputs, independent of Actions cache.
+          aria2c -x16 -s16 -k1M -j16 --retry-wait=5 --max-tries=10 \
+            -d /tmp -o "$CLANG_REV.tar.gz" \
+            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/$CLANG_GIT/$CLANG_REV.tar.gz"
+          sha256sum "/tmp/$CLANG_REV.tar.gz" > "$GITHUB_WORKSPACE/clang-archive.sha256"
+          tar -C "$CLANG_REV" -zxf "/tmp/$CLANG_REV.tar.gz"
+          rm -f "/tmp/$CLANG_REV.tar.gz"
+          test -x "$CLANG_REV/bin/clang"
+          grep -Fq "based on ${CLANG_REV#clang-}" "$CLANG_REV/AndroidVersion.txt"
+          "$CLANG_REV/bin/clang" --version | tee "$GITHUB_WORKSPACE/clang-version.txt"
+          git init build-tools
+          git -C build-tools remote add origin https://git.codelinaro.org/clo/la/kernel/prebuilts/build-tools.git
+          git -C build-tools fetch --depth=1 origin "$BUILD_TOOLS_SHA"
+          git -C build-tools checkout --detach FETCH_HEAD
+          test "$(git -C build-tools rev-parse HEAD)" = "$BUILD_TOOLS_SHA"
+          test -d build-tools/linux-x86/bin
+          git -C build-tools rev-parse HEAD > "$GITHUB_WORKSPACE/build-tools-revision.txt"
+          wait "$deps_pid"
+          wait "$source_pid"
+          test -f common/Makefile
+          printf '%s\n' "$KERNEL_SHA" > "$GITHUB_WORKSPACE/kernel-source-revision.txt"
 
           echo "Removing ABI protection & dirty suffix..."
           rm common/android/abi_gki_protected_exports_* || true
@@ -266,7 +287,7 @@ jobs:
           echo "AUTOFDO_PROFILE=" >> "$GITHUB_ENV"
 
           if [[ "${{ inputs.lto_type }}" == "thin" ]]; then
-            AFDO_URL="https://android.googlesource.com/kernel/common/+/refs/heads/android15-6.6/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
+            AFDO_URL="https://android.googlesource.com/kernel/common/+/dcc8e08642a58534aec94343b89a2a2a584f597b/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
             echo "Downloading pre-generated Android GKI 6.6 AutoFDO sample profile..."
             AFDO_HTTP_STATUS=$(curl -sS -L \
               --retry 3 \
@@ -287,7 +308,7 @@ jobs:
               exit 1
             fi
             rm -f "$AFDO_B64"
-            LLVM_PROFDATA="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin/llvm-profdata"
+            LLVM_PROFDATA="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin/llvm-profdata"
             if [[ ! -x "$LLVM_PROFDATA" ]]; then
               echo "::error title=Missing LLVM profiler::llvm-profdata not found in the AOSP Clang toolchain"
               exit 1
@@ -299,6 +320,8 @@ jobs:
             fi
 
             AFDO_SHA256=$(sha256sum "$AFDO_OUT" | cut -d ' ' -f1)
+            test "$AFDO_SHA256" = 2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f
+            printf '%s\n' "$AFDO_SHA256" > "$GITHUB_WORKSPACE/afdo-sha256.txt"
             echo "AUTOFDO_PROFILE=$AFDO_OUT" >> "$GITHUB_ENV"
             echo "AutoFDO profile validated (size $(wc -c < "$AFDO_OUT") bytes; SHA256 $AFDO_SHA256)"
             {
@@ -314,44 +337,26 @@ jobs:
 
           echo "Source and tools initialized successfully!"
 
-      - name: Cache ccache-ECS binary
-        uses: actions/cache@v4
-        id: ecs-cache
-        with:
-          path: /tmp/ccache-ecs-bin
-          key: ccache-ecs-${{ runner.os }}-084a7620
-
-      - name: Build & Install ccache-ECS
+      - name: Build & Install pinned ccache-ECS
         run: |
-          if [ -f /tmp/ccache-ecs-bin/ccache ]; then
-            echo "ECS binary cached, skipping build"
-            sudo cp /tmp/ccache-ecs-bin/ccache /usr/local/bin/ccache
-          else
-            sudo apt-get install -y --no-install-recommends cmake
-            git clone --depth=1 https://github.com/cctv18/ccache-ECS.git /tmp/ccache-ecs
-            cd /tmp/ccache-ecs
-            ./ci/build-binary
-            mkdir -p /tmp/ccache-ecs-bin
-            cp install/ccache /tmp/ccache-ecs-bin/ccache
-            sudo cp /tmp/ccache-ecs-bin/ccache /usr/local/bin/ccache
-          fi
-          sudo chmod 755 /usr/local/bin/ccache
-          echo "/usr/local/bin" >> $GITHUB_PATH
-          echo "✅ ECS ccache: $(/usr/local/bin/ccache --version | head -1)"
-
-      - name: Save ccache-ECS binary cache
-        uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: /tmp/ccache-ecs-bin
-          key: ccache-ecs-${{ runner.os }}-084a7620
+          set -euo pipefail
+          git clone https://github.com/cctv18/ccache-ECS.git /tmp/ccache-ecs
+          git -C /tmp/ccache-ecs checkout --detach "$ECS_SHA"
+          test "$(git -C /tmp/ccache-ecs rev-parse HEAD)" = "$ECS_SHA"
+          (cd /tmp/ccache-ecs && ./ci/build-binary)
+          test -x /tmp/ccache-ecs/install/ccache
+          sudo install -m 755 /tmp/ccache-ecs/install/ccache /usr/local/bin/ccache
+          /usr/local/bin/ccache --version > "$GITHUB_WORKSPACE/ccache-version.txt"
+          printf '%s\n' "$ECS_SHA" > "$GITHUB_WORKSPACE/ccache-source-revision.txt"
+          sha256sum /usr/local/bin/ccache > "$GITHUB_WORKSPACE/ccache-binary.sha256"
+          printf '%s\n' '/usr/local/bin/ccache clang' > "$GITHUB_WORKSPACE/compiler-invocation.txt"
 
       - name: Configure CCache Directory
         run: |
-          echo "CCACHE_KEY=ccache-neov4-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
+          echo "CCACHE_KEY=ccache-rc2-llvm23-ecs4be18dd-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
           echo "CCACHE_DIR=$HOME/.ccache_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
-          echo "LDCACHE_DIR=$GITHUB_WORKSPACE/ldcache_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
-          mkdir -p $GITHUB_WORKSPACE/ldcache_${{ env.KERNEL_FULL_VERSION }}
+          echo "LDCACHE_DIR=$GITHUB_WORKSPACE/ldcache_rc2_llvm23_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
+          mkdir -p $GITHUB_WORKSPACE/ldcache_rc2_llvm23_${{ env.KERNEL_FULL_VERSION }}
           echo "CCACHE_MAXSIZE=10G" >> $GITHUB_ENV
           echo "Current Disk Space:"
           df -h
@@ -373,26 +378,26 @@ jobs:
         if: inputs.lto_type == 'thin'
         with:
           path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
+          key: lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: |
-            lto-cache-${{ runner.os }}-${{ github.ref_name }}-
+            lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-
 
       - name: Init and Config CCache
         run: |
           export CCACHE_DIR="${{ env.CCACHE_DIR }}"
           mkdir -p "$CCACHE_DIR"
 
-          ccache -M "${{ env.CCACHE_MAXSIZE }}"
-          ccache -o compression=true
-          ccache -o compiler_check=none
-          ccache -o hash_dir=false
-          ccache -o direct_mode=true
-          ccache -o depend_mode=false
-          ccache -o base_dir="${{ github.workspace }}"
-          ccache -o sloppiness=file_stat_matches,include_file_ctime,include_file_mtime,pch_defines,file_macro,time_macros,locale
+          /usr/local/bin/ccache -M "${{ env.CCACHE_MAXSIZE }}"
+          /usr/local/bin/ccache -o compression=true
+          /usr/local/bin/ccache -o compiler_check=content
+          /usr/local/bin/ccache -o hash_dir=false
+          /usr/local/bin/ccache -o direct_mode=true
+          /usr/local/bin/ccache -o depend_mode=false
+          /usr/local/bin/ccache -o base_dir="${{ github.workspace }}"
+          /usr/local/bin/ccache -o sloppiness=
 
           echo "Initial CCache status:"
-          ccache -s
+          /usr/local/bin/ccache -s
 
           echo "Updating atime to achieve cache eviction..."
           find "${{ env.CCACHE_DIR }}" -type f -exec touch -t $(date -d "1 day ago" +%Y%m%d%H%M) {} + || true
@@ -402,21 +407,15 @@ jobs:
         run: |
           cd kernel_workspace/common
           echo "🛠️ Setting up ReSukiSU (main)..."
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s main
+          curl -fsSL "https://raw.githubusercontent.com/Baka-SU/BakaSU/$BAKA_SHA/kernel/setup.sh" -o /tmp/bakasu-experiment-setup.sh
+          bash /tmp/bakasu-experiment-setup.sh "$BAKA_SHA"
+          test "$(git -C KernelSU rev-parse HEAD)" = "$BAKA_SHA"
           cd KernelSU
           KSU_VERSION_COUNT=$(git rev-list --count HEAD)
           export KSUVER=$(expr $KSU_VERSION_COUNT + 37185)
           echo "KSUVER=$KSUVER" >> $GITHUB_ENV
           echo "✅ ReSukiSU $(git rev-parse --short HEAD) (ver $KSUVER)"
 
-      - name: 📥 Checkout CI patch helpers
-        uses: actions/checkout@v4
-        with:
-          path: ci-tools
-          sparse-checkout: |
-            .github/scripts
-            patches
-          persist-credentials: false
 
       - name: 🔧 ReSukiSU policydb.len — apply or verify upstream
         if: inputs.ksu_type == 'ReSukiSU'
@@ -480,13 +479,21 @@ jobs:
       - name: 🔧 Setup Patches
         run: |
           cd kernel_workspace
+          set -euo pipefail
+          clone_pinned() {
+            local url="$1" sha="$2" dest="$3"
+            git init "$dest"
+            git -C "$dest" remote add origin "$url"
+            git -C "$dest" fetch --depth=1 origin "$sha"
+            git -C "$dest" checkout --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+          }
           if [ "${{ github.event.inputs.SUSFS }}" == "true" ]; then
-            git clone --depth=1 -b gki-android15-6.6 https://gitlab.com/simonpunk/susfs4ksu.git &
+            clone_pinned https://gitlab.com/simonpunk/susfs4ksu.git "$SUSFS_SHA" susfs4ksu
           fi
-          git clone --depth=1 https://github.com/mrcxlinux/kernel_patches.git &
-          git clone --depth=1 https://github.com/ShirkNeko/SukiSU_patch.git &
-          git clone --depth=1 https://github.com/palazik/kernel_patches.git wildkernels_patches &
-          wait
+          clone_pinned https://github.com/mrcxlinux/kernel_patches.git "$MRCPATCH_SHA" kernel_patches
+          clone_pinned https://github.com/ShirkNeko/SukiSU_patch.git "$SUKIPATCH_SHA" SukiSU_patch
+          clone_pinned https://github.com/palazik/kernel_patches.git "$WILDPATCH_SHA" wildkernels_patches
 
           if [ "${{ github.event.inputs.SUSFS }}" == "true" ]; then
             cp susfs4ksu/kernel_patches/50_add_susfs_in_gki-android15-6.6.patch ./common/
@@ -702,10 +709,12 @@ jobs:
         run: |
           cd kernel_workspace/common
           echo "🛠️ Setting up NoMount (builtin)..."
-          curl -fsSL https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s -- dev
+          curl -fsSL "https://raw.githubusercontent.com/maxsteeel/nomount/$NOMOUNT_SHA/kernel/setup.sh" -o /tmp/nomount-experiment-setup.sh
+          bash /tmp/nomount-experiment-setup.sh "$NOMOUNT_SHA"
+          test "$(git -C NoMount rev-parse HEAD)" = "$NOMOUNT_SHA"
 
 
-      - name: Apply LZ4 1.10.0 & ZSTD 1.5.7 Patches
+      - name: Prepare reviewed LZ4 1.10.0 / ZSTD 1.5.7 port baseline
         if: inputs.lz4_enable
         run: |
           echo "Adding LZ4 & ZSTD patches..."
@@ -799,9 +808,7 @@ jobs:
       - name: Apply Unicode Bypass Fix
         working-directory: kernel_workspace/common
         run: |
-          PATCH_URL="https://github.com/palazik/kernel_patches/raw/main/common/unicode_bypass_fix_6.1+.patch"
-          wget -qO /tmp/ub_fix.patch "$PATCH_URL" 2>/dev/null && \
-            patch -p1 --forward < /tmp/ub_fix.patch || true
+          patch -p1 --forward < ../wildkernels_patches/common/unicode_bypass_fix_6.1+.patch || true
           echo "Unicode fix applied"
 
       - name: Apply BORE Scheduler
@@ -809,9 +816,7 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           echo "CONFIG_SCHED_BORE=y" >> arch/arm64/configs/gki_defconfig
-          BORE_URL="https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/patches/bore.patch"
-          wget -qO /tmp/bore.patch "$BORE_URL"
-          patch -p1 -F 3 < /tmp/bore.patch
+          patch -p1 -F 3 < "$GITHUB_WORKSPACE/ci-tools/patches/bore.patch"
           echo "✅ BORE scheduler applied"
 
       - name: Apply Memory & Scheduler Optimization Patches
@@ -966,13 +971,7 @@ jobs:
           CONFIG_IP6_NF_TARGET_MASQUERADE=y
           EOF
 
-          IPNAT_FIX="../wildkernels_patches/common/IPv6_NAT_FIX.patch"
-          if [ -f "$IPNAT_FIX" ]; then
-            patch -p1 -F 3 < "$IPNAT_FIX" || true
-            echo "✅ IPv6 NAT fix applied"
-          else
-            echo "⚠️ IPv6_NAT_FIX.patch not found, skipping"
-          fi
+          # Keep the real Kconfig value in IKCONFIG; do not apply IPv6_NAT_FIX.patch.
           echo "✅ IP_SET + IPv6 NAT enabled"
 
       - name: Add TTL/HL Target Support
@@ -1130,7 +1129,12 @@ jobs:
           cd kernel_workspace
           echo "CONFIG_BBG=y" >> ./common/arch/arm64/configs/gki_defconfig
           cd ./common
-          curl -sSL https://github.com/cctv18/Baseband-guard/raw/master/setup.sh | bash
+          git init Baseband-guard
+          git -C Baseband-guard remote add origin https://github.com/cctv18/Baseband-guard.git
+          git -C Baseband-guard fetch --depth=1 origin "$BBG_SHA"
+          git -C Baseband-guard checkout --detach FETCH_HEAD
+          bash Baseband-guard/setup.sh "$BBG_SHA"
+          test "$(git -C Baseband-guard rev-parse HEAD)" = "$BBG_SHA"
           sed -i '/^config LSM$/,/^help$/{ /^[[:space:]]*default/ { /baseband_guard/! s/selinux/selinux,baseband_guard/ } }' security/Kconfig
 
       - name: 📦 Add build name
@@ -1167,12 +1171,87 @@ jobs:
           ./scripts/config --file arch/arm64/configs/gki_defconfig --disable BPF_STREAM_PARSER
           printf '%s\n' "$BACKEND_SHA" > "$GITHUB_WORKSPACE/vpnhide-backend-revision.txt"
 
+      - name: Prepare and test ZSTD 1.6.0 kernel port
+        if: inputs.lz4_enable
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"
+          E="$W/experiment-evidence"
+          K="$W/kernel_workspace/common"
+          U="$W/kernel_workspace/zstd-upstream"
+          ZSTD_SHA=916e8e70b33317d469a41ee837e47317807815c8
+          mkdir -p "$E"
+          git init "$U"
+          git -C "$U" remote add origin https://github.com/meta/zstd.git
+          git -C "$U" fetch --depth=1 origin "$ZSTD_SHA"
+          git -C "$U" checkout --detach FETCH_HEAD
+          test "$(git -C "$U" rev-parse HEAD)" = "$ZSTD_SHA"
+          N="$U/contrib/linux-kernel"
+          make -C "$N" libzstd > "$E/zstd-generator.log" 2>&1 || { tail -80 "$E/zstd-generator.log"; exit 1; }
+          python3 "$W/ci-tools/.github/scripts/zstd_r2.py" prepare "$K" "$N/linux" "$E"
+          # Host-only alias for the Android 6.6 header name; not imported into Linux.
+          mkdir -p "$N/test/include/asm"
+          printf '#include <linux/unaligned.h>\n' > "$N/test/include/asm/unaligned.h"
+          make -C "$N/test" -j2 run-test \
+            'CFLAGS=-O3 -Wall -Wextra -Wcast-qual -Wcast-align -Wshadow -Wstrict-aliasing=1 -Wswitch-enum -Wdeclaration-after-statement -Wstrict-prototypes -Wundef -Wpointer-arith -Wvla -Wformat=2 -Wredundant-decls -Wmissing-prototypes -Wc++-compat -Wimplicit-fallthrough -Werror' \
+            > "$E/zstd-host-tests.log" 2>&1 || { tail -80 "$E/zstd-host-tests.log"; exit 1; }
+          tail -25 "$E/zstd-host-tests.log"
+          gcc -O2 -Wall -Wextra -Werror -Wno-deprecated-declarations \
+            -I"$N/linux/include" -I"$N/test/include" \
+            "$W/ci-tools/.github/scripts/zstd-r2-literal-test.c" "$N/test/liblinuxzstd.a" -o "$N/test/r2-literal-test"
+          "$N/test/r2-literal-test" | tee "$E/zstd-literal-capacity.log"
+          printf '%s\n' "$ZSTD_SHA" > "$E/zstd-host-tests.ok"
+          python3 "$W/ci-tools/.github/scripts/zstd_r2.py" apply "$K" "$N/linux" "$E"
+
+
+      - name: Prepare and test LZ4 1.11.1 kernel port
+        if: inputs.lz4_enable
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"
+          U="$W/kernel_workspace/lz4-upstream"
+          LZ4_SHA=aa4647fad575d01a874aaaadcdbe8e6a40e072f5
+          git init "$U"
+          git -C "$U" remote add origin https://github.com/lz4/lz4.git
+          git -C "$U" fetch --depth=1 origin "$LZ4_SHA"
+          git -C "$U" checkout --detach FETCH_HEAD
+          python3 "$W/ci-tools/.github/scripts/lz4_r2.py" prepare "$W/kernel_workspace/common" "$U" "$W/kernel_workspace/lz4-port-work" "$W/experiment-evidence"
+
+
+      - name: Record exact LZ4 source identity (includes assembly)
+        if: inputs.lz4_enable
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/lz4_r2.py record kernel_workspace/common experiment-evidence "lz4-1111"
+
+
+      - name: Record actual source and tool provenance
+        if: env.REVIEWED_DEFAULT == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/experiment-evidence"
+          cd kernel_workspace
+          {
+            printf 'kernel %s\n' "$KERNEL_SHA"
+            for item in common/KernelSU susfs4ksu kernel_patches SukiSU_patch wildkernels_patches common/NoMount common/Baseband-guard vpnhide-next-backend; do
+              printf '%s %s\n' "$item" "$(git -C "$item" rev-parse HEAD)"
+            done
+          } > "$GITHUB_WORKSPACE/experiment-evidence/source-revisions.txt"
+          cd common
+          find include kernel net security fs drivers lib arch/arm64 mm block init crypto KernelSU NoMount Baseband-guard \
+            -type f \( -name '*.c' -o -name '*.h' -o -name 'Kconfig*' -o -name 'Makefile*' -o -name 'gki_defconfig' \) \
+            -print0 | sort -z | xargs -0 sha256sum > "$GITHUB_WORKSPACE/experiment-evidence/source-files.sha256"
+          test -s "$GITHUB_WORKSPACE/experiment-evidence/source-files.sha256"
+          sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$GITHUB_WORKSPACE/experiment-evidence/source-top-level.sha256"
+
+
       - name: 🔨 Build Kernel
+        id: kernel_build
         run: |
           WORKDIR="$(pwd)"
           export MAP="-fdebug-prefix-map=${GITHUB_WORKSPACE}=. -fmacro-prefix-map=${GITHUB_WORKSPACE}=. -ffile-prefix-map=${GITHUB_WORKSPACE}=."
-          export PATH="$WORKDIR/kernel_workspace/clang-r563880c/bin:$WORKDIR/kernel_workspace/build-tools/linux-x86/bin:$PATH"
-          CLANG_DIR="$WORKDIR/kernel_workspace/clang-r563880c/bin"
+          export PATH="$WORKDIR/kernel_workspace/$CLANG_REV/bin:$WORKDIR/kernel_workspace/build-tools/linux-x86/bin:$PATH"
+          CLANG_DIR="$WORKDIR/kernel_workspace/$CLANG_REV/bin"
           echo "Clang: $($CLANG_DIR/clang --version | head -n 1)"
           echo "LLD:   $($CLANG_DIR/ld.lld --version | head -n 1)"
           pahole --version 2>/dev/null || echo "Pahole: Not Installed"
@@ -1202,8 +1281,8 @@ jobs:
           EOF
           chmod +x ld-wrapper
 
-          wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/lib/libfakestat.so || true
-          wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/lib/libfaketimeMT.so || true
+          cp "$GITHUB_WORKSPACE/ci-tools/lib/libfakestat.so" .
+          cp "$GITHUB_WORKSPACE/ci-tools/lib/libfaketimeMT.so" .
           chmod 777 ./*.so || true
           SO_DIR=$(pwd)
           export FAKESTAT="2025-05-25 12:00:00"
@@ -1211,7 +1290,7 @@ jobs:
           export PRELOAD_LIBS="$SO_DIR/libfakestat.so $SO_DIR/libfaketimeMT.so"
 
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-            CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
+            CC="/usr/local/bin/ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
             KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option"\
             gki_defconfig 2>&1 | tee -a /tmp/kbuild.log
@@ -1285,6 +1364,9 @@ jobs:
           grep -qx 'CONFIG_VPNHIDE=y' "$CFG" || { echo "::error::VPNHIDE is not built in"; exit 1; }
           grep -qx 'CONFIG_MODVERSIONS=y' "$CFG" || { echo "::error::MODVERSIONS is not enabled"; exit 1; }
 
+          # Bind the actual configured build to the reviewed default before compiling.
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/production_refresh.py" preflight "$GITHUB_WORKSPACE"
+
           # Check the resolved configuration and pass the profile via the
           # documented Kbuild variable, not via KCFLAGS.
           AUTOFDO_MAKE_ARGS=()
@@ -1298,8 +1380,42 @@ jobs:
             exit 1
           fi
 
+          if [[ "$REVIEWED_DEFAULT" == true ]]; then
+            ZSTD_E="$GITHUB_WORKSPACE/experiment-evidence/zstd-kmi"
+            mkdir -p "$ZSTD_E"
+            zstd_args=(-j"$(nproc --all)" LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
+              CC="/usr/local/bin/ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper"
+              O="$GITHUB_WORKSPACE/kout" "${AUTOFDO_MAKE_ARGS[@]}" KBUILD_SYMTYPES=1
+              KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}")
+            make "${zstd_args[@]}" prepare scripts 2>&1 | tee "$ZSTD_E/prepare.log"
+            make "${zstd_args[@]}" lib/zstd/zstd_common_module.o lib/zstd/zstd_compress_module.o lib/zstd/zstd_decompress_module.o \
+              2>&1 | tee "$ZSTD_E/objects.log"
+            for stem in zstd_common_module zstd_compress_module zstd_decompress_module; do
+              test -s "$GITHUB_WORKSPACE/kout/lib/zstd/.$stem.o.cmd"
+              test -s "$GITHUB_WORKSPACE/kout/lib/zstd/$stem.symtypes"
+              cp "$GITHUB_WORKSPACE/kout/lib/zstd/.$stem.o.cmd" "$GITHUB_WORKSPACE/kout/lib/zstd/$stem.symtypes" "$ZSTD_E/"
+            done
+          fi
+
+          if [[ "$REVIEWED_DEFAULT" == true ]]; then
+            LZ4_E="$GITHUB_WORKSPACE/experiment-evidence/lz4-kmi"
+            mkdir -p "$LZ4_E"
+            lz4_args=(-j"$(nproc --all)" LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
+              CC="/usr/local/bin/ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper"
+              O="$GITHUB_WORKSPACE/kout" "${AUTOFDO_MAKE_ARGS[@]}" KBUILD_SYMTYPES=1
+              KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}")
+            make "${lz4_args[@]}" prepare scripts 2>&1 | tee "$LZ4_E/prepare.log"
+            make "${lz4_args[@]}" lib/lz4/lz4.o lib/lz4/lz4hc.o \
+              2>&1 | tee "$LZ4_E/objects.log"
+            for stem in lz4 lz4hc; do
+              test -s "$GITHUB_WORKSPACE/kout/lib/lz4/.$stem.o.cmd"
+              test -s "$GITHUB_WORKSPACE/kout/lib/lz4/$stem.symtypes"
+              cp "$GITHUB_WORKSPACE/kout/lib/lz4/.$stem.o.cmd" "$GITHUB_WORKSPACE/kout/lib/lz4/$stem.symtypes" "$LZ4_E/"
+            done
+          fi
+
           make -j$(nproc --all) LLVM=1 LLVM_IAS=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-            CC="ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
+            CC="/usr/local/bin/ccache clang" LD="$(pwd)/ld-wrapper" HOSTLD="$(pwd)/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
             "${AUTOFDO_MAKE_ARGS[@]}" \
             KCFLAGS="-O2 -pipe -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int -Wno-default-const-init-var-unsafe -Wno-format -Wno-unknown-warning-option ${EXTRA_CFLAGS:-} ${MAP}" \
@@ -1325,6 +1441,22 @@ jobs:
           ccache -s
           df -h
 
+      - name: Verify actual linked kernel and embedded configuration
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"
+          E="$W/experiment-evidence"
+          mkdir -p "$E" "$W/production-evidence"
+          (cd "kernel_workspace/$CLANG_REV/bin" && sha256sum clang ld.lld) > "$W/clang-binaries.sha256"
+          find kernel_workspace/build-tools/linux-x86/bin -type f -print0 | sort -z | xargs -0 sha256sum > "$W/build-tools-files.sha256"
+          sha256sum --check ccache-binary.sha256
+          if [[ "$REVIEWED_DEFAULT" == true ]]; then
+            python3 ci-tools/.github/scripts/zstd_r2.py linked "$E/zstd-kmi" kout/vmlinux.symvers
+            python3 ci-tools/.github/scripts/lz4_r2.py linked "$E/lz4-kmi" kout/vmlinux.symvers
+            python3 ci-tools/.github/scripts/dependency_btf_layout.py kout/vmlinux "$E/vmlinux.btf" "$E/btf-layouts.json" --lz4
+          fi
+          python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
+
       - name: 📋 Preserve resolved kernel config
         if: always()
         uses: actions/upload-artifact@v4
@@ -1338,6 +1470,19 @@ jobs:
             kout/autofdo-linker-args.log
             kout/vmlinux.symvers
             vpnhide-backend-revision.txt
+            production-evidence/
+            experiment-evidence/
+            clang-version.txt
+            clang-binaries.sha256
+            clang-archive.sha256
+            ccache-version.txt
+            ccache-binary.sha256
+            ccache-source-revision.txt
+            compiler-invocation.txt
+            build-tools-revision.txt
+            build-tools-files.sha256
+            afdo-sha256.txt
+            /tmp/kbuild.log
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
@@ -1352,8 +1497,8 @@ jobs:
           git clone --depth=1 https://github.com/Rouyashiki/Kasumi.git kasumi
 
           echo "🔧 Preparing the same AOSP toolchain used for the 6.6.143 kernel..."
-          export PATH="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH"
-          CLANG_DIR="$GITHUB_WORKSPACE/kernel_workspace/clang-r563880c/bin"
+          export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH"
+          CLANG_DIR="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin"
           echo "Clang: $($CLANG_DIR/clang --version | head -n 1)"
           echo "LLD:   $($CLANG_DIR/ld.lld --version | head -n 1)"
 
@@ -1379,7 +1524,7 @@ jobs:
             ARCH=arm64 \
             LLVM=1 \
             LLVM_IAS=1 \
-            CC="ccache clang" \
+            CC="/usr/local/bin/ccache clang" \
             O=$GITHUB_WORKSPACE/kout \
             modules_prepare
 
@@ -1408,7 +1553,7 @@ jobs:
             ARCH=arm64 \
             LLVM=1 \
             LLVM_IAS=1 \
-            CC="ccache clang" \
+            CC="/usr/local/bin/ccache clang" \
             LD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
             HOSTLD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
             O=$GITHUB_WORKSPACE/kout \
@@ -1442,16 +1587,24 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
+          key: lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: 🧠 Package AK3 ZIP
         id: create_zip
         run: |
+          set -euo pipefail
+          umask 022
           cd kernel_workspace
-          git clone https://github.com/palazik/AnyKernel3 --depth=1
+          git init AnyKernel3
+          git -C AnyKernel3 remote add origin https://github.com/palazik/AnyKernel3.git
+          git -C AnyKernel3 fetch --depth=1 origin fcb882bee47bba5efd4076f8d5c2a00609c533fd
+          git -C AnyKernel3 checkout --detach FETCH_HEAD
+          test "$(git -C AnyKernel3 rev-parse HEAD^{tree})" = 604a903df9c86fdb7eb05672395995f980897b73
           rm -rf ./AnyKernel3/.git
           cd AnyKernel3
-          cp $GITHUB_WORKSPACE/kout/arch/arm64/boot/Image ./Image
+          (cd "$GITHUB_WORKSPACE" && sha256sum --check production-evidence/image.sha256)
+          cp "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image" ./Image
+          cmp Image "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
           if [[ ! -f ./Image ]]; then
             echo "Kernel Image not found, build may have failed."
             exit 1
@@ -1462,7 +1615,7 @@ jobs:
             *) KSU_TYPENAME="${{ inputs.ksu_type }}" ;;
           esac
           if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
-            wget https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/zram.zip || true
+            wget "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/zram.zip" || true
           fi
           AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts.zip
           FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
@@ -1493,7 +1646,12 @@ jobs:
           echo "TTL: ${{ github.event.inputs.ttl_enable }}" >> ./ak3.log
           echo "MemOpt: ${{ github.event.inputs.mem_opt_patches }}" >> ./ak3.log
           echo "BORE: ${{ github.event.inputs.bore_enable }}" >> ./ak3.log
+          GATE_STATUS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$GITHUB_WORKSPACE/production-evidence/linked-report.json")
+          echo "Kernel gate: $GATE_STATUS" >> ./ak3.log
+          echo "Image SHA256: $(sha256sum Image | cut -d' ' -f1)" >> ./ak3.log
           zip -z ../$AK3_NAME < ./ak3.log
+          unzip -p "../$AK3_NAME" Image | sha256sum | cut -d' ' -f1 > /tmp/packed-image.sha256
+          test "$(cat /tmp/packed-image.sha256)" = "$(sha256sum Image | cut -d' ' -f1)"
 
       - name: 📤 Upload Kasumi LKM
         if: inputs.ksumi_lkm
