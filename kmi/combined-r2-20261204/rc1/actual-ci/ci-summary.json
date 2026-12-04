@@ -1,0 +1,360 @@
+{
+  "actual_fingerprints": {
+    "btf-layouts.json": "667e531c1d14311e5a165c5fdb09d6fb1adbff9c65dddf7f925609eda9da3804",
+    "effective.config": "a40725b92621e908c978398b64787ac7d8a9c09bfd90e0983fdf19d3fdf8e7b9",
+    "source-files.sha256": "45e242af862e74a30e65656b02afed7100e86f16b42aa09f301cb11bf869eb9d",
+    "vmlinux.btf": "d25fbd9be8b4ab2695a15d99a68e0d215d0429d27abdfc241b5bece0d1f47a05",
+    "vmlinux.symvers": "80dccc24f56fd30b4599b3967726abf55b08dbccb945e9e1639305310e5b8eeb"
+  },
+  "all_zip_members_hashes_modes_verified": true,
+  "artifacts": {
+    "candidate": {
+      "expires_at": "2027-01-03T00:52:15Z",
+      "id": 15791280556,
+      "sha256": "e5e9c3d9e8ea087bdcf4e83dd255042965dcfccda2de06a439b22cebf794bb9f"
+    },
+    "package": {
+      "expires_at": "2027-01-03T00:56:41Z",
+      "id": 15790871284,
+      "sha256": "25eef87eabd7488f7dffb7b4d29fe9b86bae10e55ebf037ab3ffc0e9e73de467"
+    },
+    "paired": {
+      "expires_at": "2027-03-04T00:12:53Z",
+      "id": 15791220736,
+      "sha256": "473d2d4afac3a0d881f763a6865264bd68f0fd7d63289709c1e922384298bdf6"
+    },
+    "transfer": {
+      "expires_at": "2026-12-11T00:52:18Z",
+      "id": 15791280572,
+      "sha256": "9d4f9cbb20dd6a06291ee739bb939d1375e60b1b27a405f03f5846d37b85cea0"
+    }
+  },
+  "boot_tested": false,
+  "config_delta": {
+    "CONFIG_AS_VERSION": [
+      "210000",
+      "230001"
+    ],
+    "CONFIG_CC_VERSION_TEXT": [
+      "\"Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)\"",
+      "\"Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\""
+    ],
+    "CONFIG_CLANG_VERSION": [
+      "210000",
+      "230001"
+    ],
+    "CONFIG_LLD_VERSION": [
+      "210000",
+      "230001"
+    ]
+  },
+  "consumer_replay_sha256": "07202a6e321b96e4498dfc948c9d08c16490f1162d88d0f1756ecf0d0b5cc17e",
+  "consumer_snapshot_refreshed": false,
+  "export_count": 17453,
+  "flash_authorized": false,
+  "head_sha": "4940028c60b284c296b27af56af47d0bc52978dd",
+  "independent_exact_paired_report_replay": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 144709284785,
+      "name": "build (combined-r2)"
+    },
+    {
+      "conclusion": "success",
+      "id": 144727346811,
+      "name": "Verify and package RC1"
+    }
+  ],
+  "layout_delta_names": [
+    "LZ4HC_CCtx_internal",
+    "LZ4_streamHC_u",
+    "ZSTD_CCtx_s",
+    "ZSTD_DDict_s"
+  ],
+  "manifest": {
+    "boot_tested": false,
+    "ci": {
+      "branch": "release-candidate/combined-r2-20261204",
+      "head_sha": "4940028c60b284c296b27af56af47d0bc52978dd",
+      "run_attempt": "1",
+      "run_id": "47234323705"
+    },
+    "control_reference": {
+      "archive_sha256": "a86fefffb76f73acbc3f7b7a109e6a374b149fcf509c332fdd302304ec041684",
+      "artifact_id": 15766539176,
+      "fresh_same_run": false,
+      "head_sha": "5725cb58e5b99ba11f3a612c621ef95950db641e",
+      "job_id": 144537711915,
+      "mode": "PINNED_CONTROL",
+      "run_id": 47185917933
+    },
+    "flash_authorized": false,
+    "image": {
+      "bytes": 44628480,
+      "header_image_size": 47710208,
+      "sha256": "b87e4f1d55e3b0ffcd762222f263a7f5400294a84cd8085771445d624064f790"
+    },
+    "installer_commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+    "installer_files": 12,
+    "installer_tree": "604a903df9c86fdb7eb05672395995f980897b73",
+    "kmi_checks": {
+      "candidate_actual_BTF_matches_report": true,
+      "combined_ecs_binary_hash_recorded": true,
+      "combined_ecs_version_and_features": true,
+      "combined_exact_btf_delta_names": true,
+      "combined_exact_btf_layouts": true,
+      "combined_exact_clang_binaries_and_version": true,
+      "combined_exact_compiler_config_delta": true,
+      "combined_exact_config": true,
+      "combined_exact_config_bytes": true,
+      "combined_exact_crc_pairs": true,
+      "combined_exact_ecs_source_and_invocation": true,
+      "combined_exact_export_count": true,
+      "combined_exact_library_port_and_caller_evidence": true,
+      "combined_exact_linked_tables": true,
+      "combined_exact_raw_recipe": true,
+      "combined_exact_source_delta": true,
+      "combined_exact_source_manifests": true,
+      "combined_historical_gate_pass": true,
+      "combined_legacy_recipe_unchanged": true,
+      "combined_lz4_host_semantics": true,
+      "combined_preflight_reproduced": true,
+      "combined_shared_source_tool_fingerprints": true,
+      "control_actual_BTF_matches_report": true,
+      "lz4_exact_genksyms_lz4": true,
+      "lz4_exact_genksyms_lz4hc": true,
+      "lz4_exact_object_and_linked_CRCs": true,
+      "lz4_port_contract_pinned": true,
+      "lz4_review_contract_pinned": true,
+      "predicted_all_imports_match": true,
+      "predicted_consumer_evidence_bound": true,
+      "predicted_no_direct_library_imports": true,
+      "zstd_exact_genksyms_zstd_common_module": true,
+      "zstd_exact_genksyms_zstd_compress_module": true,
+      "zstd_exact_genksyms_zstd_decompress_module": true,
+      "zstd_exact_object_and_linked_CRCs": true,
+      "zstd_port_contract_pinned": true,
+      "zstd_review_contract_pinned": true
+    },
+    "optional_modules": [],
+    "package_bytes": 21738764,
+    "package_name": "AnyKernel3_OnePlus13_ReSukiSU_6.6.144_combined-r2-RC1_4940028c.zip",
+    "package_sha256": "0ff8b804377b1383a01946756257e435da47a33ac6cb430cc63a85cbc3b05fb3",
+    "schema": 1,
+    "status": "RC1_PACKAGING_PASS_NOT_BOOT_TESTED"
+  },
+  "object_export_counts": {
+    "lz4": 19,
+    "zstd": 48
+  },
+  "packaged_Image_equals_approved_transfer_byte_for_byte": true,
+  "previous_combined_raw_equality": {
+    "btf-layouts.json": false,
+    "effective.config": true,
+    "source-files.sha256": true,
+    "vmlinux.btf": false,
+    "vmlinux.symvers": true
+  },
+  "reviewed_changed_exports": {
+    "LZ4_compress_HC_continue": [
+      [
+        "0x817590ab",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf1e19247",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_loadDictHC": [
+      [
+        "0xd2afc8f7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x5bc8d85e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "LZ4_saveDictHC": [
+      [
+        "0xa3a1312e",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb3f4c597",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_cctx_set_param": [
+      [
+        "0x71e960bf",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf8f21772",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_cctx": [
+      [
+        "0xc752ed9d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf6bc406f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_sequences_and_literals": [
+      [
+        "0x82e1ef31",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf411fdf7",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_stream": [
+      [
+        "0x98a7897c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf320baec",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_compress_using_cdict": [
+      [
+        "0xe3ae8a15",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xf158663f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_create_cctx_advanced": [
+      [
+        "0xef7ca9a8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xbb43688a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_end_stream": [
+      [
+        "0x42551a1a",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x6af6373f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_flush_stream": [
+      [
+        "0xa873a01c",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9c3f654f",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_free_cctx": [
+      [
+        "0x892eee26",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x11ed0663",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cctx": [
+      [
+        "0x477f25a4",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x2b56d1e8",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_init_cstream": [
+      [
+        "0x57e0d54d",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0xb96cdc14",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_register_sequence_producer": [
+      [
+        "0x79e82811",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x9d956072",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ],
+    "zstd_reset_cstream": [
+      [
+        "0xb5c2062b",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      [
+        "0x01f7e925",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ]
+    ]
+  },
+  "run_attempt": 1,
+  "run_duration_seconds": 2634,
+  "run_id": 47234323705,
+  "schema": 1,
+  "selected_BTF_layouts_match_reviewed_contract": true,
+  "source_delta_count": 37,
+  "status": "RC1_PACKAGE_INDEPENDENTLY_VERIFIED_NOT_BOOT_TESTED"
+}

@@ -283,3 +283,14 @@ payload, automatic release or Telegram. 129 unit tests, actual 37/37
 CI replay, exact installer checkout and synthetic packaging integration
 PASS. Fresh RC CI and actual boot testing remain pending.
 [RC1 packaging contract and plan](../kmi/combined-r2-20261204/rc1/README.md).
+
+### RC1 actual package: verified PASS
+
+Run 47234323705 (4940028c) succeeded; all four artifact ZIP hashes,
+37/37 KMI predicates, final installation ZIP and all 12 installer
+members independently verified. Packaged Image equals approved transfer
+byte-for-byte. The actual RC1 export/source/config fingerprints equal
+the prior combined-r2 result; raw BTF differs while selected reviewed
+layouts match. All 34,360 retained firmware imports resolve.
+[Actual RC1 evidence](../kmi/combined-r2-20261204/rc1/actual-ci/README.md).
+Artifact 15790871284, expiry 2027-01-03. No phone change or boot test.
