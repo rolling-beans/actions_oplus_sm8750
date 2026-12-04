@@ -133,7 +133,7 @@ def paired(root,profile,out,reuse_lz4_control=False):
         from combined_admission import paired as combined_paired
         if reuse_lz4_control:
             raise ValueError("combined profile uses its own explicit pinned control")
-        return combined_paired(root,out,os.environ["GITHUB_SHA"])
+        return combined_paired(root,out,os.environ["GITHUB_SHA"],os.environ["GITHUB_REF_NAME"])
     a,b=unique_evidence(root,"control"),unique_evidence(root,profile)
     historical = {p.name: json.loads((p/"historical-report.json").read_text())["status"] for p in (a,b)}
     control_historical = json.loads((a/"historical-report.json").read_text())["status"]

@@ -271,3 +271,15 @@ source deltas and four compiler identity config changes. Local replay
 reproduces the full CI report; all 34,360 retained firmware imports
 match the actual table. [Actual CI evidence](../kmi/combined-r2-20261204/actual-ci/README.md).
 No flashable artifact, fresh device snapshot, boot test or production merge.
+
+### RC1: gated installation artifact
+
+Dedicated branch release-candidate/combined-r2-20261204 integrates
+the tested combined-r2 recipe, with the original build fingerprint
+unchanged. Candidate-only; full KMI gate before Image transfer and
+independent verification before packaging. AnyKernel3 fcb882be matches
+all 12 files and modes in the preceding master ZIP. No optional module
+payload, automatic release or Telegram. 129 unit tests, actual 37/37
+CI replay, exact installer checkout and synthetic packaging integration
+PASS. Fresh RC CI and actual boot testing remain pending.
+[RC1 packaging contract and plan](../kmi/combined-r2-20261204/rc1/README.md).

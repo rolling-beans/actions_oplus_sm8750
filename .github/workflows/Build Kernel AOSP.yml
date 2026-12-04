@@ -1,5 +1,5 @@
-name: OP13 dependency refresh (KMI experiment)
-run-name: OP13 dependency refresh - ${{ inputs.experiment }}
+name: OP13 Combined R2 RC1 (KMI gated)
+run-name: OP13 combined-r2 RC1
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,16 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       experiment:
-        description: "Independent candidate compared with control (no flashable ZIP)"
+        description: "Fixed reviewed RC1 configuration; artifact only, no release publication"
         type: choice
         required: true
-        default: control
+        default: combined-r2
         options:
-          - control
-          - clang-r614150
-          - ccache-refresh
-          - zstd-160
-          - lz4-1111
           - combined-r2
       reuse_lz4_control:
         description: "LZ4 only: use the exact audited control (disable to rebuild it)"
@@ -35,7 +30,7 @@ on:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release-candidate/combined-r2-20261204' && inputs.experiment == 'combined-r2'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -94,6 +89,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_pinned_lz4_control.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_lz4_reviewed_admission.py
           PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_combined_admission.py
+          PYTHONDONTWRITEBYTECODE=1 python3 ci-tools/.github/scripts/test_rc1_packager.py
 
       - name: Verify pinned LZ4 control before allocating build resources
         if: inputs.experiment == 'combined-r2' || (inputs.experiment == 'lz4-1111' && inputs.reuse_lz4_control)
@@ -1262,8 +1258,25 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Full RC KMI gate before Image transfer
+        run: |
+          set -euo pipefail
+          mkdir -p rc-admission-pair
+          cp -a pinned-control rc-admission-pair/control
+          cp -a experiment-evidence rc-admission-pair/candidate
+          python3 ci-tools/.github/scripts/rc1_packager.py approve rc-admission-pair kout/arch/arm64/boot/Image rc-image-transfer
+
+      - name: Transfer the KMI-checked Image only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rc1-approved-image-${{ github.run_id }}
+          path: rc-image-transfer/
+          if-no-files-found: error
+          retention-days: 7
+
   compare:
-    if: ${{ always() && !cancelled() && inputs.experiment != 'control' }}
+    name: Verify and package RC1
+    if: ${{ success() && github.ref == 'refs/heads/release-candidate/combined-r2-20261204' && inputs.experiment == 'combined-r2' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -1273,7 +1286,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: dependency-refresh-*
           path: paired-evidence
@@ -1296,3 +1309,33 @@ jobs:
           name: paired-kmi-report-${{ github.run_id }}
           path: paired-report.json
           if-no-files-found: warn
+
+      - name: Download KMI-checked Image
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rc1-approved-image-${{ github.run_id }}
+          path: rc-image-transfer
+
+      - name: Retrieve exact historical installer payload
+        run: |
+          set -euo pipefail
+          umask 022
+          git init rc-installer
+          git -C rc-installer remote add origin https://github.com/palazik/AnyKernel3.git
+          git -C rc-installer fetch --depth=1 origin fcb882bee47bba5efd4076f8d5c2a00609c533fd
+          git -C rc-installer checkout --detach FETCH_HEAD
+          test "$(git -C rc-installer rev-parse HEAD)" = fcb882bee47bba5efd4076f8d5c2a00609c533fd
+
+      - name: Recheck KMI and package exact RC1 payload
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/rc1_packager.py package paired-evidence rc-image-transfer rc-installer rc1-package
+          (cd rc1-package && sha256sum --check SHA256SUMS)
+
+      - name: Upload RC1 ZIP and manifest (no automatic release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OnePlus13-combined-r2-RC1-${{ github.run_id }}
+          path: rc1-package/
+          if-no-files-found: error
+          retention-days: 30

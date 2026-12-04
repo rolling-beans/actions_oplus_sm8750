@@ -24,6 +24,8 @@ WORKFLOW=HERE.parents[1]/'.github/workflows/Build Kernel AOSP.yml'
 PRIOR=HERE.parents[1]/'kmi/zstd-r2-20261203/live-consumers/module-audit-public.json'
 PROFILE='combined-r2'
 BRANCH='research/dependency-refresh-20261203'
+RC_BRANCH='release-candidate/combined-r2-20261204'
+APPROVED_BRANCHES={BRANCH,RC_BRANCH}
 AUDIT_SHA256='1104b17e459826f4f30c3bf4e71035c0df62233e2e7051c433d7372cce2dd50c'
 LAYOUTS={'LZ4HC_CCtx_internal','LZ4_streamHC_u','ZSTD_CCtx_s','ZSTD_DDict_s'}
 
@@ -96,7 +98,9 @@ def source_checks(c,a,b):
         'combined_exact_source_manifests':len(new)==c['source_count'] and canonical(old)==c['old_source_sha256'] and canonical(new)==c['expected_source_sha256'],
         'combined_exact_library_port_and_caller_evidence':all(digest(b/k)==v for k,v in c['candidate_file_sha256'].items())}
 
-def tool_checks(c,a,b,head,ecs_binary=None):
+def tool_checks(c,a,b,head,ecs_binary=None,branch=BRANCH):
+    if branch not in APPROVED_BRANCHES:
+        raise ValueError('unreviewed combined workflow branch')
     if not re.fullmatch(r'[0-9a-f]{40}',head):
         raise ValueError('exact workflow head is required for ECS version evidence')
     version=(b/'ccache-version.txt').read_text().splitlines(keepends=True)
@@ -108,7 +112,7 @@ def tool_checks(c,a,b,head,ecs_binary=None):
         'combined_exact_ecs_source_and_invocation':(
             (b/'ccache-source-revision.txt').read_text().strip()==c['ecs_source_commit']
             and (b/'compiler-invocation.txt').read_text().strip()=='/usr/local/bin/ccache clang'),
-        'combined_ecs_version_and_features':bool(version) and version[0]==f'ccache version {BRANCH}.{head[:8]}\n'
+        'combined_ecs_version_and_features':bool(version) and version[0]==f'ccache version {branch}.{head[:8]}\n'
             and hashlib.sha256(''.join(version[1:]).encode()).hexdigest()==c['ecs_version_tail_sha256'],
         'combined_ecs_binary_hash_recorded':identity_ok,
     }
@@ -122,18 +126,18 @@ def host_checks(c,b):
     return {'combined_lz4_host_semantics':canonical(host)==c['lz4_host_semantic_sha256']
             and set(stack)=={'baseline','candidate'} and all(type(v) is int and 0<v<=8192 for v in stack.values())}
 
-def preflight_checks(c,audit,a,b,head,ecs_binary=None):
+def preflight_checks(c,audit,a,b,head,ecs_binary=None,branch=BRANCH):
     checks=recipe_checks(c)
     checks.update(consumer_checks(c,audit))
     checks.update(source_checks(c,a,b))
-    tool,sha=tool_checks(c,a,b,head,ecs_binary)
+    tool,sha=tool_checks(c,a,b,head,ecs_binary,branch)
     checks.update(tool);checks.update(host_checks(c,b))
     return checks,sha
 
-def preflight(a,b,head,ecs_binary):
+def preflight(a,b,head,ecs_binary,branch=BRANCH):
     c,audit=read_contract()
     verify_evidence(a,read_pin())
-    checks,sha=preflight_checks(c,audit,a,b,head,ecs_binary)
+    checks,sha=preflight_checks(c,audit,a,b,head,ecs_binary,branch)
     report={'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'head_sha':head,
             'control_reference':reference_record(),'ecs_binary_sha256':sha}
     (b/'combined-preflight.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
@@ -185,11 +189,11 @@ def historical(ref,candidate,out):
         'comparison':compare(old,new,oldcfg,newcfg,PROFILE),'admission':'PREDICTED_COMBINED_DELTA_PENDING_PAIRED',
         'strict_identical':False,'boot_tested':False,'flash_authorized':False})
 
-def paired(root,out,head):
+def paired(root,out,head,branch=BRANCH):
     c,audit=read_contract()
     a,b=unique_evidence(root,'control'),unique_evidence(root,PROFILE)
     verify_evidence(a,read_pin())
-    checks,sha=preflight_checks(c,audit,a,b,head)
+    checks,sha=preflight_checks(c,audit,a,b,head,branch=branch)
     recorded=json.loads((b/'combined-preflight.json').read_text())
     checks['combined_preflight_reproduced']=(recorded=={
         'status':'PASS','checks':checks.copy(),'head_sha':head,
@@ -222,5 +226,5 @@ if __name__=='__main__':
         if not config_check(c,Path(args[0])):raise ValueError('combined effective config differs from reviewed Clang config')
         print('COMBINED_EFFECTIVE_CONFIG_PASS')
     elif action=='preflight':
-        sys.exit(preflight(*map(Path,args),os.environ['GITHUB_SHA'],Path('/usr/local/bin/ccache')))
+        sys.exit(preflight(*map(Path,args),os.environ['GITHUB_SHA'],Path('/usr/local/bin/ccache'),os.environ['GITHUB_REF_NAME']))
     else:raise SystemExit('usage: combined_admission.py config CONFIG | preflight CONTROL CANDIDATE')

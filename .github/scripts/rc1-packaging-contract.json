@@ -1,0 +1,129 @@
+{
+  "branch": "release-candidate/combined-r2-20261204",
+  "commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+  "expected_checks": [
+    "candidate_actual_BTF_matches_report",
+    "combined_ecs_binary_hash_recorded",
+    "combined_ecs_version_and_features",
+    "combined_exact_btf_delta_names",
+    "combined_exact_btf_layouts",
+    "combined_exact_clang_binaries_and_version",
+    "combined_exact_compiler_config_delta",
+    "combined_exact_config",
+    "combined_exact_config_bytes",
+    "combined_exact_crc_pairs",
+    "combined_exact_ecs_source_and_invocation",
+    "combined_exact_export_count",
+    "combined_exact_library_port_and_caller_evidence",
+    "combined_exact_linked_tables",
+    "combined_exact_raw_recipe",
+    "combined_exact_source_delta",
+    "combined_exact_source_manifests",
+    "combined_historical_gate_pass",
+    "combined_legacy_recipe_unchanged",
+    "combined_lz4_host_semantics",
+    "combined_preflight_reproduced",
+    "combined_shared_source_tool_fingerprints",
+    "control_actual_BTF_matches_report",
+    "lz4_exact_genksyms_lz4",
+    "lz4_exact_genksyms_lz4hc",
+    "lz4_exact_object_and_linked_CRCs",
+    "lz4_port_contract_pinned",
+    "lz4_review_contract_pinned",
+    "predicted_all_imports_match",
+    "predicted_consumer_evidence_bound",
+    "predicted_no_direct_library_imports",
+    "zstd_exact_genksyms_zstd_common_module",
+    "zstd_exact_genksyms_zstd_compress_module",
+    "zstd_exact_genksyms_zstd_decompress_module",
+    "zstd_exact_object_and_linked_CRCs",
+    "zstd_port_contract_pinned",
+    "zstd_review_contract_pinned"
+  ],
+  "files": {
+    "LICENSE": {
+      "git_blob": "20a447ebe28baf309eeed88eac8cd86a4c3eeeec",
+      "mode": "100644",
+      "sha256": "df6f65da47d459fdf2a2ef0eadb34f37d838befc91352b64a84f35507bea95cd",
+      "size": 11630
+    },
+    "META-INF/com/google/android/update-binary": {
+      "git_blob": "9b321d0e6e785ee59deaf232cb54b6333a38bdb0",
+      "mode": "100755",
+      "sha256": "18bfaca89bdf67115447895e28b65a6127a8ddab6ff2561b214e70cef35f76f9",
+      "size": 19948
+    },
+    "META-INF/com/google/android/updater-script": {
+      "git_blob": "ae970e8f6800c82b40332737a430ef17fb3586a6",
+      "mode": "100644",
+      "sha256": "bb624eb9bfdf3b2ee9f5aa1b6b6324fb05cd0408bb98cfd1397d667076072b31",
+      "size": 115
+    },
+    "anykernel.sh": {
+      "git_blob": "02dd954f75ba8bc9ee9b39c1f581d5cc520d7263",
+      "mode": "100755",
+      "sha256": "adc3358e625ba5175a89027268f9193c7cee84c656e9775b9744b20cc204fcf0",
+      "size": 1925
+    },
+    "tools/ak3-core.sh": {
+      "git_blob": "ce3f27681edef1c88977ab9429bced63ad81b060",
+      "mode": "100755",
+      "sha256": "0d79197b1ae313bfdb2a60f43ab0865653edec7a81823638a7e8bf430fb6d8d5",
+      "size": 34377
+    },
+    "tools/busybox": {
+      "git_blob": "2fd8bcfa56cfad233d19924f867d6999dad49051",
+      "mode": "100755",
+      "sha256": "4d60ab3f5a59ebb2ca863f2f514e6924401b581e9b64f602665c008177626651",
+      "size": 1710600
+    },
+    "tools/fec": {
+      "git_blob": "5419c02e7d87a82705bfc6534e1e3359c81cde86",
+      "mode": "100755",
+      "sha256": "a486890d0fd713557c55af881a78b3fd11a16ff195e29bd8559b0407de08d60e",
+      "size": 131424
+    },
+    "tools/httools_static": {
+      "git_blob": "4e8cad22d436218d71472a7564907e4176f1a92d",
+      "mode": "100755",
+      "sha256": "9f7285341423ca02e1ff54a05b757db8bb09cfa36802879db3b358ae5a6c96aa",
+      "size": 742144
+    },
+    "tools/lptools_static": {
+      "git_blob": "baddad642f2f4bb30dfe0a252acf14963c8afc18",
+      "mode": "100755",
+      "sha256": "da1b80e231bb7576d76e6f57bea4e27706805ec86b9b9c6524ac609c3179b969",
+      "size": 618664
+    },
+    "tools/magiskboot": {
+      "git_blob": "5e1f60fd6e3ed2053a151353dad4e2d9900ea0b4",
+      "mode": "100755",
+      "sha256": "0f2f86d782f7304c28e9e20dc3c3ddfe2e77038c7280ed220002ecb83fa96584",
+      "size": 1101976
+    },
+    "tools/magiskpolicy": {
+      "git_blob": "768f3c21e0554a18c0d53a7aac7e05a19a93fd65",
+      "mode": "100755",
+      "sha256": "3fe64ff00b40460116e8e4da734cf211369122848d7e8fa003ff4f8f20760f59",
+      "size": 407208
+    },
+    "tools/snapshotupdater_static": {
+      "git_blob": "4f2176f347f3d78f0bcd25cdd3621cbb504ad222",
+      "mode": "100755",
+      "sha256": "708b431da44619a716011153137d18252841ce4eb7f7ab17fe78df02ad2db55c",
+      "size": 2235040
+    }
+  },
+  "historical_package_artifact": 15692636483,
+  "historical_package_outer_sha256": "a1c9c4f1614a3a293c192d092bf6f5ea5eeed4dd96e694a49a01b485dcb028e1",
+  "kernel_image_name": "Image",
+  "optional_modules": [],
+  "package_kind": "UNTESTED_RC1",
+  "profile": "combined-r2",
+  "repository": "palazik/AnyKernel3",
+  "schema": 1,
+  "tested_contract_sha256": "3bd358c3ba51358f4706305c12f1c94b1ab5728c9ff1129283da7801153e7346",
+  "tested_experiment_commit": "331b8c4aef4a29a7bc8d8cbd25ffee1cb23c0feb",
+  "tested_experiment_run": 47209903321,
+  "tree": "604a903df9c86fdb7eb05672395995f980897b73"
+}
