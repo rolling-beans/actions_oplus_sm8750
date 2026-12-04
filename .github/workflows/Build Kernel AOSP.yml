@@ -180,13 +180,9 @@ jobs:
       CLANG_REV: clang-r614150
       CLANG_GIT: f2a51799ed27862d57ebe4e6411f4d6b41f89dd7
       KERNEL_SHA: 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b
-      BAKA_SHA: 8f80c0678b562177ebd96ac7a5b5310e6a21cb72
-      SUSFS_SHA: 27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5
       MRCPATCH_SHA: bb66b906b0c4e2be0682dd488ccbedfe50a183bf
       SUKIPATCH_SHA: 4ee085a39e3c95e44c9cac7af040e83bf926e6fa
       WILDPATCH_SHA: 060d753ed9a088bfcc3f7408690eeaa591291d61
-      NOMOUNT_SHA: e9f0d77b700a584624fe5d32af0cf7868987e78f
-      BBG_SHA: a5b57f15d6b597a1bd157c42330fe80020b1d628
       ECS_SHA: 4be18dd2caa0679363f46b6b8676ea4f5a881847
       BUILD_TOOLS_SHA: 434f141b6d22a773a163fa9c707b19b4d254d989
       BUILD_INPUTS_JSON: ${{ toJSON(inputs) }}
@@ -205,10 +201,15 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
+
+      - name: Resolve dynamic upstream revisions once
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/dependency_versions.py resolve "$GITHUB_WORKSPACE"
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
@@ -287,7 +288,7 @@ jobs:
           echo "AUTOFDO_PROFILE=" >> "$GITHUB_ENV"
 
           if [[ "${{ inputs.lto_type }}" == "thin" ]]; then
-            AFDO_URL="https://android.googlesource.com/kernel/common/+/dcc8e08642a58534aec94343b89a2a2a584f597b/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
+            AFDO_URL="https://android.googlesource.com/kernel/common/+/$AFDO_COMMIT/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
             echo "Downloading pre-generated Android GKI 6.6 AutoFDO sample profile..."
             AFDO_HTTP_STATUS=$(curl -sS -L \
               --retry 3 \
@@ -320,7 +321,6 @@ jobs:
             fi
 
             AFDO_SHA256=$(sha256sum "$AFDO_OUT" | cut -d ' ' -f1)
-            test "$AFDO_SHA256" = 2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f
             printf '%s\n' "$AFDO_SHA256" > "$GITHUB_WORKSPACE/afdo-sha256.txt"
             echo "AUTOFDO_PROFILE=$AFDO_OUT" >> "$GITHUB_ENV"
             echo "AutoFDO profile validated (size $(wc -c < "$AFDO_OUT") bytes; SHA256 $AFDO_SHA256)"
@@ -407,14 +407,13 @@ jobs:
         run: |
           cd kernel_workspace/common
           echo "🛠️ Setting up ReSukiSU (main)..."
-          curl -fsSL "https://raw.githubusercontent.com/Baka-SU/BakaSU/$BAKA_SHA/kernel/setup.sh" -o /tmp/bakasu-experiment-setup.sh
-          bash /tmp/bakasu-experiment-setup.sh "$BAKA_SHA"
+          curl -fsSL "https://raw.githubusercontent.com/Baka-SU/BakaSU/$BAKA_SHA/kernel/setup.sh" -o /tmp/bakasu-resolved-setup.sh
+          bash /tmp/bakasu-resolved-setup.sh "$BAKA_SHA"
           test "$(git -C KernelSU rev-parse HEAD)" = "$BAKA_SHA"
           cd KernelSU
-          KSU_VERSION_COUNT=$(git rev-list --count HEAD)
-          export KSUVER=$(expr $KSU_VERSION_COUNT + 37185)
-          echo "KSUVER=$KSUVER" >> $GITHUB_ENV
-          echo "✅ ReSukiSU $(git rev-parse --short HEAD) (ver $KSUVER)"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          echo "BakaSU resolved commit: $(git rev-parse HEAD); commit count: $(git rev-list --count HEAD)"
+          echo "Actual driver version will be read from Kbuild after compilation."
 
 
       - name: 🔧 ReSukiSU policydb.len — apply or verify upstream
@@ -709,8 +708,8 @@ jobs:
         run: |
           cd kernel_workspace/common
           echo "🛠️ Setting up NoMount (builtin)..."
-          curl -fsSL "https://raw.githubusercontent.com/maxsteeel/nomount/$NOMOUNT_SHA/kernel/setup.sh" -o /tmp/nomount-experiment-setup.sh
-          bash /tmp/nomount-experiment-setup.sh "$NOMOUNT_SHA"
+          curl -fsSL "https://raw.githubusercontent.com/maxsteeel/nomount/$NOMOUNT_SHA/kernel/setup.sh" -o /tmp/nomount-resolved-setup.sh
+          bash /tmp/nomount-resolved-setup.sh "$NOMOUNT_SHA"
           test "$(git -C NoMount rev-parse HEAD)" = "$NOMOUNT_SHA"
 
 
@@ -1144,26 +1143,21 @@ jobs:
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
           echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
 
-      - name: Integrate VPNHide Next 3.1.0 (upstream KMI fix)
+      - name: Integrate latest stable VPNHide Next (upstream KMI fix)
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          BACKEND_SHA=e7e217c4dae75d567c1097d3dcee69ec0c37c0e8
           BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
           git init "$BACKEND_DIR"
           git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
           git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
           test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
-          grep -qx '#define VPNHIDE_VERSION_CODE 30100' "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide_uapi.h"
+          echo "VPNHide Next release: $VPNHIDE_TAG ($BACKEND_SHA)"
+          test -z "$(git -C "$BACKEND_DIR" status --porcelain)"
           (
-            cd "$BACKEND_DIR"
-            printf '%s\n' \
-              '978e56769a13c203bcc47efee423e5b74f9cbb325488cab0f979b905bb41b6ce  kpatch/include/linux/vpnhide.h' \
-              '496f48ca2edb0c3f51f47757f57bc9fd29b36e5845b053976e56b5ba0b934e5f  kpatch/security/vpnhide/vpnhide.h' \
-              'bc1371e6428a58f07533714625b06a1e0243eea8eea05097e573fb117b8c861e  kpatch/security/vpnhide/vpnhide_uapi.h' | sha256sum --check
-            test "$(git rev-parse HEAD^{tree})" = fc63a743ed7118eb603f8ca73c6e8b9fc9df56fb
-            test -z "$(git status --porcelain)"
+            cd "$BACKEND_DIR/kpatch/scripts"
+            PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s . -p 'test_*.py'
           )
           bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
           ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
@@ -1226,24 +1220,31 @@ jobs:
 
 
       - name: Record actual source and tool provenance
-        if: env.REVIEWED_DEFAULT == 'true'
         run: |
           set -euo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/experiment-evidence"
+          W="$GITHUB_WORKSPACE"
+          E="$W/experiment-evidence"
+          mkdir -p "$E"
+          python3 ci-tools/.github/scripts/dependency_versions.py record "$W"
           cd kernel_workspace
           {
             printf 'kernel %s\n' "$KERNEL_SHA"
-            for item in common/KernelSU susfs4ksu kernel_patches SukiSU_patch wildkernels_patches common/NoMount common/Baseband-guard vpnhide-next-backend; do
-              printf '%s %s\n' "$item" "$(git -C "$item" rev-parse HEAD)"
+            for item in common/KernelSU common/KernelSU-Next susfs4ksu kernel_patches SukiSU_patch wildkernels_patches common/NoMount common/Baseband-guard vpnhide-next-backend; do
+              if [ -d "$item/.git" ]; then
+                printf '%s %s\n' "$item" "$(git -C "$item" rev-parse HEAD)"
+              fi
             done
-          } > "$GITHUB_WORKSPACE/experiment-evidence/source-revisions.txt"
+          } > "$E/source-revisions.txt"
           cd common
-          find include kernel net security fs drivers lib arch/arm64 mm block init crypto KernelSU NoMount Baseband-guard \
+          roots=(include kernel net security fs drivers lib arch/arm64 mm block init crypto)
+          for item in KernelSU KernelSU-Next NoMount Baseband-guard; do
+            if [ -d "$item" ]; then roots+=("$item"); fi
+          done
+          find "${roots[@]}" \
             -type f \( -name '*.c' -o -name '*.h' -o -name 'Kconfig*' -o -name 'Makefile*' -o -name 'gki_defconfig' \) \
-            -print0 | sort -z | xargs -0 sha256sum > "$GITHUB_WORKSPACE/experiment-evidence/source-files.sha256"
-          test -s "$GITHUB_WORKSPACE/experiment-evidence/source-files.sha256"
-          sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$GITHUB_WORKSPACE/experiment-evidence/source-top-level.sha256"
-
+            -print0 | sort -z | xargs -0 sha256sum > "$E/source-files.sha256"
+          test -s "$E/source-files.sha256"
+          sha256sum Makefile Kconfig arch/arm64/configs/gki_defconfig > "$E/source-top-level.sha256"
 
       - name: 🔨 Build Kernel
         id: kernel_build
@@ -1455,6 +1456,9 @@ jobs:
             python3 ci-tools/.github/scripts/lz4_r2.py linked "$E/lz4-kmi" kout/vmlinux.symvers
             python3 ci-tools/.github/scripts/dependency_btf_layout.py kout/vmlinux "$E/vmlinux.btf" "$E/btf-layouts.json" --lz4
           fi
+          # Record actual compiled versions even if the linked ABI gate rejects
+          # a newly resolved dependency.
+          python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
 
       - name: 📋 Preserve resolved kernel config
@@ -1600,6 +1604,7 @@ jobs:
           git -C AnyKernel3 fetch --depth=1 origin fcb882bee47bba5efd4076f8d5c2a00609c533fd
           git -C AnyKernel3 checkout --detach FETCH_HEAD
           test "$(git -C AnyKernel3 rev-parse HEAD^{tree})" = 604a903df9c86fdb7eb05672395995f980897b73
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dependency_versions.py" installer "$GITHUB_WORKSPACE" "$PWD/AnyKernel3"
           rm -rf ./AnyKernel3/.git
           cd AnyKernel3
           (cd "$GITHUB_WORKSPACE" && sha256sum --check production-evidence/image.sha256)
@@ -1649,9 +1654,25 @@ jobs:
           GATE_STATUS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$GITHUB_WORKSPACE/production-evidence/linked-report.json")
           echo "Kernel gate: $GATE_STATUS" >> ./ak3.log
           echo "Image SHA256: $(sha256sum Image | cut -d' ' -f1)" >> ./ak3.log
+          printf '\n' >> ./ak3.log
+          cat "$GITHUB_WORKSPACE/production-evidence/dependencies.log" >> ./ak3.log
           zip -z ../$AK3_NAME < ./ak3.log
           unzip -p "../$AK3_NAME" Image | sha256sum | cut -d' ' -f1 > /tmp/packed-image.sha256
           test "$(cat /tmp/packed-image.sha256)" = "$(sha256sum Image | cut -d' ' -f1)"
+
+      - name: Preserve final dependency versions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-versions-${{ github.run_id }}
+          path: |
+            production-evidence/dynamic-resolved.json
+            production-evidence/dependency-versions.json
+            production-evidence/dependency-versions-final.json
+            production-evidence/dependencies.log
+            production-evidence/source-diagnostics.json
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: 📤 Upload Kasumi LKM
         if: inputs.ksumi_lkm

@@ -111,3 +111,55 @@ The gate still checks all files, including unrelated backups. It also
 requires absence of this specific obsolete backup. No changes to
 workflow, toolchain, kernel configuration, linked CRC/BTF/object
 contracts, or compilation parameters. Fresh CI still required.
+
+## Dynamic source policy (master)
+
+The owner requested restoration of upstream updates. AOSP CI resolves
+six moving inputs exactly once per run: BakaSU main, SUSFS
+gki-android15-6.6, NoMount dev, Baseband Guard master, AutoFDO
+android15-6.6 (the GKI sample profile), and the latest stable published
+VPNHide Next release. Subsequent checkout/download uses the resolved
+commit, not a moving URL. The pinned BakaSU policydb.len compatibility
+helper remains fail-closed. VPNHide uses upstream injection and runs
+its Python injector tests; the old local patch is not reintroduced.
+AutoFDO must still decode, parse with llvm-profdata, and reach LLD.
+The old profile hash and backend revision are references only.
+
+Kernel source, underlying patch collections, LLVM, ECS, build-tools,
+LZ4/ZSTD port inputs and AnyKernel3 remain pinned. Existing 25 workflow
+inputs are unchanged. The full actual prepared-source manifest,
+revision list and top-level hashes are retained for diagnosis, not
+required to equal the old RC2 source snapshot. Source identity is
+verified against each run's resolution; the known IKCONFIG reporting
+patch stays disabled. LZ4 caller scans still reject private-state and
+removed-helper references; exact library source/host-test contracts
+remain enforced. The default input combination still requires the
+actual resolved .config, linked exports/CRCs, selected BTF and 67
+library object CRCs to match the reviewed contract. A new upstream
+version with an ABI/config difference must be reviewed before
+packaging; source-only changes do not by themselves block it.
+Other input combinations retain the prior integrity-only scope.
+
+Logs: dynamic-resolved.json records requested ref and resolved SHA;
+dependency-versions.json records actual commits, trees, committer
+dates, git describe, history depth/count when available, tool versions,
+binary/profile hashes, VPNHide release and versionCode, NoMount source
+driver version, and optional components. dependencies.log is printed
+to CI, written to the step summary, preserved in the diagnostic and
+separate dependency-versions artifact, and appended to the AnyKernel3
+ZIP comment (including actual installer commit). The final JSON
+adds native version lines from the actual Kbuild log. BakaSU artifact
+naming now uses the actual Kbuild driver version code instead of the
+obsolete +37185 calculation. Dynamic versions are not runtime-tested
+by source resolution or a matching ABI check.
+
+The last fixed-source production run 47393805381 passed its complete
+gate, including truthful embedded IKCONFIG with CONFIG_IP6_NF_NAT=y.
+Verified its diagnostic ZIP, then independently replayed linked/config/
+port checks and extracted its actual driver version 35294 from Kbuild.
+Local dynamic-policy tests and actionlint pass. Real upstream resolution
+on 2026-12-04 selected BakaSU 8b98ae91, SUSFS 4f030429, NoMount 588906ee,
+BBG a5b57f15, AutoFDO branch commit 79b0613b, and VPNHide v3.1.0 e7e217c4.
+The resolved AutoFDO profile is still byte-identical to the previous
+sample (SHA256 2aa4fc6e..., 3426960 bytes). This is a local resolution
+smoke test, not the next CI run or a new successful kernel compilation.

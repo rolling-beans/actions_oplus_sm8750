@@ -1,6 +1,4 @@
 {
-  "afdo_sha": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
-  "backend_sha": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8",
   "build_tools_manifest_sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1",
   "build_tools_sha": "434f141b6d22a773a163fa9c707b19b4d254d989",
   "clang_files": {
@@ -163,7 +161,9 @@
     "zstd-preflight.json": "050c22951d5458e33480bc6961c6d68efd9d8afb9291b5e4591b9b2a4707de76"
   },
   "rc2_source_sha256": "d647751603007b57eca2528be0cbddd0335371e6fcd410e20b96110980a40f0d",
+  "reference_afdo_sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
   "reference_status": "RC2_BOOTED_NOMOUNT_RECOVERED_STOCK_SPMI_REPRODUCED",
+  "reference_vpnhide_commit": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8",
   "reviewed_build_head": "7e6c6b7d42a95bf8dfbe2144ecdab1e358e92dfa",
   "reviewed_run": 47328871879,
   "schema": 1,

@@ -72,14 +72,13 @@ class Production(unittest.TestCase):
         self.assertEqual(set(self.c['source_transition']),{'kernel/Makefile','kernel/Makefile.orig'})
         self.assertEqual(self.c['source_transition']['kernel/Makefile.orig'],
                          [self.c['source_transition']['kernel/Makefile'][1],None])
-    def test_removed_backup_is_not_ignored_by_manifest(self):
+    def test_source_drift_diagnostic_only(self):
         c=copy.deepcopy(self.c)
         e=self.root/'evidence';e.mkdir()
         makefile=self.root/'Makefile';makefile.write_text('reviewed original')
         h=p.digest(makefile)
         rows={'kernel/Makefile':h,'unrelated/Makefile':'f'*64}
         c.update(expected_source_count=2,expected_source_sha256=p.canonical(rows))
-        c['source_transition']['kernel/Makefile'][1]=h
         for name,key in (('source-revisions.txt','source_revisions_sha256'),
                          ('source-top-level.sha256','source_top_level_sha256')):
             (e/name).write_text(name);c[key]=p.digest(e/name)
@@ -88,30 +87,20 @@ class Production(unittest.TestCase):
             f.write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
         write(rows)
         self.assertTrue(all(p.source_checks(c,e,makefile).values()))
-        write({**rows,'kernel/Makefile.orig':h})
-        checks=p.source_checks(c,e,makefile)
-        self.assertFalse(checks['exact_prepared_source_manifest'])
-        self.assertFalse(checks['ipv6_nat_patch_backup_absent'])
-        write(rows)
-        (self.root/'Makefile.orig').write_text('unexpected backup')
-        self.assertFalse(p.source_checks(c,e,makefile)['ipv6_nat_patch_backup_absent'])
-    def test_unrelated_missing_or_added_source_rejected(self):
-        c=copy.deepcopy(self.c)
+        self.assertTrue(p.source_diagnostics(c,e)['matches_reference'])
+        write({**rows,'new-driver/file.c':'a'*64})
+        self.assertTrue(all(p.source_checks(c,e,makefile).values()))
+        self.assertFalse(p.source_diagnostics(c,e)['matches_reference'])
+    def test_manifest_makefile_mismatch_rejected(self):
         e=self.root/'evidence';e.mkdir()
         makefile=self.root/'Makefile';makefile.write_text('reviewed original')
-        h=p.digest(makefile)
-        rows={'kernel/Makefile':h,'unrelated/Makefile':'f'*64}
-        c.update(expected_source_count=2,expected_source_sha256=p.canonical(rows))
-        c['source_transition']['kernel/Makefile'][1]=h
-        for name,key in (('source-revisions.txt','source_revisions_sha256'),
-                         ('source-top-level.sha256','source_top_level_sha256')):
-            (e/name).write_text(name);c[key]=p.digest(e/name)
-        f=e/'source-files.sha256'
-        for mutated in ({'kernel/Makefile':h},
-                        {**rows,'unrelated/Makefile.orig':'a'*64},
-                        {'kernel/Makefile':h,'unrelated/Makefile':'a'*64}):
-            f.write_text(''.join(f'{v}  {k}\n' for k,v in sorted(mutated.items())))
-            self.assertFalse(p.source_checks(c,e,makefile)['exact_prepared_source_manifest'])
+        (e/'source-files.sha256').write_text('0'*64+'  kernel/Makefile\n')
+        self.assertFalse(p.source_checks(self.c,e,makefile)['prepared_source_manifest_recorded'])
+    def test_ikconfig_reporting_patch_rejected(self):
+        e=self.root/'evidence';e.mkdir()
+        makefile=self.root/'Makefile';makefile.write_text('define config_fix\n')
+        (e/'source-files.sha256').write_text(p.digest(makefile)+'  kernel/Makefile\n')
+        self.assertFalse(p.source_checks(self.c,e,makefile)['ipv6_nat_reporting_patch_not_present'])
     def test_type_records_duplicates(self):
         f=self.root/'types';f.write_text('foo a\nfoo b\n')
         with self.assertRaises(ValueError):p.type_records(f)

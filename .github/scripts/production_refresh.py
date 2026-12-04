@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Production integrity gate, with an exact RC2-derived default-profile contract.
+"""Production integrity gate: dynamic source revisions, fixed ABI contract.
 
-The only newly admitted source deltas are the independently reconstructed
-removal of the IKCONFIG reporting patch and disappearance of its generated
-Makefile.orig backup. The linked export/config/layout
-contracts are unchanged. Other manual input combinations retain ordinary
-build functionality but are explicitly not covered by this RC2 ABI review.
+Source hashes are diagnostic, not a fixed admission list. For the default
+input combination the resolved config, linked CRCs/BTF and reviewed library
+object/type contracts remain exact. Other input combinations remain
+integrity-only. Source identities must match the per-run resolution.
 """
 import gzip
 import hashlib
@@ -20,11 +19,12 @@ from dependency_kmi_gate import config, symvers, digest
 from dependency_btf_layout import snapshot
 from lz4_r2 import LZ4_REQUIRED
 from zstd_r2 import parse_source_manifest
+from dependency_versions import check_record
 
 HERE = Path(__file__).resolve().parent
 CONTRACT = HERE / 'production-refresh-contract.json'
 IMAGE = 'kout/arch/arm64/boot/Image'
-REVIEWED = 'REVIEWED_DEFAULT_RC2_IKCONFIG_RESTORED'
+REVIEWED = 'DEFAULT_INPUTS_RC2_ABI_CONTRACT'
 OTHER = 'OTHER_INPUTS_INTEGRITY_ONLY'
 
 def canonical(obj):
@@ -97,14 +97,26 @@ def config_checks(c, path, selection):
 def source_checks(c, e, makefile):
     rows = parse_source_manifest(e/'source-files.sha256')
     return {
-        'exact_prepared_source_manifest': len(rows) == c['expected_source_count'] and canonical(rows) == c['expected_source_sha256'],
-        'exact_restored_kernel_makefile': digest(makefile) == rows.get('kernel/Makefile') == c['source_transition']['kernel/Makefile'][1],
-        'ipv6_nat_patch_backup_absent': 'kernel/Makefile.orig' not in rows
-            and not makefile.with_name('Makefile.orig').exists()
-            and not makefile.with_name('Makefile.orig').is_symlink(),
-        'exact_source_revisions': digest(e/'source-revisions.txt') == c['source_revisions_sha256'],
-        'exact_top_level_inputs': digest(e/'source-top-level.sha256') == c['source_top_level_sha256'],
+        'prepared_source_manifest_recorded': bool(rows) and rows.get('kernel/Makefile') == digest(makefile),
+        'ipv6_nat_reporting_patch_not_present': b'define config_fix' not in makefile.read_bytes(),
     }
+
+def source_diagnostics(c,e):
+    rows=parse_source_manifest(e/'source-files.sha256')
+    return {'actual_count':len(rows),'reference_count':c['expected_source_count'],
+        'actual_sha256':canonical(rows),'reference_sha256':c['expected_source_sha256'],
+        'matches_reference':len(rows)==c['expected_source_count'] and canonical(rows)==c['expected_source_sha256'],
+        'actual_revisions_sha256':digest(e/'source-revisions.txt'),
+        'reference_revisions_sha256':c['source_revisions_sha256'],
+        'actual_top_level_sha256':digest(e/'source-top-level.sha256'),
+        'reference_top_level_sha256':c['source_top_level_sha256'],
+        'policy':'diagnostic_only_not_a_fixed_source_gate'}
+
+def evidence_identity(w):
+    e=w/'experiment-evidence'
+    return {k:digest(e/k) for k in ('source-files.sha256','source-revisions.txt','source-top-level.sha256')} | {
+        'dynamic_resolved':digest(w/'production-evidence/dynamic-resolved.json'),
+        'dependency_versions':digest(w/'production-evidence/dependency-versions.json')}
 
 def port_checks(c, e, reviewed):
     checks = {}
@@ -115,10 +127,9 @@ def port_checks(c, e, reviewed):
     checks['lz4_host_semantics'] = (canonical(l) == c['lz4_host_semantic_sha256']
         and set(stack) == {'baseline','candidate'} and all(type(v) is int and 0<v<=8192 for v in stack.values()))
     checks['lz4_exact_sources_and_host_gate'] = all(digest(e/k) == h for k,h in c['port_file_sha256'].items()
-        if k.startswith('lz4-') and (reviewed or k != 'lz4-callers.json'))
+        if k.startswith('lz4-') and k != 'lz4-callers.json')
     checks['zstd_exact_sources_and_host_gate'] = all(digest(e/k) == h for k,h in c['port_file_sha256'].items() if k.startswith('zstd-'))
-    if not reviewed:
-        checks['lz4_no_new_private_references'] = json.loads((e/'lz4-callers.json').read_text())['unreviewed_internal_state_or_removed_helper_hits'] == []
+    checks['lz4_no_new_private_references'] = json.loads((e/'lz4-callers.json').read_text())['unreviewed_internal_state_or_removed_helper_hits'] == []
     return checks
 
 def tool_checks(c, w, selection, ecs=Path('/usr/local/bin/ccache')):
@@ -137,10 +148,10 @@ def tool_checks(c, w, selection, ecs=Path('/usr/local/bin/ccache')):
         'ecs_binary_attested': len(fields)==2 and fields[1]=='/usr/local/bin/ccache' and digest(ecs)==fields[0],
         'ecs_version_and_features': bool(version) and version[0]==f'ccache version {branch}.{head[:8]}\n' and hashlib.sha256(''.join(version[1:]).encode()).hexdigest()==c['ecs_version_tail_sha256'],
         'exact_build_tools_revision': (w/'build-tools-revision.txt').read_text().strip()==c['build_tools_sha'],
-        'exact_backend_revision': (w/'vpnhide-backend-revision.txt').read_text().strip()==c['backend_sha'],
+        'resolved_backend_revision': (w/'vpnhide-backend-revision.txt').read_text().strip()==os.environ['BACKEND_SHA'],
     }
     if selection['inputs']['lto_type']=='thin':
-        checks['exact_afdo_profile']=(w/'afdo-sha256.txt').read_text().strip()==c['afdo_sha'] and digest(w/'kernel.afdo')==c['afdo_sha']
+        checks['resolved_afdo_profile']=(w/'afdo-sha256.txt').read_text().strip()==digest(w/'kernel.afdo') and (w/'kernel.afdo').stat().st_size>0
     return checks
 
 def preflight_checks(c,w,selection):
@@ -149,8 +160,9 @@ def preflight_checks(c,w,selection):
     checks.update(tool_checks(c,w,selection))
     if selection['inputs']['lz4_enable']:
         checks.update(port_checks(c,e,selection['reviewed_default']))
-    if selection['reviewed_default']:
-        checks.update(source_checks(c,e,w/'kernel_workspace/common/kernel/Makefile'))
+    checks.update(source_checks(c,e,w/'kernel_workspace/common/kernel/Makefile'))
+    check_record(w,selection['inputs'])
+    checks['actual_dependencies_match_resolved']=True
     return checks
 
 def finish(path, result):
@@ -163,9 +175,12 @@ def finish(path, result):
 def preflight(w):
     c=read_contract();selection=check_selection(c,w)
     checks=preflight_checks(c,w,selection)
+    diagnostics=source_diagnostics(c,w/'experiment-evidence')
+    dump(w/'production-evidence/source-diagnostics.json',diagnostics)
+    print('Source manifest diagnostic:',json.dumps(diagnostics,sort_keys=True))
     finish(w/'production-evidence/preflight.json',{
         'status':'PREFLIGHT_PASS' if all(checks.values()) else 'FAIL',
-        'profile':selection['profile'],'checks':checks})
+        'profile':selection['profile'],'checks':checks,'evidence_identity':evidence_identity(w)})
 
 def embedded_config(image):
     if not image.is_file() or image.is_symlink() or image.stat().st_size<1024*1024:
@@ -229,7 +244,7 @@ def linked(w):
     c=read_contract();selection=check_selection(c,w)
     e=w/'experiment-evidence';out=w/'production-evidence'
     checks=preflight_checks(c,w,selection)
-    checks['preflight_reproduced']=(json.loads((out/'preflight.json').read_text())=={'status':'PREFLIGHT_PASS','profile':selection['profile'],'checks':checks.copy()})
+    checks['preflight_reproduced']=(json.loads((out/'preflight.json').read_text())=={'status':'PREFLIGHT_PASS','profile':selection['profile'],'checks':checks.copy(),'evidence_identity':evidence_identity(w)})
     cfg=w/'kout/.config'
     raw=embedded_config(w/IMAGE)
     (out/'embedded.config').write_bytes(raw)
@@ -241,12 +256,13 @@ def linked(w):
     if selection['reviewed_default']:
         checks.update(exact_linked_checks(c,e,table))
     image_hash=digest(w/IMAGE)
-    result={'status':('PASS_REVIEWED_DEFAULT' if selection['reviewed_default'] else 'PASS_INTEGRITY_ONLY_UNREVIEWED_OPTIONS') if all(checks.values()) else 'FAIL',
+    result={'status':('PASS_DEFAULT_ABI_MATCH' if selection['reviewed_default'] else 'PASS_INTEGRITY_ONLY_UNREVIEWED_OPTIONS') if all(checks.values()) else 'FAIL',
         'profile':selection['profile'],'reference_run':c['reviewed_run'],'checks':checks,
         'image_sha256':image_hash,'actual_exports':len(symvers(table)),
         'embedded_config_sha256':hashlib.sha256(raw).hexdigest(),
         'ipv6_nat':config(cfg).get('CONFIG_IP6_NF_NAT'),
-        'boot_tested':False,'snapshot_compatibility_reviewed':selection['reviewed_default'] and all(checks.values())}
+        'boot_tested':False,'snapshot_compatibility_reviewed':selection['reviewed_default'] and all(checks.values()),
+        'source_diagnostics':source_diagnostics(c,e),'dynamic_source_runtime_reviewed':False}
     finish(out/'linked-report.json',result)
     (out/'image.sha256').write_text(image_hash+'  '+IMAGE+'\n')
     with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as f:
