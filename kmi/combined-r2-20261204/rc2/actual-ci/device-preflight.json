@@ -1,0 +1,161 @@
+{
+  "android_sdk": 37,
+  "backup_created": false,
+  "boot_completed": true,
+  "boot_ramdisk_rescanned": false,
+  "core_services_found": [
+    "SurfaceFlinger",
+    "activity",
+    "bluetooth_manager",
+    "connectivity",
+    "nfc",
+    "package",
+    "phone",
+    "sensorservice",
+    "telephony.registry",
+    "thermalservice",
+    "wifi",
+    "window"
+  ],
+  "cpu_busy_fraction_5s_sample": 0.093921,
+  "cpu_policies": {
+    "0": {
+      "cpuinfo_max_khz": 3532800,
+      "max_khz": 2227200,
+      "min_khz": 556800
+    },
+    "6": {
+      "cpuinfo_max_khz": 4320000,
+      "max_khz": 2841600,
+      "min_khz": 1017600
+    }
+  },
+  "data_fs": "f2fs",
+  "embedded_config_comparison": {
+    "historical_embedded_vs_control_artifact": {
+      "CONFIG_IP6_NF_NAT": [
+        "y",
+        "n"
+      ]
+    },
+    "live_to_rc2_embedded": {
+      "CONFIG_AS_VERSION": [
+        "210000",
+        "230001"
+      ],
+      "CONFIG_CC_VERSION_TEXT": [
+        "\"Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)\"",
+        "\"Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\""
+      ],
+      "CONFIG_CLANG_VERSION": [
+        "210000",
+        "230001"
+      ],
+      "CONFIG_LLD_VERSION": [
+        "210000",
+        "230001"
+      ]
+    },
+    "live_to_rc2_recorded_config": {
+      "CONFIG_AS_VERSION": [
+        "210000",
+        "230001"
+      ],
+      "CONFIG_CC_VERSION_TEXT": [
+        "\"Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)\"",
+        "\"Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\""
+      ],
+      "CONFIG_CLANG_VERSION": [
+        "210000",
+        "230001"
+      ],
+      "CONFIG_IP6_NF_NAT": [
+        "n",
+        "y"
+      ],
+      "CONFIG_LLD_VERSION": [
+        "210000",
+        "230001"
+      ]
+    },
+    "live_vs_historical_embedded": {},
+    "rc2_embedded_vs_rc2_artifact": {
+      "CONFIG_IP6_NF_NAT": [
+        "y",
+        "n"
+      ]
+    }
+  },
+  "embedded_config_sha256": {
+    "historical-embedded": "242b260174ec3b0eb63acdafa7efd6b83880a455548d0e7c54b210e76380e84b",
+    "live": "242b260174ec3b0eb63acdafa7efd6b83880a455548d0e7c54b210e76380e84b",
+    "rc2-embedded": "4d33cbd9858f6df5ae4a5020b5cc87d4646f55b72720164b033b9436f21dc020"
+  },
+  "flash_authorized": false,
+  "ikconfig_discrepancy_explanation": {
+    "actual_rc2_kbuild_log_confirmed": true,
+    "changes_config_data_not_build_config": true,
+    "patch_path": "common/IPv6_NAT_FIX.patch",
+    "patch_revision": "060d753ed9a088bfcc3f7408690eeaa591291d61",
+    "patch_sha256": "436c3f20a6da05166c734cbe96d2b8f32f1af9e60ecfbc852d9f4756ea10b787",
+    "unchanged_from_old_image": true
+  },
+  "kernel_clang": "21.0.0",
+  "kernel_log_counts_are_pattern_counts_not_full_boot_history": true,
+  "kernel_log_ring_counts": {
+    "fatal_patterns": 0,
+    "hung_patterns": 0,
+    "lines": 14243,
+    "oom_patterns": 0,
+    "regulator_alarms": 2793,
+    "unknown_symbols": 0,
+    "version_mismatches": 0,
+    "warnings": 0
+  },
+  "kernel_release": "6.6.144-palaziks-ShiftPorts",
+  "memory_kib": {
+    "Cached": 11024712,
+    "KernelStack": 162484,
+    "MemAvailable": 10901812,
+    "MemFree": 590092,
+    "MemTotal": 23608260,
+    "PageTables": 359308,
+    "SReclaimable": 475304,
+    "SUnreclaim": 753492,
+    "Slab": 1228796,
+    "SwapFree": 0,
+    "SwapTotal": 0
+  },
+  "model": "PJZ110",
+  "module_comparison": {
+    "boot_partition_read": false,
+    "boot_ramdisk_rescanned": false,
+    "loaded_count": 570,
+    "loaded_names_identical": true,
+    "loaded_names_not_in_prior_capture": 0,
+    "mounted_modules_verified": 593,
+    "phone_writes": false,
+    "root_counts": {
+      "/odm": 0,
+      "/odm_dlkm": 0,
+      "/product": 0,
+      "/system": 0,
+      "/system_dlkm": 95,
+      "/system_ext": 0,
+      "/vendor": 0,
+      "/vendor_dlkm": 498
+    },
+    "same_boot_as_snapshot": true,
+    "slot_checked": false,
+    "status": "MOUNTED_MODULES_MATCH_PREVIOUS_SNAPSHOT"
+  },
+  "phone_writes": false,
+  "recovery_checked": false,
+  "same_boot_as_prior_snapshot": true,
+  "selinux": "Enforcing",
+  "slot_checked": false,
+  "status": "READONLY_PREFLIGHT_BASELINE_CAPTURED",
+  "vpnhide_version_code": 30001,
+  "zram0_algorithm": "lz4kd",
+  "zram0_disksize_bytes": 0
+}

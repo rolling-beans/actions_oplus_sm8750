@@ -307,3 +307,14 @@ deltas), and reuses the immutable control through a narrowly checked
 recipe transition. 132 infrastructure tests and 32 injector tests
 PASS; fresh RC2 build pending.
 [RC2 transition evidence](../kmi/combined-r2-20261204/rc2/README.md).
+
+### RC2 actual package and device preflight
+
+Run 47328871879 passed all 38 conditions; verified all four artifact
+hashes and exact packaged Image. All 34,360 retained firmware imports
+resolve. Live read-only recheck matches all 593 mounted module files
+and 570 loaded names in the previous snapshot, same boot. Embedded
+configuration matches the old kernel except compiler identity; the
+existing IPv6_NAT_FIX.patch explains the deliberate IKCONFIG reporting
+difference. No slot/recovery/backup check or phone modification.
+[RC2 verification and baseline](../kmi/combined-r2-20261204/rc2/actual-ci/README.md).
