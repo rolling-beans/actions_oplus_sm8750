@@ -27,7 +27,7 @@ class Package(unittest.TestCase):
             'checks':{k:True for k in self.contract['expected_checks']},
             'control_reference':p.reference_record(),'boot_tested':False,'flash_authorized':False,
             'comparison':{'changed_exports':{str(k):None for k in range(16)}},
-            'layout_delta':{str(k):None for k in range(4)},'source_delta':{str(k):None for k in range(37)}}
+            'layout_delta':{str(k):None for k in range(4)},'source_delta':{str(k):None for k in range(38)}}
         self.image=self.root/'Image'
         data=bytearray(1024*1024);data[56:60]=b'ARM\x64';struct.pack_into('<Q',data,16,len(data)+4096)
         self.image.write_bytes(data)

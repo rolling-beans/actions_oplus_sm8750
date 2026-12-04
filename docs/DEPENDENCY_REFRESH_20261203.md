@@ -294,3 +294,16 @@ the prior combined-r2 result; raw BTF differs while selected reviewed
 layouts match. All 34,360 retained firmware imports resolve.
 [Actual RC1 evidence](../kmi/combined-r2-20261204/rc1/actual-ci/README.md).
 Artifact 15790871284, expiry 2027-01-03. No phone change or boot test.
+
+### RC2: VPNHide Next 3.1.0
+
+Upstream PR 38 is merged; e7e217c4 (v3.1.0) is equivalent to our
+patched 3.0.1 plus release version constants and module metadata.
+Only the copied UAPI header changes in kernel sources. Both RC and
+master AOSP switch to the exact upstream release without the local
+e10c7fbe patch. RC2 retains the original CRC/BTF contract, requires
+the exact additional source and provenance changes (38 total source
+deltas), and reuses the immutable control through a narrowly checked
+recipe transition. 132 infrastructure tests and 32 injector tests
+PASS; fresh RC2 build pending.
+[RC2 transition evidence](../kmi/combined-r2-20261204/rc2/README.md).

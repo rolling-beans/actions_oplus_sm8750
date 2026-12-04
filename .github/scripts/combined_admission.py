@@ -38,8 +38,16 @@ def read_contract():
     z,_=read_zstd();l,_=read_lz4()
     if set(z['changed_exports'])&set(l['changed_exports']) or c['changed_exports']!={**z['changed_exports'],**l['changed_exports']}:
         raise ValueError('combined CRC delta is not the disjoint reviewed union')
-    if set(c['layout_delta_names'])!=LAYOUTS or len(c['source_delta'])!=37:
+    if set(c['layout_delta_names'])!=LAYOUTS or len(c['source_delta'])!=38:
         raise ValueError('unexpected combined scope')
+    transition=c['vpnhide_transition']
+    if (transition['old_revision'],transition['new_revision'],transition['source_path'],
+        transition['version_code_before'],transition['version_code_after']) != (
+        'e10c7fbed1c854fcc054626c88003195206ccea8','e7e217c4dae75d567c1097d3dcee69ec0c37c0e8',
+        'security/vpnhide/vpnhide_uapi.h',30001,30100):
+        raise ValueError('unexpected VPNHide transition')
+    if transition['source_sha256'] != c['source_delta'][transition['source_path']] or set(transition['identity_files_sha256'])!={'source-revisions.txt','vpnhide-backend-revision.txt'}:
+        raise ValueError('unexpected VPNHide source/provenance scope')
     if c['control_artifact']!=read_pin()['artifact_id'] or c['control_archive_sha256']!=read_pin()['archive_sha256']:
         raise ValueError('combined control pin mismatch')
     if c['consumer_sha256']!=AUDIT_SHA256 or digest(AUDIT)!=AUDIT_SHA256:
@@ -108,6 +116,9 @@ def tool_checks(c,a,b,head,ecs_binary=None,branch=BRANCH):
     identity_ok=(len(fields)==2 and re.fullmatch(r'[a-f0-9]{64}',fields[0]) is not None and fields[1]=='/usr/local/bin/ccache')
     checks={
         'combined_shared_source_tool_fingerprints':all(digest(a/k)==digest(b/k)==v for k,v in c['shared_file_sha256'].items()),
+        'combined_exact_vpnhide_transition':all(
+            [digest(a/k),digest(b/k)]==v for k,v in c['vpnhide_transition']['identity_files_sha256'].items())
+            and (b/'vpnhide-backend-revision.txt').read_text().strip()==c['vpnhide_transition']['new_revision'],
         'combined_exact_clang_binaries_and_version':all(digest(b/k)==v for k,v in c['clang_file_sha256'].items()),
         'combined_exact_ecs_source_and_invocation':(
             (b/'ccache-source-revision.txt').read_text().strip()==c['ecs_source_commit']

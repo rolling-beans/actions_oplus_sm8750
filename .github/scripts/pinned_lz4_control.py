@@ -64,12 +64,19 @@ def raw_recipe_fingerprint(text):
 
 def recipe_fingerprint(text):
     from combined_recipe import legacy_text
-    return raw_recipe_fingerprint(legacy_text(text))
+    from vpnhide310_transition import legacy_vpnhide_step
+    return raw_recipe_fingerprint(legacy_text(legacy_vpnhide_step(text)))
 
 def verify_checkout(repo, pin):
     if recipe_fingerprint((repo / WORKFLOW).read_text()) != pin["build_recipe_sha256"]:
         raise ValueError("pinned control build recipe drift; run with fresh control")
+    from vpnhide310_transition import NEW_STEP, OLD_PATCH_TREE, NEW_PATCH_TREE
+    migrated = NEW_STEP in (repo / WORKFLOW).read_text()
     for path, expected in pin["control_input_git_objects"].items():
+        if migrated and path == "patches":
+            if expected != OLD_PATCH_TREE:
+                raise ValueError("unexpected historical patches pin")
+            expected = NEW_PATCH_TREE
         actual = subprocess.check_output(
             ["git", "-C", str(repo), "rev-parse", "HEAD:" + path], text=True
         ).strip()

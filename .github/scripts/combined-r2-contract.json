@@ -232,7 +232,7 @@
   "expected_config_raw_sha256": "a40725b92621e908c978398b64787ac7d8a9c09bfd90e0983fdf19d3fdf8e7b9",
   "expected_config_sha256": "9aed7aaed5218c37fe8c8e8ad3f3f9bc25f05714994ea58c6b7099c819915498",
   "expected_layout_sha256": "0fa790c2ed130332d931cd9d9b5e1ff14167b1e836bed5db87334da9863b1339",
-  "expected_source_sha256": "d510189374f59b475284d570b863f0f316a23b077b93e3ab540f2ee30df25763",
+  "expected_source_sha256": "d647751603007b57eca2528be0cbddd0335371e6fcd410e20b96110980a40f0d",
   "expected_table_sha256": "53b465511356a35f4f59ed5780c02bcb2030a2a6a0657d9e202c5d80564807fb",
   "export_count": 17453,
   "layout_count": 35,
@@ -354,7 +354,7 @@
   },
   "predicted_consumer_table_sha256": "80dccc24f56fd30b4599b3967726abf55b08dbccb945e9e1639305310e5b8eeb",
   "profile": "combined-r2",
-  "raw_recipe_sha256": "3696a52e6a93ad9d558269f1d996bd5732b8ba3aaae5d6826641741ef7379def",
+  "raw_recipe_sha256": "00ccc41aa9c96f8434fa5dcb634da385987780824bd349e23d485b2c373c63e8",
   "review_contract_sha256": {
     "lz4": "d9fe509a8430cc8642c134de5c7e08994778ccc977d375e312c37825a42703fd",
     "zstd": "de02e2c1187c9149306bd02ecd054cfc514b6b2d2b861a364a22196e099b869d"
@@ -364,9 +364,7 @@
     "afdo-sha256.txt": "c01ede04dc3d238385f17c35e38a7cec4aacc42d7e6f3d241c4c5c2904e39e3b",
     "build-tools-files.sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1",
     "build-tools-revision.txt": "774ffd0f62878273462265033af1769f1cc41d71300c29289c7ebe9174d0dc32",
-    "source-revisions.txt": "a13685f0bce8d60c2ead3f7bf099888c6ae969bc856653d800fe6ce6ae66cfe0",
-    "source-top-level.sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2",
-    "vpnhide-backend-revision.txt": "9387eea79457951f716676bf7570a3c45d7ed27ead946f7c9213132e80eb3619"
+    "source-top-level.sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2"
   },
   "source_archives": {
     "clang": "78f94c4f514ac7af7e6155942bd0ca2e19fa65c91d3e6e7f77eb3effde5f3760",
@@ -524,6 +522,10 @@
     "lib/zstd/decompress/zstd_decompress_internal.h": [
       "d309964363482cc15cb8d805c4413e4455804e6f424c8ee7275789ba278b7a14",
       "36b8115baa6e0dcd7fb90a5c176a841465c32bf2853f291c6090622631675fa0"
+    ],
+    "security/vpnhide/vpnhide_uapi.h": [
+      "a3eef8d4e9b2475d31a485969840f312dadd6d63aa97a786e4f9e4c8a3b4e2bd",
+      "bc1371e6428a58f07533714625b06a1e0243eea8eea05097e573fb117b8c861e"
     ]
   },
   "source_runs": {
@@ -531,5 +533,31 @@
     "ecs": 47092188023,
     "lz4": 47185917933,
     "zstd": 47168032028
+  },
+  "vpnhide_transition": {
+    "identity_files_sha256": {
+      "source-revisions.txt": [
+        "a13685f0bce8d60c2ead3f7bf099888c6ae969bc856653d800fe6ce6ae66cfe0",
+        "f0c84e70748cc6f828a66c8a824a8c3335bba10ca747cbfb0aef22ce6833dea7"
+      ],
+      "vpnhide-backend-revision.txt": [
+        "9387eea79457951f716676bf7570a3c45d7ed27ead946f7c9213132e80eb3619",
+        "ea7dec05f7df8ee8ccd8fe54d4b188d458d6581abe18a424091bc8b5751e1812"
+      ]
+    },
+    "new_revision": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8",
+    "new_tree": "fc63a743ed7118eb603f8ca73c6e8b9fc9df56fb",
+    "old_patch_sha256": "6db857d358a153ead1bca1ef78cc4239174fb41f5f49f02ea381612b2ef7591c",
+    "old_patched_tree": "52159575ff95ca05c3946c3c438af75d4f03a5fe",
+    "old_revision": "e10c7fbed1c854fcc054626c88003195206ccea8",
+    "prior_rc1_contract_sha256": "3bd358c3ba51358f4706305c12f1c94b1ab5728c9ff1129283da7801153e7346",
+    "prior_rc1_run": 47234323705,
+    "source_path": "security/vpnhide/vpnhide_uapi.h",
+    "source_sha256": [
+      "a3eef8d4e9b2475d31a485969840f312dadd6d63aa97a786e4f9e4c8a3b4e2bd",
+      "bc1371e6428a58f07533714625b06a1e0243eea8eea05097e573fb117b8c861e"
+    ],
+    "version_code_after": 30100,
+    "version_code_before": 30001
   }
 }

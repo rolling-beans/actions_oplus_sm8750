@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RC1 only: package the same ARM64 Image that passed the exact combined gate.
+"""RC2 only: package the same ARM64 Image that passed the exact combined gate.
 
 No deployment, device interaction, release publishing or optional module payload.
 The previous installer payload is pinned by commit, tree, content and modes.
@@ -33,11 +33,11 @@ def dump(path,value):
 
 def read_contract():
     c=json.loads(CONTRACT.read_text())
-    if (c['schema'],c['branch'],c['profile'],c['package_kind'])!=(1,RC_BRANCH,'combined-r2','UNTESTED_RC1'):
+    if (c['schema'],c['branch'],c['profile'],c['package_kind'])!=(1,RC_BRANCH,'combined-r2','UNTESTED_RC2'):
         raise ValueError('unexpected RC contract')
     if c['commit']!='fcb882bee47bba5efd4076f8d5c2a00609c533fd' or c['tree']!='604a903df9c86fdb7eb05672395995f980897b73':
         raise ValueError('unexpected installer commit/tree')
-    if c['optional_modules']!=[] or len(c['files'])!=12 or len(c['expected_checks'])!=37:
+    if c['optional_modules']!=[] or len(c['files'])!=12 or len(c['expected_checks'])!=38:
         raise ValueError('unexpected package scope')
     if c['tested_contract_sha256']!=sha(COMBINED_CONTRACT):
         raise ValueError('combined contract drift')
@@ -65,7 +65,7 @@ def checked_report(c,report):
         or report['control_reference']!=reference_record()
         or report['boot_tested'] is not False or report['flash_authorized'] is not False):
         raise ValueError('full combined KMI gate is not satisfied')
-    if len(report['comparison']['changed_exports'])!=16 or len(report['layout_delta'])!=4 or len(report['source_delta'])!=37:
+    if len(report['comparison']['changed_exports'])!=16 or len(report['layout_delta'])!=4 or len(report['source_delta'])!=38:
         raise ValueError('unexpected admitted delta')
     return report
 
@@ -91,7 +91,7 @@ def gate(c,root,identity,report_path):
     return checked_report(c,json.loads(report_path.read_text()))
 
 def approval(c,identity,report,image,evidence):
-    return {'schema':1,'kind':'RC1_IMAGE_TRANSFER_NOT_BOOT_AUTHORIZATION',
+    return {'schema':1,'kind':'RC2_IMAGE_TRANSFER_NOT_BOOT_AUTHORIZATION',
         'ci':identity,'installer_commit':c['commit'],
         'combined_contract_sha256':c['tested_contract_sha256'],
         'image':image_info(image,evidence),'report':checked_report(c,report),
@@ -109,7 +109,7 @@ def approve(root,image,destination):
     if sha(destination/'Image')!=data['image']['sha256']:
         raise ValueError('Image transfer copy mismatch')
     dump(destination/'admission.json',data)
-    print('RC1_IMAGE_GATE_PASS',data['image']['sha256'])
+    print('RC2_IMAGE_GATE_PASS',data['image']['sha256'])
 
 def verify_installer(c,root):
     def git(*args):
@@ -179,14 +179,14 @@ def package(root,transfer,installer,destination):
         if json.loads((transfer/'admission.json').read_text())!=info:
             raise ValueError('transferred approval differs from independently checked result')
         verify_installer(c,installer)
-        name='AnyKernel3_OnePlus13_ReSukiSU_6.6.144_combined-r2-RC1_'+identity['head_sha'][:8]+'.zip'
-        comment=('UNTESTED RC1 - OnePlus 13 PJZ110 only; do not treat as boot validated.\n'
+        name='AnyKernel3_OnePlus13_ReSukiSU_6.6.144_combined-r2-RC2_'+identity['head_sha'][:8]+'.zip'
+        comment=('UNTESTED RC2 - OnePlus 13 PJZ110 only; do not treat as boot validated.\n'
                  'Run: '+identity['run_id']+' attempt '+identity['run_attempt']+'\nCommit: '+identity['head_sha']+
-                 '\nInstaller: '+c['commit']+'\nImage SHA256: '+info['image']['sha256']+'\nKMI: EXACT_COMBINED_DELTA PASS (37/37)\n')
+                 '\nInstaller: '+c['commit']+'\nImage SHA256: '+info['image']['sha256']+'\nKMI: EXACT_COMBINED_DELTA PASS (38/38)\n')
         p=Path(tmp)/name
         write_zip(c,installer,transfer/'Image',p,comment)
         verify_zip(c,p,info['image']['sha256'],comment)
-        result={'schema':1,'status':'RC1_PACKAGING_PASS_NOT_BOOT_TESTED','ci':identity,'image':info['image'],
+        result={'schema':1,'status':'RC2_PACKAGING_PASS_NOT_BOOT_TESTED','ci':identity,'image':info['image'],
             'installer_commit':c['commit'],'installer_tree':c['tree'],'package_name':name,
             'package_sha256':sha(p),'package_bytes':p.stat().st_size,'installer_files':len(c['files']),
             'optional_modules':[],'kmi_checks':report['checks'],'control_reference':report['control_reference'],
@@ -196,7 +196,7 @@ def package(root,transfer,installer,destination):
         if sha(destination/name)!=result['package_sha256']:raise ValueError('package copy mismatch')
         dump(destination/'rc1-manifest.json',result)
         (destination/'SHA256SUMS').write_text(result['package_sha256']+'  '+name+'\n')
-        print('RC1_PACKAGING_PASS',name,result['package_sha256'])
+        print('RC2_PACKAGING_PASS',name,result['package_sha256'])
 
 if __name__=='__main__':
     action,*args=sys.argv[1:]

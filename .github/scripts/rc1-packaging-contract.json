@@ -19,6 +19,7 @@
     "combined_exact_raw_recipe",
     "combined_exact_source_delta",
     "combined_exact_source_manifests",
+    "combined_exact_vpnhide_transition",
     "combined_historical_gate_pass",
     "combined_legacy_recipe_unchanged",
     "combined_lz4_host_semantics",
@@ -118,12 +119,13 @@
   "historical_package_outer_sha256": "a1c9c4f1614a3a293c192d092bf6f5ea5eeed4dd96e694a49a01b485dcb028e1",
   "kernel_image_name": "Image",
   "optional_modules": [],
-  "package_kind": "UNTESTED_RC1",
+  "package_kind": "UNTESTED_RC2",
   "profile": "combined-r2",
   "repository": "palazik/AnyKernel3",
   "schema": 1,
-  "tested_contract_sha256": "3bd358c3ba51358f4706305c12f1c94b1ab5728c9ff1129283da7801153e7346",
+  "tested_contract_sha256": "400f839b1b815bd9b88c22fe34644f7109e35b6a76018ec6e5f15c39468e6e87",
   "tested_experiment_commit": "331b8c4aef4a29a7bc8d8cbd25ffee1cb23c0feb",
   "tested_experiment_run": 47209903321,
-  "tree": "604a903df9c86fdb7eb05672395995f980897b73"
+  "tree": "604a903df9c86fdb7eb05672395995f980897b73",
+  "vpnhide_revision": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8"
 }

@@ -38,6 +38,11 @@ class Combined(unittest.TestCase):
         for name in self.x['shared_file_sha256']:
             for p in (self.a,self.b):(p/name).write_text(name)
             self.x['shared_file_sha256'][name]=c.digest(self.a/name)
+        for name in self.x['vpnhide_transition']['identity_files_sha256']:
+            (self.a/name).write_text('old '+name)
+            value=self.x['vpnhide_transition']['new_revision']+'\n' if name=='vpnhide-backend-revision.txt' else 'new '+name
+            (self.b/name).write_text(value)
+            self.x['vpnhide_transition']['identity_files_sha256'][name]=[c.digest(self.a/name),c.digest(self.b/name)]
         for name in self.x['clang_file_sha256']:
             (self.b/name).write_text(name)
             self.x['clang_file_sha256'][name]=c.digest(self.b/name)
@@ -99,6 +104,16 @@ class Combined(unittest.TestCase):
     def test_exact_tools(self):
         checks,h=c.tool_checks(self.x,self.a,self.b,self.head,self.binary)
         self.assertTrue(all(checks.values()));self.assertEqual(h,self.binary_hash)
+    def test_vpnhide_revision_drift(self):
+        (self.b/'vpnhide-backend-revision.txt').write_text(self.x['vpnhide_transition']['old_revision']+'\n')
+        self.assertFalse(c.tool_checks(self.x,self.a,self.b,self.head)[0]['combined_exact_vpnhide_transition'])
+    def test_vpnhide_source_provenance_drift(self):
+        (self.b/'source-revisions.txt').write_text('unexpected')
+        self.assertFalse(c.tool_checks(self.x,self.a,self.b,self.head)[0]['combined_exact_vpnhide_transition'])
+    def test_unreviewed_vpnhide_step(self):
+        from vpnhide310_transition import legacy_vpnhide_step
+        text=c.WORKFLOW.read_text().replace('VPNHIDE_VERSION_CODE 30100','VPNHIDE_VERSION_CODE 30101',1)
+        with self.assertRaises(ValueError):legacy_vpnhide_step(text)
     def test_ecs_binary_drift(self):
         self.binary.write_bytes(b'changed')
         self.assertFalse(c.tool_checks(self.x,self.a,self.b,self.head,self.binary)[0]['combined_ecs_binary_hash_recorded'])
