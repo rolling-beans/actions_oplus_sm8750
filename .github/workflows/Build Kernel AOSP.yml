@@ -1140,22 +1140,27 @@ jobs:
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
           echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
 
-      - name: Integrate VPNHide Next with tested KMI header fix
+      - name: Integrate VPNHide Next 3.1.0 (upstream KMI fix)
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
-          BACKEND_SHA=e10c7fbed1c854fcc054626c88003195206ccea8
+          BACKEND_SHA=e7e217c4dae75d567c1097d3dcee69ec0c37c0e8
           BACKEND_DIR="$GITHUB_WORKSPACE/kernel_workspace/vpnhide-next-backend"
-          PATCH="$GITHUB_WORKSPACE/ci-tools/patches/vpnhide-kmi-upstream-e10c7fbe.patch"
           git init "$BACKEND_DIR"
           git -C "$BACKEND_DIR" remote add origin https://github.com/soranerai/vpnhide_next_backend.git
           git -C "$BACKEND_DIR" fetch --depth=1 origin "$BACKEND_SHA"
           git -C "$BACKEND_DIR" checkout --detach FETCH_HEAD
           test "$(git -C "$BACKEND_DIR" rev-parse HEAD)" = "$BACKEND_SHA"
-          grep -qx '#define VPNHIDE_VERSION_CODE 30001' "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide_uapi.h"
-          git -C "$BACKEND_DIR" apply --check "$PATCH"
-          git -C "$BACKEND_DIR" apply "$PATCH"
-          git -C "$BACKEND_DIR" diff --check
+          grep -qx '#define VPNHIDE_VERSION_CODE 30100' "$BACKEND_DIR/kpatch/security/vpnhide/vpnhide_uapi.h"
+          (
+            cd "$BACKEND_DIR"
+            printf '%s\n' \
+              '978e56769a13c203bcc47efee423e5b74f9cbb325488cab0f979b905bb41b6ce  kpatch/include/linux/vpnhide.h' \
+              '496f48ca2edb0c3f51f47757f57bc9fd29b36e5845b053976e56b5ba0b934e5f  kpatch/security/vpnhide/vpnhide.h' \
+              'bc1371e6428a58f07533714625b06a1e0243eea8eea05097e573fb117b8c861e  kpatch/security/vpnhide/vpnhide_uapi.h' | sha256sum --check
+            test "$(git rev-parse HEAD^{tree})" = fc63a743ed7118eb603f8ca73c6e8b9fc9df56fb
+            test -z "$(git status --porcelain)"
+          )
           bash "$BACKEND_DIR/kpatch/scripts/apply.sh" "$PWD" android15-6.6
           ./scripts/config --file arch/arm64/configs/gki_defconfig --enable VPNHIDE
           # Stock module CRC compatibility; apply after all other configuration steps.
