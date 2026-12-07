@@ -5,6 +5,8 @@ Source hashes are diagnostic, not a fixed admission list. For the default
 input combination the resolved config, linked CRCs/BTF and reviewed library
 object/type contracts remain exact. Other input combinations remain
 integrity-only. Source identities must match the per-run resolution.
+The explicit PowerDiag experiment retains the same linked ABI contract and
+permits exactly one additional bool, backed by an independently verified patch.
 """
 import gzip
 import hashlib
@@ -26,6 +28,9 @@ CONTRACT = HERE / 'production-refresh-contract.json'
 IMAGE = 'kout/arch/arm64/boot/Image'
 REVIEWED = 'DEFAULT_INPUTS_RC2_ABI_CONTRACT'
 OTHER = 'OTHER_INPUTS_INTEGRITY_ONLY'
+POWERDIAG = 'op13-pstore-v1'
+POWERDIAG_REVIEWED = 'POWERDIAG_R1_RC2_ABI_CONTRACT'
+POWERDIAG_SYMBOL = 'CONFIG_PSTORE_RAM_POWERDIAG'
 
 def canonical(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
@@ -52,7 +57,7 @@ def read_contract():
         raise ValueError('unexpected object contract')
     return c
 
-def select_inputs(c, inputs):
+def select_inputs(c, inputs, powerdiag_profile='disabled'):
     defaults = c['default_inputs']
     if not isinstance(inputs, dict) or set(inputs) != set(defaults):
         raise ValueError('workflow input set changed; review its contract')
@@ -60,12 +65,18 @@ def select_inputs(c, inputs):
         raise ValueError('workflow input types changed')
     differences = {k: [defaults[k], inputs[k]] for k in sorted(defaults)
                    if k not in c['non_kernel_inputs'] and inputs[k] != defaults[k]}
-    return {'profile': OTHER if differences else REVIEWED,
+    if powerdiag_profile not in ('disabled', POWERDIAG):
+        raise ValueError('unknown power diagnostic profile')
+    if powerdiag_profile == POWERDIAG and differences:
+        raise ValueError('power diagnostics require the reviewed default kernel inputs')
+    profile = POWERDIAG_REVIEWED if powerdiag_profile == POWERDIAG else (OTHER if differences else REVIEWED)
+    return {'profile': profile, 'powerdiag_profile': powerdiag_profile,
             'reviewed_default': not differences, 'kernel_input_differences': differences,
             'inputs': inputs}
 
 def select(evidence):
-    result = select_inputs(read_contract(), json.loads(os.environ['BUILD_INPUTS_JSON']))
+    result = select_inputs(read_contract(), json.loads(os.environ['BUILD_INPUTS_JSON']),
+                           os.environ.get('POWERDIAG_PROFILE', 'disabled'))
     dump(evidence / 'selection.json', result)
     with Path(os.environ['GITHUB_ENV']).open('a') as f:
         f.write('REVIEWED_DEFAULT=' + str(result['reviewed_default']).lower() + '\n')
@@ -74,7 +85,8 @@ def select(evidence):
         print('::warning title=Non-reviewed build options::Exact RC2 KMI admission applies only to the reviewed defaults.')
 
 def check_selection(c, w):
-    result = select_inputs(c, json.loads(os.environ['BUILD_INPUTS_JSON']))
+    result = select_inputs(c, json.loads(os.environ['BUILD_INPUTS_JSON']),
+                           os.environ.get('POWERDIAG_PROFILE', 'disabled'))
     if result != json.loads((w/'production-evidence/selection.json').read_text()):
         raise ValueError('build selection changed')
     if os.environ.get('REVIEWED_DEFAULT') != str(result['reviewed_default']).lower():
@@ -91,7 +103,20 @@ def config_checks(c, path, selection):
         'config_requested_ipv6_nat': not selection['inputs']['ip_set_enable'] or actual.get('CONFIG_IP6_NF_NAT') == 'y',
     }
     if selection['reviewed_default']:
-        checks['exact_rc2_build_config'] = digest(path) == c['config_raw_sha256'] and canonical(actual) == c['config_canonical_sha256']
+        if selection['powerdiag_profile'] == POWERDIAG:
+            # One added bool is the entire allowed delta. Retain the byte-level
+            # contract as well as semantic equality for every existing option.
+            line = (POWERDIAG_SYMBOL + '=y\n').encode()
+            raw = path.read_bytes()
+            checks['powerdiag_config_enabled_once'] = actual.get(POWERDIAG_SYMBOL) == 'y' and raw.splitlines(keepends=True).count(line) == 1
+            baseline = dict(actual)
+            baseline.pop(POWERDIAG_SYMBOL, None)
+            projected = b''.join(row for row in raw.splitlines(keepends=True) if row != line)
+            checks['exact_rc2_build_config_plus_powerdiag'] = (
+                hashlib.sha256(projected).hexdigest() == c['config_raw_sha256']
+                and canonical(baseline) == c['config_canonical_sha256'])
+        else:
+            checks['exact_rc2_build_config'] = digest(path) == c['config_raw_sha256'] and canonical(actual) == c['config_canonical_sha256']
     return checks
 
 def source_checks(c, e, makefile):
@@ -112,11 +137,26 @@ def source_diagnostics(c,e):
         'reference_top_level_sha256':c['source_top_level_sha256'],
         'policy':'diagnostic_only_not_a_fixed_source_gate'}
 
-def evidence_identity(w):
+def evidence_identity(w, selection):
     e=w/'experiment-evidence'
-    return {k:digest(e/k) for k in ('source-files.sha256','source-revisions.txt','source-top-level.sha256')} | {
+    result = {k:digest(e/k) for k in ('source-files.sha256','source-revisions.txt','source-top-level.sha256')} | {
         'dynamic_resolved':digest(w/'production-evidence/dynamic-resolved.json'),
         'dependency_versions':digest(w/'production-evidence/dependency-versions.json')}
+    if selection['powerdiag_profile'] == POWERDIAG:
+        result['powerdiag_source'] = digest(w/'production-evidence/powerdiag-source-verified.json')
+    return result
+
+def powerdiag_checks(w, selection):
+    if selection['powerdiag_profile'] != POWERDIAG:
+        return {}
+    # Reconstruct and verify the exact guarded patch, including pinned original
+    # source identities, at both preflight and final admission. The report alone
+    # is not trusted as evidence that the actual source still matches.
+    from powerdiag_kernel import verify_source
+    actual = verify_source(w/'kernel_workspace/common')
+    recorded = json.loads((w/'production-evidence/powerdiag-source-verified.json').read_text())
+    return {'powerdiag_exact_source_adapter': actual['status'] == 'VERIFIED'
+            and actual['profile'] == POWERDIAG and actual == recorded}
 
 def port_checks(c, e, reviewed):
     checks = {}
@@ -161,6 +201,7 @@ def preflight_checks(c,w,selection):
     if selection['inputs']['lz4_enable']:
         checks.update(port_checks(c,e,selection['reviewed_default']))
     checks.update(source_checks(c,e,w/'kernel_workspace/common/kernel/Makefile'))
+    checks.update(powerdiag_checks(w,selection))
     check_record(w,selection['inputs'])
     checks['actual_dependencies_match_resolved']=True
     return checks
@@ -180,7 +221,7 @@ def preflight(w):
     print('Source manifest diagnostic:',json.dumps(diagnostics,sort_keys=True))
     finish(w/'production-evidence/preflight.json',{
         'status':'PREFLIGHT_PASS' if all(checks.values()) else 'FAIL',
-        'profile':selection['profile'],'checks':checks,'evidence_identity':evidence_identity(w)})
+        'profile':selection['profile'],'checks':checks,'evidence_identity':evidence_identity(w,selection)})
 
 def embedded_config(image):
     if not image.is_file() or image.is_symlink() or image.stat().st_size<1024*1024:
@@ -244,7 +285,7 @@ def linked(w):
     c=read_contract();selection=check_selection(c,w)
     e=w/'experiment-evidence';out=w/'production-evidence'
     checks=preflight_checks(c,w,selection)
-    checks['preflight_reproduced']=(json.loads((out/'preflight.json').read_text())=={'status':'PREFLIGHT_PASS','profile':selection['profile'],'checks':checks.copy(),'evidence_identity':evidence_identity(w)})
+    checks['preflight_reproduced']=(json.loads((out/'preflight.json').read_text())=={'status':'PREFLIGHT_PASS','profile':selection['profile'],'checks':checks.copy(),'evidence_identity':evidence_identity(w,selection)})
     cfg=w/'kout/.config'
     raw=embedded_config(w/IMAGE)
     (out/'embedded.config').write_bytes(raw)
@@ -256,8 +297,12 @@ def linked(w):
     if selection['reviewed_default']:
         checks.update(exact_linked_checks(c,e,table))
     image_hash=digest(w/IMAGE)
-    result={'status':('PASS_DEFAULT_ABI_MATCH' if selection['reviewed_default'] else 'PASS_INTEGRITY_ONLY_UNREVIEWED_OPTIONS') if all(checks.values()) else 'FAIL',
+    status = ('PASS_POWERDIAG_R1_ABI_MATCH' if selection['powerdiag_profile'] == POWERDIAG
+              else 'PASS_DEFAULT_ABI_MATCH' if selection['reviewed_default']
+              else 'PASS_INTEGRITY_ONLY_UNREVIEWED_OPTIONS')
+    result={'status':status if all(checks.values()) else 'FAIL',
         'profile':selection['profile'],'reference_run':c['reviewed_run'],'checks':checks,
+        'powerdiag_profile':selection['powerdiag_profile'],
         'image_sha256':image_hash,'actual_exports':len(symvers(table)),
         'embedded_config_sha256':hashlib.sha256(raw).hexdigest(),
         'ipv6_nat':config(cfg).get('CONFIG_IP6_NF_NAT'),
@@ -266,7 +311,7 @@ def linked(w):
     finish(out/'linked-report.json',result)
     (out/'image.sha256').write_text(image_hash+'  '+IMAGE+'\n')
     with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as f:
-        f.write('\n### Production kernel gate\n\n- '+result['status']+' ('+str(len(checks))+' checks)\n- Embedded IKCONFIG equals build configuration\n- IPv6 NAT: '+str(result['ipv6_nat'])+'\n- New Image has not been boot-tested.\n')
+        f.write('\n### Kernel integrity and ABI gate\n\n- '+result['status']+' ('+str(len(checks))+' checks)\n- Embedded IKCONFIG equals build configuration\n- IPv6 NAT: '+str(result['ipv6_nat'])+'\n- Power diagnostics: '+selection['powerdiag_profile']+'\n- New Image has not been boot-tested.\n')
 
 if __name__=='__main__':
     action,*args=sys.argv[1:]

@@ -1,0 +1,94 @@
+name: PowerDiag checks and module
+run-name: PowerDiag R1 checks and Android module
+
+on:
+  push:
+    branches:
+      - research/power-loss-diag-r1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powerdiag-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  module:
+    if: github.ref_name == 'research/power-loss-diag-r1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout diagnostic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Test adapters, integrity gates, collector and packaging
+        run: |
+          set -euo pipefail
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_powerdiag_kernel.py test_powerdiag_module.py test_package_powerdiag.py test_dispatch_powerdiag.py; do
+            PYTHONDONTWRITEBYTECODE=1 python3 ".github/scripts/$test"
+          done
+          bash -n .github/scripts/build_powerdiag.sh
+          find modules/powerdiag -name '*.sh' -print0 | xargs -0 -n1 sh -n
+
+      - name: Build recorder with Android NDK r27c and package module
+        run: |
+          set -euo pipefail
+          bash .github/scripts/build_powerdiag.sh modules/powerdiag powerdiag-artifact "$GITHUB_SHA"
+          {
+            echo '### Experimental PowerDiag R1 module'
+            echo
+            echo '- Built for Android arm64 with official NDK r27c.'
+            echo '- Source commit and per-file hashes are inside the ZIP.'
+            echo '- Host fixture tests passed; the module has not run on the phone.'
+            echo '- Installation is a separate device operation requiring owner approval.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve module and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: powerdiag-r1-module-${{ github.run_id }}
+          path: |
+            powerdiag-artifact/*.zip
+            powerdiag-artifact/*.sha256
+            powerdiag-artifact/build-manifest.json
+            powerdiag-artifact/native/recorder-build.json
+          if-no-files-found: error
+          retention-days: 30
+
+  # Explicit build request in a commit message; never runs for PRs, ordinary
+  # edits, manual module-only runs, other repositories or other branches.
+  # GitHub permits workflow_dispatch events created by GITHUB_TOKEN to run.
+  dispatch-kernel:
+    needs: module
+    if: github.event_name == 'push' && github.repository == 'rolling-beans/actions_oplus_sm8750' && github.ref == 'refs/heads/research/power-loss-diag-r1' && contains(github.event.head_commit.message, '[build-powerdiag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout the tested dispatch helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Dispatch the existing AOSP workflow with reviewed defaults
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 .github/scripts/dispatch_powerdiag.py \
+            --report "$RUNNER_TEMP/powerdiag-dispatch.json"
+
+      - name: Preserve dispatch evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: powerdiag-kernel-dispatch-${{ github.run_id }}
+          path: ${{ runner.temp }}/powerdiag-dispatch.json
+          if-no-files-found: error
+          retention-days: 30

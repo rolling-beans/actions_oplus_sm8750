@@ -38,6 +38,18 @@ class Production(unittest.TestCase):
     def test_bad_input_type(self):
         self.inputs['SUSFS']='true'
         with self.assertRaises(ValueError):p.select_inputs(self.c,self.inputs)
+    def test_powerdiag_keeps_reviewed_abi_contract(self):
+        x=p.select_inputs(self.c,self.inputs,p.POWERDIAG)
+        self.assertTrue(x['reviewed_default'])
+        self.assertEqual(x['profile'],p.POWERDIAG_REVIEWED)
+        self.assertEqual(x['powerdiag_profile'],p.POWERDIAG)
+    def test_powerdiag_rejects_nondefault_kernel_options(self):
+        self.inputs['SUSFS']=False
+        with self.assertRaisesRegex(ValueError,'reviewed default'):
+            p.select_inputs(self.c,self.inputs,p.POWERDIAG)
+    def test_unknown_powerdiag_profile_rejected(self):
+        with self.assertRaisesRegex(ValueError,'unknown power'):
+            p.select_inputs(self.c,self.inputs,'typo')
     def sample_config(self):
         return b'CONFIG_MODVERSIONS=y\nCONFIG_VPNHIDE=y\n# CONFIG_BPF_STREAM_PARSER is not set\nCONFIG_IKCONFIG=y\nCONFIG_IKCONFIG_PROC=y\nCONFIG_IP6_NF_NAT=y\n'
     def test_config_projection(self):
@@ -48,6 +60,35 @@ class Production(unittest.TestCase):
         checks=p.config_checks(c,f,p.select_inputs(c,self.inputs))
         self.assertFalse(checks['config_requested_ipv6_nat'])
         self.assertFalse(checks['exact_rc2_build_config'])
+    def powerdiag_config_fixture(self):
+        f=self.root/'config';f.write_bytes(self.sample_config())
+        c=copy.deepcopy(self.c)
+        c['config_raw_sha256']=p.digest(f)
+        c['config_canonical_sha256']=p.canonical(p.config(f))
+        f.write_bytes(self.sample_config()+b'CONFIG_PSTORE_RAM_POWERDIAG=y\n')
+        return c,f,p.select_inputs(c,self.inputs,p.POWERDIAG)
+    def test_powerdiag_only_one_config_delta_allowed(self):
+        c,f,s=self.powerdiag_config_fixture()
+        self.assertTrue(all(p.config_checks(c,f,s).values()))
+        f.write_bytes(f.read_bytes()+b'CONFIG_PANIC_ON_OOPS=y\n')
+        self.assertFalse(p.config_checks(c,f,s)['exact_rc2_build_config_plus_powerdiag'])
+    def test_powerdiag_requires_enabled_symbol(self):
+        c,f,s=self.powerdiag_config_fixture()
+        f.write_bytes(self.sample_config()+b'# CONFIG_PSTORE_RAM_POWERDIAG is not set\n')
+        self.assertFalse(p.config_checks(c,f,s)['powerdiag_config_enabled_once'])
+    def test_powerdiag_retains_raw_config_identity(self):
+        c,f,s=self.powerdiag_config_fixture()
+        f.write_bytes(b'# unexpected change\n'+f.read_bytes())
+        self.assertFalse(p.config_checks(c,f,s)['exact_rc2_build_config_plus_powerdiag'])
+    def test_powerdiag_disabled_does_not_allow_new_symbol(self):
+        c,f,_=self.powerdiag_config_fixture()
+        s=p.select_inputs(c,self.inputs)
+        self.assertFalse(p.config_checks(c,f,s)['exact_rc2_build_config'])
+    def test_powerdiag_duplicate_config_rejected(self):
+        c,f,s=self.powerdiag_config_fixture()
+        f.write_bytes(f.read_bytes()+b'CONFIG_PSTORE_RAM_POWERDIAG=y\n')
+        with self.assertRaisesRegex(ValueError,'duplicate config'):
+            p.config_checks(c,f,s)
     def make_nonbootable_fixture(self,raw,magic=True,duplicate=False):
         data=bytearray(1024*1024)
         if magic:data[56:60]=b'ARM\x64'

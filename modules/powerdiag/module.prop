@@ -1,0 +1,6 @@
+id=powerdiag
+name=OP13 Power Diagnostics
+version=0.1.0-r1
+versionCode=1
+author=rolling-beans
+description=Bounded local boot, pstore and kernel-event evidence. No automatic reboot, tuning, upload or log deletion.

@@ -23,6 +23,14 @@
 
 ## ⚙️ Kernel Information
 
+### PowerDiag research branch
+
+`research/power-loss-diag-r1` develops an opt-in ramoops crash-record layout
+and a bounded root diagnostic module for unexpected resets on OnePlus 13.
+See [PowerDiag R1 design and limitations](docs/POWERDIAG_R1.md) and
+[module instructions](modules/powerdiag/README.md). Diagnostic artifacts
+are experimental; building them does not install or boot-test them.
+
 | Property | Value |
 |----------|-------|
 | **Kernel Version** | `6.6.144` (upstreamed from OGKI 6.6.89) |

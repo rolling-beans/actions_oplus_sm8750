@@ -1,5 +1,5 @@
 name: OP13 Kernel AOSP Build
-run-name: ${{ inputs.ksu_type }} OP13 AOSP Build
+run-name: ${{ github.ref_name == 'research/power-loss-diag-r1' && 'PowerDiag R1' || inputs.ksu_type }} OP13 AOSP Build
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
@@ -11,6 +11,9 @@ env:
   KERNEL_VERSION: '6.6'
   KERNEL_NAME: 'android15-8-g29d86c5fc9dd-abogki428889875-4k'
   KERNEL_FULL_VERSION: '6.6.144'
+  # This research branch is the explicit opt-in; production branches are unchanged.
+  # Keep all 25 dispatch inputs and require their reviewed kernel defaults.
+  POWERDIAG_PROFILE: ${{ github.ref_name == 'research/power-loss-diag-r1' && 'op13-pstore-v1' || 'disabled' }}
 
 on:
   push:
@@ -195,6 +198,7 @@ jobs:
             .github/scripts
             patches
             lib
+            modules/powerdiag
           persist-credentials: false
 
 
@@ -205,6 +209,38 @@ jobs:
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
+
+      - name: Test and package experimental PowerDiag module
+        if: env.POWERDIAG_PROFILE == 'op13-pstore-v1'
+        run: |
+          set -euo pipefail
+          for test in test_powerdiag_kernel.py test_powerdiag_module.py test_package_powerdiag.py; do
+            PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
+          done
+          bash ci-tools/.github/scripts/build_powerdiag.sh \
+            ci-tools/modules/powerdiag powerdiag-artifact "$GITHUB_SHA"
+          {
+            echo '### Experimental PowerDiag R1 build'
+            echo
+            echo '- Opt-in: research/power-loss-diag-r1 branch.'
+            echo '- Exact reviewed kernel options and linked ABI gate are required.'
+            echo '- One added Kconfig bool enables the guarded ramoops layout adapter.'
+            echo '- Module and kernel have not been tested on the device.'
+            echo '- No deployment, Telegram messages or GitHub releases from this profile.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve experimental PowerDiag module
+        if: env.POWERDIAG_PROFILE == 'op13-pstore-v1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: powerdiag-r1-module-${{ github.run_id }}
+          path: |
+            powerdiag-artifact/*.zip
+            powerdiag-artifact/*.sha256
+            powerdiag-artifact/build-manifest.json
+            powerdiag-artifact/native/recorder-build.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Resolve dynamic upstream revisions once
         run: |
@@ -1219,6 +1255,15 @@ jobs:
           python3 ci-tools/.github/scripts/lz4_r2.py record kernel_workspace/common experiment-evidence "lz4-1111"
 
 
+      - name: Apply guarded PowerDiag ramoops layout
+        if: env.POWERDIAG_PROFILE == 'op13-pstore-v1'
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/powerdiag_kernel.py apply \
+            kernel_workspace/common --report production-evidence/powerdiag-source.json
+          python3 ci-tools/.github/scripts/powerdiag_kernel.py verify-source \
+            kernel_workspace/common --report production-evidence/powerdiag-source-verified.json
+
       - name: Record actual source and tool provenance
         run: |
           set -euo pipefail
@@ -1339,6 +1384,10 @@ jobs:
 
           # Keep the full resolved config separately for artifact comparison.
           cp "$CFG" "$GITHUB_WORKSPACE/resolved-kernel.config"
+          if [[ "$POWERDIAG_PROFILE" == op13-pstore-v1 ]]; then
+            python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/powerdiag_kernel.py" verify-config \
+              "$CFG" --expect enabled --report "$GITHUB_WORKSPACE/production-evidence/powerdiag-config.json"
+          fi
 
           # Fail if the resolved config differs from the intended Droidspaces regression test.
           if [[ "${{ inputs.droidspaces_enable }}" == "true" ]]; then
@@ -1491,7 +1540,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: 🧩 Build Kasumi LKM
-        if: inputs.ksumi_lkm
+        if: inputs.ksumi_lkm && env.POWERDIAG_PROFILE == 'disabled'
         run: |
           set -e
           cd $GITHUB_WORKSPACE/kernel_workspace
@@ -1624,6 +1673,17 @@ jobs:
           fi
           AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts.zip
           FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
+          if [[ "$POWERDIAG_PROFILE" == op13-pstore-v1 ]]; then
+            AK3_NAME="${AK3_NAME%.zip}_powerdiag-r1.zip"
+            FULL_VERSION="${FULL_VERSION}-powerdiag-r1"
+            cp "$GITHUB_WORKSPACE/production-evidence/powerdiag-source-verified.json" ./powerdiag-source.json
+            printf '%s\n' \
+              'Experimental PowerDiag R1. Not boot-tested.' \
+              'Guarded ramoops subdivision only; reserved memory range is unchanged.' \
+              'No panic/reboot policy changes. Evidence may not survive a cold reset.' \
+              'Do not install until the device owner has reviewed and approved this build.' \
+              "Workflow commit: $GITHUB_SHA" > ./POWERDIAG.txt
+          fi
           zip -r ../$AK3_NAME ./*
           echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
 
@@ -1653,6 +1713,7 @@ jobs:
           echo "BORE: ${{ github.event.inputs.bore_enable }}" >> ./ak3.log
           GATE_STATUS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$GITHUB_WORKSPACE/production-evidence/linked-report.json")
           echo "Kernel gate: $GATE_STATUS" >> ./ak3.log
+          echo "Power diagnostic profile: $POWERDIAG_PROFILE" >> ./ak3.log
           echo "Image SHA256: $(sha256sum Image | cut -d' ' -f1)" >> ./ak3.log
           printf '\n' >> ./ak3.log
           cat "$GITHUB_WORKSPACE/production-evidence/dependencies.log" >> ./ak3.log
@@ -1675,7 +1736,7 @@ jobs:
           retention-days: 30
 
       - name: 📤 Upload Kasumi LKM
-        if: inputs.ksumi_lkm
+        if: inputs.ksumi_lkm && env.POWERDIAG_PROFILE == 'disabled'
         uses: actions/upload-artifact@v4
         with:
           name: kasumi-lkm-${{ env.KERNEL_FULL_VERSION }}
@@ -1690,6 +1751,7 @@ jobs:
           path: ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip
 
       - name: 📝 Make ZRAM module
+        if: env.POWERDIAG_PROFILE == 'disabled'
         run: |
           ZRAM_KO=$(find $GITHUB_WORKSPACE/kout -name "zram.ko" | head -1)
           if [ -z "$ZRAM_KO" ]; then
@@ -1703,13 +1765,14 @@ jobs:
           echo "✅ Done!"
 
       - name: 📤 Upload zram.zip
+        if: env.POWERDIAG_PROFILE == 'disabled'
         uses: actions/upload-artifact@v4
         with:
           name: zram-module
           path: ./zram/*
 
       - name: Send Telegram Notification (Success)
-        if: success()
+        if: success() && env.POWERDIAG_PROFILE == 'disabled'
         continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -1742,7 +1805,7 @@ jobs:
             -F parse_mode="HTML"
 
       - name: Send Telegram Notification (Failure)
-        if: failure()
+        if: failure() && env.POWERDIAG_PROFILE == 'disabled'
         continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -1781,7 +1844,7 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref_name != 'research/power-loss-diag-r1'
     runs-on: ubuntu-latest
     permissions:
       contents: write
