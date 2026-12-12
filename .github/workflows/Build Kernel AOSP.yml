@@ -532,6 +532,13 @@ jobs:
             || { echo "❌ SUS_MAP guard missing — real failure"; exit 1; }
           echo "✅ SUSFS applied (fatalcoder method)"
 
+      - name: SUSFS — preserve known ordinary kernel symbols (R1)
+        if: inputs.SUSFS && inputs.ksu_type == 'ReSukiSU'
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/susfs_collision_compat.py apply "$GITHUB_WORKSPACE"
+          git -C kernel_workspace/common/KernelSU diff --check
+
       - name: 📦 Apply SUSFS (KernelSU)
         if: inputs.SUSFS && inputs.ksu_type == 'KernelSU'
         working-directory: kernel_workspace/common
@@ -1460,6 +1467,13 @@ jobs:
           # a newly resolved dependency.
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
+
+      - name: SUSFS — verify linked kallsyms (R1)
+        if: always() && inputs.SUSFS && inputs.ksu_type == 'ReSukiSU' && steps.kernel_build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$PATH"
+          python3 ci-tools/.github/scripts/susfs_collision_compat.py linked "$GITHUB_WORKSPACE"
 
       - name: 📋 Preserve resolved kernel config
         if: always()
