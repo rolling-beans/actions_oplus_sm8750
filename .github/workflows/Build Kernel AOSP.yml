@@ -1,5 +1,5 @@
 name: OP13 Kernel AOSP Build
-run-name: ${{ inputs.ksu_type }} OP13 AOSP Build
+run-name: SUSFS collision R1 — ${{ inputs.ksu_type }} OP13 AOSP Build
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
@@ -209,7 +209,8 @@ jobs:
       - name: Resolve dynamic upstream revisions once
         run: |
           set -euo pipefail
-          python3 ci-tools/.github/scripts/dependency_versions.py resolve "$GITHUB_WORKSPACE"
+          test "$REVIEWED_DEFAULT" = true
+          python3 ci-tools/.github/scripts/susfs_collision_r1.py resolve "$GITHUB_WORKSPACE"
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
@@ -531,6 +532,12 @@ jobs:
           grep -q "SUSFS_IS_INODE_SUS_MAP(file_inode(vma->vm_file))" fs/proc/task_mmu.c \
             || { echo "❌ SUS_MAP guard missing — real failure"; exit 1; }
           echo "✅ SUSFS applied (fatalcoder method)"
+
+      - name: SUSFS R1 — check ambiguous-symbol correction
+        run: |
+          set -euo pipefail
+          python3 ci-tools/.github/scripts/susfs_collision_r1.py apply "$GITHUB_WORKSPACE"
+          git -C kernel_workspace/common/KernelSU diff --check
 
       - name: 📦 Apply SUSFS (KernelSU)
         if: inputs.SUSFS && inputs.ksu_type == 'KernelSU'
@@ -1460,6 +1467,13 @@ jobs:
           # a newly resolved dependency.
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
+
+      - name: SUSFS R1 — check linked kallsyms correctness
+        if: always() && steps.kernel_build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$PATH"
+          python3 ci-tools/.github/scripts/susfs_collision_r1.py linked "$GITHUB_WORKSPACE"
 
       - name: 📋 Preserve resolved kernel config
         if: always()
