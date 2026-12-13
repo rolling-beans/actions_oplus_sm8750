@@ -201,7 +201,7 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
@@ -534,11 +534,11 @@ jobs:
             || { echo "❌ SUS_MAP guard missing — real failure"; exit 1; }
           echo "✅ SUSFS applied (fatalcoder method)"
 
-      - name: SUSFS — preserve known ordinary kernel symbols (R1)
+      - name: SUSFS — verify upstream kallsyms source
         if: inputs.SUSFS && inputs.ksu_type == 'ReSukiSU'
         run: |
           set -euo pipefail
-          python3 ci-tools/.github/scripts/susfs_collision_compat.py apply "$GITHUB_WORKSPACE"
+          python3 ci-tools/.github/scripts/susfs_kallsyms_verify.py source "$GITHUB_WORKSPACE"
           git -C kernel_workspace/common/KernelSU diff --check
 
       - name: 📦 Apply SUSFS (KernelSU)
@@ -1470,12 +1470,12 @@ jobs:
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
 
-      - name: SUSFS — verify linked kallsyms (R1)
+      - name: SUSFS — verify linked kallsyms
         if: always() && inputs.SUSFS && inputs.ksu_type == 'ReSukiSU' && steps.kernel_build.outcome == 'success'
         run: |
           set -euo pipefail
           export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$PATH"
-          python3 ci-tools/.github/scripts/susfs_collision_compat.py linked "$GITHUB_WORKSPACE"
+          python3 ci-tools/.github/scripts/susfs_kallsyms_verify.py linked "$GITHUB_WORKSPACE"
 
       - name: 📋 Preserve resolved kernel config
         if: always()

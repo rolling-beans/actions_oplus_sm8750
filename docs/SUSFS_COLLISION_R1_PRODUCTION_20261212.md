@@ -19,3 +19,23 @@ Local validation on 2026-12-12 used BakaSU ee6f4c6d95aceb355856382e933b796e32df4
 - Workflow comparison confirmed only the two new conditional steps.
 
 The previous R1 build booted successfully. A fresh production build with newly resolved dependencies is still needed to validate compilation, linked-kernel checks, ABI and runtime behavior. The local checks are not a substitute for that build.
+
+## Update (2026-12-13): upstream correction and local patch retirement
+
+The stable SUSFS 6.6 branch incorporated the known name collision correction at
+[d7351e7bafb92a4e4ada170c96311ddb7a9b1815](https://gitlab.com/simonpunk/susfs4ksu/-/commit/d7351e7bafb92a4e4ada170c96311ddb7a9b1815).
+Actions run [49094623868](https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/49094623868)
+compiled that revision with BakaSU ee6f4c6d95aceb355856382e933b796e32df47d1.
+The local R1 correction was skipped and the linked kallsyms test passed:
+138274 entries, including g=2, g_watch=0 and get_user_arg_ptr=2, matching System.map
+for the tested names. This does not establish completeness for all symbol names
+or runtime behavior.
+
+The historical source-rewriting compatibility helper is retired from production.
+The replacement susfs_kallsyms_verify.py preserves the host-generator and
+linked-vmlinux checks without modifying kernel sources. A regression fails the
+build rather than triggering a local correction. The historical R1 implementation
+remains available in Git history. Dynamic upstream resolution remains enabled.
+
+The same successful run also validated the authenticated VPNHide release API
+resolver in commit 3eee3c06384c677e2c6471d856c14c688d418397.
