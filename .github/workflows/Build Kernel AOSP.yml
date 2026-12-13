@@ -207,6 +207,8 @@ jobs:
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
 
       - name: Resolve dynamic upstream revisions once
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 ci-tools/.github/scripts/dependency_versions.py resolve "$GITHUB_WORKSPACE"

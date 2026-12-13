@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 
 SHA = re.compile(r'[0-9a-f]{40}')
 DYNAMIC = {
@@ -55,6 +58,84 @@ def choose_remote(text, ref):
     if not ref.startswith('refs/tags/') and len(rows)!=1:raise ValueError('unexpected peeled branch')
     return rows.get(ref+'^{}',rows[ref])
 
+VPNHIDE_RELEASE_URL = 'https://api.github.com/repos/soranerai/vpnhide_next_backend/releases/latest'
+API_ATTEMPTS = 3
+API_MAX_WAIT = 120
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not forward the workflow credential to another endpoint."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def number_header(headers, name):
+    value = headers.get(name, '')
+    return int(value) if re.fullmatch(r'[0-9]{1,12}', value) else None
+
+
+def latest_vpnhide_release():
+    token = os.environ.get('GITHUB_TOKEN', '')
+    headers = {'Accept': 'application/vnd.github+json',
+               'X-GitHub-Api-Version': '2022-11-28',
+               'User-Agent': 'actions-oplus-dependency-resolver'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    opener = urllib.request.build_opener(NoRedirect())
+    for attempt in range(API_ATTEMPTS):
+        delay = None
+        try:
+            request = urllib.request.Request(VPNHIDE_RELEASE_URL, headers=headers)
+            with opener.open(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            status = error.code
+            remaining = number_header(error.headers, 'X-RateLimit-Remaining')
+            reset = number_header(error.headers, 'X-RateLimit-Reset')
+            retry_after = number_header(error.headers, 'Retry-After')
+            try:
+                payload = json.loads(error.read(8192))
+                message = str(payload.get('message', '')).lower()
+            except (ValueError, AttributeError):
+                message = ''
+            finally:
+                error.close()
+            # Log classifications and numeric headers, not arbitrary response
+            # bodies or request headers (which could contain credentials).
+            limited = status in (403, 429) and (
+                status == 429 or remaining == 0 or retry_after is not None
+                or 'rate limit' in message or 'abuse detection' in message)
+            if limited:
+                reason = 'rate limited'
+                if remaining == 0 and reset is not None:
+                    delay = max(1, reset - int(time.time()) + 1)
+                if retry_after is not None:
+                    delay = max(delay or 0, retry_after, 1)
+                if delay is None:
+                    delay = 60 * (2 ** attempt)
+            elif status in (500, 502, 503, 504):
+                reason = 'temporary server error'
+                delay = max(2 ** attempt, retry_after or 0)
+            elif 'resource not accessible by integration' in message:
+                reason = 'token cannot access resource'
+            elif status == 401:
+                reason = 'authentication rejected'
+            else:
+                reason = 'non-retryable response'
+            diagnostic = (f'VPNHide release API: HTTP {status} ({reason}); '
+                          f'authenticated={bool(token)}, remaining={remaining}, '
+                          f'reset={reset}, retry_after={retry_after}')
+        except (urllib.error.URLError, TimeoutError) as error:
+            diagnostic = f'VPNHide release API: network failure ({type(error).__name__})'
+            delay = 2 ** attempt
+        print(diagnostic, file=sys.stderr, flush=True)
+        if delay is None or attempt + 1 == API_ATTEMPTS or delay > API_MAX_WAIT:
+            raise RuntimeError(diagnostic + '; stopping without selecting a stale release') from None
+        print(f'Retrying release API in {delay}s', file=sys.stderr, flush=True)
+        time.sleep(delay)
+    raise AssertionError('unreachable')
+
+
 def stable_release(data):
     tag=data['tag_name']
     if data['draft'] or data['prerelease'] or not re.fullmatch(r'v?[0-9]+\.[0-9]+\.[0-9]+',tag):
@@ -76,8 +157,7 @@ def resolve(w):
             continue
         extra={}
         if name=='vpnhide':
-            release=json.loads(run('curl','-fsSL','--retry','3','--max-time','60',
-                'https://api.github.com/repos/soranerai/vpnhide_next_backend/releases/latest'))
+            release=latest_vpnhide_release()
             tag=stable_release(release)
             ref='refs/tags/'+tag
             extra={'release_tag':tag,'release_published_at':release['published_at']}
