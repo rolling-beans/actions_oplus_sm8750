@@ -13,9 +13,6 @@ env:
   KERNEL_FULL_VERSION: '6.6.144'
 
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
     inputs:
       ksu_type:
@@ -160,14 +157,6 @@ on:
 
       
 jobs:
-  push-guard:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Workflow push event guard
-        run: |
-          echo "Push event detected. Kernel build is manual-only; skipping build."
-
   build:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
