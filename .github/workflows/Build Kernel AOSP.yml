@@ -346,8 +346,6 @@ jobs:
         run: |
           echo "CCACHE_KEY=ccache-rc2-llvm23-ecs4be18dd-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
           echo "CCACHE_DIR=$HOME/.ccache_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
-          echo "LDCACHE_DIR=$GITHUB_WORKSPACE/ldcache_rc2_llvm23_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
-          mkdir -p $GITHUB_WORKSPACE/ldcache_rc2_llvm23_${{ env.KERNEL_FULL_VERSION }}
           echo "CCACHE_MAXSIZE=10G" >> $GITHUB_ENV
           echo "Current Disk Space:"
           df -h
@@ -363,15 +361,6 @@ jobs:
             ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-
             ${{ env.CCACHE_KEY }}-${{ runner.os }}-
             ${{ env.CCACHE_KEY }}-
-
-      - name: Restore LTO Cache
-        uses: actions/cache/restore@v4
-        if: inputs.lto_type == 'thin'
-        with:
-          path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-
 
       - name: Init and Config CCache
         run: |
@@ -1260,7 +1249,6 @@ jobs:
           export CCACHE_IS_KERNEL_COMPILING=true
 
           mkdir -p $GITHUB_WORKSPACE/kout
-          mkdir -p "$LDCACHE_DIR"
 
           cd kernel_workspace/common
           set -o pipefail
@@ -1276,7 +1264,8 @@ jobs:
                 ;;
             esac
           done
-          exec ld.lld "$@" --thinlto-cache-dir="$LDCACHE_DIR" --thinlto-jobs="$(($(nproc --all) / 2))"
+          # Do not re-enable ThinLTO caching: .incbin inputs can go stale (Linux aba091547ef6).
+          exec ld.lld "$@" --thinlto-jobs="$(($(nproc --all) / 2))"
           EOF
           chmod +x ld-wrapper
 
@@ -1515,7 +1504,8 @@ jobs:
           # created by the kernel build step is not guaranteed to exist here.
           cat > "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" <<'EOF'
           #!/bin/bash
-          exec ld.lld "$@" --thinlto-cache-dir=$LDCACHE_DIR --thinlto-jobs=$(($(nproc --all) / 2))
+          # Keep the same cache-free LLD policy as the Image build (Linux aba091547ef6).
+          exec ld.lld "$@" --thinlto-jobs=$(($(nproc --all) / 2))
           EOF
           chmod +x "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper"
 
@@ -1590,13 +1580,6 @@ jobs:
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 📦 Save LTO CCache
-        if: success() && inputs.lto_type == 'thin'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.LDCACHE_DIR }}
-          key: lto-cache-rc2-llvm23-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: 🧠 Package AK3 ZIP
         id: create_zip
