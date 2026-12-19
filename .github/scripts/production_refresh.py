@@ -2,9 +2,10 @@
 """Production integrity gate: dynamic source revisions, fixed ABI contract.
 
 Source hashes are diagnostic, not a fixed admission list. For the default
-input combination the resolved config, linked CRCs/BTF and reviewed library
-object/type contracts remain exact. Other input combinations remain
-integrity-only. Source identities must match the per-run resolution.
+input combination the resolved config (RC2 or a reviewed exact transition),
+linked CRCs/BTF and reviewed library object/type contracts remain exact.
+Other input combinations remain integrity-only. Source identities must match
+the per-run resolution.
 """
 import gzip
 import hashlib
@@ -46,6 +47,13 @@ def read_contract():
             '7b70fc48af78360baf7c2247c5d6286ea34e2bc56c025ab850d624e9eee47c28', None],
     }:
         raise ValueError('unexpected IKCONFIG source transition')
+    t = c['config_transition']
+    if (t['symbol'], t['from'], t['to'], t['observed_run']) != (
+        'CONFIG_KSU_TOOLKIT_SUPPORT', 'n', None, 50481167107
+    ) or not all(re.fullmatch(r'[0-9a-f]{64}', t[k]) for k in (
+        'config_raw_sha256', 'config_canonical_sha256'
+    )):
+        raise ValueError('unexpected reviewed config transition')
     if set(c['non_kernel_inputs']) != {'github_release', 'ksumi_lkm'} or len(c['default_inputs']) != 25:
         raise ValueError('unexpected input contract')
     if sum(len(x['object_crc']) for x in c['objects'].values()) != 67:
@@ -91,7 +99,22 @@ def config_checks(c, path, selection):
         'config_requested_ipv6_nat': not selection['inputs']['ip_set_enable'] or actual.get('CONFIG_IP6_NF_NAT') == 'y',
     }
     if selection['reviewed_default']:
-        checks['exact_rc2_build_config'] = digest(path) == c['config_raw_sha256'] and canonical(actual) == c['config_canonical_sha256']
+        # Admit only the original RC2 pair or the exact config observed in
+        # run 50481167107 (one removed, previously disabled upstream symbol).
+        # Do not normalize arbitrary absent/disabled options or rewrite .config.
+        raw_hash, config_hash = digest(path), canonical(actual)
+        rc2 = (raw_hash, config_hash) == (c['config_raw_sha256'], c['config_canonical_sha256'])
+        t = c['config_transition']
+        transitioned = t['symbol'] not in actual and (raw_hash, config_hash) == (
+            t['config_raw_sha256'], t['config_canonical_sha256']
+        )
+        checks['exact_rc2_build_config'] = rc2 or transitioned
+        if not rc2:
+            print('Resolved config identity:', json.dumps({
+                'match': 'reviewed_removed_disabled_option' if transitioned else 'none',
+                'raw_sha256': raw_hash, 'canonical_sha256': config_hash,
+                'transition_symbol': t['symbol'], 'transition_symbol_value': actual.get(t['symbol']),
+            }, sort_keys=True))
     return checks
 
 def source_checks(c, e, makefile):

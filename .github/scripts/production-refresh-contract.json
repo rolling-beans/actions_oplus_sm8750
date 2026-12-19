@@ -8,6 +8,16 @@
   "clang_version_sha256": "6b28403a86a3d8e8086fc524962446217683be4cc522f73e59d107cf70dce673",
   "config_canonical_sha256": "9aed7aaed5218c37fe8c8e8ad3f3f9bc25f05714994ea58c6b7099c819915498",
   "config_raw_sha256": "a40725b92621e908c978398b64787ac7d8a9c09bfd90e0983fdf19d3fdf8e7b9",
+  "config_transition": {
+    "config_canonical_sha256": "ca2746a3635fc7c2162ed68320cc6d04e1e18fa081c13d055cb59777bf854b3d",
+    "config_raw_sha256": "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
+    "from": "n",
+    "observed_run": 50481167107,
+    "symbol": "CONFIG_KSU_TOOLKIT_SUPPORT",
+    "to": null,
+    "upstream_after": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+    "upstream_before": "8f80c0678b562177ebd96ac7a5b5310e6a21cb72"
+  },
   "default_inputs": {
     "SUSFS": true,
     "adios_enable": true,

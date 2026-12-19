@@ -48,6 +48,40 @@ class Production(unittest.TestCase):
         checks=p.config_checks(c,f,p.select_inputs(c,self.inputs))
         self.assertFalse(checks['config_requested_ipv6_nat'])
         self.assertFalse(checks['exact_rc2_build_config'])
+    def test_exact_removed_disabled_symbol_transition(self):
+        f=self.root/'config'
+        before=self.sample_config()+b'# CONFIG_KSU_TOOLKIT_SUPPORT is not set\n'
+        after=self.sample_config()
+        c=copy.deepcopy(self.c)
+        f.write_bytes(before)
+        c.update(config_raw_sha256=p.digest(f),config_canonical_sha256=p.canonical(p.config(f)))
+        f.write_bytes(after)
+        c['config_transition'].update(config_raw_sha256=p.digest(f),
+                                      config_canonical_sha256=p.canonical(p.config(f)))
+        selection=p.select_inputs(c,self.inputs)
+        for raw in (before,after):
+            with self.subTest(accepted=raw):
+                f.write_bytes(raw)
+                self.assertTrue(all(p.config_checks(c,f,selection).values()))
+        for raw in (
+            after+b'CONFIG_KSU_TOOLKIT_SUPPORT=y\n',
+            after.replace(b'CONFIG_VPNHIDE=y',b'CONFIG_VPNHIDE=n'),
+            after.replace(b'CONFIG_MODVERSIONS=y\n',b''),
+            after+b'# CONFIG_UNREVIEWED is not set\n',
+            after+b'\n',
+        ):
+            with self.subTest(rejected=raw):
+                f.write_bytes(raw)
+                self.assertFalse(p.config_checks(c,f,selection)['exact_rc2_build_config'])
+        # Raw and canonical hashes must match the SAME approved identity.
+        f.write_bytes(after)
+        c['config_transition']['config_canonical_sha256']=c['config_canonical_sha256']
+        self.assertFalse(p.config_checks(c,f,selection)['exact_rc2_build_config'])
+        # Even with matching hashes, the transition cannot enable its symbol.
+        f.write_bytes(after+b'CONFIG_KSU_TOOLKIT_SUPPORT=y\n')
+        c['config_transition'].update(config_raw_sha256=p.digest(f),
+                                      config_canonical_sha256=p.canonical(p.config(f)))
+        self.assertFalse(p.config_checks(c,f,selection)['exact_rc2_build_config'])
     def make_nonbootable_fixture(self,raw,magic=True,duplicate=False):
         data=bytearray(1024*1024)
         if magic:data[56:60]=b'ARM\x64'
