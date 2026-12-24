@@ -15,6 +15,7 @@ import dependency_versions as deps
 from dependency_kmi_gate import diff
 import production_refresh as prod
 import dodge_merge
+import dodge_modules
 import dodge_series
 
 DOC = Path(__file__).resolve().parents[2] / "docs/research/dodge-6.6.164"
@@ -190,13 +191,28 @@ def rom_reports(w):
         checks[tag] = proc.returncode
     zi = data["13.2"]["exports"]["zsmalloc.ko"]
     details = {"rom_codes": checks, "total": len(table),
-               "legacy_only": {k: table.get(k) for k in OLD_ONLY},
+               "legacy_only": {k: {"vmlinux": table.get(k), "providers_13_1":
+                                   {m: f"0x{v[k]:08x}" for m, v in data["13.1"]["exports"].items() if k in v}}
+                               for k in OLD_ONLY},
                "mandatory": {k: table.get(k) for k in NEW_EXPORTS},
                "zs_duplicates": sorted(set(zi) & table.keys()),
                "gpl_crc_ok": all(table.get(k) == [crc, "vmlinux", "EXPORT_SYMBOL_GPL"]
                                  for k, crc in NEW_EXPORTS.items())}
     prod.dump(out / "rom-review.json", details)
     return details
+
+
+def capture_modules(w):
+    details = rom_reports(w)
+    try:
+        review = dodge_modules.analyze(w / "kout", w / prod.IMAGE,
+                                      prod.symvers(w / "kout/vmlinux.symvers"), rom.read_tables()["13.2"])
+    except (ValueError, KeyError, OSError) as exc:
+        # A missing input must fail the linked gate without suppressing the BTF report.
+        review = {"static_clear": False, "error": str(exc)}
+        print("::error::Module evidence failed", exc)
+    prod.dump(w / "production-evidence/module-review.json", review)
+    return details, review
 
 
 def layout_delta(layouts):
@@ -224,7 +240,8 @@ def linked(w):
     checks["recorded_clang_binary_hashes"] = prod.parse_source_manifest(w / "clang-binaries.sha256") == c["clang_files"]
     table = w / "kout/vmlinux.symvers"
     checks["valid_linked_export_table"] = bool(prod.symvers(table))
-    details = rom_reports(w)
+    details, modules = capture_modules(w)
+    checks["module_policy_and_dependencies"] = modules["static_clear"]
     checks["all_13_2_and_early"] = details["rom_codes"]["13.2"] == 0
     checks["tty_xhci_gpl_crc"] = details["gpl_crc_ok"]
     checks["unique_zsmalloc"] = not details["zs_duplicates"]
@@ -252,4 +269,4 @@ def linked(w):
 
 if __name__ == "__main__":
     action, path = sys.argv[1:]
-    {"pin": pin, "preflight": preflight, "rom": rom_reports, "linked": linked}[action](Path(path).resolve())
+    {"pin": pin, "preflight": preflight, "rom": capture_modules, "linked": linked}[action](Path(path).resolve())

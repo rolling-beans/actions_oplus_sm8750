@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import dodge_gate as g
+import dodge_modules as modules
 import dodge_series as series
 
 
@@ -108,6 +109,44 @@ class DodgeTests(unittest.TestCase):
         delta = g.layout_delta({"task_struct": [["changed"]]})
         self.assertEqual(len(delta["delta"]), 35)
 
+    def test_module_graph_and_namespaces(self):
+        release = g.rom.read_tables()["13.2"]
+        table = g.old_exports()
+        kernel = {m: int(r[0], 16) for m, r in table.items()}
+        magic = "SMP preempt mod_unload modversions aarch64"
+        for early, counts in ((False, (439, 489, 994, 5718, 122)), (True, (123, 125, 610, 3269, 35))):
+            info = modules.inventory(release, early, kernel, table, magic)
+            self.assertEqual(tuple(info[k] for k in ("requests", "closure", "direct_dependencies",
+                                                     "expanded_dependencies", "namespaced_vmlinux_imports")), counts)
+            self.assertFalse(info["missing_namespaces"])
+            self.assertEqual(len(info["kernel_module_export_collisions"]), 0 if early else 11)
+        with self.assertRaises(ValueError):
+            modules.inventory(release, True, kernel, table, "different")
+        table["module_layout"] = table["module_layout"][:3] + ["MISSING_TEST_NS"]
+        bad = modules.inventory(release, True, kernel, table, magic)
+        self.assertEqual(len(bad["missing_namespaces"]), 399)
+
+    def test_policy_is_conditional_on_key_and_allowlist(self):
+        meta = modules.rows("dlkm")
+        release = g.rom.read_tables()["13.2"]
+        kernel = release["vmlinux_exports"]
+        a = modules.policy(release, meta, kernel, set(), {"zs_malloc"})
+        self.assertFalse(any(any(case.values()) for case in a.values()))
+        b = modules.policy(release, meta, kernel, {"module_layout"}, {"zs_malloc"})
+        self.assertIn(["zsmalloc.ko", "zs_malloc"], b["no_rom_key"]["restricted_exports"])
+        self.assertNotIn(["zsmalloc.ko", "zs_malloc"], b["system_trusted"]["restricted_exports"])
+
+    def test_generated_tables_and_vermagic(self):
+        p = self.w / "include/generated"
+        p.mkdir(parents=True)
+        header = p / "gki_module_unprotected.h"
+        header.write_text('static const char gki_unprotected_symbols[][MAX] = {\n "symbol",\n};\n')
+        self.assertEqual(modules.symbols(self.w, "unprotected"), {"symbol"})
+        marker = self.w / "marker"
+        marker.write_bytes(b"fixture\0test SMP modversions aarch64\0")
+        self.assertEqual(modules.vermagic(marker, "test"), "SMP modversions aarch64")
+        with self.assertRaises(ValueError):
+            modules.vermagic(marker, "wrong")
 
 if __name__ == "__main__":
     unittest.main()
