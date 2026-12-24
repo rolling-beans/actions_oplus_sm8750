@@ -1,0 +1,848 @@
+{
+  "base": "39e9b0666ce1377a2aa1e5b6ef65cc2c0db9573a",
+  "base_checksum_lists": [
+    93,
+    15
+  ],
+  "before_audio_filter": {
+    "combined_closure": 500,
+    "combined_requests": 450,
+    "conditional_closure": 498,
+    "conditional_requests": 448,
+    "last_two": [
+      "zram.ko",
+      "zsmalloc.ko"
+    ],
+    "system_dependencies_in_vendor_closure": [
+      "libarc4.ko",
+      "rfkill.ko"
+    ],
+    "system_first": "6lowpan.ko",
+    "system_requests": 90,
+    "vendor_closure": 412,
+    "vendor_requests": 360
+  },
+  "builtin_paths_from_selected_objects": [
+    "kernel/mm/zsmalloc.ko",
+    "kernel/drivers/block/zram/zram.ko"
+  ],
+  "cmdline": {
+    "arm64_limit": 2048,
+    "board_bootconfig_conflicts": false,
+    "board_source_bytes": 141,
+    "combined_bytes": 304,
+    "description": "-1 means -EPERM at the blacklist predicate, 0 means no match, not a loaded module",
+    "new_builtin_bytes": 162,
+    "old_builtin_bytes": 131,
+    "tests": {
+      "board_source": {
+        "dt_buffer_used": 304,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "bootconfig_kernel_prefix": {
+        "dt_buffer_used": 304,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "chosen_at_zero": {
+        "dt_buffer_used": 304,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "dt_empty_value": {
+        "dt_buffer_used": 322,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "dt_limit": {
+        "dt_buffer_used": 2047,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "dt_over_limit": {
+        "dt_buffer_used": 2047,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "empty_bootargs": {
+        "dt_buffer_used": 162,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "invalid_oversize_param": {
+        "dt_buffer_used": 1205,
+        "parse_error": -28,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "later_dt_after_separator": {
+        "dt_buffer_used": 330,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "later_dt_dash_spelling": {
+        "dt_buffer_used": 330,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": 0,
+        "zsmalloc": -1
+      },
+      "later_dt_param": {
+        "dt_buffer_used": 327,
+        "parse_error": 0,
+        "unrelated": -1,
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "missing_chosen": {
+        "dt_buffer_used": 0,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "non_matching_names": {
+        "dt_buffer_used": 200,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "other_also_in_later_list": {
+        "dt_buffer_used": 341,
+        "parse_error": 0,
+        "unrelated": -1,
+        "zram": -1,
+        "zsmalloc": -1
+      },
+      "prepopulated_buffer": {
+        "dt_buffer_used": 153,
+        "parse_error": 0,
+        "unrelated": 0,
+        "zram": 0,
+        "zsmalloc": 0
+      }
+    }
+  },
+  "controls_outside_suite": {
+    "cmdline_recipe_positive": 1,
+    "cmdline_recipe_rejections": 4,
+    "kernel_arg_tests": 15,
+    "userspace_loader_tests": 10
+  },
+  "date": "2026-12-24",
+  "loader": {
+    "both_blocked": {
+      "exit": 0,
+      "first": "6lowpan",
+      "individual_failures": [
+        "zram",
+        "zsmalloc"
+      ],
+      "mock_errors": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 2
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        },
+        "zsmalloc": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        }
+      },
+      "requests": 90
+    },
+    "control_success": {
+      "exit": 0,
+      "first": "6lowpan",
+      "individual_failures": [],
+      "mock_errors": {},
+      "pair_calls": {
+        "zram": 1,
+        "zsmalloc": 2
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              0
+            ],
+            [
+              "zram",
+              0
+            ]
+          ],
+          "rc": 0
+        },
+        "zsmalloc": {
+          "calls": [
+            [
+              "zsmalloc",
+              0
+            ]
+          ],
+          "rc": 0
+        }
+      },
+      "requests": 90
+    },
+    "first_other_failure": {
+      "exit": 1,
+      "first": "6lowpan",
+      "individual_failures": [
+        "6lowpan"
+      ],
+      "mock_errors": {
+        "6lowpan": 13,
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "pair_detail": {},
+      "requests": 1
+    },
+    "first_zram": {
+      "exit": 1,
+      "first": "zram",
+      "individual_failures": [
+        "zram"
+      ],
+      "mock_errors": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 1
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        }
+      },
+      "requests": 1
+    },
+    "first_zsmalloc": {
+      "exit": 1,
+      "first": "zsmalloc",
+      "individual_failures": [
+        "zsmalloc"
+      ],
+      "mock_errors": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 1
+      },
+      "pair_detail": {
+        "zsmalloc": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        }
+      },
+      "requests": 1
+    },
+    "only_zram_blocked": {
+      "exit": 0,
+      "first": "6lowpan",
+      "individual_failures": [
+        "zram"
+      ],
+      "mock_errors": {
+        "zram": 1
+      },
+      "pair_calls": {
+        "zram": 1,
+        "zsmalloc": 2
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              0
+            ],
+            [
+              "zram",
+              1
+            ]
+          ],
+          "rc": 1
+        },
+        "zsmalloc": {
+          "calls": [
+            [
+              "zsmalloc",
+              0
+            ]
+          ],
+          "rc": 0
+        }
+      },
+      "requests": 90
+    },
+    "only_zsmalloc_blocked": {
+      "exit": 0,
+      "first": "6lowpan",
+      "individual_failures": [
+        "zram",
+        "zsmalloc"
+      ],
+      "mock_errors": {
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 2
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        },
+        "zsmalloc": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        }
+      },
+      "requests": 90
+    },
+    "separate_EEXIST": {
+      "exit": 0,
+      "first": "zram",
+      "individual_failures": [],
+      "mock_errors": {
+        "zram": 17,
+        "zsmalloc": 17
+      },
+      "pair_calls": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              17
+            ],
+            [
+              "zram",
+              17
+            ]
+          ],
+          "rc": 0
+        }
+      },
+      "requests": 1
+    },
+    "separate_EPERM": {
+      "exit": 1,
+      "first": "zram",
+      "individual_failures": [
+        "zram"
+      ],
+      "mock_errors": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 1
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [
+            [
+              "zsmalloc",
+              1
+            ]
+          ],
+          "rc": 1
+        }
+      },
+      "requests": 1
+    },
+    "separate_filter_control": {
+      "exit": 0,
+      "first": "zram",
+      "individual_failures": [],
+      "mock_errors": {
+        "zram": 1,
+        "zsmalloc": 1
+      },
+      "pair_calls": {
+        "zram": 0,
+        "zsmalloc": 0
+      },
+      "pair_detail": {
+        "zram": {
+          "calls": [],
+          "rc": 0
+        }
+      },
+      "requests": 1
+    }
+  },
+  "loader_inputs": {
+    "init.qti.kernel.rc": "1a340801b79aac7295ea9c8bf4552352d422399b86320a5e9219214ba7285a7d",
+    "modules.systemdlkm_blocklist.msm.sun": "730709953883756c6ebf4d12d63bb03b8f137adcf635ef784b43a71fbb074b76",
+    "system_dlkm_modprobe.sh": "e5871ebdf631c559b0265c4d5854cd220934285fec06dd59d8fc769eca2bbe5c",
+    "vendor_modprobe.sh": "0d773f29a657de1dfabbbc8139cb04468656e6a5755f6e68d08d9815ba74b141"
+  },
+  "loader_notes": "Requests use userspace source with a mock at InitModule. Positive errno values instead of module syscalls. Directory order is modeled, not measured on a device.",
+  "models": {
+    "343": {
+      "13.1": {
+        "if_both_denied": {
+          "direct_failures": [],
+          "indirect_failures": [],
+          "missing": [],
+          "missing_imports": 0,
+          "modules": 591,
+          "overlap": 0,
+          "required_symbols": 5590,
+          "wrong_crc": 0
+        },
+        "raw": {
+          "direct_failures": [],
+          "indirect_failures": [],
+          "missing": [],
+          "missing_imports": 0,
+          "modules": 593,
+          "overlap": 11,
+          "required_symbols": 5634,
+          "wrong_crc": 0
+        }
+      },
+      "13.2": {
+        "if_both_denied": {
+          "direct_failures": [
+            "cdc-acm.ko",
+            "rfcomm.ko",
+            "usbserial.ko",
+            "xhci-pci.ko"
+          ],
+          "indirect_failures": [
+            "ftdi_sio.ko"
+          ],
+          "missing": [
+            "tty_port_tty_vhangup",
+            "xhci_portsc_readl",
+            "xhci_portsc_writel"
+          ],
+          "missing_imports": 5,
+          "modules": 591,
+          "overlap": 0,
+          "required_symbols": 5607,
+          "wrong_crc": 0
+        },
+        "raw": {
+          "direct_failures": [
+            "cdc-acm.ko",
+            "rfcomm.ko",
+            "usbserial.ko",
+            "xhci-pci.ko"
+          ],
+          "indirect_failures": [
+            "ftdi_sio.ko"
+          ],
+          "missing": [
+            "tty_port_tty_vhangup",
+            "xhci_portsc_readl",
+            "xhci_portsc_writel"
+          ],
+          "missing_imports": 5,
+          "modules": 593,
+          "overlap": 11,
+          "required_symbols": 5651,
+          "wrong_crc": 0
+        }
+      },
+      "13.2_early": {
+        "direct_failures": [],
+        "indirect_failures": [],
+        "missing": [],
+        "missing_imports": 0,
+        "modules": 399,
+        "overlap": 0,
+        "required_symbols": 3288,
+        "wrong_crc": 0
+      }
+    },
+    "stock_13.2_plus_local_zs": {
+      "13.1": {
+        "if_both_denied": {
+          "direct_failures": [
+            "cdc-acm.ko",
+            "rfcomm.ko",
+            "usbserial.ko"
+          ],
+          "indirect_failures": [
+            "ftdi_sio.ko"
+          ],
+          "missing": [
+            "__tty_port_tty_hangup"
+          ],
+          "missing_imports": 3,
+          "modules": 591,
+          "overlap": 0,
+          "required_symbols": 5590,
+          "wrong_crc": 0
+        },
+        "raw": {
+          "direct_failures": [
+            "cdc-acm.ko",
+            "rfcomm.ko",
+            "usbserial.ko"
+          ],
+          "indirect_failures": [
+            "ftdi_sio.ko"
+          ],
+          "missing": [
+            "__tty_port_tty_hangup"
+          ],
+          "missing_imports": 3,
+          "modules": 593,
+          "overlap": 11,
+          "required_symbols": 5634,
+          "wrong_crc": 0
+        }
+      },
+      "13.2": {
+        "if_both_denied": {
+          "direct_failures": [],
+          "indirect_failures": [],
+          "missing": [],
+          "missing_imports": 0,
+          "modules": 591,
+          "overlap": 0,
+          "required_symbols": 5607,
+          "wrong_crc": 0
+        },
+        "raw": {
+          "direct_failures": [],
+          "indirect_failures": [],
+          "missing": [],
+          "missing_imports": 0,
+          "modules": 593,
+          "overlap": 11,
+          "required_symbols": 5651,
+          "wrong_crc": 0
+        }
+      },
+      "13.2_early": {
+        "direct_failures": [],
+        "indirect_failures": [],
+        "missing": [],
+        "missing_imports": 0,
+        "modules": 399,
+        "overlap": 0,
+        "required_symbols": 3288,
+        "wrong_crc": 0
+      }
+    }
+  },
+  "object_probes": {
+    "thin": {
+      "config_sha256": "b603cdf78248b1d90e276865f4d0e95a69b7c6e3e6381de6815976d372555096",
+      "initcalls_level_6": true,
+      "partial_config_missing_or_different": [
+        "CONFIG_AUTOFDO_CLANG",
+        "CONFIG_BBG",
+        "CONFIG_IP6_NF_TARGET_HL",
+        "CONFIG_IP_SET",
+        "CONFIG_KSU",
+        "CONFIG_KSU_SUSFS",
+        "CONFIG_LLVM_POLLY",
+        "CONFIG_LRNG",
+        "CONFIG_MQ_IOSCHED_ADIOS",
+        "CONFIG_MQ_IOSCHED_DEFAULT_ADIOS",
+        "CONFIG_NET_ACT_CONNMARK",
+        "CONFIG_NET_SCH_CAKE",
+        "CONFIG_NOMOUNT",
+        "CONFIG_NTSYNC",
+        "CONFIG_REKERNEL",
+        "CONFIG_TCP_CONG_BBR3",
+        "CONFIG_TCP_CONG_BIC"
+      ],
+      "protected_export_count": 512,
+      "recompression_handlers": true,
+      "si_swapinfo_crc": "0xec13c83c",
+      "thin_lto": "y",
+      "unprotected_count": 0,
+      "writeback_symbols_found": [],
+      "zs_gpl_crc_matched": 11,
+      "zs_imports_matched": 11
+    },
+    "yy": {
+      "config_sha256": "af5ad0c4b0427dce7b61d87891bb128cb75902c9b9e2653491857b3634042ae2",
+      "initcalls_level_6": true,
+      "partial_config_missing_or_different": [
+        "CONFIG_AUTOFDO_CLANG",
+        "CONFIG_BBG",
+        "CONFIG_IP6_NF_TARGET_HL",
+        "CONFIG_IP_SET",
+        "CONFIG_KSU",
+        "CONFIG_KSU_SUSFS",
+        "CONFIG_LLVM_POLLY",
+        "CONFIG_LRNG",
+        "CONFIG_LTO_CLANG_THIN",
+        "CONFIG_MQ_IOSCHED_ADIOS",
+        "CONFIG_MQ_IOSCHED_DEFAULT_ADIOS",
+        "CONFIG_NET_ACT_CONNMARK",
+        "CONFIG_NET_SCH_CAKE",
+        "CONFIG_NOMOUNT",
+        "CONFIG_NTSYNC",
+        "CONFIG_REKERNEL",
+        "CONFIG_TCP_CONG_BBR3",
+        "CONFIG_TCP_CONG_BIC"
+      ],
+      "protected_export_count": 512,
+      "recompression_handlers": true,
+      "si_swapinfo_crc": "0xec13c83c",
+      "thin_lto": "n",
+      "unprotected_count": 0,
+      "writeback_symbols_found": [],
+      "zs_gpl_crc_matched": 11,
+      "zs_imports_matched": 11
+    }
+  },
+  "pair_dependencies_37": [
+    [
+      "zram.ko",
+      "zsmalloc",
+      ""
+    ]
+  ],
+  "proposal_delta_required_from_343": [
+    "CONFIG_CMDLINE",
+    "CONFIG_HZ",
+    "CONFIG_HZ_250",
+    "CONFIG_HZ_300",
+    "CONFIG_ZRAM_DEF_COMP",
+    "CONFIG_ZRAM_DEF_COMP_LZORLE"
+  ],
+  "proposed_diff_sha256": "2b21efc29fb40dc83fbba8b7bbc2d3dca67f1b78c21a144446b64917806c56ca",
+  "protected_6lowpan": [
+    "lowpan_header_compress",
+    "lowpan_header_decompress",
+    "lowpan_nhc_add",
+    "lowpan_nhc_del",
+    "lowpan_register_netdev",
+    "lowpan_register_netdevice",
+    "lowpan_unregister_netdev",
+    "lowpan_unregister_netdevice"
+  ],
+  "release_allowed": false,
+  "runtime_provider": null,
+  "runtime_writeback": null,
+  "scope": "selected local objects, simulated argument parsing and module loader; no linked kernel, boot or installation",
+  "sources": {
+    "Kbuild": {
+      "blob": "464b34a08f51ef9d2ae12e6902c92690b5dfa03b",
+      "equals_stock_source": true
+    },
+    "arch/arm64/include/uapi/asm/setup.h": {
+      "blob": "5d703888f35110d2a7a15ec1836bffcffae3c8bb",
+      "equals_stock_source": true
+    },
+    "arch/arm64/kernel/setup.c": {
+      "blob": "168aa9adc3ae9f5a8763615531b4bf72f96f6dea",
+      "equals_stock_source": true
+    },
+    "drivers/block/zram/zcomp.c": {
+      "blob": "8237b08c49d8617d338193e5d4a1900f81182f53",
+      "equals_stock_source": true
+    },
+    "drivers/block/zram/zram_drv.c": {
+      "blob": "12fdabc3dbf9b6a10fa10dcf80d642d5f330f0b1",
+      "equals_stock_source": false
+    },
+    "drivers/of/fdt.c": {
+      "blob": "f0ad638dd02d3c30aa10db84723f750dc7cfe547",
+      "equals_stock_source": true
+    },
+    "fs/erofs/dir.c": {
+      "blob": "c5a965c5c8f850da9b45a2e544e5182c7a072aae",
+      "equals_stock_source": true
+    },
+    "include/linux/moduleparam.h": {
+      "blob": "f73ca4d62683b5214b3fa3c531ebf71100e6cc37",
+      "equals_stock_source": true
+    },
+    "init/main.c": {
+      "blob": "65ae27a9a3a17f245e2451aa4db57a9ac7eddd7e",
+      "equals_stock_source": true
+    },
+    "kernel/module/gki_module.c": {
+      "blob": "65a2883b539e8bdb86f59807625ffac12220b5d8",
+      "equals_stock_source": true
+    },
+    "kernel/module/main.c": {
+      "blob": "8801773b74f2e7a9f6e874fa315aa7c35909a210",
+      "equals_stock_source": true
+    },
+    "kernel/module/signing.c": {
+      "blob": "7ffb2ae5d493a5f37c36c349be8f76d8f47a7896",
+      "equals_stock_source": true
+    },
+    "kernel/params.c": {
+      "blob": "12fb187ebf63e0c18f146f3f8d4208e277e79d90",
+      "equals_stock_source": true
+    },
+    "lib/cmdline.c": {
+      "blob": "f5dc59b3548e978b71d03f48292069d5a1fe4626",
+      "equals_stock_source": true
+    },
+    "mm/zsmalloc.c": {
+      "blob": "e623dc455caffec307635ae377d57347418dbc7b",
+      "equals_stock_source": true
+    },
+    "scripts/Makefile.vmlinux_o": {
+      "blob": "c4c9aa34a7c4b8db3280af34091765fec506cd7d",
+      "equals_stock_source": true
+    },
+    "scripts/generate_initcall_order.pl": {
+      "blob": "1a88d3f1b91339b7c832ef72919b4501415c1fed",
+      "equals_stock_source": true
+    }
+  },
+  "status": "REVIEW_REQUIRED",
+  "stock_elf": {
+    "zram.ko": {
+      "depends": "zsmalloc",
+      "modinfo_name": "zram",
+      "sha256": "546e20300412446aa617d61fcce8a48498525be6edeea3334f466b4c3b6f826e",
+      "this_module_name": "zram"
+    },
+    "zsmalloc.ko": {
+      "depends": "",
+      "modinfo_name": "zsmalloc",
+      "sha256": "3df3eac57f5cd63182b7f6efd8cd2e2fc83573386a8d25a71c293dfdbc61d604",
+      "this_module_name": "zsmalloc"
+    }
+  },
+  "tests": {
+    "base": {
+      "bash": 46,
+      "failed": 0,
+      "inputs": 25,
+      "kmi_replays": 5,
+      "passed": 94,
+      "python": 25,
+      "skipped": 0
+    },
+    "local": {
+      "bash": 46,
+      "failed": 0,
+      "inputs": 25,
+      "kmi_replays": 5,
+      "passed": 98,
+      "python": 25,
+      "skipped": 0
+    },
+    "reapplied": {
+      "bash": 46,
+      "failed": 0,
+      "inputs": 25,
+      "kmi_replays": 5,
+      "passed": 98,
+      "python": 25,
+      "skipped": 0
+    }
+  },
+  "thin_selected_order": [
+    "4 lz4k_mod_init",
+    "6 zs_init",
+    "6 lz4kd_mod_init",
+    "6 zram_init"
+  ],
+  "toolchain": "Debian clang version 19.1.7 (3+b1)",
+  "userspace_commits": {
+    "android_system_core": "5247f33f4e9ebc8ce132ed170c6b9b9ba1cade59",
+    "device_common": "bdf47b368b026f89661c22d069f00cf11927d701",
+    "device_dodge": "3533fdfdd9c301c64daf7ec3081a6ff687a34ccc",
+    "erofs_utils": "abbde14092ad3abd8908b864fa9b04685820577b",
+    "toybox": "962f9d0777975da7dd508bbb8db9a09715b1f692",
+    "vendor_source": "7f907ffcc2832d029e0b8430431b7c421732ddcc"
+  },
+  "zs_crc": {
+    "zs_compact": "0x5da67adc",
+    "zs_create_pool": "0xbcf1f0e6",
+    "zs_destroy_pool": "0xc69b7ee5",
+    "zs_free": "0x958df3ac",
+    "zs_get_total_pages": "0xcbe56bc2",
+    "zs_huge_class_size": "0x3d8baf3b",
+    "zs_lookup_class_index": "0x5957cddb",
+    "zs_malloc": "0xb29533ee",
+    "zs_map_object": "0xc341ae6d",
+    "zs_pool_stats": "0x7cceaf92",
+    "zs_unmap_object": "0x924c46f8"
+  },
+  "zs_importers_37": [
+    "zram.ko"
+  ]
+}
