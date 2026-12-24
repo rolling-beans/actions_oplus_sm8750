@@ -1,0 +1,87 @@
+checking file block/ioprio.c
+checking file drivers/input/input.c
+checking file fs/Makefile
+checking file fs/exec.c
+Hunk #2 succeeded at 1951 (offset 22 lines).
+Hunk #3 succeeded at 1975 (offset 22 lines).
+Hunk #4 succeeded at 2077 (offset 22 lines).
+checking file fs/namei.c
+Hunk #2 succeeded at 1601 (offset 5 lines).
+Hunk #3 succeeded at 1626 (offset 5 lines).
+Hunk #4 succeeded at 1638 (offset 5 lines).
+Hunk #5 succeeded at 1649 (offset 5 lines).
+Hunk #6 succeeded at 1670 (offset 5 lines).
+Hunk #7 succeeded at 1681 (offset 5 lines).
+Hunk #8 succeeded at 1714 (offset 5 lines).
+Hunk #9 succeeded at 1745 (offset 5 lines).
+Hunk #10 succeeded at 1766 (offset 5 lines).
+Hunk #11 succeeded at 1785 (offset 5 lines).
+Hunk #12 succeeded at 2099 (offset 5 lines).
+Hunk #13 succeeded at 2371 (offset 5 lines).
+Hunk #14 succeeded at 2569 (offset 5 lines).
+Hunk #15 succeeded at 3569 (offset 55 lines).
+Hunk #16 succeeded at 3700 (offset 55 lines).
+Hunk #17 succeeded at 3933 (offset 59 lines).
+Hunk #18 succeeded at 3972 (offset 59 lines).
+Hunk #19 succeeded at 4043 (offset 59 lines).
+Hunk #20 succeeded at 5378 (offset 59 lines).
+Hunk #21 succeeded at 5392 (offset 59 lines).
+Hunk #22 succeeded at 5419 (offset 59 lines).
+checking file fs/namespace.c
+Hunk #8 FAILED at 1402.
+Hunk #9 succeeded at 4093 (offset 61 lines).
+Hunk #10 succeeded at 5365 (offset 75 lines).
+1 out of 10 hunks FAILED
+checking file fs/notify/fdinfo.c
+checking file fs/open.c
+checking file fs/proc/base.c
+Hunk #2 succeeded at 1833 (offset -6 lines).
+Hunk #3 succeeded at 1846 (offset -6 lines).
+Hunk #4 succeeded at 2466 (offset -20 lines).
+checking file fs/proc/bootconfig.c
+checking file fs/proc/fd.c
+checking file fs/proc/task_mmu.c
+Hunk #4 succeeded at 1083 (offset 4 lines).
+Hunk #5 succeeded at 1153 (offset 4 lines).
+Hunk #6 succeeded at 1226 (offset 4 lines).
+Hunk #7 succeeded at 2012 (offset 4 lines).
+Hunk #8 succeeded at 2024 (offset 4 lines).
+checking file fs/proc_namespace.c
+checking file fs/read_write.c
+checking file fs/readdir.c
+checking file fs/stat.c
+Hunk #2 FAILED at 146.
+Hunk #3 succeeded at 215 (offset 4 lines).
+Hunk #4 succeeded at 259 (offset 4 lines).
+Hunk #5 FAILED at 278.
+2 out of 5 hunks FAILED
+checking file fs/statfs.c
+checking file fs/super.c
+Hunk #2 succeeded at 1274 (offset 11 lines).
+Hunk #3 succeeded at 1294 (offset 11 lines).
+checking file kernel/reboot.c
+Hunk #1 succeeded at 692 (offset -1 lines).
+Hunk #2 succeeded at 710 (offset -1 lines).
+checking file kernel/sys.c
+Hunk #6 succeeded at 1327 (offset 3 lines).
+checking file mm/memory.c
+Hunk #2 succeeded at 6560 (offset 29 lines).
+checking file scripts/kallsyms.c
+checking file scripts/link-vmlinux.sh
+Hunk #1 succeeded at 165 (offset 12 lines).
+checking file security/selinux/avc.c
+checking file security/selinux/hooks.c
+Hunk #2 succeeded at 3365 (offset 36 lines).
+Hunk #3 succeeded at 6923 (offset 253 lines).
+Hunk #4 succeeded at 7618 (offset 255 lines).
+Hunk #5 succeeded at 7704 (offset 258 lines).
+checking file security/selinux/selinuxfs.c
+Hunk #2 succeeded at 229 (offset -1 lines).
+Hunk #3 succeeded at 660 (offset -19 lines).
+Hunk #4 succeeded at 843 (offset -19 lines).
+Hunk #5 succeeded at 950 (offset -19 lines).
+checking file security/selinux/ss/services.c
+Hunk #2 succeeded at 2206 (offset 2 lines).
+Hunk #3 succeeded at 3096 (offset 2 lines).
+Hunk #4 succeeded at 4053 (offset 16 lines).
+checking file security/selinux/status.c
