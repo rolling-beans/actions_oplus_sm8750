@@ -1,0 +1,1645 @@
+{
+  "scope": "Recalculated from diagnostic files for run 350. No ROM module insertion, no keyring or device observations.",
+  "analysis": {
+    "release_allowed": false,
+    "boot_tested": false,
+    "actual_zram_provider": null,
+    "runtime_writeback": null,
+    "artifacts_members": 87,
+    "selection_equal_343": true,
+    "pins": {
+      "autofdo": true,
+      "bakasu": true,
+      "baseband_guard": true,
+      "nomount": true,
+      "susfs": true,
+      "vpnhide": true
+    },
+    "merge": {
+      "strict_fields_match": {
+        "roots": true,
+        "resolutions": true,
+        "lts_tree": true,
+        "source_tree": true,
+        "path_delta_sha256": true,
+        "changed_paths": true,
+        "lts_commit": true,
+        "local_commit": true,
+        "asb_delta": true
+      },
+      "local_commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca",
+      "fetch": {
+        "p": "https://github.com/palazik/android_kernel_common_oneplus_sm8750.git",
+        "abjs": "https://android.googlesource.com/kernel/common"
+      },
+      "git": "git version 2.56.1",
+      "base_manifest": {
+        "entries": 82287,
+        "sha256_uncompressed": "8a4adfb9d64f368f21b204b606751565ad945bf2f4dea76db3c2ff13ca862164"
+      },
+      "commit_file": true
+    },
+    "files": {
+      "expected": 82287,
+      "observed": 82287,
+      "known_sha": 9426,
+      "mode_or_path_mismatches": 0,
+      "extra_paths": 0,
+      "known_sha_mismatches": 0,
+      "match_full_local_manifest": true,
+      "prepared": {
+        "entries": 83367,
+        "added": 1087,
+        "removed": 7,
+        "modified": 180
+      },
+      "selected_files_match_base": {
+        "drivers/block/zram/zram_drv.c": true,
+        "drivers/block/zram/zcomp.c": true,
+        "drivers/block/zram/Kconfig": true,
+        "mm/zsmalloc.c": true,
+        "kernel/module/main.c": true,
+        "kernel/params.c": true,
+        "drivers/of/fdt.c": true,
+        "init/main.c": true,
+        "arch/arm64/mm/contpte.c": true,
+        "fs/mbcache.c": true,
+        "drivers/block/zram/zram_drv.h": true,
+        "drivers/block/zram/Makefile": true,
+        "mm/Kconfig": true,
+        "kernel/module/signing.c": true
+      },
+      "identical_compressed_manifest": true,
+      "full_replay_matching_records": 82287,
+      "vfs_preserved_through_preparation": {
+        "fs/namespace.c": true,
+        "fs/stat.c": true
+      },
+      "orig_patch_present": true,
+      "prepared_rejects": [],
+      "offline_34_susfs_ports_vs_prepared": {
+        "offline_entries": 82370,
+        "ci_added": 997,
+        "ci_removed": 0,
+        "changed": 34,
+        "identical": 82336,
+        "changed_paths": [
+          "arch/arm64/configs/gki_defconfig",
+          "build.config.gki",
+          "drivers/Kconfig",
+          "drivers/Makefile",
+          "fs/Kconfig",
+          "fs/Makefile",
+          "kernel/bpf/syscall.c",
+          "net/core/dev_ioctl.c",
+          "net/core/fib_rules.c",
+          "net/core/neighbour.c",
+          "net/core/net-procfs.c",
+          "net/core/rtnetlink.c",
+          "net/core/sock.c",
+          "net/ethtool/netlink.c",
+          "net/ipv4/devinet.c",
+          "net/ipv4/fib_semantics.c",
+          "net/ipv4/fib_trie.c",
+          "net/ipv4/ip_sockglue.c",
+          "net/ipv4/route.c",
+          "net/ipv4/udp.c",
+          "net/ipv6/addrconf.c",
+          "net/ipv6/addrlabel.c",
+          "net/ipv6/af_inet6.c",
+          "net/ipv6/datagram.c",
+          "net/ipv6/ip6_fib.c",
+          "net/ipv6/ipv6_sockglue.c",
+          "net/ipv6/route.c",
+          "net/ipv6/udp.c",
+          "net/sched/cls_api.c",
+          "net/sched/sch_api.c",
+          "net/socket.c",
+          "scripts/setlocalversion",
+          "security/Kconfig",
+          "security/Makefile"
+        ]
+      }
+    },
+    "series": {
+      "count": 34,
+      "phases": [
+        "polly",
+        "crypto",
+        "unicode",
+        "bore",
+        "opt",
+        "ntsync",
+        "ipc",
+        "lrng",
+        "bbr3"
+      ],
+      "prefix": true,
+      "complete": true
+    },
+    "susfs_patch": "ace42d559166afc5b660d4308f2f710d3e1948fa601cdb47c64effe09a3bba65  50_add_susfs_in_gki-android15-6.6.patch",
+    "clang": "Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)",
+    "build_tools": "434f141b6d22a773a163fa9c707b19b4d254d989",
+    "afdo_equal_343": true,
+    "config": {
+      "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+      "required_mismatches": {},
+      "changes_from_343": 17,
+      "delta_checked": true,
+      "flags": {
+        "HZ": "250",
+        "ZSMALLOC": "y",
+        "ZRAM": "y",
+        "ZRAM_WRITEBACK": "n",
+        "ZRAM_MULTI_COMP": "y",
+        "SWAP": "y",
+        "ZSMALLOC_CHAIN_SIZE": "8",
+        "ZRAM_DEF_COMP": "\"lzo-rle\"",
+        "CRYPTO_LZ4K": "y",
+        "CRYPTO_LZ4KD": "y",
+        "CMDLINE_EXTEND": "y",
+        "CMDLINE_FORCE": "n",
+        "LTO_CLANG_THIN": "y",
+        "AUTOFDO_CLANG": "y",
+        "MODULE_SIG_PROTECT": "y",
+        "MODULE_SIG_FORCE": "n",
+        "SYSTEM_TRUSTED_KEYS": "\"\""
+      },
+      "explicit_wb_off": true,
+      "cmdline_ok": true,
+      "identical_to_embedded": true,
+      "copy_identical": true
+    },
+    "linked": {
+      "status": "REVIEW_REQUIRED",
+      "release_allowed": false,
+      "failed_checks": [
+        "all_13_2_and_early",
+        "exact_rc2_build_config",
+        "exact_rc2_linked_exports",
+        "module_policy_and_dependencies",
+        "unique_zsmalloc"
+      ],
+      "export_count": 17555
+    },
+    "select_exports": {
+      "tty_port_tty_vhangup": [
+        "0x36ff3bc9",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_readl": [
+        "0xeeaa1680",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_writel": [
+        "0x42986242",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "__tty_port_tty_hangup": null,
+      "si_swapinfo": [
+        "0xec13c83c",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL",
+        "MINIDUMP"
+      ]
+    },
+    "kmi": {
+      "13.2": {
+        "exit": 2,
+        "archived_same": true,
+        "zram_review_matches": true
+      },
+      "13.1": {
+        "exit": 1,
+        "archived_same": true
+      }
+    },
+    "missing_reports": [],
+    "external_patch": {
+      "susfs-patch.sha256": true,
+      "susfs-context.json": true,
+      "susfs-dry-run.txt": true,
+      "susfs-apply.txt": true
+    },
+    "preflight_failed": [
+      "exact_rc2_build_config"
+    ],
+    "preflight_susfs_evidence_match": true,
+    "ports_vs_offline": {
+      "zstd-port.json": true,
+      "lz4-port.json": true,
+      "lz4-source.json": true
+    },
+    "lld_sample_args": 13,
+    "released_files": [],
+    "missing_paths": [],
+    "all_preflight_file_hashes_match": 14,
+    "object_command_flags": {
+      ".lz4.o.cmd": [
+        "-mcpu=oryon-1",
+        "-flto=thin",
+        "-fprofile-sample-use="
+      ],
+      ".lz4hc.o.cmd": [
+        "-mcpu=oryon-1",
+        "-flto=thin",
+        "-fprofile-sample-use="
+      ],
+      ".zstd_common_module.o.cmd": [
+        "-mcpu=oryon-1",
+        "-flto=thin",
+        "-fprofile-sample-use="
+      ],
+      ".zstd_compress_module.o.cmd": [
+        "-mcpu=oryon-1",
+        "-flto=thin",
+        "-fprofile-sample-use="
+      ],
+      ".zstd_decompress_module.o.cmd": [
+        "-mcpu=oryon-1",
+        "-flto=thin",
+        "-fprofile-sample-use="
+      ]
+    }
+  },
+  "linked": {
+    "boot_tested": false,
+    "builtin_modinfo_fields": {
+      "zram": [
+        "zram.author",
+        "zram.description",
+        "zram.file",
+        "zram.license",
+        "zram.parm",
+        "zram.parmtype"
+      ],
+      "zsmalloc": [
+        "zsmalloc.author",
+        "zsmalloc.file",
+        "zsmalloc.license"
+      ]
+    },
+    "config_against_profile": {},
+    "exports": {
+      "added": [
+        "__SCK__tp_func_android_rvh_update_rq_clock_pelt",
+        "__SCK__tp_func_android_vh_adjust_nr_reclaimed",
+        "__SCK__tp_func_android_vh_arm64_do_page_fault_retry_vma_lock",
+        "__SCK__tp_func_android_vh_arm64_user_fault_lock_vma",
+        "__SCK__tp_func_android_vh_can_reclaim_anon_pages",
+        "__SCK__tp_func_android_vh_count_shadow_nodes",
+        "__SCK__tp_func_android_vh_customize_lruvec_may_deactivate",
+        "__SCK__tp_func_android_vh_customize_may_deactivate",
+        "__SCK__tp_func_android_vh_restore_may_deactivate",
+        "__SCK__tp_func_android_vh_rpm_resume_wait_finish",
+        "__SCK__tp_func_android_vh_rpm_resume_wait_start",
+        "__SCK__tp_func_android_vh_rpm_suspend_wait_finish",
+        "__SCK__tp_func_android_vh_rpm_suspend_wait_start",
+        "__SCK__tp_func_android_vh_snapshot_refaults",
+        "__SCK__tp_func_android_vh_workingset_memcg_refault_skip_account",
+        "__SCK__tp_func_rpm_status",
+        "__bsg_setup_queue",
+        "__devm_drm_panel_alloc",
+        "__pci_resize_resource",
+        "__skb_get_hash_net",
+        "__tcp_v4_syn_recv_sock",
+        "__traceiter_android_rvh_update_rq_clock_pelt",
+        "__traceiter_android_vh_adjust_nr_reclaimed",
+        "__traceiter_android_vh_arm64_do_page_fault_retry_vma_lock",
+        "__traceiter_android_vh_arm64_user_fault_lock_vma",
+        "__traceiter_android_vh_can_reclaim_anon_pages",
+        "__traceiter_android_vh_count_shadow_nodes",
+        "__traceiter_android_vh_customize_lruvec_may_deactivate",
+        "__traceiter_android_vh_customize_may_deactivate",
+        "__traceiter_android_vh_restore_may_deactivate",
+        "__traceiter_android_vh_rpm_resume_wait_finish",
+        "__traceiter_android_vh_rpm_resume_wait_start",
+        "__traceiter_android_vh_rpm_suspend_wait_finish",
+        "__traceiter_android_vh_rpm_suspend_wait_start",
+        "__traceiter_android_vh_snapshot_refaults",
+        "__traceiter_android_vh_workingset_memcg_refault_skip_account",
+        "__traceiter_rpm_status",
+        "__tracepoint_android_rvh_update_rq_clock_pelt",
+        "__tracepoint_android_vh_adjust_nr_reclaimed",
+        "__tracepoint_android_vh_arm64_do_page_fault_retry_vma_lock",
+        "__tracepoint_android_vh_arm64_user_fault_lock_vma",
+        "__tracepoint_android_vh_can_reclaim_anon_pages",
+        "__tracepoint_android_vh_count_shadow_nodes",
+        "__tracepoint_android_vh_customize_lruvec_may_deactivate",
+        "__tracepoint_android_vh_customize_may_deactivate",
+        "__tracepoint_android_vh_restore_may_deactivate",
+        "__tracepoint_android_vh_rpm_resume_wait_finish",
+        "__tracepoint_android_vh_rpm_resume_wait_start",
+        "__tracepoint_android_vh_rpm_suspend_wait_finish",
+        "__tracepoint_android_vh_rpm_suspend_wait_start",
+        "__tracepoint_android_vh_snapshot_refaults",
+        "__tracepoint_android_vh_workingset_memcg_refault_skip_account",
+        "__tracepoint_rpm_status",
+        "alloc_netdev_dummy",
+        "audit_log_nf_skb",
+        "create_wrapfd",
+        "dev_warn_probe",
+        "device_show_string",
+        "devm_dma_request_chan",
+        "devm_pm_set_wake_irq",
+        "devm_regulator_get_enable_read_voltage",
+        "dma_buf_fd_install",
+        "drm_gpuvm_destroy",
+        "drm_gpuvm_gem_unmap_ops_create",
+        "drm_gpuvm_init",
+        "drm_gpuvm_interval_empty",
+        "drm_gpuvm_prefetch_ops_create",
+        "drm_gpuvm_sm_map",
+        "drm_gpuvm_sm_map_ops_create",
+        "drm_gpuvm_sm_unmap",
+        "drm_gpuvm_sm_unmap_ops_create",
+        "drmm_kms_helper_poll_init",
+        "empty_wrapfd",
+        "fwnode_property_match_property_string",
+        "glob_match_len",
+        "hid_safe_input_report",
+        "irq_domain_instantiate",
+        "is_wrapfd_file",
+        "kill_cad_pid",
+        "kmemdup_array",
+        "list_lru_add_obj",
+        "list_lru_del_obj",
+        "list_lru_putback",
+        "netdev_compute_master_upper_features",
+        "nf_conntrack_helper_release",
+        "nf_ct_expect_related_pair",
+        "nf_ct_seqadj_reset",
+        "nfs4_lock_context_lost",
+        "nfs4_pnfs_ds_addr_list_free",
+        "nfs_cb_idr_remove",
+        "nfs_drop_nlink",
+        "of_device_make_bus_id",
+        "of_graph_get_next_port",
+        "of_graph_get_next_port_endpoint",
+        "of_graph_get_port_count",
+        "page_frag_cache_drain",
+        "pci_generic_cam_ops",
+        "rcu_momentary_eqs",
+        "rtnl_dev_link_net_capable",
+        "sch_default_prio2band",
+        "secure_tcp_seq_and_ts_off",
+        "secure_tcpv6_seq_and_ts_off",
+        "skb_crc32c_csum_help",
+        "sock_kmemdup",
+        "system_dfl_wq",
+        "system_percpu_wq",
+        "tty_port_tty_vhangup",
+        "ucsi_suspend",
+        "v4l2_m2m_get",
+        "v4l2_m2m_put",
+        "vhost_clear_device_iotlb",
+        "vsock_check_source",
+        "wrapfd_acquire_ownership",
+        "wrapfd_add_listener",
+        "wrapfd_allow_guests",
+        "wrapfd_del_listener",
+        "wrapfd_prohibit_guests",
+        "wrapfd_release_ownership",
+        "xdr_buf_to_sg",
+        "xdr_buf_to_sg_alloc",
+        "xhci_portsc_readl",
+        "xhci_portsc_writel",
+        "xprt_add_backlog_noncongested"
+      ],
+      "changed": [
+        "__nf_ct_refresh_acct",
+        "__tcp_send_ack",
+        "__traceiter_br_fdb_external_learn_add",
+        "__traceiter_br_fdb_update",
+        "__traceiter_fdb_delete",
+        "__traceiter_ff_layout_commit_error",
+        "__traceiter_ff_layout_read_error",
+        "__traceiter_ff_layout_write_error",
+        "__traceiter_nfs4_pnfs_commit_ds",
+        "__traceiter_nfs4_pnfs_read",
+        "__traceiter_nfs4_pnfs_write",
+        "__traceiter_nfs_fsync_enter",
+        "__traceiter_nfs_fsync_exit",
+        "__traceiter_nfs_xdr_bad_filehandle",
+        "__traceiter_nfs_xdr_status",
+        "__traceiter_pnfs_mds_fallback_pg_get_mirror_count",
+        "__traceiter_pnfs_mds_fallback_pg_init_read",
+        "__traceiter_pnfs_mds_fallback_pg_init_write",
+        "__traceiter_pnfs_mds_fallback_read_done",
+        "__traceiter_pnfs_mds_fallback_read_pagelist",
+        "__traceiter_pnfs_mds_fallback_write_done",
+        "__traceiter_pnfs_mds_fallback_write_pagelist",
+        "alloc_nfs_open_context",
+        "audit_log",
+        "audit_log_start",
+        "br_forward",
+        "drm_debugfs_gpuva_info",
+        "drm_gpuva_find",
+        "drm_gpuva_find_first",
+        "drm_gpuva_find_next",
+        "drm_gpuva_find_prev",
+        "drm_gpuva_insert",
+        "drm_gpuva_link",
+        "drm_gpuva_map",
+        "drm_gpuva_ops_free",
+        "drm_gpuva_remap",
+        "drm_gpuva_remove",
+        "drm_gpuva_unlink",
+        "drm_gpuva_unmap",
+        "fsg_store_nofua",
+        "get_nfs_open_context",
+        "handshake_complete",
+        "handshake_req_alloc",
+        "handshake_req_hash_lookup",
+        "handshake_req_next",
+        "handshake_req_private",
+        "handshake_req_submit",
+        "inet_getpeer",
+        "inet_peer_xrlim_allow",
+        "ip_route_input_noref",
+        "ip_set_elem_len",
+        "ip_set_extensions",
+        "ip_set_get_byname",
+        "ip_set_get_extensions",
+        "ip_set_init_comment",
+        "ip_set_match_extensions",
+        "ip_set_put_extensions",
+        "ip_set_put_flags",
+        "ip_set_type_register",
+        "ip_set_type_unregister",
+        "list_lru_add",
+        "list_lru_del",
+        "nf_ipv6_ops",
+        "nf_queue_entry_free",
+        "nf_queue_entry_get_refs",
+        "nf_register_queue_handler",
+        "nf_reinject",
+        "nf_reject_ip6_tcphdr_get",
+        "nf_reject_ip6_tcphdr_put",
+        "nf_reject_ip6hdr_put",
+        "nf_reject_ip_tcphdr_get",
+        "nf_reject_ip_tcphdr_put",
+        "nf_reject_iphdr_put",
+        "nf_reject_skb_v4_tcp_reset",
+        "nf_reject_skb_v4_unreach",
+        "nf_reject_skb_v6_tcp_reset",
+        "nf_reject_skb_v6_unreach",
+        "nf_send_reset",
+        "nf_send_reset6",
+        "nf_send_unreach",
+        "nf_send_unreach6",
+        "nfs3_set_ds_client",
+        "nfs41_sequence_done",
+        "nfs42_proc_layouterror",
+        "nfs4_decode_mp_ds_addr",
+        "nfs4_delete_deviceid",
+        "nfs4_dentry_operations",
+        "nfs4_find_get_deviceid",
+        "nfs4_find_or_create_ds_client",
+        "nfs4_fs_type",
+        "nfs4_init_deviceid_node",
+        "nfs4_init_ds_session",
+        "nfs4_label_alloc",
+        "nfs4_mark_deviceid_available",
+        "nfs4_mark_deviceid_unavailable",
+        "nfs4_pnfs_ds_add",
+        "nfs4_pnfs_ds_connect",
+        "nfs4_pnfs_ds_put",
+        "nfs4_proc_getdeviceinfo",
+        "nfs4_put_deviceid_node",
+        "nfs4_schedule_lease_moved_recovery",
+        "nfs4_schedule_lease_recovery",
+        "nfs4_schedule_migration_recovery",
+        "nfs4_schedule_session_recovery",
+        "nfs4_schedule_stateid_recovery",
+        "nfs4_sequence_done",
+        "nfs4_set_ds_client",
+        "nfs4_set_rw_stateid",
+        "nfs4_setup_sequence",
+        "nfs4_test_deviceid_unavailable",
+        "nfs4_test_session_trunk",
+        "nfs_access_add_cache",
+        "nfs_access_get_cached",
+        "nfs_access_zap_cache",
+        "nfs_add_or_obtain",
+        "nfs_alloc_client",
+        "nfs_alloc_fattr_with_label",
+        "nfs_alloc_inode",
+        "nfs_alloc_server",
+        "nfs_async_iocounter_wait",
+        "nfs_atomic_open",
+        "nfs_check_cache_invalid",
+        "nfs_clear_inode",
+        "nfs_clear_verifier_delegated",
+        "nfs_client_for_each_server",
+        "nfs_client_init_is_complete",
+        "nfs_client_init_status",
+        "nfs_clone_server",
+        "nfs_close_context",
+        "nfs_commit_free",
+        "nfs_commit_inode",
+        "nfs_commitdata_alloc",
+        "nfs_commitdata_release",
+        "nfs_create",
+        "nfs_create_rpc_client",
+        "nfs_create_server",
+        "nfs_d_prune_case_insensitive_aliases",
+        "nfs_dentry_operations",
+        "nfs_do_submount",
+        "nfs_dreq_bytes_left",
+        "nfs_drop_inode",
+        "nfs_fhget",
+        "nfs_file_fsync",
+        "nfs_file_llseek",
+        "nfs_file_mmap",
+        "nfs_file_operations",
+        "nfs_file_read",
+        "nfs_file_release",
+        "nfs_file_set_open_context",
+        "nfs_file_splice_read",
+        "nfs_file_write",
+        "nfs_filemap_write_and_wait_range",
+        "nfs_flock",
+        "nfs_force_lookup_revalidate",
+        "nfs_free_client",
+        "nfs_free_inode",
+        "nfs_free_server",
+        "nfs_fs_type",
+        "nfs_generic_pg_test",
+        "nfs_generic_pgio",
+        "nfs_get_client",
+        "nfs_get_lock_context",
+        "nfs_getattr",
+        "nfs_init_cinfo",
+        "nfs_init_client",
+        "nfs_init_commit",
+        "nfs_init_server_rpcclient",
+        "nfs_initiate_commit",
+        "nfs_initiate_pgio",
+        "nfs_inode_attach_open_context",
+        "nfs_instantiate",
+        "nfs_invalidate_atime",
+        "nfs_kill_super",
+        "nfs_link",
+        "nfs_lock",
+        "nfs_lookup",
+        "nfs_mark_client_ready",
+        "nfs_may_open",
+        "nfs_mkdir",
+        "nfs_mknod",
+        "nfs_pageio_init_read",
+        "nfs_pageio_init_write",
+        "nfs_pageio_resend",
+        "nfs_pageio_reset_read_mds",
+        "nfs_pageio_reset_write_mds",
+        "nfs_path",
+        "nfs_permission",
+        "nfs_pgheader_init",
+        "nfs_pgio_current_mirror",
+        "nfs_pgio_header_alloc",
+        "nfs_pgio_header_free",
+        "nfs_post_op_update_inode",
+        "nfs_post_op_update_inode_force_wcc",
+        "nfs_probe_server",
+        "nfs_put_client",
+        "nfs_put_lock_context",
+        "nfs_read_alloc_scratch",
+        "nfs_reconfigure",
+        "nfs_refresh_inode",
+        "nfs_release_request",
+        "nfs_remove_bad_delegation",
+        "nfs_rename",
+        "nfs_request_add_commit_list",
+        "nfs_request_add_commit_list_locked",
+        "nfs_request_remove_commit_list",
+        "nfs_retry_commit",
+        "nfs_revalidate_inode",
+        "nfs_rmdir",
+        "nfs_sb_active",
+        "nfs_sb_deactive",
+        "nfs_scan_commit_list",
+        "nfs_server_copy_userdata",
+        "nfs_server_insert_lists",
+        "nfs_server_remove_lists",
+        "nfs_server_set_init_caps",
+        "nfs_set_cache_invalid",
+        "nfs_set_verifier",
+        "nfs_setattr",
+        "nfs_setattr_update_inode",
+        "nfs_setsecurity",
+        "nfs_show_devname",
+        "nfs_show_options",
+        "nfs_show_path",
+        "nfs_show_stats",
+        "nfs_sops",
+        "nfs_statfs",
+        "nfs_submount",
+        "nfs_symlink",
+        "nfs_sync_inode",
+        "nfs_sysfs_add_server",
+        "nfs_sysfs_link_rpc_client",
+        "nfs_try_get_tree",
+        "nfs_umount_begin",
+        "nfs_unlink",
+        "nfs_wait_client_init_complete",
+        "nfs_wait_on_request",
+        "nfs_wb_all",
+        "nfs_write_inode",
+        "nfs_writeback_update_inode",
+        "nfs_zap_acl_cache",
+        "nlmsvc_ops",
+        "pci_rebar_get_possible_sizes",
+        "pnfs_add_commit_array",
+        "pnfs_alloc_commit_array",
+        "pnfs_destroy_layout",
+        "pnfs_error_mark_layout_for_return",
+        "pnfs_free_commit_array",
+        "pnfs_generic_clear_request_commit",
+        "pnfs_generic_commit_pagelist",
+        "pnfs_generic_ds_cinfo_destroy",
+        "pnfs_generic_ds_cinfo_release_lseg",
+        "pnfs_generic_layout_insert_lseg",
+        "pnfs_generic_pg_check_layout",
+        "pnfs_generic_pg_check_range",
+        "pnfs_generic_pg_cleanup",
+        "pnfs_generic_pg_init_read",
+        "pnfs_generic_pg_init_write",
+        "pnfs_generic_pg_readpages",
+        "pnfs_generic_pg_test",
+        "pnfs_generic_pg_writepages",
+        "pnfs_generic_prepare_to_resend_writes",
+        "pnfs_generic_recover_commit_reqs",
+        "pnfs_generic_scan_commit_lists",
+        "pnfs_generic_search_commit_reqs",
+        "pnfs_generic_sync",
+        "pnfs_generic_write_commit_done",
+        "pnfs_layout_mark_request_commit",
+        "pnfs_layoutcommit_inode",
+        "pnfs_ld_read_done",
+        "pnfs_ld_write_done",
+        "pnfs_nfs_generic_sync",
+        "pnfs_put_lseg",
+        "pnfs_read_done_resend_to_mds",
+        "pnfs_read_resend_pnfs",
+        "pnfs_register_layoutdriver",
+        "pnfs_report_layoutstat",
+        "pnfs_set_layoutcommit",
+        "pnfs_set_lo_fail",
+        "pnfs_unregister_layoutdriver",
+        "pnfs_update_layout",
+        "pnfs_write_done_resend_to_mds",
+        "put_nfs_open_context",
+        "register_nfs_version",
+        "snd_ctl_add_vmaster_hook",
+        "snd_rawmidi_drain_input",
+        "snd_rawmidi_drain_output",
+        "snd_rawmidi_drop_output",
+        "snd_rawmidi_free",
+        "snd_rawmidi_info_select",
+        "snd_rawmidi_init",
+        "snd_rawmidi_input_params",
+        "snd_rawmidi_kernel_open",
+        "snd_rawmidi_kernel_read",
+        "snd_rawmidi_kernel_release",
+        "snd_rawmidi_kernel_write",
+        "snd_rawmidi_new",
+        "snd_rawmidi_output_params",
+        "snd_rawmidi_proceed",
+        "snd_rawmidi_receive",
+        "snd_rawmidi_set_ops",
+        "snd_rawmidi_transmit",
+        "snd_rawmidi_transmit_ack",
+        "snd_rawmidi_transmit_empty",
+        "snd_rawmidi_transmit_peek",
+        "tcp_conn_request",
+        "tcp_get_syncookie_mss",
+        "unregister_nfs_version",
+        "vfs_path_parent_lookup",
+        "wrapfd_get_mappable",
+        "wrapfd_put_mappable",
+        "xt_register_table"
+      ],
+      "count": 17555,
+      "delta": 455,
+      "reference": 17453,
+      "removed": [
+        "__SCK__tp_func_android_vh_mem_cgroup_handle_over_high",
+        "__fsverity_prepare_setattr",
+        "__nf_ct_ext_find",
+        "__traceiter_android_vh_mem_cgroup_handle_over_high",
+        "__tracepoint_android_vh_mem_cgroup_handle_over_high",
+        "__tty_port_tty_hangup",
+        "cad_pid",
+        "drm_gpuva_gem_unmap_ops_create",
+        "drm_gpuva_interval_empty",
+        "drm_gpuva_manager_destroy",
+        "drm_gpuva_manager_init",
+        "drm_gpuva_prefetch_ops_create",
+        "drm_gpuva_sm_map",
+        "drm_gpuva_sm_map_ops_create",
+        "drm_gpuva_sm_unmap",
+        "drm_gpuva_sm_unmap_ops_create",
+        "rcu_momentary_dyntick_idle",
+        "scsi_scan_host_selected",
+        "secure_tcp_seq",
+        "secure_tcpv6_seq",
+        "secure_tcpv6_ts_off"
+      ],
+      "report_match": true
+    },
+    "extra_btf": {
+      "baseline_differences": {
+        "f2fs_sb_info": {
+          "new_bytes": [
+            4680
+          ],
+          "new_sha256": [
+            "6f1111d5c32d48e7c45f2cdd57aed638025db3a12238268636804ace15d2d140"
+          ],
+          "old_bytes": "4576",
+          "old_sha256": "0929062f0681ca652a8bda66e1195b7418d91ddbd1dab76c01c80ab0b50209d0"
+        }
+      },
+      "reference_35_reproduced": true,
+      "rows": 115,
+      "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+      "types": 164541,
+      "types_unavailable": [
+        "f2fs_cp_control",
+        "f2fs_gc_thread",
+        "hci_dev",
+        "l2cap_chan",
+        "mhi_controller",
+        "mhi_device",
+        "module_layout",
+        "rfcomm_dev",
+        "ufs_hba_capabilities",
+        "usb_serial",
+        "usb_serial_port",
+        "xhci_port_regs"
+      ],
+      "wb_members_absent": true,
+      "zram_types": {
+        "zcomp": [
+          {
+            "bytes": 32,
+            "members": [
+              "stream",
+              "name",
+              "node"
+            ],
+            "sha256": "5dbdfdd1cb313a373f87a54f48dac463a2851ffc08ac7adcf6f6d9d78da77651"
+          }
+        ],
+        "zram": [
+          {
+            "bytes": 264,
+            "members": [
+              "table",
+              "mem_pool",
+              "comps",
+              "disk",
+              "init_lock",
+              "limit_pages",
+              "stats",
+              "disksize",
+              "comp_algs",
+              "num_active_comps",
+              "claim"
+            ],
+            "sha256": "28b1c82bbd3c973cda9960b5343a4f1b06dedfd684367c26486dacc7de3acabb"
+          }
+        ],
+        "zram_stats": [
+          {
+            "bytes": 88,
+            "members": [
+              "compr_data_size",
+              "failed_reads",
+              "failed_writes",
+              "notify_free",
+              "same_pages",
+              "huge_pages",
+              "huge_pages_since",
+              "pages_stored",
+              "max_used_pages",
+              "writestall",
+              "miss_free"
+            ],
+            "sha256": "beaa01c6f3a01a4cd26d56ad648f20e99e37dfd75236db93b3827d561d3d88a6"
+          }
+        ],
+        "zram_table_entry": [
+          {
+            "bytes": 16,
+            "members": [
+              "",
+              "flags"
+            ],
+            "sha256": "d27d8bf034d142c380aa1a1dd87c0c1583149fce1032c268dea2e28ca2a066a2"
+          }
+        ],
+        "zs_pool": [
+          {
+            "bytes": 2200,
+            "members": [
+              "name",
+              "size_class",
+              "handle_cachep",
+              "zspage_cachep",
+              "pages_allocated",
+              "stats",
+              "shrinker",
+              "free_work",
+              "lock",
+              "compaction_in_progress"
+            ],
+            "sha256": "62138dda42d84d33b2f774c2f58efeba770475dd1f1c10d7413b5000a2d2b587"
+          }
+        ],
+        "zspage": [
+          {
+            "bytes": 56,
+            "members": [
+              "",
+              "inuse",
+              "freeobj",
+              "first_page",
+              "list",
+              "pool",
+              "lock"
+            ],
+            "sha256": "a62f1dfbc06a8edd1ecb0d3e22d02eff60b509d96e8b2e56bfe021faabf2d1b0"
+          }
+        ]
+      }
+    },
+    "gki": {
+      "conditional_denials": {
+        "no_rom_key": {
+          "restricted_exports": 0,
+          "restricted_imports": 0
+        },
+        "system_trusted": {
+          "restricted_exports": 0,
+          "restricted_imports": 0
+        }
+      },
+      "denials_same_as_job": true,
+      "dlkm_inventory_matches": true,
+      "protected_exports_count": 512,
+      "unprotected_count": 0,
+      "vendor_boot_inventory_matches": true
+    },
+    "historical_checks_match_job": true,
+    "historical_checks_recomputed": {
+      "actual_btf_matches_record": true,
+      "exact_rc2_linked_exports": false,
+      "exact_rc2_selected_btf": true,
+      "lz4_exact_genksyms_lz4": true,
+      "lz4_exact_genksyms_lz4hc": true,
+      "lz4_exact_object_and_linked_CRCs": true,
+      "zstd_exact_genksyms_zstd_common_module": true,
+      "zstd_exact_genksyms_zstd_compress_module": true,
+      "zstd_exact_genksyms_zstd_decompress_module": true,
+      "zstd_exact_object_and_linked_CRCs": true
+    },
+    "ikconfig_exact": true,
+    "kmi": {
+      "13.1": {
+        "direct": 3,
+        "indirect": 1,
+        "k": 5634,
+        "missing": 3,
+        "missing_users": [
+          [
+            "cdc-acm.ko",
+            "__tty_port_tty_hangup",
+            "0x40151650"
+          ],
+          [
+            "rfcomm.ko",
+            "__tty_port_tty_hangup",
+            "0x40151650"
+          ],
+          [
+            "usbserial.ko",
+            "__tty_port_tty_hangup",
+            "0x40151650"
+          ]
+        ],
+        "n": 593,
+        "overlap": 11,
+        "wrong": 0
+      },
+      "13.2": {
+        "direct": 0,
+        "indirect": 0,
+        "k": 5651,
+        "missing": 0,
+        "missing_users": [],
+        "n": 593,
+        "overlap": 11,
+        "wrong": 0
+      },
+      "early_13.2": {
+        "direct": 0,
+        "indirect": 0,
+        "k": 3288,
+        "missing": 0,
+        "n": 399,
+        "overlap": 0,
+        "wrong": 0
+      }
+    },
+    "legacy_users": {
+      "13.1": {
+        "__tty_port_tty_hangup": [
+          "cdc-acm.ko",
+          "rfcomm.ko",
+          "usbserial.ko"
+        ],
+        "blk_mq_quiesce_queue_nowait": [
+          "virtio_blk.ko"
+        ],
+        "device_find_any_child": [
+          "bluetooth.ko"
+        ],
+        "mhi_prepare_for_transfer_autoqueue": [
+          "qrtr-mhi.ko"
+        ]
+      },
+      "13.2": {
+        "__tty_port_tty_hangup": [],
+        "blk_mq_quiesce_queue_nowait": [],
+        "device_find_any_child": [],
+        "mhi_prepare_for_transfer_autoqueue": []
+      }
+    },
+    "matches_local_after_ports": {
+      "arch/arm64/mm/contpte.c": true,
+      "drivers/block/zram/Kconfig": true,
+      "drivers/block/zram/Makefile": true,
+      "drivers/block/zram/zram_drv.c": true,
+      "drivers/block/zram/zram_drv.h": true,
+      "drivers/of/fdt.c": true,
+      "fs/mbcache.c": true,
+      "fs/namespace.c": true,
+      "fs/stat.c": true,
+      "init/main.c": true,
+      "kernel/module/Makefile": true,
+      "kernel/module/gki_module.c": true,
+      "kernel/module/main.c": true,
+      "kernel/module/signing.c": true,
+      "kernel/params.c": true,
+      "mm/Makefile": true,
+      "mm/zsmalloc.c": true,
+      "scripts/gen_gki_modules_headers.sh": true
+    },
+    "object_crcs": {
+      "lz4": 19,
+      "zstd": 48
+    },
+    "original_source_checks": {
+      "fs/namespace.c": true,
+      "fs/stat.c": true
+    },
+    "release_allowed": false,
+    "resolved_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "runtime_writeback": null,
+    "symbols": {
+      "__tty_port_tty_hangup": null,
+      "blk_mq_quiesce_queue_nowait": [
+        "0x76764e3a",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "device_find_any_child": [
+        "0x69c5f8ab",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "mhi_prepare_for_transfer_autoqueue": null,
+      "module_layout": [
+        "0x4e276f37",
+        "vmlinux",
+        "EXPORT_SYMBOL"
+      ],
+      "si_swapinfo": [
+        "0xec13c83c",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL",
+        "MINIDUMP"
+      ],
+      "tty_port_tty_vhangup": [
+        "0x36ff3bc9",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_readl": [
+        "0xeeaa1680",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_writel": [
+        "0x42986242",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_compact": [
+        "0x5da67adc",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_create_pool": [
+        "0xbcf1f0e6",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_destroy_pool": [
+        "0xc69b7ee5",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_free": [
+        "0x958df3ac",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_get_total_pages": [
+        "0xcbe56bc2",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_huge_class_size": [
+        "0x3d8baf3b",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_lookup_class_index": [
+        "0x5957cddb",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_malloc": [
+        "0xb29533ee",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_map_object": [
+        "0xc341ae6d",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_pool_stats": [
+        "0x7cceaf92",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "zs_unmap_object": [
+        "0x924c46f8",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "types_namespaces": {
+      "dlkm": {
+        "all_licenses_gpl_compatible": true,
+        "count_imports_from_vmlinux": {
+          "EXPORT_SYMBOL": 18852,
+          "EXPORT_SYMBOL_GPL": 11099,
+          "namespaced": 122
+        },
+        "missing_ns": []
+      },
+      "early": {
+        "all_licenses_gpl_compatible": true,
+        "count_imports_from_vmlinux": {
+          "EXPORT_SYMBOL": 10324,
+          "EXPORT_SYMBOL_GPL": 6709,
+          "namespaced": 35
+        },
+        "missing_ns": []
+      }
+    },
+    "wb_off_explicit": true,
+    "zram": {
+      "builtin_paths_ok": true,
+      "conditional": {
+        "direct": 0,
+        "indirect": 0,
+        "k": 5607,
+        "missing": 0,
+        "n": 591,
+        "overlap": 0,
+        "wrong": 0
+      },
+      "early_swap_export_ok": true,
+      "raw_expected_only": true,
+      "same_as_job": true,
+      "zs_gpl_crc_ok": true
+    }
+  },
+  "additional": {
+    "btf": {
+      "layouts": {
+        "LZ4HC_CCtx_internal": {
+          "d87be76b9394d5bc684b44be06086cf295f733ba6e303c0303001659e27ee138": 262200
+        },
+        "LZ4_streamDecode_u": {
+          "fa4924f81e1ec8509485e55ff710da1eb37291d0b3552b60b652313a2659a90a": 32
+        },
+        "LZ4_streamHC_u": {
+          "00993360c3c02081e54c47a4f8c545923a85fbff9c3d2c8ffba4addf76d157ae": 262200
+        },
+        "LZ4_stream_t_internal": {
+          "df6ebcf12e2c4b6812b2bf255467f96333ff0765cbf863ee653061879ffac7b4": 16416
+        },
+        "LZ4_stream_u": {
+          "d2fe850b7d1ea2a3bbcd491899c6ccc48b996958c3bd978b443e781d4cca39b2": 16416
+        },
+        "ZSTD_CCtx_params_s": {
+          "3785c6d7176327c8bbf1dc5c4c28b96ba1b9454225c1fab3894212685f5c0970": 224
+        },
+        "ZSTD_CCtx_s": {
+          "332c41fe9de2ddbd726a34abebc89880c38f308d6beecf12d911db0d5b0767cd": 5264
+        },
+        "ZSTD_CDict_s": {
+          "22ff5e86650841daab08f38ec3668b26eae665980de3a0a62d091f28ef61a774": 6080
+        },
+        "ZSTD_DCtx_s": {
+          "d7dfc26a440478dc08acced2185093973dbeaa5416f754969ea6a8b4c296016c": 95960
+        },
+        "ZSTD_DDict_s": {
+          "cc6f5f31a6e946131105b35fe1f7028fd67796221aceacaa1ef451617296b0e3": 27360
+        },
+        "ZSTD_MatchState_t": {
+          "252f97d94f30a2d181715f329ed6297fa0b7d8491e161f9e32ee2fc269e12ebb": 304
+        },
+        "ZSTD_inBuffer_s": {
+          "1fff31acb1b4de40a25a13ce42a26440d69a572ab72f3e7701639616417fa075": 24
+        },
+        "ZSTD_outBuffer_s": {
+          "7218e05a86b7f17056e2f4f42e41047d58e96734d244bfdef3843de7fe40ea06": 24
+        },
+        "address_space": {
+          "d4e04b60db5f3a275ffe889b2f67de03469d970bcd4beee417f8b627e8f17e2c": 240
+        },
+        "address_space_operations": {
+          "e4e71000af73d8efcc2b8d98ec5f7fb01ca22215d9cf0fbc646a970fdbf220d7": 160
+        },
+        "binder_proc": {
+          "cda6ee16520a56ab202a9326837d27b966d9122f2e3ab4c88824ca7e7e5ce4d5": 584
+        },
+        "bio": {
+          "fafe1f70deea0dfe3853867da0a00df001f2cd8a363865362445acb78279eae9": 160
+        },
+        "blk_mq_ops": {
+          "f328872b9037d3ee687f1fc37c6695b1dd50fb1dd20d94e3cdfd51466924aa4d": 152
+        },
+        "blk_mq_queue_data": {
+          "42a4c1184949c01f815a395daaaee8f43611e3956ba6a427b898e181e08f0c7e": 16
+        },
+        "bpf_map": {
+          "2cbbdb5598409972086a160a5a7f17803fcb528db5a56830bea3c988a085088c": 320
+        },
+        "bpf_prog": {
+          "943d1ce5d0d44b4285c7c0acf435e8d97b34fd0a52e14a03aff04ceb9e5cb536": 80
+        },
+        "cfs_rq": {
+          "624b7c1706071497f909875b037d8bb31ca2a6372cf7c5c509b62b4bfe4fe124": 384
+        },
+        "cgroup": {
+          "4bbb1e7ab9985cb0042248e5ce91d532effac2951bf968635b0ad21b4741cbb2": 1920
+        },
+        "cp_control": {
+          "3b47f7292037481abed382f543b87a77a4fc4da364cb1db8c8a6a33734eeaa4b": 32
+        },
+        "cpufreq_driver": {
+          "7a66fe7231f717eefc51fa91611210583e1928f24aea2716a0dd05364042c66e": 208
+        },
+        "cpufreq_governor": {
+          "2d3bf29ff08d829afc9fe383ff321c2adaa1f667dcdd5daa65dd77c23ba3d9fc": 104
+        },
+        "cpufreq_policy": {
+          "fd1d0f05354a8995ff8cc152159867336dbb5c78d39c00c5b62b07c4424266da": 760
+        },
+        "cpuidle_driver": {
+          "bdf7a3bd51733b32668356b574a508fafe0beb50811c303e445461d113eef131": 1096
+        },
+        "cred": {
+          "39738568ea94a81a72499a9a8a6bb53c1e659b6f84eec5fb76c691edf544f449": 184
+        },
+        "device": {
+          "0773e8b089bdd57d269f8bf1f74f55af330b8a7bfb7c3595178a9b65c172e9c9": 936
+        },
+        "dma_buf": {
+          "c90ef736fefd1946b97f858543c25ab5cf4066476a13301e033e35dfa445731f": 256
+        },
+        "driver_private": {
+          "c0e04baab767042ca577700abf9e3b48127d083d5d7eedb6c97364b3f8b59ffe": 184
+        },
+        "drm_connector": {
+          "598a72c4ac9920b2181b4e57dac66996df78b028dc17344da928e7d4ab74a8f9": 2512
+        },
+        "drm_crtc": {
+          "2ab5453ee7dff73fecea7b25f19e6d84de0de153b05a39032e21225883ea0357": 2176
+        },
+        "drm_device": {
+          "70e967990d94960d31a531be550f14c9b1e08ea18194db4b282728afa37886fb": 1832
+        },
+        "f2fs_gc_kthread": {
+          "1ec3cc77948dd986fddce38a75d2da70899bd407c708ca66721f974c118b834a": 96
+        },
+        "f2fs_inode_info": {
+          "a1dc027dfdd81088388a7237626b87ee4ce81cea3993774e7df727b7bf739a1a": 1472
+        },
+        "f2fs_sb_info": {
+          "6f1111d5c32d48e7c45f2cdd57aed638025db3a12238268636804ace15d2d140": 4680
+        },
+        "file": {
+          "0fd069c995bcf68d05fb9714c289a0cbd9f591d861d0b233fd124c35dc993f6c": 264
+        },
+        "file_operations": {
+          "16327b24a36623a52f292d12edd63d59b3f1ebef8c02168a09fec181f0777984": 264
+        },
+        "folio": {
+          "eced6298c23b24e4b797f3a6cbea90bdff7b316fbba27f6ce3501aab47bf9fd8": 192
+        },
+        "freq_qos_request": {
+          "36f3d28e7ba31007e80ae94bcfe80f737e6160285c4357045af353eb9298c5ef": 64
+        },
+        "gendisk": {
+          "735cd2644e0d4d6b508e37850db64921c675bd6d910d424a9d9fc6c520cc8c4e": 696
+        },
+        "icc_path": {
+          "5a6b039356205f2475c4ab76f01ea6c71ec39b679438da006e177163ab037e32": 16
+        },
+        "inode": {
+          "c684b7d175f090d8dd9ebbb9a3cb083acdf6757b204e18ae654d1be137226674": 704
+        },
+        "iommu_domain": {
+          "9e10c13221b556aaf55f72a74adffd3933c7e51c642ac17f7c04580eb12154cd": 88
+        },
+        "iova_domain": {
+          "d715b2c3f119bbb6b4e6b6a51f6a16d7d1152edd1a7e0fd8f40ee73addd505d1": 136
+        },
+        "mm_struct": {
+          "2556bf255d139346c3de6e730e788c73de36c8e1c9c60b4d9b61128cbbd69673": 1216
+        },
+        "module": {
+          "827384424bd9814bee96f94fdeb3bea059ae205307e55e57904014782a60f7f2": 1536
+        },
+        "net_device": {
+          "71aa79caafbfe13b71159d83a5e369e5dc69a683d1749bda0f7ee8e45dd447ec": 2688
+        },
+        "nf_hook_ops": {
+          "39f9da41b9db176ed5923560e67a7468139b3378f577f9ec522b1935b35f1532": 40
+        },
+        "page": {
+          "fba408beeb42a3c49d5c0340e108e6e08e0e56552333b61a8e5a227a2eba5eb4": 64
+        },
+        "request": {
+          "c745d4b359593d16dda7057437ec333b3f9899ad86c639b1e60667d04362efa3": 288
+        },
+        "request_queue": {
+          "7b21252f63dcfb496d8a6d1e09fb4653c579d9bc36a13e5bb4336eafe571ae56": 1168
+        },
+        "rq": {
+          "511ce21ab0d2bc780e1ab0e2b6d0e22828837da0458b85901d70bf670c4c5ef3": 3840
+        },
+        "sched_entity": {
+          "7f730793323c94fc7246e1c7f9d88dc3870fb8f21671ada48cbf71e0b4f3f3b9": 320
+        },
+        "size_class": {
+          "d4baa740afe1b06a994f7c4f0cced9b749bd1cd9a7979e0d66aa07dab981c4d2": 320
+        },
+        "sk_buff": {
+          "6b9d0482ccd5002fc110e2b0b0b0e26706f76e3b981fc33bfba96df1de60e6b9": 240
+        },
+        "sock": {
+          "61006c7761c75ea368a859fc01c1b3873638fa1271737f9a6f8e3d7223966ef6": 856
+        },
+        "super_block": {
+          "a2d5a941a8866ab8167b9248f10bb1aedcc685cb1c3012580d16667990820cec": 1536
+        },
+        "swap_info_struct": {
+          "b447ec9e3f1106e24c0b664e53a9b00d0ec214b7201de3952325916bfe2e2cd2": 448
+        },
+        "task_group": {
+          "134633282960b815553232a6bcfab648cf66c678260d76b16afbb1ce74303279": 512
+        },
+        "task_struct": {
+          "f933e4ec7f05b39c73045c474643f28534b4a72e67102f9b0b42970a729c0915": 4800
+        },
+        "thermal_cooling_device": {
+          "691de48458c3d9e9c612677d0341b4999d09b34388a7a705bb5188aec1c6950b": 1088
+        },
+        "thermal_governor": {
+          "537277ef6e6d940c9be77d5914f5829f91ec574489cb83d3ff9f2fb7c10bbcc3": 72
+        },
+        "thermal_instance": {
+          "0abc526f43770fcdf7019937b777d5e21b5892b4209c5153f311380d4fcdf007": 232
+        },
+        "thermal_trip": {
+          "70f06a876bd3dd4eb67b1cce374ef286055d27e7f55b4236b79465a450af6868": 24
+        },
+        "thermal_zone_device": {
+          "04ace17dc807a85a6e7529c901c69a5e82fadb5499ffa8074c3aaf1397ae1f58": 1392
+        },
+        "thermal_zone_device_ops": {
+          "b09223743dcdec7efda623ecf695a812152fa13ecbd8734e209a2ec9c115afb0": 104
+        },
+        "tty_driver": {
+          "c4406e446a4deb932a86daaec75d6c56721dc0312e32dcc4ee4d162b15da8a98": 200
+        },
+        "tty_port": {
+          "b2c8b67780d8480eb99ee23ee864342e88669246adb3babe5f1675be400c05a9": 448
+        },
+        "tty_port_operations": {
+          "5d9e3d89366a898da648f989f65503547063cf1cd3e149fad2dbdeba5a200616": 48
+        },
+        "tty_struct": {
+          "933f1a7653881921b326f5f50b8417c46ac5275f288b6766be8698bc89ed6af7": 792
+        },
+        "ufs_clk_info": {
+          "e202403b9d071179463fc1421e0ad687a5f02442dc31b46ecdc477e5ca002409": 48
+        },
+        "ufs_dev_info": {
+          "99d3a3df5bdf068c235f75526403109f532615fbcbacfa3552c4bb9cf79bb049": 64
+        },
+        "ufs_hba": {
+          "e56a6f86de0f6a222d0f3a6cec38051a3150ef758410681a2aa6e36e093182ec": 5360
+        },
+        "ufs_hba_monitor": {
+          "14081cd82b08dbc3031766a3f9d8d002b0b8b1550d967fccd0aebe5d259036b4": 144
+        },
+        "ufs_hba_variant_ops": {
+          "8cf7896559d259205ad6491741cb177495cb306a63265801f74e5876027c83a9": 232
+        },
+        "ufs_pa_layer_attr": {
+          "0e0bf0dbc871c6178fbb234494032884b5c298f0c5cb0b58b83a94cc18215170": 28
+        },
+        "ufshcd_lrb": {
+          "c5a776b60f393f2fa5280991e88436b69fb2b252a704393a45c4f16ffa1fe483": 152
+        },
+        "usb_composite_dev": {
+          "9a5932b2cb67f451953fa53c5e31308420d1e6bcb2462b030db1c6bdaff7829c": 512
+        },
+        "usb_composite_driver": {
+          "400bfe526a8d7e33784a95f6f1c4bcb9881f1f0cce6b1a6aa212d7622d2b32fc": 336
+        },
+        "usb_device": {
+          "ee1ce524cb86718801392ff309607db76e36c96f66ec94f964042ed45897f544": 1592
+        },
+        "usb_driver": {
+          "a99e766322495450d6f0a553cf545af854f6fc84793c533ecd060b20c0bbd24a": 336
+        },
+        "usb_ep": {
+          "cc89b051d2b918d5b3bd162b04c1018eaacd2789b982c7aed8cea14165f35158": 80
+        },
+        "usb_function": {
+          "0015a6db10b439ff4f9d48b09bb520c3ed6d7f89066702df656a04c8214b126f": 224
+        },
+        "usb_gadget": {
+          "efb412faeb101ece46f49171ad8c7f08f03d07ecba0a0b67282d15b37db18b76": 1096
+        },
+        "usb_hcd": {
+          "d8eafd171c22844c15183e6e73aca0e9c214ff2712fd401aea275326c853da44": 736
+        },
+        "usb_interface": {
+          "de0a54d4ebe99b07b85735f8f63850bff066d2b00cd8edb5c5d3940b42079dde": 1120
+        },
+        "usb_request": {
+          "da33c7de876c6ca6356e76cb57ddd087f40bc94ad9c4209962dc6b331ee7e9eb": 104
+        },
+        "vm_area_struct": {
+          "39679a1daf4c29cb7cba13fb0d3ffa337660037680eec3fd4a774d7838548232": 200
+        },
+        "work_struct": {
+          "f0d71ddf3b9a042834977018a62d47ea5988d81d2ce3943dfe9578c4de773235": 48
+        },
+        "xhci_hcd": {
+          "d03dbad055ded6570b932ae7397037fa9cfbb54c9102e4d6b5d668925613f36c": 2888
+        },
+        "xhci_hub": {
+          "c7b9840284a95acbffb12237d17ac67b0731e1fcf12e97dfbc75b64414989186": 72
+        },
+        "xhci_op_regs": {
+          "a0ae38eba2e94eac59f20b8e0d55678b77c06fc5ece7531f906d7f90f04bd9e0": 5104
+        },
+        "xhci_port": {
+          "4a9b155d7a0fb96647837dd6251650259802f3a67dc6bcbc76adbfb175721dc4": 120
+        },
+        "xhci_virt_device": {
+          "20c8a29e3e051b89e4f47102cf8376b3e24064cccc2bcd945d9ae8722c78528e": 4800
+        },
+        "zcomp": {
+          "5dbdfdd1cb313a373f87a54f48dac463a2851ffc08ac7adcf6f6d9d78da77651": 32
+        },
+        "zram": {
+          "28b1c82bbd3c973cda9960b5343a4f1b06dedfd684367c26486dacc7de3acabb": 264
+        },
+        "zram_stats": {
+          "beaa01c6f3a01a4cd26d56ad648f20e99e37dfd75236db93b3827d561d3d88a6": 88
+        },
+        "zram_table_entry": {
+          "d27d8bf034d142c380aa1a1dd87c0c1583149fce1032c268dea2e28ca2a066a2": 16
+        },
+        "zs_pool": {
+          "62138dda42d84d33b2f774c2f58efeba770475dd1f1c10d7413b5000a2d2b587": 2200
+        },
+        "zspage": {
+          "a62f1dfbc06a8edd1ecb0d3e22d02eff60b509d96e8b2e56bfe021faabf2d1b0": 56
+        },
+        "zstd_ctx": {
+          "901e8bba40cdc8239f629214eec3eb57e5628cea284400d3efa2d5f788679095": 32
+        }
+      },
+      "matched_to": {
+        "343": {
+          "compared": 103,
+          "different": [
+            "f2fs_sb_info"
+          ],
+          "equal": 102
+        },
+        "348": {
+          "compared": 103,
+          "different": [
+            "f2fs_sb_info"
+          ],
+          "equal": 102
+        },
+        "stock": {
+          "compared": 91,
+          "different": [
+            "ZSTD_CCtx_params_s",
+            "ZSTD_CCtx_s",
+            "ZSTD_CDict_s",
+            "ZSTD_DCtx_s",
+            "ZSTD_DDict_s",
+            "gendisk",
+            "sched_entity",
+            "task_struct",
+            "thermal_governor",
+            "thermal_zone_device"
+          ],
+          "equal": 81
+        }
+      },
+      "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+      "type_count": 164541,
+      "writeback_named_functions_found": [],
+      "zram_func_names": [
+        "zcomp_create",
+        "zram_add",
+        "zram_exit",
+        "zram_free_page",
+        "zram_init",
+        "zram_open",
+        "zram_read_from_zspool",
+        "zram_remove",
+        "zram_remove_cb",
+        "zram_reset_device",
+        "zram_slot_free_notify",
+        "zram_slot_lock",
+        "zram_submit_bio",
+        "zs_create_pool"
+      ]
+    },
+    "configs_identical": true,
+    "export_old_changes": {
+      "crc": {
+        "changed": 311,
+        "needed_by_13_2": []
+      },
+      "kind": {
+        "changed": 0,
+        "needed_by_13_2": []
+      },
+      "namespace": {
+        "changed": 0,
+        "needed_by_13_2": []
+      },
+      "provider": {
+        "changed": 0,
+        "needed_by_13_2": []
+      }
+    },
+    "exports_stock": {
+      "all": {
+        "also_stock": 3565,
+        "crc_diff_vs_stock": [],
+        "different_vs_343": [
+          "tty_port_tty_vhangup",
+          "xhci_portsc_readl",
+          "xhci_portsc_writel"
+        ],
+        "from_kernel": 3576,
+        "only_350_vs_stock": [
+          "zs_compact",
+          "zs_create_pool",
+          "zs_destroy_pool",
+          "zs_free",
+          "zs_get_total_pages",
+          "zs_huge_class_size",
+          "zs_lookup_class_index",
+          "zs_malloc",
+          "zs_map_object",
+          "zs_pool_stats",
+          "zs_unmap_object"
+        ],
+        "only_stock_vs_350": [],
+        "symbols": 5651
+      },
+      "common_count": 16801,
+      "early": {
+        "also_stock": 2344,
+        "crc_diff_vs_stock": [],
+        "different_vs_343": [],
+        "from_kernel": 2344,
+        "only_350_vs_stock": [],
+        "only_stock_vs_350": [],
+        "symbols": 3288
+      },
+      "only_350": 754,
+      "only_stock": 5,
+      "shared_crc_unequal": 34,
+      "stock_count": 16806
+    },
+    "gki": {
+      "protected_source_count": 512,
+      "protected_source_match": true
+    },
+    "modinfo_files": [
+      "zsmalloc.file=mm/zsmalloc",
+      "lz4k.file=crypto/lz4k",
+      "lz4kd.file=crypto/lz4kd",
+      "zram.file=drivers/block/zram/zram"
+    ],
+    "module_layout": {
+      "crc": "0x4e276f37",
+      "mismatches": []
+    },
+    "registered_paths": [
+      "kernel/mm/zsmalloc.ko",
+      "kernel/crypto/lz4k.ko",
+      "kernel/crypto/lz4kd.ko",
+      "kernel/drivers/block/zram/zram.ko"
+    ],
+    "sig_key_generated": true,
+    "source_matches": {
+      "android/abi_gki_protected_exports_aarch64": true,
+      "certs/Makefile": true,
+      "crypto/Makefile": true,
+      "crypto/lz4k.c": true,
+      "crypto/lz4kd.c": true,
+      "drivers/tty/tty_port.c": true,
+      "drivers/usb/host/xhci.c": true,
+      "fs/f2fs/f2fs.h": true,
+      "include/linux/tty_port.h": true,
+      "kernel/module/gki_module.c": true,
+      "kernel/module/main.c": true,
+      "kernel/module/signing.c": true
+    },
+    "zs_importers": {
+      "zs_compact": [
+        "zram.ko"
+      ],
+      "zs_create_pool": [
+        "zram.ko"
+      ],
+      "zs_destroy_pool": [
+        "zram.ko"
+      ],
+      "zs_free": [
+        "zram.ko"
+      ],
+      "zs_get_total_pages": [
+        "zram.ko"
+      ],
+      "zs_huge_class_size": [
+        "zram.ko"
+      ],
+      "zs_lookup_class_index": [
+        "zram.ko"
+      ],
+      "zs_malloc": [
+        "zram.ko"
+      ],
+      "zs_map_object": [
+        "zram.ko"
+      ],
+      "zs_pool_stats": [
+        "zram.ko"
+      ],
+      "zs_unmap_object": [
+        "zram.ko"
+      ]
+    }
+  }
+}

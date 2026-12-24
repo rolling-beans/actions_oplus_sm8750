@@ -1,0 +1,205 @@
+{
+  "scope": "Offline replay. No external setup scripts, no external companion .c/.h files, no kernel build or device test.",
+  "head_sha": "75d2639071783cc83121cef5879d288c7f33ef19",
+  "head_tree": "eb8e919a8cc3c4397d13eb57893dc1da874af727",
+  "base_tree_kernel": "8f12f959881fee24561feb0be11efdb8a08f02ac",
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "patch": "GNU patch 2.8",
+  "tests": {
+    "groups": {
+      "dependency_kmi": 13,
+      "zstd_r2": 7,
+      "lz4_r2": 13,
+      "production_refresh": 19,
+      "dependency_versions": 24,
+      "susfs_kallsyms_verify": 3,
+      "dodge_gate": 14,
+      "dodge_candidates": 5,
+      "dodge_susfs": 7
+    },
+    "runs": [
+      "before publication",
+      "clean checkout after publication"
+    ],
+    "per_run": {
+      "passed": 105,
+      "skipped": 0,
+      "failed": 0,
+      "reference_kmi": 5,
+      "original_sha256": 93,
+      "r31_sha256": 23,
+      "python_parse": 27,
+      "bash_parse": 46
+    }
+  },
+  "step13": {
+    "receipts": {
+      "susfs-patch.sha256": "b250351afea869ece5240da9a4bd555b59d2f2b7bf4df5979c6c47d0e3d5a1fe",
+      "susfs-context.json": "2a7641c9b00195ceef28a2fe0083e80a43fe23611f7ec422b3e0094904a86103",
+      "susfs-dry-run.txt": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
+      "susfs-apply.txt": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97"
+    },
+    "context_sha256": "3e6fc3797a4bf41925724e8c7610acb354d041533b5101f5c3bb6a52029fc2c4",
+    "hunks": 134,
+    "fuzz": 0,
+    "offsets_per_pass": 54,
+    "files_identical_git_vs_patch_bytes_and_modes": 28,
+    "restored_to_inputs_after_preparatory_commands": 28,
+    "rejected": [
+      "second application",
+      "changed input"
+    ],
+    "receipt": {
+      "revision": "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+      "source_sha256": "ace42d559166afc5b660d4308f2f710d3e1948fa601cdb47c64effe09a3bba65",
+      "adapted_sha256": "901afe3073d4dcf9ea8bbaee986d08cef78d63acec67cce1c39692bfc0fc40b0",
+      "payload_identical": true,
+      "before": {
+        "fs/namespace.c": "dd3074ccac001a65fa822f0fb94ce24d267543dba48637c325849667fba1306f",
+        "fs/stat.c": "8d840e90bea0992c0199c8ab10c20de1ced448a35be697e13f4b6a970b9480ca"
+      },
+      "after": {
+        "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
+        "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f"
+      },
+      "log_sha256": {
+        "dry-run": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
+        "apply": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97"
+      },
+      "reverse_checked": true
+    }
+  },
+  "series_and_ports": {
+    "phases": [
+      "polly",
+      "crypto",
+      "unicode",
+      "bore",
+      "opt",
+      "ntsync",
+      "ipc",
+      "lrng",
+      "bbr3"
+    ],
+    "series_matches": 34,
+    "before_ports_vs_offline_349": {
+      "previous_entries": 82368,
+      "entries": 82369,
+      "added": [
+        "50_add_susfs_in_gki-android15-6.6.patch"
+      ],
+      "changed": [
+        "block/ioprio.c",
+        "drivers/input/input.c",
+        "fs/Makefile",
+        "fs/exec.c",
+        "fs/namei.c",
+        "fs/namespace.c",
+        "fs/notify/fdinfo.c",
+        "fs/open.c",
+        "fs/proc/base.c",
+        "fs/proc/bootconfig.c",
+        "fs/proc/fd.c",
+        "fs/proc/task_mmu.c",
+        "fs/proc_namespace.c",
+        "fs/read_write.c",
+        "fs/readdir.c",
+        "fs/stat.c",
+        "fs/statfs.c",
+        "fs/super.c",
+        "kernel/reboot.c",
+        "kernel/sys.c",
+        "mm/memory.c",
+        "scripts/kallsyms.c",
+        "scripts/link-vmlinux.sh",
+        "security/selinux/avc.c",
+        "security/selinux/hooks.c",
+        "security/selinux/selinuxfs.c",
+        "security/selinux/ss/services.c",
+        "security/selinux/status.c"
+      ],
+      "removed": []
+    },
+    "after_ports": {
+      "entries": 82370,
+      "changed": 36,
+      "added": [
+        "lib/zstd/common/bmi2.h"
+      ],
+      "removed": []
+    },
+    "port_results": {
+      "zstd-port.json": {
+        "sha256": "c7e2fbabe8d00bc6995963e50568a248498b8f7532c983cf9038ef785772b816",
+        "matches_previous_offline": true
+      },
+      "lz4-port.json": {
+        "sha256": "c13f8282ce06d87e0a9b6eff7688beddd5432a063bdc007018c7ca351a19f798",
+        "matches_previous_offline": true
+      },
+      "lz4-source.json": {
+        "sha256": "31591c5d64ef310f234201a0b5ba019c2a2ddea0868bb237cc4eb2004e99369f",
+        "matches_previous_offline": true
+      },
+      "lz4-host-tests.json": {
+        "sha256": "94908e3e3ee6eb7584b97f7c77943ef62f1cb9668d8286dfd7916f6f54ab218f",
+        "matches_previous_offline": true
+      },
+      "zstd-literal-capacity.log": {
+        "sha256": "42bc64812b92ce9d87a25a33ee928ab64b67191d08b07e50df1488712e9cfd7b",
+        "matches_previous_offline": true
+      }
+    },
+    "after_vfs": {
+      "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
+      "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f"
+    },
+    "host_lz4": {
+      "block_decode_checks": 2560,
+      "destsize_cross_checks": 16,
+      "dictionary_cross_checks": 8,
+      "encoded_blocks": 320,
+      "hc_allocation_checks": 9,
+      "input_mode_cases": 160,
+      "kernel_macro_collision_stubs": [
+        "current",
+        "noinline"
+      ],
+      "limits": [
+        "host x86_64 C paths only",
+        "ARM64 wrappers tested without NEON acceleration",
+        "canary checks are not sanitizer or full memory-safety proof"
+      ],
+      "max_static_or_bounded_host_stack_frame": {
+        "baseline": 496,
+        "candidate": 544
+      },
+      "ring_wraps": 60,
+      "status": "PASS",
+      "stream_blocks": 1152,
+      "stream_cases": 12,
+      "versions": [
+        11000,
+        11101
+      ],
+      "workspaces": [
+        {
+          "fast": 16416,
+          "hc": 262200,
+          "ring_margin": 14
+        },
+        {
+          "fast": 16416,
+          "hc": 262200,
+          "ring_margin": 64
+        }
+      ]
+    },
+    "host_zstd_literal": "ZSTD_LITERAL_CAPACITY_0_7_REJECT_8_ROUNDTRIP_PASS",
+    "changed_by_tool": {
+      "lz4": 4,
+      "zstd": 33
+    }
+  }
+}

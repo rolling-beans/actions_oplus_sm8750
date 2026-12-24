@@ -1,0 +1,6 @@
+candidate + 13.1 | modules=593 symbols=5634 missing_names=1 crc_errors=0 overlap=11
+  MISSING  cdc-acm.ko -> __tty_port_tty_hangup 0x40151650
+  MISSING  rfcomm.ko -> __tty_port_tty_hangup 0x40151650
+  MISSING  usbserial.ko -> __tty_port_tty_hangup 0x40151650
+  INDIRECT ftdi_sio.ko
+  REVIEW duplicate providers in vmlinux and: ['zsmalloc.ko']

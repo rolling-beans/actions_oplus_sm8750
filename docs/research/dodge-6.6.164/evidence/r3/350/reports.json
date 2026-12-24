@@ -1,0 +1,1374 @@
+{
+  "btf-delta.json": {
+    "actual_count": 35,
+    "delta": {},
+    "reference_count": 35
+  },
+  "config-delta.json": {
+    "canonical_sha256": "28097c495701113a8b86135fd9d92dcfb6598d731436cbfe8ebd96a411e7c6f7",
+    "changes_from_343": {
+      "CONFIG_ANDROID_WRAPFD_KUNIT_TEST": [
+        null,
+        "n"
+      ],
+      "CONFIG_ARM64_ERRATUM_2738461": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_ERRATUM_3821522": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT": [
+        null,
+        "y"
+      ],
+      "CONFIG_CMDLINE": [
+        "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard\"",
+        "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc\""
+      ],
+      "CONFIG_HZ": [
+        "300",
+        "250"
+      ],
+      "CONFIG_HZ_250": [
+        "n",
+        "y"
+      ],
+      "CONFIG_HZ_300": [
+        "y",
+        "n"
+      ],
+      "CONFIG_NTFS_FS": [
+        "n",
+        null
+      ],
+      "CONFIG_ROHM_BU27034": [
+        "n",
+        null
+      ],
+      "CONFIG_TCP_AO": [
+        null,
+        "n"
+      ],
+      "CONFIG_ZRAM_DEF_COMP": [
+        "\"lz4kd\"",
+        "\"lzo-rle\""
+      ],
+      "CONFIG_ZRAM_DEF_COMP_DEFLATE": [
+        "n",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZ4K": [
+        "n",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZ4KD": [
+        "y",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+        "n",
+        "y"
+      ]
+    },
+    "required_mismatches": {},
+    "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+  },
+  "dependency-versions-final.json": {
+    "dynamic": {
+      "autofdo": {
+        "bytes": 3426960,
+        "commit": "f2f2b781cc4e4e4ab9720dc08a083a9380b4b483",
+        "enabled": true,
+        "path": "android/gki/aarch64/afdo/kernel.afdo",
+        "repository": "https://android.googlesource.com/kernel/common",
+        "requested_ref": "refs/heads/android15-6.6",
+        "sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+        "url": "https://android.googlesource.com/kernel/common/+/f2f2b781cc4e4e4ab9720dc08a083a9380b4b483/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
+      },
+      "bakasu": {
+        "actual_driver_version_code": 35337,
+        "commit": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+        "commit_count": 4637,
+        "committed_at": "2026-12-19T17:22:54+08:00",
+        "describe": "07ca95c7-dirty",
+        "enabled": true,
+        "repository": "https://github.com/Baka-SU/BakaSU.git",
+        "requested_ref": "refs/heads/main",
+        "shallow": false,
+        "tree": "d0e624f624cd26bb6bc6e7d0c76ab05370b7058e"
+      },
+      "baseband_guard": {
+        "commit": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+        "commit_count": null,
+        "committed_at": "2026-03-29T20:28:33+08:00",
+        "describe": "a5b57f1",
+        "enabled": true,
+        "repository": "https://github.com/cctv18/Baseband-guard.git",
+        "requested_ref": "refs/heads/master",
+        "shallow": true,
+        "tree": "079b754a93d1711585d7f5a0a4d4769f00c3486c"
+      },
+      "nomount": {
+        "commit": "1cc85ff017b1156770cf884b32e19748c54c64c6",
+        "commit_count": 877,
+        "committed_at": "2026-12-18T15:55:37-04:00",
+        "describe": "v2.4.0-2-g1cc85ff",
+        "driver_base_version": "24",
+        "enabled": true,
+        "module_version": "v2.4.0",
+        "repository": "https://github.com/maxsteeel/nomount.git",
+        "requested_ref": "refs/heads/dev",
+        "shallow": false,
+        "source_driver_version": "24 (877)",
+        "tree": "1b5d029af337afe87d8161a72b0e9ae53077d6f5"
+      },
+      "susfs": {
+        "commit": "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+        "commit_count": null,
+        "committed_at": "2026-12-18T19:30:20+08:00",
+        "describe": "5391c3b",
+        "enabled": true,
+        "repository": "https://gitlab.com/simonpunk/susfs4ksu.git",
+        "requested_ref": "refs/heads/gki-android15-6.6",
+        "shallow": true,
+        "source_version": "v2.4.0",
+        "tree": "c6a86fbb72e0441725f7c7e6cda52e7cb0676098"
+      },
+      "vpnhide": {
+        "commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+        "commit_count": null,
+        "committed_at": "2026-12-06T11:50:34+03:00",
+        "describe": "6022782",
+        "enabled": true,
+        "private_header_sha256": "496f48ca2edb0c3f51f47757f57bc9fd29b36e5845b053976e56b5ba0b934e5f",
+        "public_header_sha256": "4ffc010bbf85f757a1092743624820dfc2a6fbcb4891550b70683cf3eecf6e1b",
+        "release_published_at": "2026-12-06T08:51:16Z",
+        "release_tag": "v3.1.1",
+        "repository": "https://github.com/soranerai/vpnhide_next_backend.git",
+        "requested_ref": "refs/tags/v3.1.1",
+        "shallow": true,
+        "tree": "5feb0cdb0c2a758a01cd2168a4d98ee45f59d2c9",
+        "uapi_sha256": "6a136ed8f3e5e4fb94394b3f97fc1002be620a67ec4efe32b00d2e6304ead5f4",
+        "version_code": 30101
+      }
+    },
+    "fixed": {
+      "anykernel3": {
+        "commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+        "status": "selected_for_packaging"
+      },
+      "build_tools": {
+        "commit": "434f141b6d22a773a163fa9c707b19b4d254d989",
+        "commit_count": null,
+        "committed_at": "2024-07-23T16:29:35-07:00",
+        "describe": "434f141",
+        "shallow": true,
+        "tree": "5b038078deabb559e2dc392510385db6fb5838c4"
+      },
+      "ccache_ecs": {
+        "binary_sha256": "86f7e631ef3645e73a7b6565338eed621f59059116d1de6585c767b6956cefbe",
+        "commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+        "commit_count": 5244,
+        "committed_at": "2026-05-03T06:15:26+08:00",
+        "describe": "ccache-ECS-v1.0",
+        "shallow": false,
+        "tree": "98cdbf5eab90cc6f8f2b12d3ff42702751cc2f29",
+        "version": "ccache version migration/dodge-6.6.164-r2.75d26390\nFeatures: avx2 crsh-storage file-storage http-storage redis+unix-storage redis-storage remote-storage\n\nCopyright (C) 2002-2007 Andrew Tridgell\nCopyright (C) 2009-2026 Joel Rosdahl and other contributors\n\nSee <https://ccache.dev/credits.html> for a complete list of contributors.\n\nThis program is free software; you can redistribute it and/or modify it under\nthe terms of the GNU General Public License as published by the Free Software\nFoundation; either version 3 of the License, or (at your option) any later\nversion."
+      },
+      "clang": {
+        "binaries": {
+          "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+          "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+        },
+        "prebuilts_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+        "revision": "clang-r614150",
+        "version": "Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kernel_workspace/clang-r614150/bin"
+      },
+      "kernel": {
+        "commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca"
+      },
+      "lz4": {
+        "commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5",
+        "commit_count": null,
+        "committed_at": "2026-11-09T21:21:42-08:00",
+        "describe": "aa4647f",
+        "enabled": true,
+        "shallow": true,
+        "tree": "c5eb44cf1a00d3f768a87efbcb3996d87ef96a44",
+        "version": "1.11.1"
+      },
+      "mrcx_patches": {
+        "commit": "bb66b906b0c4e2be0682dd488ccbedfe50a183bf",
+        "commit_count": null,
+        "committed_at": "2026-02-10T20:05:56+02:00",
+        "describe": "bb66b90",
+        "shallow": true,
+        "tree": "5b7affed78958d7ee9d2bfd7bf89b6794344e131"
+      },
+      "sukisu_patches": {
+        "commit": "4ee085a39e3c95e44c9cac7af040e83bf926e6fa",
+        "commit_count": null,
+        "committed_at": "2026-11-13T20:08:11+08:00",
+        "describe": "4ee085a",
+        "shallow": true,
+        "tree": "8d52334d73910c5e98e6ce570c2489cb09a37e4c"
+      },
+      "wild_patches": {
+        "commit": "060d753ed9a088bfcc3f7408690eeaa591291d61",
+        "commit_count": null,
+        "committed_at": "2026-09-15T15:03:15+02:00",
+        "describe": "060d753",
+        "shallow": true,
+        "tree": "669604825c48f9f789788895b998c650f98636f5"
+      },
+      "zstd": {
+        "commit": "916e8e70b33317d469a41ee837e47317807815c8",
+        "commit_count": null,
+        "committed_at": "2026-11-23T17:40:52-05:00",
+        "describe": "916e8e7",
+        "enabled": true,
+        "shallow": true,
+        "tree": "c2b3c570a97cad3f9214594a3036897bd1294d0e",
+        "version": "1.6.0"
+      }
+    },
+    "kbuild_version_lines": [
+      "-- BBG repo: https://github.com/cctv18/Baseband-guard.git",
+      "-- BBG version: a5b57f15",
+      "-- BakaSU version code: 35337",
+      "-- BakaSU version name: v35337-07ca95c7-dirty@palaziks",
+      "-- SUSFS_VERSION: v2.4.0"
+    ],
+    "reference_comparison": {
+      "afdo_content_matches_reference": true,
+      "afdo_reference_sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+      "reference_run": 47328871879,
+      "vpnhide_commit_matches_reference": false,
+      "vpnhide_reference_commit": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8"
+    },
+    "schema": 1,
+    "source_diagnostics": {
+      "actual_count": 45381,
+      "actual_revisions_sha256": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39",
+      "actual_sha256": "24ce267405f2e573b5973a2b82198d0b0141349485148881264f5ee0c18f4f4e",
+      "actual_top_level_sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070",
+      "matches_reference": false,
+      "policy": "diagnostic_only_not_a_fixed_source_gate",
+      "reference_count": 45412,
+      "reference_revisions_sha256": "f0c84e70748cc6f828a66c8a824a8c3335bba10ca747cbfb0aef22ce6833dea7",
+      "reference_sha256": "6a24a5a32e63d10aeb09ac5546546f0768e57769bceb2cc4842bdfea574a0c12",
+      "reference_top_level_sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2"
+    },
+    "workflow_commit": "75d2639071783cc83121cef5879d288c7f33ef19"
+  },
+  "dynamic-resolved.json": {
+    "autofdo": {
+      "commit": "f2f2b781cc4e4e4ab9720dc08a083a9380b4b483",
+      "enabled": true,
+      "repository": "https://android.googlesource.com/kernel/common",
+      "requested_ref": "refs/heads/android15-6.6"
+    },
+    "bakasu": {
+      "commit": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+      "enabled": true,
+      "repository": "https://github.com/Baka-SU/BakaSU.git",
+      "requested_ref": "refs/heads/main"
+    },
+    "baseband_guard": {
+      "commit": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "enabled": true,
+      "repository": "https://github.com/cctv18/Baseband-guard.git",
+      "requested_ref": "refs/heads/master"
+    },
+    "nomount": {
+      "commit": "1cc85ff017b1156770cf884b32e19748c54c64c6",
+      "enabled": true,
+      "repository": "https://github.com/maxsteeel/nomount.git",
+      "requested_ref": "refs/heads/dev"
+    },
+    "susfs": {
+      "commit": "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+      "enabled": true,
+      "repository": "https://gitlab.com/simonpunk/susfs4ksu.git",
+      "requested_ref": "refs/heads/gki-android15-6.6"
+    },
+    "vpnhide": {
+      "commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+      "enabled": true,
+      "release_published_at": "2026-12-06T08:51:16Z",
+      "release_tag": "v3.1.1",
+      "repository": "https://github.com/soranerai/vpnhide_next_backend.git",
+      "requested_ref": "refs/tags/v3.1.1"
+    }
+  },
+  "kmi-13.1.json": {
+    "cases": {
+      "dlkm": {
+        "direct": [
+          "cdc-acm.ko",
+          "rfcomm.ko",
+          "usbserial.ko"
+        ],
+        "indirect": [
+          "ftdi_sio.ko"
+        ],
+        "k": 5634,
+        "missing": [
+          [
+            "cdc-acm.ko",
+            "__tty_port_tty_hangup",
+            1075123792
+          ],
+          [
+            "rfcomm.ko",
+            "__tty_port_tty_hangup",
+            1075123792
+          ],
+          [
+            "usbserial.ko",
+            "__tty_port_tty_hangup",
+            1075123792
+          ]
+        ],
+        "n": 593,
+        "overlap": [
+          [
+            "zs_compact",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_create_pool",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_destroy_pool",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_free",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_get_total_pages",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_huge_class_size",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_lookup_class_index",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_malloc",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_map_object",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_pool_stats",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_unmap_object",
+            "zsmalloc.ko",
+            true
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "code": 1
+  },
+  "kmi-13.2.json": {
+    "cases": {
+      "dlkm": {
+        "direct": [],
+        "indirect": [],
+        "k": 5651,
+        "missing": [],
+        "n": 593,
+        "overlap": [
+          [
+            "zs_compact",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_create_pool",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_destroy_pool",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_free",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_get_total_pages",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_huge_class_size",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_lookup_class_index",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_malloc",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_map_object",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_pool_stats",
+            "zsmalloc.ko",
+            true
+          ],
+          [
+            "zs_unmap_object",
+            "zsmalloc.ko",
+            true
+          ]
+        ],
+        "wrong": []
+      },
+      "vendor_boot": {
+        "direct": [],
+        "indirect": [],
+        "k": 3288,
+        "missing": [],
+        "n": 399,
+        "overlap": [],
+        "wrong": []
+      }
+    },
+    "code": 2
+  },
+  "linked-report.json": {
+    "actual_exports": 17555,
+    "boot_tested": false,
+    "checks": {
+      "actual_btf_matches_record": true,
+      "actual_dependencies_match_resolved": true,
+      "all_13_2_and_early": false,
+      "bakasu_343": true,
+      "builtin_paths_ok": true,
+      "config_ikconfig": true,
+      "config_modversions": true,
+      "config_no_stream_parser": true,
+      "config_requested_ipv6_nat": true,
+      "config_vpnhide": true,
+      "dodge_afdo_bytes": true,
+      "dodge_dependency_commits": true,
+      "dodge_required_config": true,
+      "dodge_required_ikconfig": true,
+      "dodge_series": true,
+      "dodge_source": true,
+      "early_swap_export_ok": true,
+      "ecs_binary_attested": true,
+      "ecs_version_and_features": true,
+      "embedded_config_byte_identical_to_build_config": true,
+      "exact_build_tools_files": true,
+      "exact_build_tools_revision": true,
+      "exact_clang_binaries": true,
+      "exact_clang_version": true,
+      "exact_compiler_invocation": true,
+      "exact_ecs_source": true,
+      "exact_rc2_build_config": false,
+      "exact_rc2_linked_exports": false,
+      "exact_rc2_selected_btf": true,
+      "gki_headers": true,
+      "individual_layouts": true,
+      "ipv6_nat_reporting_patch_not_present": true,
+      "lz4_exact_genksyms_lz4": true,
+      "lz4_exact_genksyms_lz4hc": true,
+      "lz4_exact_object_and_linked_CRCs": true,
+      "lz4_exact_sources_and_host_gate": true,
+      "lz4_host_semantics": true,
+      "lz4_no_new_private_references": true,
+      "lz4_port_contract": true,
+      "module_policy_and_dependencies": false,
+      "preflight_reproduced": true,
+      "prepared_source_manifest_recorded": true,
+      "raw_expected_only": true,
+      "recorded_clang_binary_hashes": true,
+      "resolved_afdo_profile": true,
+      "resolved_backend_revision": true,
+      "tty_xhci_gpl_crc": true,
+      "unique_zsmalloc": false,
+      "valid_linked_export_table": true,
+      "zs_gpl_crc_ok": true,
+      "zstd_exact_genksyms_zstd_common_module": true,
+      "zstd_exact_genksyms_zstd_compress_module": true,
+      "zstd_exact_genksyms_zstd_decompress_module": true,
+      "zstd_exact_object_and_linked_CRCs": true,
+      "zstd_exact_sources_and_host_gate": true,
+      "zstd_port_contract": true
+    },
+    "image_sha256": "5fef0f3a408e4974b54f0bc7c953add2efa8f500d4d0fda7f25892ecff52931f",
+    "reference_run": 47328871879,
+    "release_allowed": false,
+    "rom": {
+      "gpl_crc_ok": true,
+      "legacy_only": {
+        "__tty_port_tty_hangup": {
+          "providers_13_1": {},
+          "vmlinux": null
+        },
+        "blk_mq_quiesce_queue_nowait": {
+          "providers_13_1": {},
+          "vmlinux": [
+            "0x76764e3a",
+            "vmlinux",
+            "EXPORT_SYMBOL_GPL"
+          ]
+        },
+        "device_find_any_child": {
+          "providers_13_1": {},
+          "vmlinux": [
+            "0x69c5f8ab",
+            "vmlinux",
+            "EXPORT_SYMBOL_GPL"
+          ]
+        },
+        "mhi_prepare_for_transfer_autoqueue": {
+          "providers_13_1": {
+            "mhi.ko": "0x7a7314ac"
+          },
+          "vmlinux": null
+        }
+      },
+      "mandatory": {
+        "tty_port_tty_vhangup": [
+          "0x36ff3bc9",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ],
+        "xhci_portsc_readl": [
+          "0xeeaa1680",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ],
+        "xhci_portsc_writel": [
+          "0x42986242",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ]
+      },
+      "rom_codes": {
+        "13.1": 1,
+        "13.2": 2
+      },
+      "total": 17555,
+      "zs_duplicates": [
+        "zs_compact",
+        "zs_create_pool",
+        "zs_destroy_pool",
+        "zs_free",
+        "zs_get_total_pages",
+        "zs_huge_class_size",
+        "zs_lookup_class_index",
+        "zs_malloc",
+        "zs_map_object",
+        "zs_pool_stats",
+        "zs_unmap_object"
+      ]
+    },
+    "source_diagnostics": {
+      "actual_count": 45381,
+      "actual_revisions_sha256": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39",
+      "actual_sha256": "24ce267405f2e573b5973a2b82198d0b0141349485148881264f5ee0c18f4f4e",
+      "actual_top_level_sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070",
+      "matches_reference": false,
+      "policy": "diagnostic_only_not_a_fixed_source_gate",
+      "reference_count": 45412,
+      "reference_revisions_sha256": "f0c84e70748cc6f828a66c8a824a8c3335bba10ca747cbfb0aef22ce6833dea7",
+      "reference_sha256": "6a24a5a32e63d10aeb09ac5546546f0768e57769bceb2cc4842bdfea574a0c12",
+      "reference_top_level_sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2"
+    },
+    "status": "REVIEW_REQUIRED"
+  },
+  "module-review.json": {
+    "conditional_gki_denials": {
+      "no_rom_key": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      },
+      "system_trusted": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      }
+    },
+    "dlkm": {
+      "closure": 489,
+      "closure_blocklist_review": [
+        "ipclite_test.ko",
+        "llcc_perfmon.ko",
+        "vmw_vsock_virtio_transport.ko"
+      ],
+      "closure_direct_failed": [],
+      "closure_imports": 30704,
+      "closure_indirect_failed": [],
+      "closure_names": 5128,
+      "direct_dependencies": 994,
+      "expanded_dependencies": 5718,
+      "external_softdep_review": [
+        [
+          "dwc3-msm.ko",
+          "phy_msm_snps_hs"
+        ],
+        [
+          "ipam.ko",
+          "qcom_arm_smmu_mod"
+        ],
+        [
+          "ipam.ko",
+          "subsys_pil_tz"
+        ],
+        [
+          "msm_video.ko",
+          "subsys_pil_tz"
+        ],
+        [
+          "oplus_bsp_uff_fp_driver.ko",
+          "mtk_disp_notify"
+        ],
+        [
+          "pinctrl-kera.ko",
+          "qcom_tlmm_vm_irqchip"
+        ],
+        [
+          "pinctrl-tuna.ko",
+          "qcom_tlmm_vm_irqchip"
+        ],
+        [
+          "video.ko",
+          "subsys_pil_tz"
+        ]
+      ],
+      "kernel_module_export_collisions": [
+        [
+          "zsmalloc.ko",
+          "zs_compact",
+          1571191516,
+          1571191516
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_create_pool",
+          3169972454,
+          3169972454
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_destroy_pool",
+          3332079333,
+          3332079333
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_free",
+          2509108140,
+          2509108140
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_get_total_pages",
+          3420810178,
+          3420810178
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_huge_class_size",
+          1032564539,
+          1032564539
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_lookup_class_index",
+          1498926555,
+          1498926555
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_malloc",
+          2996122606,
+          2996122606
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_map_object",
+          3275861613,
+          3275861613
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_pool_stats",
+          2093920146,
+          2093920146
+        ],
+        [
+          "zsmalloc.ko",
+          "zs_unmap_object",
+          2454472440,
+          2454472440
+        ]
+      ],
+      "missing_namespaces": [],
+      "modules": 593,
+      "namespaced_vmlinux_imports": 122,
+      "requests": 439
+    },
+    "keyring_trust_observed": false,
+    "protected_export_count": 512,
+    "runtime_loaded": false,
+    "static_clear": false,
+    "unprotected_count": 0,
+    "vendor_boot": {
+      "closure": 125,
+      "closure_blocklist_review": [],
+      "closure_direct_failed": [],
+      "closure_imports": 5442,
+      "closure_indirect_failed": [],
+      "closure_names": 1671,
+      "direct_dependencies": 610,
+      "expanded_dependencies": 3269,
+      "external_softdep_review": [
+        [
+          "dwc3-msm.ko",
+          "phy_msm_snps_hs"
+        ],
+        [
+          "oplus_bsp_uff_fp_driver.ko",
+          "mtk_disp_notify"
+        ],
+        [
+          "pinctrl-kera.ko",
+          "qcom_tlmm_vm_irqchip"
+        ],
+        [
+          "pinctrl-tuna.ko",
+          "qcom_tlmm_vm_irqchip"
+        ]
+      ],
+      "kernel_module_export_collisions": [],
+      "missing_namespaces": [],
+      "modules": 399,
+      "namespaced_vmlinux_imports": 35,
+      "requests": 123
+    },
+    "vermagic_suffix": "SMP preempt mod_unload modversions aarch64"
+  },
+  "preflight.json": {
+    "checks": {
+      "actual_dependencies_match_resolved": true,
+      "config_ikconfig": true,
+      "config_modversions": true,
+      "config_no_stream_parser": true,
+      "config_requested_ipv6_nat": true,
+      "config_vpnhide": true,
+      "dodge_afdo_bytes": true,
+      "dodge_dependency_commits": true,
+      "dodge_required_config": true,
+      "dodge_series": true,
+      "dodge_source": true,
+      "ecs_binary_attested": true,
+      "ecs_version_and_features": true,
+      "exact_build_tools_revision": true,
+      "exact_clang_binaries": true,
+      "exact_clang_version": true,
+      "exact_compiler_invocation": true,
+      "exact_ecs_source": true,
+      "exact_rc2_build_config": false,
+      "ipv6_nat_reporting_patch_not_present": true,
+      "lz4_exact_sources_and_host_gate": true,
+      "lz4_host_semantics": true,
+      "lz4_no_new_private_references": true,
+      "lz4_port_contract": true,
+      "prepared_source_manifest_recorded": true,
+      "resolved_afdo_profile": true,
+      "resolved_backend_revision": true,
+      "zstd_exact_sources_and_host_gate": true,
+      "zstd_port_contract": true
+    },
+    "config": {
+      "canonical_sha256": "28097c495701113a8b86135fd9d92dcfb6598d731436cbfe8ebd96a411e7c6f7",
+      "changes_from_343": {
+        "CONFIG_ANDROID_WRAPFD_KUNIT_TEST": [
+          null,
+          "n"
+        ],
+        "CONFIG_ARM64_ERRATUM_2738461": [
+          null,
+          "y"
+        ],
+        "CONFIG_ARM64_ERRATUM_3821522": [
+          null,
+          "y"
+        ],
+        "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT": [
+          null,
+          "y"
+        ],
+        "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT": [
+          null,
+          "y"
+        ],
+        "CONFIG_CMDLINE": [
+          "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard\"",
+          "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc\""
+        ],
+        "CONFIG_HZ": [
+          "300",
+          "250"
+        ],
+        "CONFIG_HZ_250": [
+          "n",
+          "y"
+        ],
+        "CONFIG_HZ_300": [
+          "y",
+          "n"
+        ],
+        "CONFIG_NTFS_FS": [
+          "n",
+          null
+        ],
+        "CONFIG_ROHM_BU27034": [
+          "n",
+          null
+        ],
+        "CONFIG_TCP_AO": [
+          null,
+          "n"
+        ],
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lz4kd\"",
+          "\"lzo-rle\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_DEFLATE": [
+          "n",
+          null
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZ4K": [
+          "n",
+          null
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZ4KD": [
+          "y",
+          null
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "n",
+          "y"
+        ]
+      },
+      "required_mismatches": {},
+      "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+    },
+    "identity": {
+      "base-files.jsonl.gz": "a0b4d344fb5e9f6883da74f3e89688e029d2ee5e9f64a9d3f6de98fe82dc92f9",
+      "dependency_versions": "3a13e3f1aaaf9d67d3fc584844551487e8c792931631782f5430b1ad4ea0797b",
+      "dynamic_resolved": "ac50a2d46161dfa1cb856ab83aabc81ad5ef34ea9a1e880da75eb694c645dab6",
+      "prepared-files.jsonl.gz": "8c604dc0759d44ee0a5248eeed543f89676c554d713a345a43f8c5746eb65b6d",
+      "prepared-manifest.json": "5e052ebb245a713dcfc383be32d1680c61448a9dd1a74088c469484cd0b1b114",
+      "series.json": "1a1a9c14d9657d9929e85776b2ec94e25b55028a54a0347839182d6f8f036f75",
+      "source-files.sha256": "9f3af65245cf13856fa73d9203ea1d761bc626920c890a3b4692fd9a216d7f31",
+      "source-merge.json": "ab7e92b98dab8f8b687d60c3c92b65b9ced401b4d10fb2dc4c0c7cdb010453da",
+      "source-revisions.txt": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39",
+      "source-top-level.sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070",
+      "susfs-apply.txt": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97",
+      "susfs-context.json": "2a7641c9b00195ceef28a2fe0083e80a43fe23611f7ec422b3e0094904a86103",
+      "susfs-dry-run.txt": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
+      "susfs-patch.sha256": "b250351afea869ece5240da9a4bd555b59d2f2b7bf4df5979c6c47d0e3d5a1fe"
+    },
+    "profile": "DEFAULT_INPUTS_RC2_ABI_CONTRACT",
+    "release_allowed": false,
+    "status": "DIAGNOSTIC_ONLY"
+  },
+  "prepared-manifest.json": {
+    "entries": 83367,
+    "sha256_uncompressed": "73ee1879122a68882e71164b93a4fbd7eccdd8da1949e7a977fa0a2618e0028e"
+  },
+  "rom-review.json": {
+    "gpl_crc_ok": true,
+    "legacy_only": {
+      "__tty_port_tty_hangup": {
+        "providers_13_1": {},
+        "vmlinux": null
+      },
+      "blk_mq_quiesce_queue_nowait": {
+        "providers_13_1": {},
+        "vmlinux": [
+          "0x76764e3a",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ]
+      },
+      "device_find_any_child": {
+        "providers_13_1": {},
+        "vmlinux": [
+          "0x69c5f8ab",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ]
+      },
+      "mhi_prepare_for_transfer_autoqueue": {
+        "providers_13_1": {
+          "mhi.ko": "0x7a7314ac"
+        },
+        "vmlinux": null
+      }
+    },
+    "mandatory": {
+      "tty_port_tty_vhangup": [
+        "0x36ff3bc9",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_readl": [
+        "0xeeaa1680",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_writel": [
+        "0x42986242",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "rom_codes": {
+      "13.1": 1,
+      "13.2": 2
+    },
+    "total": 17555,
+    "zs_duplicates": [
+      "zs_compact",
+      "zs_create_pool",
+      "zs_destroy_pool",
+      "zs_free",
+      "zs_get_total_pages",
+      "zs_huge_class_size",
+      "zs_lookup_class_index",
+      "zs_malloc",
+      "zs_map_object",
+      "zs_pool_stats",
+      "zs_unmap_object"
+    ]
+  },
+  "selection.json": {
+    "inputs": {
+      "SUSFS": true,
+      "adios_enable": true,
+      "baseband_guard": true,
+      "bbr_enable": "default",
+      "bore_enable": true,
+      "bpf_stack_enable": true,
+      "cpu_opt": true,
+      "droidspaces_enable": true,
+      "f2fs_opt": true,
+      "fengchi": true,
+      "github_release": false,
+      "ip_set_enable": true,
+      "ksu_type": "ReSukiSU",
+      "ksumi_lkm": false,
+      "lrng_enable": true,
+      "lto_type": "thin",
+      "lz4_enable": true,
+      "lz4kd_enable": true,
+      "mem_opt_patches": true,
+      "netfilter_full": false,
+      "ntsync_enable": true,
+      "rekernel_enable": true,
+      "ttl_enable": true,
+      "wakelock_blocker": true,
+      "wireguard": true
+    },
+    "kernel_input_differences": {},
+    "profile": "DEFAULT_INPUTS_RC2_ABI_CONTRACT",
+    "reviewed_default": true
+  },
+  "source-merge.json": {
+    "roots": {
+      "a": [
+        "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+        "cfe28057ba691d954572b5f04069103a73478c55"
+      ],
+      "b": [
+        "712c2cd5cdc1c35470b3142e46622c0a8decc7c4",
+        "75909b27513cc875807cf7e635f43a9cb1c2ca75"
+      ],
+      "p": [
+        "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+        "5c4f2472db5572125c25393e7c81bf70f87a6ec7"
+      ],
+      "s": [
+        "1f0e3cc3aee75024821db84aff395f82d9d77195",
+        "ea66ecbe79335542c64237035a1ee47c3d1cd27a"
+      ],
+      "j": [
+        "79b0613b1469034890f89c55eca1f22691874e5b",
+        "6f531ea8b30a025b4f22ccb2409ad6b52e005124"
+      ]
+    },
+    "resolutions": {
+      "kernel/sched/core.c": [
+        "100755",
+        "02638a08064da4f7274101ac8a42310a1cce4668"
+      ],
+      "include/trace/hooks/mm.h": [
+        "100755",
+        "6145aae5a33e990f0849739db9dfa8b8d80029a1"
+      ],
+      "drivers/net/ethernet/intel/ice/ice_txrx.c": [
+        "100644",
+        "0139c393980aa55459c9d2c010896173082e2600"
+      ],
+      "drivers/usb/gadget/composite.c": [
+        "100644",
+        "cadbd1a11922007ae75d401b2f0b320de86a153f"
+      ]
+    },
+    "lts_tree": "a71fed0f85f0424280e772e7dc16b45d32410d39",
+    "source_tree": "8f12f959881fee24561feb0be11efdb8a08f02ac",
+    "path_delta_sha256": "7b13c23f9a8181eb46f176057a088b9ba7bad6848220c6fc4d585bc2e8d0acab",
+    "changed_paths": 6960,
+    "lts_commit": "ef6ce124b0ee6caf62a6519939f4b69041ec357a",
+    "local_commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca",
+    "asb_delta": [
+      ":100644 100644 c8934103989147f2e36e76a119d1c404e04fe4f0 c02cc5f68bcc8ed1e10ef80dd1e8cf8f494fe892 M\tdrivers/usb/gadget/android_configfs_uevent.c",
+      ":100644 100644 cadbd1a11922007ae75d401b2f0b320de86a153f 4e8e9b283e8e3a260d022e04f7dde32be9b6b597 M\tdrivers/usb/gadget/composite.c",
+      ":100644 100644 fae4036b5b34c36ea22058ff033ba857ae460b91 212def36dd1cd63fb3ad98c7dfdb874c6da6b2c0 M\tdrivers/usb/gadget/function/android_f_accessory.c",
+      ":100644 100644 384ec3d02b48f1503206b164253e958acb93603c 666fe8733a2a820b21d165f2d9677aed596e4d09 M\tinclude/linux/usb/android_accessory.h"
+    ],
+    "fetched_from": {
+      "p": "https://github.com/palazik/android_kernel_common_oneplus_sm8750.git",
+      "abjs": "https://android.googlesource.com/kernel/common"
+    },
+    "git": "git version 2.56.1",
+    "base_manifest": {
+      "entries": 82287,
+      "sha256_uncompressed": "8a4adfb9d64f368f21b204b606751565ad945bf2f4dea76db3c2ff13ca862164"
+    }
+  },
+  "susfs-context.json": {
+    "revision": "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+    "source_sha256": "ace42d559166afc5b660d4308f2f710d3e1948fa601cdb47c64effe09a3bba65",
+    "adapted_sha256": "901afe3073d4dcf9ea8bbaee986d08cef78d63acec67cce1c39692bfc0fc40b0",
+    "payload_identical": true,
+    "before": {
+      "fs/namespace.c": "dd3074ccac001a65fa822f0fb94ce24d267543dba48637c325849667fba1306f",
+      "fs/stat.c": "8d840e90bea0992c0199c8ab10c20de1ced448a35be697e13f4b6a970b9480ca"
+    },
+    "after": {
+      "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
+      "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f"
+    },
+    "log_sha256": {
+      "dry-run": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
+      "apply": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97"
+    },
+    "reverse_checked": true
+  },
+  "zram-provider.json": {
+    "builtin_paths": [
+      "kernel/mm/zsmalloc.ko",
+      "kernel/drivers/block/zram/zram.ko"
+    ],
+    "builtin_paths_ok": true,
+    "early_swap_export_ok": true,
+    "if_both_denied": {
+      "direct": [],
+      "indirect": [],
+      "k": 5607,
+      "missing": [],
+      "n": 591,
+      "overlap": [],
+      "wrong": []
+    },
+    "raw_expected_only": true,
+    "raw_overlap": [
+      [
+        "zs_compact",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_create_pool",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_destroy_pool",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_free",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_get_total_pages",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_huge_class_size",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_lookup_class_index",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_malloc",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_map_object",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_pool_stats",
+        "zsmalloc.ko",
+        true
+      ],
+      [
+        "zs_unmap_object",
+        "zsmalloc.ko",
+        true
+      ]
+    ],
+    "release_allowed": false,
+    "rom_37_zram_writeback": "y",
+    "runtime_provider": null,
+    "runtime_writeback": null,
+    "status": "REVIEW_REQUIRED",
+    "zs_gpl_crc_ok": true
+  },
+  "lz4-port.json": {
+    "changed_paths": [
+      "lib/lz4/lz4.c",
+      "lib/lz4/lz4.h",
+      "lib/lz4/lz4hc.c",
+      "lib/lz4/lz4hc.h"
+    ],
+    "host_tests_passed": true,
+    "status": "APPLIED_FOR_RESEARCH",
+    "unreviewed_internal_state_or_removed_helper_hits": [],
+    "upstream_commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+  },
+  "lz4-host-tests.json": {
+    "block_decode_checks": 2560,
+    "destsize_cross_checks": 16,
+    "dictionary_cross_checks": 8,
+    "encoded_blocks": 320,
+    "hc_allocation_checks": 9,
+    "input_mode_cases": 160,
+    "kernel_macro_collision_stubs": [
+      "current",
+      "noinline"
+    ],
+    "limits": [
+      "host x86_64 C paths only",
+      "ARM64 wrappers tested without NEON acceleration",
+      "canary checks are not sanitizer or full memory-safety proof"
+    ],
+    "max_static_or_bounded_host_stack_frame": {
+      "baseline": 536,
+      "candidate": 592
+    },
+    "ring_wraps": 60,
+    "status": "PASS",
+    "stream_blocks": 1152,
+    "stream_cases": 12,
+    "versions": [
+      11000,
+      11101
+    ],
+    "workspaces": [
+      {
+        "fast": 16416,
+        "hc": 262200,
+        "ring_margin": 14
+      },
+      {
+        "fast": 16416,
+        "hc": 262200,
+        "ring_margin": 64
+      }
+    ]
+  },
+  "zstd-port.json": {
+    "status": "APPLIED_FOR_RESEARCH",
+    "host_tests_passed": true,
+    "source_callers": [],
+    "upstream_commit": "916e8e70b33317d469a41ee837e47317807815c8",
+    "binary_consumers_checked": false,
+    "baseline_manifest_sha256": "d6f72095bb610db34bb9700b03571100c764cf97c290d996a1ff5de83c7cb82e",
+    "candidate_manifest_sha256": "b3bc12e8a850c4cbf9d4df23cef7916c37f1ccb91314ccf973d49b2d5872b931",
+    "applied": true,
+    "changed_paths": [
+      "include/linux/zstd.h",
+      "include/linux/zstd_errors.h",
+      "include/linux/zstd_lib.h",
+      "lib/zstd/common/allocations.h",
+      "lib/zstd/common/bits.h",
+      "lib/zstd/common/bitstream.h",
+      "lib/zstd/common/bmi2.h",
+      "lib/zstd/common/compiler.h",
+      "lib/zstd/common/entropy_common.c",
+      "lib/zstd/common/fse_decompress.c",
+      "lib/zstd/common/portability_macros.h",
+      "lib/zstd/common/zstd_common.c",
+      "lib/zstd/common/zstd_internal.h",
+      "lib/zstd/compress/hist.c",
+      "lib/zstd/compress/hist.h",
+      "lib/zstd/compress/huf_compress.c",
+      "lib/zstd/compress/zstd_compress.c",
+      "lib/zstd/compress/zstd_compress_internal.h",
+      "lib/zstd/compress/zstd_compress_sequences.c",
+      "lib/zstd/compress/zstd_compress_superblock.c",
+      "lib/zstd/compress/zstd_double_fast.c",
+      "lib/zstd/compress/zstd_fast.c",
+      "lib/zstd/compress/zstd_lazy.c",
+      "lib/zstd/compress/zstd_ldm.c",
+      "lib/zstd/compress/zstd_ldm.h",
+      "lib/zstd/compress/zstd_opt.c",
+      "lib/zstd/compress/zstd_preSplit.c",
+      "lib/zstd/decompress/huf_decompress.c",
+      "lib/zstd/decompress/zstd_ddict.c",
+      "lib/zstd/decompress/zstd_ddict.h",
+      "lib/zstd/decompress/zstd_decompress.c",
+      "lib/zstd/decompress/zstd_decompress_block.c",
+      "lib/zstd/decompress/zstd_decompress_internal.h"
+    ]
+  },
+  "lz4-kmi/linked-report.json": {
+    "linked_mismatches": {},
+    "object_crc": {
+      "LZ4_arm64_decompress_safe": "0x3a21fff8",
+      "LZ4_arm64_decompress_safe_partial": "0xd5bf6340",
+      "LZ4_compress_HC": "0x927798f2",
+      "LZ4_compress_HC_continue": "0xf1e19247",
+      "LZ4_compress_default": "0x1f46eb66",
+      "LZ4_compress_destSize": "0x4d49cdbd",
+      "LZ4_compress_fast": "0x768466b5",
+      "LZ4_decompress_fast": "0xc4e5f5ba",
+      "LZ4_decompress_fast_continue": "0x9f22f1ac",
+      "LZ4_decompress_fast_usingDict": "0x22a05c45",
+      "LZ4_decompress_safe": "0xcaacb0bf",
+      "LZ4_decompress_safe_continue": "0x475a734c",
+      "LZ4_decompress_safe_partial": "0x3daaefd8",
+      "LZ4_decompress_safe_usingDict": "0x4f22a3de",
+      "LZ4_loadDict": "0xfb35b0d5",
+      "LZ4_loadDictHC": "0x5bc8d85e",
+      "LZ4_saveDict": "0x83ed0f76",
+      "LZ4_saveDictHC": "0xb3f4c597",
+      "LZ4_setStreamDecode": "0xab7b3309"
+    },
+    "object_export_counts": {
+      "lz4": 15,
+      "lz4hc": 4
+    },
+    "status": "PASS"
+  },
+  "zstd-kmi/linked-report.json": {
+    "status": "PASS",
+    "object_export_counts": {
+      "zstd_common_module": 6,
+      "zstd_compress_module": 25,
+      "zstd_decompress_module": 17
+    },
+    "object_crc": {
+      "FSE_readNCount": "0xe58eb9d7",
+      "HUF_readStats": "0xb55139f6",
+      "HUF_readStats_wksp": "0x20a4e01a",
+      "ZSTD_isError": "0xb08bea7f",
+      "ZSTD_getErrorName": "0xf6ecc31d",
+      "ZSTD_getErrorCode": "0x2cd28c56",
+      "zstd_min_clevel": "0x4f20d80b",
+      "zstd_max_clevel": "0x665e2513",
+      "zstd_default_clevel": "0xbc630e8b",
+      "zstd_compress_bound": "0xb80b4a18",
+      "zstd_get_params": "0x6315c42c",
+      "zstd_get_cparams": "0x5c931650",
+      "zstd_cctx_set_param": "0xf8f21772",
+      "zstd_cctx_workspace_bound": "0xbe6a8c96",
+      "zstd_cctx_workspace_bound_with_ext_seq_prod": "0x24d68df4",
+      "zstd_cstream_workspace_bound_with_ext_seq_prod": "0x4b664c30",
+      "zstd_init_cctx": "0x2b56d1e8",
+      "zstd_create_cctx_advanced": "0xbb43688a",
+      "zstd_free_cctx": "0x11ed0663",
+      "zstd_create_cdict_byreference": "0x6eb92bfb",
+      "zstd_free_cdict": "0xcb3d63da",
+      "zstd_compress_cctx": "0xf6bc406f",
+      "zstd_compress_using_cdict": "0xf158663f",
+      "zstd_cstream_workspace_bound": "0x9d26675e",
+      "zstd_init_cstream": "0xb96cdc14",
+      "zstd_reset_cstream": "0x01f7e925",
+      "zstd_compress_stream": "0xf320baec",
+      "zstd_flush_stream": "0x9c3f654f",
+      "zstd_end_stream": "0x6af6373f",
+      "zstd_register_sequence_producer": "0x9d956072",
+      "zstd_compress_sequences_and_literals": "0xf411fdf7",
+      "zstd_is_error": "0xafc6c68e",
+      "zstd_get_error_code": "0xe028b4b3",
+      "zstd_get_error_name": "0xe9dc12a4",
+      "zstd_dctx_workspace_bound": "0x8c30bf67",
+      "zstd_create_dctx_advanced": "0x77856e63",
+      "zstd_free_dctx": "0x5752e7d6",
+      "zstd_create_ddict_byreference": "0x33cf7944",
+      "zstd_free_ddict": "0xf7bd965b",
+      "zstd_init_dctx": "0x3ae34aeb",
+      "zstd_decompress_dctx": "0xca1648d4",
+      "zstd_decompress_using_ddict": "0x273b1906",
+      "zstd_dstream_workspace_bound": "0x3f34644d",
+      "zstd_init_dstream": "0x3cbb940b",
+      "zstd_reset_dstream": "0xf1a65f7b",
+      "zstd_decompress_stream": "0xdfc12ef1",
+      "zstd_find_frame_compressed_size": "0xf8d2bc2c",
+      "zstd_get_frame_header": "0x133c7429"
+    },
+    "linked_mismatches": {}
+  }
+}

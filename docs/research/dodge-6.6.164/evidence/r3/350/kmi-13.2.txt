@@ -1,0 +1,3 @@
+candidate + 13.2 | modules=593 symbols=5651 missing_names=0 crc_errors=0 overlap=11
+  REVIEW duplicate providers in vmlinux and: ['zsmalloc.ko']
+candidate + 13.2 vendor_boot | modules=399 symbols=3288 missing_names=0 crc_errors=0 overlap=0
