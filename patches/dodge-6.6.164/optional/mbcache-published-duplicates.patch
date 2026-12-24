@@ -1,0 +1,73 @@
+Subject: [EXPERIMENT] mbcache published duplicates
+
+Independent variant for ACK 6.6.164. Not part of the R2 control.
+Related crDroid change: 3055893f3dbea099709f8d3650bdca79d637fcb4
+
+--- a/fs/mbcache.c
++++ b/fs/mbcache.c
+@@ -59,6 +59,20 @@
+  */
+ #define SYNC_SHRINK_BATCH 64
+ 
++/* Caller holds the hash bucket lock. Only published entries count. */
++static bool mb_cache_has_entry_locked(struct hlist_bl_head *head, u32 key,
++				      u64 value)
++{
++	struct mb_cache_entry *dup;
++	struct hlist_bl_node *node;
++
++	hlist_bl_for_each_entry(dup, node, head, e_hash_list) {
++		if (dup->e_key == key && dup->e_value == value)
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * mb_cache_entry_create - create entry in cache
+  * @cache - cache where the entry should be created
+@@ -74,8 +88,7 @@
+ int mb_cache_entry_create(struct mb_cache *cache, gfp_t mask, u32 key,
+ 			  u64 value, bool reusable)
+ {
+-	struct mb_cache_entry *entry, *dup;
+-	struct hlist_bl_node *dup_node;
++	struct mb_cache_entry *entry;
+ 	struct hlist_bl_head *head;
+ 
+ 	/* Schedule background reclaim if there are too many entries */
+@@ -84,6 +97,14 @@
+ 	/* Do some sync reclaim if background reclaim cannot keep up */
+ 	if (cache->c_entry_count >= 2*cache->c_max_entries)
+ 		mb_cache_shrink(cache, SYNC_SHRINK_BATCH);
++
++	head = mb_cache_entry_head(cache, key);
++	hlist_bl_lock(head);
++	if (mb_cache_has_entry_locked(head, key, value)) {
++		hlist_bl_unlock(head);
++		return -EBUSY;
++	}
++	hlist_bl_unlock(head);
+ 
+ 	entry = kmem_cache_alloc(mb_entry_cache, mask);
+ 	if (!entry)
+@@ -103,14 +124,12 @@
+ 	entry->e_flags = 0;
+ 	if (reusable)
+ 		set_bit(MBE_REUSABLE_B, &entry->e_flags);
+-	head = mb_cache_entry_head(cache, key);
++	/* Another creator may have won while allocation slept. */
+ 	hlist_bl_lock(head);
+-	hlist_bl_for_each_entry(dup, dup_node, head, e_hash_list) {
+-		if (dup->e_key == key && dup->e_value == value) {
+-			hlist_bl_unlock(head);
+-			kmem_cache_free(mb_entry_cache, entry);
+-			return -EBUSY;
+-		}
++	if (mb_cache_has_entry_locked(head, key, value)) {
++		hlist_bl_unlock(head);
++		kmem_cache_free(mb_entry_cache, entry);
++		return -EBUSY;
+ 	}
+ 	hlist_bl_add_head(&entry->e_hash_list, head);
+ 	hlist_bl_unlock(head);
