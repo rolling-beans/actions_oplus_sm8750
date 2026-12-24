@@ -24,11 +24,11 @@ sys.path.insert(0, str(DOC / "kmi"))
 import check_kmi as rom
 
 # Always check the resolved configuration. Never normalize a missing option to n.
-REQUIRED = {"HZ": "250", "ZSMALLOC": "m", "ZRAM": "m", "ZSMALLOC_CHAIN_SIZE": "8",
+REQUIRED = {"HZ": "250", "ZSMALLOC": "y", "ZRAM": "y", "ZSMALLOC_CHAIN_SIZE": "8",
             "ZRAM_DEF_COMP": '"lzo-rle"', "MIN_BASE_SLICE_NS": "2000000"}
 REQUIRED.update(dict.fromkeys("""
 HZ_250 ARM64_4K_PAGES ARM64_CONTPTE SCHED_BORE HMBIRD_SCHED SWAP ZRAM_DEF_COMP_LZORLE
-ZRAM_WRITEBACK ZRAM_MULTI_COMP CRYPTO_LZO CRYPTO_LZ4 CRYPTO_LZ4HC CRYPTO_LZ4K
+CMDLINE_EXTEND ZRAM_MULTI_COMP CRYPTO_LZO CRYPTO_LZ4 CRYPTO_LZ4HC CRYPTO_LZ4K
 CRYPTO_LZ4KD CRYPTO_ZSTD CRYPTO_842 FS_MBCACHE EXT4_FS F2FS_FS F2FS_FS_COMPRESSION
 F2FS_FS_LZ4 F2FS_FS_ZSTD TTY USB_XHCI_HCD KSU KSU_SUSFS NOMOUNT BBG REKERNEL
 DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES LLVM_POLLY LTO_CLANG_THIN AUTOFDO_CLANG
@@ -38,8 +38,9 @@ IP6_NF_TARGET_HL IP_SET NET_SCH_FQ NET_SCH_FQ_CODEL NET_SCH_CAKE NTSYNC LRNG
 """.split(), "y"))
 REQUIRED.update(dict.fromkeys("""
 HZ_100 HZ_300 HZ_1000 MODULE_SIG_FORCE MODULE_ALLOW_MISSING_NAMESPACE_IMPORTS
-TRIM_UNUSED_KSYMS CFS_BANDWIDTH CGROUP_PIDS ZSWAP
+TRIM_UNUSED_KSYMS CFS_BANDWIDTH CGROUP_PIDS ZSWAP CMDLINE_FORCE ZRAM_WRITEBACK
 """.split(), "n"))
+REQUIRED["CMDLINE"] = '"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc"'
 REQUIRED = {"CONFIG_" + k: v for k, v in REQUIRED.items()}
 NEW_EXPORTS = {"tty_port_tty_vhangup": "0x36ff3bc9",
                "xhci_portsc_readl": "0xeeaa1680", "xhci_portsc_writel": "0x42986242"}
@@ -100,13 +101,17 @@ def pin(w):
     print("R2 inputs locked to CI 343:", json.dumps(result, sort_keys=True))
 
 
+def required_mismatches(actual):
+    return diff(REQUIRED, {k: actual.get(k) for k in REQUIRED})
+
+
 def config_delta(cfg):
     name = BASE / "kernel.config"
     need(prod.digest(name) == "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
          "Unexpected CI 343 config")
     actual = prod.config(cfg)
     return {"changes_from_343": diff(prod.config(name), actual),
-            "required_mismatches": diff(REQUIRED, {k: actual.get(k) for k in REQUIRED}),
+            "required_mismatches": required_mismatches(actual),
             "sha256": prod.digest(cfg), "canonical_sha256": prod.canonical(actual)}
 
 
@@ -204,8 +209,38 @@ def rom_reports(w):
     return details
 
 
+def zram_review(kout, table, release):
+    """Keep the original inventory unchanged. Model exclusion only as a hypothesis."""
+    pair = {"zram.ko", "zsmalloc.ko"}
+    expected = {"kernel/mm/zsmalloc.ko", "kernel/drivers/block/zram/zram.ko"}
+    report = {"status": "REVIEW_REQUIRED", "runtime_provider": None,
+              "runtime_writeback": None, "release_allowed": False,
+              "rom_37_zram_writeback": "y", "builtin_paths_ok": False}
+    try:
+        index = kout / "modules.builtin"
+        paths = [line for line in index.read_text().splitlines() if Path(line).name in pair]
+        report.update(builtin_paths=paths, builtin_paths_ok=len(paths) == 2 and set(paths) == expected)
+    except (OSError, UnicodeError) as exc:
+        report["index_error"] = str(exc)
+    zs = release["exports"]["zsmalloc.ko"]
+    report["zs_gpl_crc_ok"] = len(zs) == 11 and all(
+        table.get(s) == [f"0x{v:08x}", "vmlinux", "EXPORT_SYMBOL_GPL"] for s, v in zs.items())
+    report["early_swap_export_ok"] = table.get("si_swapinfo") == [
+        "0xec13c83c", "vmlinux", "EXPORT_SYMBOL_GPL", "MINIDUMP"]
+    kernel = {s: int(v[0], 16) for s, v in table.items()}
+    row = rom.check(release, kernel)
+    report["raw_overlap"] = sorted(row["overlap"])
+    report["raw_expected_only"] = row["overlap"] == {(s, "zsmalloc.ko", True) for s in zs}
+    rest = {m: v for m, v in release["imports"].items() if m not in pair}
+    conditional = rom.check(dict(release, imports=rest), kernel)
+    report["if_both_denied"] = {k: sorted(v) if isinstance(v, set) else v for k, v in conditional.items()}
+    return report
+
+
 def capture_modules(w):
     details = rom_reports(w)
+    zram = zram_review(w / "kout", prod.symvers(w / "kout/vmlinux.symvers"), rom.read_tables()["13.2"])
+    prod.dump(w / "production-evidence/zram-provider.json", zram)
     try:
         review = dodge_modules.analyze(w / "kout", w / prod.IMAGE,
                                       prod.symvers(w / "kout/vmlinux.symvers"), rom.read_tables()["13.2"])
@@ -237,12 +272,16 @@ def linked(w):
     checks["preflight_reproduced"] = current == load(out / "preflight.json")
     raw = prod.embedded_config(w / prod.IMAGE)
     (out / "embedded.config").write_bytes(raw)
+    checks["dodge_required_ikconfig"] = not required_mismatches(prod.config(out / "embedded.config"))
     checks["embedded_config_byte_identical_to_build_config"] = raw == (w / "kout/.config").read_bytes()
     checks["exact_build_tools_files"] = prod.digest(w / "build-tools-files.sha256") == c["build_tools_manifest_sha256"]
     checks["recorded_clang_binary_hashes"] = prod.parse_source_manifest(w / "clang-binaries.sha256") == c["clang_files"]
     table = w / "kout/vmlinux.symvers"
     checks["valid_linked_export_table"] = bool(prod.symvers(table))
     details, modules = capture_modules(w)
+    zram = load(out / "zram-provider.json")
+    for field in ("builtin_paths_ok", "zs_gpl_crc_ok", "early_swap_export_ok", "raw_expected_only"):
+        checks[field] = zram[field]
     checks["module_policy_and_dependencies"] = modules["static_clear"]
     checks["all_13_2_and_early"] = details["rom_codes"]["13.2"] == 0
     checks["tty_xhci_gpl_crc"] = details["gpl_crc_ok"]

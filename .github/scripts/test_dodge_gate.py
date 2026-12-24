@@ -52,10 +52,69 @@ class DodgeTests(unittest.TestCase):
     def test_historical_config_is_rejected(self):
         mismatches = g.config_delta(g.BASE / "kernel.config")["required_mismatches"]
         self.assertEqual(set(mismatches), {"CONFIG_" + n for n in
-                         "HZ HZ_250 HZ_300 ZRAM ZSMALLOC ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE ZRAM_WRITEBACK".split()})
+                         "HZ HZ_250 HZ_300 CMDLINE ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE".split()})
         stock = g.prod.config(g.DOC / "evidence/abi/stock.config")
-        for key in mismatches:
+        for key in set(mismatches) - {"CONFIG_CMDLINE"}:
             self.assertEqual(stock[key], g.REQUIRED[key])
+        self.assertEqual(stock["CONFIG_ZRAM_WRITEBACK"], "y")
+        self.assertEqual(stock["CONFIG_ZSMALLOC"], stock["CONFIG_ZRAM"])
+        self.assertEqual(stock["CONFIG_ZRAM"], "m")
+        self.assertEqual(stock["CONFIG_CMDLINE"], mismatches["CONFIG_CMDLINE"][1])
+        self.assertEqual(g.REQUIRED["CONFIG_CMDLINE"],
+                         stock["CONFIG_CMDLINE"][:-1] + ' module_blacklist=zram,zsmalloc"')
+
+    def test_explicit_n_same_parser(self):
+        for name in (".config", "embedded.config"):
+            path = self.w / name
+            text = "".join(f"# {s} is not set\n" if v == "n" else f"{s}={v}\n"
+                           for s, v in g.REQUIRED.items())
+            marker = "# CONFIG_ZRAM_WRITEBACK is not set"
+            for value in (marker, "CONFIG_ZRAM_WRITEBACK=y", "", "CONFIG_ZRAM_WRITEBACK=m"):
+                path.write_text(text.replace(marker, value))
+                self.assertEqual(bool(g.required_mismatches(g.prod.config(path))), value != marker)
+            path.write_text(text + "CONFIG_ZRAM_WRITEBACK=y\n")
+            with self.assertRaises(ValueError):
+                g.prod.config(path)
+
+    def test_yy_critical_values(self):
+        for name, value in {"CMDLINE": '"module_blacklist=zram"', "CMDLINE_EXTEND": "n",
+                            "CMDLINE_FORCE": "y", "ZRAM": "m", "ZSMALLOC": "m",
+                            "ZRAM_MULTI_COMP": "n", "SWAP": "n"}.items():
+            key = "CONFIG_" + name
+            for alt in (None, value):
+                actual = dict(g.REQUIRED)
+                if alt is None:
+                    actual.pop(key)
+                else:
+                    actual[key] = alt
+                self.assertEqual(set(g.required_mismatches(actual)), {key})
+
+    def test_static_review_is_not_runtime(self):
+        r = g.rom.read_tables()["13.2"]
+        table = g.old_exports()
+        p = self.w / "kout/modules.builtin"
+        paths = ["kernel/mm/zsmalloc.ko", "kernel/drivers/block/zram/zram.ko"]
+        for lines in (None, paths[:1], paths + paths[:1], paths):
+            if lines is not None:
+                p.write_text("\n".join(lines))
+            result = g.zram_review(p.parent, table, r)
+            self.assertEqual(result["builtin_paths_ok"], lines == paths)
+            self.assertTrue(result["zs_gpl_crc_ok"] and result["early_swap_export_ok"])
+            self.assertTrue(result["raw_expected_only"])
+            self.assertEqual(len(result["raw_overlap"]), 11)
+            self.assertEqual(result["if_both_denied"]["n"], 591)
+            self.assertFalse(result["if_both_denied"]["overlap"])
+            self.assertEqual(len(result["if_both_denied"]["missing"]), 5)
+            self.assertIsNone(result["runtime_provider"])
+            self.assertIsNone(result["runtime_writeback"])
+            self.assertFalse(result["release_allowed"])
+
+    def test_wrong_zs_crc_and_swap_namespace(self):
+        table = g.old_exports()
+        table["zs_malloc"][0] = "0x00000000"
+        table["si_swapinfo"].pop()
+        result = g.zram_review(self.w / "kout", table, g.rom.read_tables()["13.2"])
+        self.assertFalse(result["raw_expected_only"] or result["zs_gpl_crc_ok"] or result["early_swap_export_ok"])
 
     def test_both_cli_targets_and_early(self):
         p = self.w / "kout/vmlinux.symvers"

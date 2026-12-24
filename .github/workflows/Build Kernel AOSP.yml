@@ -550,12 +550,17 @@ jobs:
           fi
 
 
+          # Retain every original token, fail on drift or a previous blacklist.
+          cmdline=$(./common/scripts/config --file "$DEFCONFIG" --state CMDLINE)
+          [[ "$cmdline" == 'console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard' ]] || exit 1
           ./common/scripts/config --file "$DEFCONFIG" \
-            --module ZSMALLOC \
-            --module ZRAM \
+            --set-str CMDLINE "$cmdline module_blacklist=zram,zsmalloc" \
+            --enable SWAP \
+            --enable ZSMALLOC \
+            --enable ZRAM \
             --enable CRYPTO_LZO \
             --enable ZRAM_DEF_COMP_LZORLE \
-            --enable ZRAM_WRITEBACK \
+            --disable ZRAM_WRITEBACK \
             --enable ZRAM_MULTI_COMP \
             --enable EXT4_FS
           ./common/scripts/config --file "$DEFCONFIG" \
@@ -1062,7 +1067,7 @@ jobs:
             echo "|---|---|---|"
             for symbol in \
               LTO_NONE LTO_CLANG_FULL LTO_CLANG_THIN AUTOFDO_CLANG \
-              SWAP ZRAM ZSMALLOC ZRAM_WRITEBACK ZRAM_MULTI_COMP ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE ZSMALLOC_CHAIN_SIZE EXT4_FS \
+              CMDLINE CMDLINE_EXTEND CMDLINE_FORCE SWAP ZRAM ZSMALLOC ZRAM_WRITEBACK ZRAM_MULTI_COMP ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE ZSMALLOC_CHAIN_SIZE EXT4_FS \
               HZ HZ_100 HZ_250 HZ_300 HZ_1000 NO_HZ_IDLE NO_HZ_FULL \
               NETWORK_FILESYSTEMS NFS_FS NFS_V2 NFS_V3 NFS_V3_ACL \
               NFS_V4 NFS_V4_1 NFS_V4_2 NFS_V4_2_READ_PLUS \
@@ -1231,6 +1236,8 @@ jobs:
             autofdo-profile-summary.txt
             kout/autofdo-linker-args.log
             kout/vmlinux.symvers
+            kout/modules.builtin
+            kout/modules.builtin.modinfo
             kout/include/generated/gki_module_protected_exports.h
             kout/include/generated/gki_module_unprotected.h
             kout/include/config/kernel.release
