@@ -142,7 +142,8 @@ def preflight_data(w):
                                    base["dynamic"]["autofdo"]["sha256"])
     identity = prod.evidence_identity(w)
     for name in ("source-merge.json", "series.json", "base-files.jsonl.gz", "prepared-files.jsonl.gz",
-                 "prepared-manifest.json", "susfs-patch.sha256"):
+                 "prepared-manifest.json", "susfs-patch.sha256", "susfs-context.json",
+                 "susfs-dry-run.txt", "susfs-apply.txt"):
         identity[name] = prod.digest(out / name)
     return {"status": "DIAGNOSTIC_ONLY", "checks": checks, "profile": choice["profile"],
             "config": cfg, "identity": identity, "release_allowed": False}

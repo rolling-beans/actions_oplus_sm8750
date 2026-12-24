@@ -417,6 +417,7 @@ jobs:
         if: inputs.SUSFS && (inputs.ksu_type == 'ReSukiSU' || inputs.ksu_type == 'SukiSU Ultra')
         working-directory: kernel_workspace/common
         run: |
+          set -euo pipefail
           echo "📦 Pre-patch fixups (fatalcoder android15-6.6 method)..."
           if ! grep -qxF $'\tunsigned int nr_subpages = __PAGE_SIZE / PAGE_SIZE;' ./fs/proc/task_mmu.c; then
             sed -i -e '/int ret = 0, copied = 0;/a \\tunsigned int nr_subpages \= __PAGE_SIZE \/ PAGE_SIZE;' \
@@ -436,8 +437,10 @@ jobs:
           # Keep this externally supplied patch separate from the locked local series.
           susfs=50_add_susfs_in_gki-android15-6.6.patch
           sha256sum "$susfs" > "$GITHUB_WORKSPACE/production-evidence/susfs-patch.sha256"
-          patch --dry-run --batch -p1 --forward -F0 < "$susfs"
-          patch --batch -p1 --forward --no-backup-if-mismatch -F0 < "$susfs"
+          # R3.1 applies only the reviewed .164 context changes, still with -F0.
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/test_dodge_susfs.py" "$PWD/$susfs"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_susfs.py" \
+            "$susfs" "$GITHUB_WORKSPACE/production-evidence"
 
           grep -q "SUSFS_IS_INODE_SUS_MAP(file_inode(vma->vm_file))" fs/proc/task_mmu.c \
             || { echo "❌ SUS_MAP guard missing — real failure"; exit 1; }
