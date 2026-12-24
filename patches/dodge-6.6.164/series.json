@@ -1,0 +1,330 @@
+[
+  {
+    "phase": "polly",
+    "path": "kernel_patches/common/EnablePOLLY.patch",
+    "source": "5501e29d70d0bc3a3ec5ef2431692cadcb389bd769fb296ebde761b9f5b832d6",
+    "applied": "5501e29d70d0bc3a3ec5ef2431692cadcb389bd769fb296ebde761b9f5b832d6"
+  },
+  {
+    "phase": "crypto",
+    "path": "SukiSU_patch/other/zram/zram_patch/6.6/lz4kd.patch",
+    "source": "eb987cb3011bcace05fe9f894c8b1a825be620842aa689bb2b766cf38f9e40b8",
+    "context": [
+      [
+        87,
+        "obj-$(CONFIG_CRYPTO_CRC32C) += crc32c_generic.o",
+        "obj-$(CONFIG_CRYPTO_CRC32) += crc32_generic.o"
+      ],
+      [
+        88,
+        "obj-$(CONFIG_CRYPTO_CRC32) += crc32_generic.o",
+        "obj-$(CONFIG_CRYPTO_CRCT10DIF) += crct10dif_common.o crct10dif_generic.o"
+      ],
+      [
+        89,
+        "obj-$(CONFIG_CRYPTO_CRCT10DIF) += crct10dif_common.o crct10dif_generic.o",
+        "obj-$(CONFIG_CRYPTO_CRC64_ROCKSOFT) += crc64_rocksoft_generic.o"
+      ]
+    ],
+    "applied": "0a82e4e4f3e9418eb7f2475b43fa0ae0b2bd112a821e655055801e18359e9c6b"
+  },
+  {
+    "phase": "unicode",
+    "path": "wildkernels_patches/common/unicode_bypass_fix_6.1+.patch",
+    "source": "0dcf1f45bd1cf7ad973e995a265ed1eb9732012ddbbaea1d86b273e98e60d74a",
+    "applied": "0dcf1f45bd1cf7ad973e995a265ed1eb9732012ddbbaea1d86b273e98e60d74a"
+  },
+  {
+    "phase": "bore",
+    "path": "ci-tools/patches/bore.patch",
+    "source": "c3d7311557b2d87f0cfbdafd53e19de892819760d4e8f56abcc88071e7cba9c7",
+    "applied": "c3d7311557b2d87f0cfbdafd53e19de892819760d4e8f56abcc88071e7cba9c7"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/optimized_mem_operations.patch",
+    "source": "c0b611aad93e9d68c0616cc1e44d63c7b3678c2694d95d55b0ee0d893895d5d4",
+    "applied": "c0b611aad93e9d68c0616cc1e44d63c7b3678c2694d95d55b0ee0d893895d5d4"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/file_struct_8bytes_align.patch",
+    "source": "fb07e16d56de596cc1b99cb50e8802dedd50de7337dc4c94745e84c516d0b169",
+    "applied": "fb07e16d56de596cc1b99cb50e8802dedd50de7337dc4c94745e84c516d0b169"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/reduce_cache_pressure.patch",
+    "source": "ebc40b3302717c5a9e46a219de22760f28b6cb2a46dc3685a901973d6149d011",
+    "applied": "ebc40b3302717c5a9e46a219de22760f28b6cb2a46dc3685a901973d6149d011"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/mem_opt_prefetch.patch",
+    "source": "da6572571b56afe8d6d0aac34727a362770bfbd32359e2fd13b1c00be2063ee4",
+    "applied": "da6572571b56afe8d6d0aac34727a362770bfbd32359e2fd13b1c00be2063ee4"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/optimise_memcmp.patch",
+    "source": "514f39aa54cfd0c41624c9ebd172edea7bc73f60b828d4106a0d707da63ddb66",
+    "applied": "514f39aa54cfd0c41624c9ebd172edea7bc73f60b828d4106a0d707da63ddb66"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/minimise_wakeup_time.patch",
+    "source": "3058f76531add1cab3fe3387b6cb2c76db42062d3af038c9a31c2c5a8ed048ef",
+    "applied": "3058f76531add1cab3fe3387b6cb2c76db42062d3af038c9a31c2c5a8ed048ef"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/int_sqrt.patch",
+    "source": "d40b3e750d556b6748345a704039d68a5801416368da2800be3d30f3d88cb15c",
+    "applied": "d40b3e750d556b6748345a704039d68a5801416368da2800be3d30f3d88cb15c"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/reduce_gc_thread_sleep_time.patch",
+    "source": "c4c81b00cf0a44419dc22f828d489df598fb747700e7453077cd12f51c3a6a84",
+    "applied": "c4c81b00cf0a44419dc22f828d489df598fb747700e7453077cd12f51c3a6a84"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/add_timeout_wakelocks_globally.patch",
+    "source": "4d31750a38718b7ea34267ce4862a0712762ae458344ad2f28e9b6ddfd0ba120",
+    "applied": "4d31750a38718b7ea34267ce4862a0712762ae458344ad2f28e9b6ddfd0ba120"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/f2fs_reduce_congestion.patch",
+    "source": "c5f211765607284e6d01f329b48f1166e0d0ff49cfadd9a9ddf5c132dbd33620",
+    "context": [
+      [
+        29,
+        "#define DEFAULT_RETRY_IO_COUNT\t8\t/* maximum retry read IO or flush count */",
+        "#define MAX_FLUSH_RETRY_COUNT\t3\t/* maximum flush retry count in f2fs_enable_checkpoint() */"
+      ]
+    ],
+    "applied": "1f2838a5b23553e82c86f081c7924586fb3006dcab1dbf30bb84a02884753dda"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/reduce_freeze_timeout.patch",
+    "source": "ff794be82ce325fb2c9cef1e1c302d64a026fb9d13cb3677ff76d5d60f554be1",
+    "applied": "ff794be82ce325fb2c9cef1e1c302d64a026fb9d13cb3677ff76d5d60f554be1"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/clear_page_16bytes_align.patch",
+    "source": "c6a08d961fa803026e086661aeaf1e5d97f027e0d4647ff92d522f72d552f29a",
+    "applied": "c6a08d961fa803026e086661aeaf1e5d97f027e0d4647ff92d522f72d552f29a"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/add_limitation_scaling_min_freq.patch",
+    "source": "7ba9fbae7df56ea2386e3573f6982d472deb8ffccfa28859e284ec5aabc3ade4",
+    "context": [
+      [
+        79,
+        "\t&cpuinfo_transition_latency.attr,",
+        "\t&cpuinfo_max_freq.attr,"
+      ],
+      [
+        80,
+        "\t&scaling_cur_freq.attr,",
+        "\t&cpuinfo_transition_latency.attr,"
+      ]
+    ],
+    "applied": "5abfc928f79d0e1ce24945443d82ea1d54c3655859cac5ccbc0f5ac48ff9aba4"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/re_write_limitation_scaling_min_freq.patch",
+    "source": "9d374b04cb5353011d45692e4aa514cc563bb22c4b8ea6574ae728a5c8dde783",
+    "applied": "9d374b04cb5353011d45692e4aa514cc563bb22c4b8ea6574ae728a5c8dde783"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/adjust_cpu_scan_order.patch",
+    "source": "d112cb0f78fbb0bee550b48470e35f56b6ca48c88f2c28884271f2718fff0e79",
+    "applied": "d112cb0f78fbb0bee550b48470e35f56b6ca48c88f2c28884271f2718fff0e79"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/avoid_extra_s2idle_wake_attempts.patch",
+    "source": "0216f48b2fed634d9b308ff599de655713290cabc6b94855779207b0f2d69c38",
+    "applied": "0216f48b2fed634d9b308ff599de655713290cabc6b94855779207b0f2d69c38"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/disable_cache_hot_buddy.patch",
+    "source": "985472a58100fcbfa93ae99d9ed769f0488f529b64eb293273b24fc2b96e63d3",
+    "context": [
+      [
+        29,
+        " * Delay dequeueing tasks until they get selected or woken.",
+        " * Allow wakeup-time preemption of the current task:"
+      ]
+    ],
+    "applied": "ad163a0a8b68afe8d71226b5fb598509478b07b16c42e3681d803b2349d8d0ea"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/f2fs_enlarge_min_fsync_blocks.patch",
+    "source": "2049fbaa00ba6d707ceae46bd6d6162f2481ead77bbd1f887ee2522387a36cfb",
+    "applied": "2049fbaa00ba6d707ceae46bd6d6162f2481ead77bbd1f887ee2522387a36cfb"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/increase_ext4_default_commit_age.patch",
+    "source": "da44f6c0ffe5dc1ca365071247a8fa0963ed553ae6f76ad7333b9d9a341c9998",
+    "applied": "da44f6c0ffe5dc1ca365071247a8fa0963ed553ae6f76ad7333b9d9a341c9998"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/increase_sk_mem_packets.patch",
+    "source": "fec65e7072a2675d1ddc3a36c3375831047077156781c6901b2b42c7a09e9438",
+    "context": [
+      [
+        24,
+        "#define SK_WMEM_DEFAULT\t\t(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)",
+        "#define SK_WMEM_MAX\t\t(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)"
+      ],
+      [
+        25,
+        "#define SK_RMEM_DEFAULT\t\t(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)",
+        "#define SK_RMEM_MAX\t\t(_SK_MEM_OVERHEAD * _SK_MEM_PACKETS)"
+      ]
+    ],
+    "applied": "51903d5830866689f763f83b9ef481c400b9b4f08481bfc80057c7dc5d1531c1"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/reduce_pci_pme_wakeups.patch",
+    "source": "6eff52bb81d8ff5ae019a1a3504e2aed170f51694a37380beaa74b704751d73b",
+    "applied": "6eff52bb81d8ff5ae019a1a3504e2aed170f51694a37380beaa74b704751d73b"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/silence_irq_cpu_logspam.patch",
+    "source": "125a07662c660ff8ecf4c855d083381f7cf2ee61a67ac19bd4374bd09a4b0a36",
+    "applied": "125a07662c660ff8ecf4c855d083381f7cf2ee61a67ac19bd4374bd09a4b0a36"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/silence_system_logspam.patch",
+    "source": "272c0add87fbc838d17d033d082f35de7eb05dd832b82248d9c91274dbd46c36",
+    "applied": "272c0add87fbc838d17d033d082f35de7eb05dd832b82248d9c91274dbd46c36"
+  },
+  {
+    "phase": "opt",
+    "path": "wildkernels_patches/common/use_unlikely_wrap_cpufreq.patch",
+    "source": "e021c16f1ce6ae1c25c0ed18ee7da9b29e9171c3da003bd6c47a717261000823",
+    "applied": "e021c16f1ce6ae1c25c0ed18ee7da9b29e9171c3da003bd6c47a717261000823"
+  },
+  {
+    "phase": "ntsync",
+    "path": "wildkernels_patches/common/ntsync/ntsync_compat_android15-6.6.patch",
+    "source": "a3aadf7762ad4f050b98a0182cbd774bafe784581e1c636d7380d51f06c2e9e1",
+    "applied": "a3aadf7762ad4f050b98a0182cbd774bafe784581e1c636d7380d51f06c2e9e1"
+  },
+  {
+    "phase": "ntsync",
+    "path": "wildkernels_patches/common/ntsync/ntsync_base.patch",
+    "source": "3f43fff167ecbfdd4ef01321db41e042e33db01b2c645c7d8e01bb4abf1ccdd3",
+    "applied": "3f43fff167ecbfdd4ef01321db41e042e33db01b2c645c7d8e01bb4abf1ccdd3"
+  },
+  {
+    "phase": "ipc",
+    "path": "wildkernels_patches/common/droidspaces/fix_sysvipc_kabi_6_7_8.patch",
+    "source": "1003d40a770dd0cfde412f3d9cbcf44c85f459be64fd87798314793a31d3de67",
+    "context": [
+      [
+        41,
+        "\t/*",
+        "#ifdef CONFIG_RV"
+      ],
+      [
+        42,
+        "\t * New fields for task_struct should be added above here, so that",
+        "\t/*"
+      ]
+    ],
+    "applied": "864b967df7e18a5da860092908c236a7ba7b7d016efbbd99c051a7c243e7012b"
+  },
+  {
+    "phase": "ipc",
+    "path": "wildkernels_patches/common/droidspaces/0001-Return-ghost-task-if-task-is-null-and-is-requested-b.patch",
+    "source": "fb08a965cec506d451f0bb86a547f94489dafdea9cdcc60805900839f1a62303",
+    "applied": "fb08a965cec506d451f0bb86a547f94489dafdea9cdcc60805900839f1a62303"
+  },
+  {
+    "phase": "lrng",
+    "path": "wildkernels_patches/common/lrng/lrng_v60_android15-6.6.patch",
+    "source": "17a872f6f160004c26ab025409656f8b6df394f4e1dedbda3766b182f8c47c3a",
+    "applied": "17a872f6f160004c26ab025409656f8b6df394f4e1dedbda3766b182f8c47c3a"
+  },
+  {
+    "phase": "bbr3",
+    "path": "wildkernels_patches/common/bbrv3/0001-net-tcp-backport-BBRv3-to-android15-6.6.patch",
+    "source": "b1d39b1469a7cfb4ce800cba6e21526b99985791e981d57c49c5db1b003008b6",
+    "context": [
+      [
+        335,
+        "\t  AQM schemes that do not provide a delay signal. It requires the fq",
+        "\t  For further details see:"
+      ],
+      [
+        336,
+        "\t  (\"Fair Queue\") pacing packet scheduler.",
+        "\t    https://github.com/apernet/tcp-brutal"
+      ],
+      [
+        360,
+        "\tconfig DEFAULT_BBR",
+        "\tconfig DEFAULT_BRUTAL"
+      ],
+      [
+        361,
+        "\t\tbool \"BBR\" if TCP_CONG_BBR=y",
+        "\t\tbool \"brutal\" if TCP_CONG_BRUTAL=y"
+      ],
+      [
+        370,
+        "\tdefault \"dctcp\" if DEFAULT_DCTCP",
+        "\tdefault \"cdg\" if DEFAULT_CDG"
+      ],
+      [
+        371,
+        "\tdefault \"cdg\" if DEFAULT_CDG",
+        "\tdefault \"brutal\" if DEFAULT_BRUTAL"
+      ],
+      [
+        376,
+        "config TCP_MD5SIG",
+        "config TCP_SIGPOOL"
+      ],
+      [
+        387,
+        "obj-$(CONFIG_TCP_CONG_CDG) += tcp_cdg.o",
+        "obj-$(CONFIG_TCP_CONG_BRUTAL) += tcp_brutal.o"
+      ],
+      [
+        388,
+        "obj-$(CONFIG_TCP_CONG_CUBIC) += tcp_cubic.o",
+        "obj-$(CONFIG_TCP_CONG_CDG) += tcp_cdg.o"
+      ],
+      [
+        2876,
+        "\ttcp_rack_update_reo_wnd(sk, &rs);",
+        "\ttcp_in_ack_event(sk, flag);"
+      ],
+      [
+        2902,
+        "\tINDIRECT_CALL_1(sk->sk_write_space, sk_stream_write_space, sk);",
+        "\t\t\tsk);"
+      ]
+    ],
+    "applied": "01a83c44342c2bd22a17403d6cb2c6b7cb555f3af1aa2bc7032cbcfd51a96f3e"
+  }
+]
