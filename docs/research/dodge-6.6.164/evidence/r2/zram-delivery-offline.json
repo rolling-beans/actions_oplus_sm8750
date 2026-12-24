@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-24",
+  "base": "0f6ea10fc9a10d81b8c3bf8b2cb4aba1e5b18ac3",
+  "status": "REVIEW_REQUIRED",
+  "release_allowed": false,
+  "scope": "offline; partial arm64 objects, archived symbol tables, stock module files, reduced depmod fixtures",
+  "linked_kernel": false,
+  "new_ko": false,
+  "boot_test": false,
+  "inputs_git_blob": {
+    "drivers/block/zram/Kconfig": "af201392ed52cfd5590474f778c27a155ca5394a",
+    "drivers/block/zram/Makefile": "de9e457907b1e9834937df323413bd11d18f5d5c",
+    "drivers/block/zram/zram_drv.c": "12fdabc3dbf9b6a10fa10dcf80d642d5f330f0b1",
+    "drivers/block/zram/zcomp.c": "8237b08c49d8617d338193e5d4a1900f81182f53",
+    "mm/zsmalloc.c": "e623dc455caffec307635ae377d57347418dbc7b",
+    "mm/swapfile.c": "1c735dbf5000170189eba796fd4bed047861d242",
+    "mm/Makefile": "a7f9d4f67aa02830716b714533de3aceb2557d61",
+    "include/linux/swap.h": "0709ae40baa8ad73cf1a043d4e61b8dbda33cbe9",
+    "crypto/lz4k.c": "8fd761f96e2ed4577b3c7a00423546ff07124e02",
+    "crypto/lz4kd.c": "2f0ce0d6b202b67f32bd342b44d763c53eaeae68",
+    "kernel/module/gki_module.c": "65a2883b539e8bdb86f59807625ffac12220b5d8",
+    "kernel/module/Makefile": "25fe68e7fbcbd2b1bf1e6339971472866f39dc6a",
+    "scripts/gen_gki_modules_headers.sh": "ca435f49b62f6d76a8ad038538fb9622d4e76c30",
+    "BUILD.bazel": "8bafdd8ae5bd5a327f10396fd18a5ced2633df79"
+  },
+  "rom_modules": {
+    "zram.ko": {
+      "sha256": "546e20300412446aa617d61fcce8a48498525be6edeea3334f466b4c3b6f826e",
+      "cms_bytes": 681,
+      "signature": "RSA/SHA-256",
+      "imports": 113
+    },
+    "zsmalloc.ko": {
+      "sha256": "3df3eac57f5cd63182b7f6efd8cd2e2fc83573386a8d25a71c293dfdbc61d604",
+      "cms_bytes": 681,
+      "signature": "RSA/SHA-256",
+      "imports": 51
+    }
+  },
+  "swap_dependency": {
+    "changed_symbol": "si_swapinfo",
+    "required_crc": "0xec13c83c",
+    "namespace": "MINIDUMP",
+    "early_consumer": "minidump.ko",
+    "consumer_sha256": "ce7c3105e382114a42dceaae085305f0d78cfce7caa345c0d0d9e98be041be74",
+    "downstream": {
+      "ufs_qcom.ko": {
+        "msm_minidump_add_region": "0xbc932109",
+        "msm_minidump_enabled": "0x584e21a2"
+      },
+      "qcom_ipc_logging.ko": {
+        "msm_minidump_add_region": "0xbc932109",
+        "msm_minidump_enabled": "0x584e21a2"
+      }
+    },
+    "model": {
+      "343_minus_zs__13.1_all": {
+        "n": 593,
+        "base_missing_names": [],
+        "additional_direct": 1,
+        "additional_indirect": 176
+      },
+      "stock_13.2__13.1_all": {
+        "n": 593,
+        "base_missing_names": [
+          "__tty_port_tty_hangup"
+        ],
+        "additional_direct": 1,
+        "additional_indirect": 176
+      },
+      "343_minus_zs__13.2_all": {
+        "n": 593,
+        "base_missing_names": [
+          "tty_port_tty_vhangup",
+          "xhci_portsc_readl",
+          "xhci_portsc_writel"
+        ],
+        "additional_direct": 1,
+        "additional_indirect": 176
+      },
+      "stock_13.2__13.2_all": {
+        "n": 593,
+        "base_missing_names": [],
+        "additional_direct": 1,
+        "additional_indirect": 176
+      },
+      "343_minus_zs__13.2_vendor_boot": {
+        "n": 399,
+        "base_missing_names": [],
+        "additional_direct": 1,
+        "additional_indirect": 121,
+        "order_normal": {
+          "n": 123,
+          "affected": 49
+        },
+        "closure_normal": {
+          "n": 125,
+          "affected": 49
+        }
+      },
+      "stock_13.2__13.2_vendor_boot": {
+        "n": 399,
+        "base_missing_names": [],
+        "additional_direct": 1,
+        "additional_indirect": 121,
+        "order_normal": {
+          "n": 123,
+          "affected": 49
+        },
+        "closure_normal": {
+          "n": 125,
+          "affected": 49
+        },
+        "affected_normal_closure": [
+          "bcl_pmic5.ko",
+          "cambistmclkcc-sun.ko",
+          "cambistmclkcc-tuna.ko",
+          "camcc-kera.ko",
+          "camcc-sun.ko",
+          "camcc-tuna.ko",
+          "clk-dummy.ko",
+          "clk-qcom.ko",
+          "clk-rpmh.ko",
+          "crm-v2.ko",
+          "dcc_v2.ko",
+          "dcvs_fp.ko",
+          "dispcc-sun.ko",
+          "dispcc-tuna.ko",
+          "evacc-sun.ko",
+          "gcc-kera.ko",
+          "gcc-sun.ko",
+          "gcc-tuna.ko",
+          "gh_virt_wdt.ko",
+          "gpucc-kera.ko",
+          "gpucc-sun.ko",
+          "gpucc-tuna.ko",
+          "icc-bcm-voter.ko",
+          "icc-rpmh.ko",
+          "memory_dump_v2.ko",
+          "minidump.ko",
+          "msm_qmp.ko",
+          "pmic-pon-log.ko",
+          "qcom-dcvs.ko",
+          "qcom-dload-mode.ko",
+          "qcom-pdc.ko",
+          "qcom_aoss.ko",
+          "qcom_ipc_logging.ko",
+          "qcom_logbuf_boot_log.ko",
+          "qcom_logbuf_vendor_hooks.ko",
+          "qcom_rpmh.ko",
+          "qcom_tsens.ko",
+          "qcom_wdt_core.ko",
+          "qnoc-kera.ko",
+          "qnoc-sun.ko",
+          "qnoc-tuna.ko",
+          "qrtr-gunyah.ko",
+          "qrtr.ko",
+          "rpmh-regulator.ko",
+          "sdhci-msm.ko",
+          "tcsrcc-sun.ko",
+          "tcsrcc-tuna.ko",
+          "ufs_qcom.ko",
+          "videocc-sun.ko"
+        ]
+      }
+    }
+  },
+  "object_probe": {
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "target": "arm64",
+    "profiles": {
+      "y": {
+        "config_sha256": "808cfbe8ed8affab729ab22d00ea78c06c43ed355b0ee5a6e258adc878677115",
+        "zram_external_names_before_modpost": 111,
+        "zsmalloc_external_names_before_modpost": 50,
+        "zram_writeback_symbols_found": [
+          "backing_dev_store",
+          "bd_stat_show",
+          "dev_attr_backing_dev",
+          "dev_attr_bd_stat",
+          "dev_attr_writeback",
+          "dev_attr_writeback_limit",
+          "dev_attr_writeback_limit_enable",
+          "writeback_store"
+        ],
+        "submit_bio_wait_call_offsets": [
+          "0000000000002e20"
+        ],
+        "compression_symbols_found": [
+          "comp_algorithm_store",
+          "recomp_algorithm_store",
+          "recompress_store"
+        ],
+        "zs_crc_matches": 11,
+        "si_swapinfo_crc": "0xec13c83c",
+        "gki_unprotected": 0,
+        "gki_protected_exports": 512
+      },
+      "n": {
+        "config_sha256": "0aa466fa9390b16cb0ccac427af48f779d3960c0037bd06c8610c39f45442bd4",
+        "zram_external_names_before_modpost": 88,
+        "zsmalloc_external_names_before_modpost": 50,
+        "zram_writeback_symbols_found": [],
+        "submit_bio_wait_call_offsets": [],
+        "compression_symbols_found": [
+          "comp_algorithm_store",
+          "recomp_algorithm_store",
+          "recompress_store"
+        ],
+        "zs_crc_matches": 11,
+        "si_swapinfo_crc": "0xec13c83c",
+        "gki_unprotected": 0,
+        "gki_protected_exports": 512
+      }
+    },
+    "zsmalloc_crc": {
+      "zs_compact": "0x5da67adc",
+      "zs_create_pool": "0xbcf1f0e6",
+      "zs_destroy_pool": "0xc69b7ee5",
+      "zs_free": "0x958df3ac",
+      "zs_get_total_pages": "0xcbe56bc2",
+      "zs_huge_class_size": "0x3d8baf3b",
+      "zs_lookup_class_index": "0x5957cddb",
+      "zs_malloc": "0xb29533ee",
+      "zs_map_object": "0xc341ae6d",
+      "zs_pool_stats": "0x7cceaf92",
+      "zs_unmap_object": "0x924c46f8"
+    },
+    "removed_external_names": [
+      "__bio_add_page",
+      "_find_next_zero_bit",
+      "_raw_spin_lock",
+      "_raw_spin_unlock",
+      "bio_alloc_bioset",
+      "bio_chain",
+      "bio_init",
+      "blkdev_get_by_dev",
+      "blkdev_put",
+      "file_path",
+      "filp_close",
+      "filp_open_block",
+      "fortify_panic",
+      "fs_bio_set",
+      "kstrtoll",
+      "kvfree",
+      "kvmalloc_node",
+      "memmove",
+      "strncmp",
+      "strnlen",
+      "strscpy",
+      "submit_bio",
+      "submit_bio_wait"
+    ],
+    "crypto_n": {
+      "lz4k": {
+        "lib_objects": [
+          "lz4k_decode.o",
+          "lz4k_encode.o"
+        ],
+        "lib_names_used": [
+          "lz4k_decode",
+          "lz4k_encode",
+          "lz4k_encode_state_bytes_min"
+        ],
+        "initcall_level": 4,
+        "crypto_register_alg_call": true,
+        "registered_at_runtime": null
+      },
+      "lz4kd": {
+        "lib_objects": [
+          "lz4kd_decode.o",
+          "lz4kd_decode_delta.o",
+          "lz4kd_encode.o",
+          "lz4kd_encode_delta.o"
+        ],
+        "lib_names_used": [
+          "lz4kd_decode",
+          "lz4kd_encode",
+          "lz4kd_encode_state_bytes_min"
+        ],
+        "initcall_level": 6,
+        "crypto_register_alg_call": true,
+        "registered_at_runtime": null
+      }
+    }
+  },
+  "hypothetical_gki_union": {
+    "kernel": "stock_13.2_vmlinux_exports",
+    "list_count": 37,
+    "symbols": 9605,
+    "protected_exports": 512,
+    "cases": {
+      "no_rom_key": {
+        "restricted_imports": {
+          "pairs": 43,
+          "modules": 15,
+          "early_normal_closure": [],
+          "dlkm_normal_closure_count": 9
+        },
+        "restricted_exports": {
+          "pairs": 512,
+          "modules": 34,
+          "early_normal_closure": [],
+          "dlkm_normal_closure_count": 30
+        }
+      },
+      "system_trusted": {
+        "restricted_imports": {
+          "pairs": 18,
+          "modules": 2,
+          "early_normal_closure": [],
+          "dlkm_normal_closure_count": 1,
+          "items": [
+            [
+              "usb_f_rndis.ko",
+              "gether_attach_gadget"
+            ],
+            [
+              "usb_f_rndis.ko",
+              "gether_detach_gadget"
+            ],
+            [
+              "xhci-pci.ko",
+              "__traceiter_xhci_dbg_init"
+            ],
+            [
+              "xhci-pci.ko",
+              "__traceiter_xhci_dbg_quirks"
+            ],
+            [
+              "xhci-pci.ko",
+              "__tracepoint_xhci_dbg_init"
+            ],
+            [
+              "xhci-pci.ko",
+              "__tracepoint_xhci_dbg_quirks"
+            ],
+            [
+              "xhci-pci.ko",
+              "pci_d3cold_disable"
+            ],
+            [
+              "xhci-pci.ko",
+              "usb_enable_intel_xhci_ports"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_dbg_trace"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_ext_cap_init"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_find_slot_id_by_port"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_msi_irq"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_port_state_to_neutral"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_portsc_readl"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_portsc_writel"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_shutdown"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_stop"
+            ],
+            [
+              "xhci-pci.ko",
+              "xhci_update_hub_device"
+            ]
+          ]
+        },
+        "restricted_exports": {
+          "pairs": 1,
+          "modules": 1,
+          "early_normal_closure": [],
+          "dlkm_normal_closure_count": 0,
+          "items": [
+            [
+              "xhci-pci-renesas.ko",
+              "renesas_xhci_check_request_fw"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "depmod": {
+    "android_kmod": "41034538d81a8ee44e98dfaf6bd9d46f1f45adac",
+    "android_version": 32,
+    "debian_version": "34.2",
+    "layouts": {
+      "stock": "system pair",
+      "split": "vendor zram, system zsmalloc",
+      "both_vs": "both zram, vendor created first",
+      "both_sv": "both zram, system created first"
+    },
+    "cases": {
+      "android/work/stock": {
+        "directory_order": [
+          "system_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "android/work/split": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      },
+      "android/work/both_vs": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "android/work/both_sv": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "android/tmpfs/stock": {
+        "directory_order": [
+          "system_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "android/tmpfs/split": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      },
+      "android/tmpfs/both_vs": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "android/tmpfs/both_sv": {
+        "directory_order": [
+          "vendor_dlkm",
+          "system_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      },
+      "debian/work/stock": {
+        "directory_order": [
+          "system_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "debian/work/split": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      },
+      "debian/work/both_vs": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "debian/work/both_sv": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "debian/tmpfs/stock": {
+        "directory_order": [
+          "system_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "debian/tmpfs/split": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      },
+      "debian/tmpfs/both_vs": {
+        "directory_order": [
+          "system_dlkm",
+          "vendor_dlkm"
+        ],
+        "zram_partition": "system_dlkm"
+      },
+      "debian/tmpfs/both_sv": {
+        "directory_order": [
+          "vendor_dlkm",
+          "system_dlkm"
+        ],
+        "zram_partition": "vendor_dlkm"
+      }
+    }
+  },
+  "recipe_controls": [
+    "original 77 95 362 498 missing_vendor set()",
+    "plus_vendor 77 95 363 498 missing_vendor {'zram.ko'}",
+    "move 76 94 363 499 missing_vendor set()",
+    "stock indexed ['/system_dlkm/lib/modules/zram.ko: /system_dlkm/lib/modules/zsmalloc.ko'] load ['zsmalloc', 'zram']",
+    "move indexed ['/vendor_dlkm/lib/modules/zram.ko: /system_dlkm/lib/modules/zsmalloc.ko'] load ['zram']",
+    "dup expected rejection Duplicate module zram.ko",
+    "badlist expected rejection absent.ko was not found",
+    "missingzs expected rejection needs unknown symbol zs_"
+  ],
+  "tests": {
+    "base_unittests": {
+      "passed": 94,
+      "skipped": 0,
+      "failed": 0
+    },
+    "depmod": {
+      "passed": 16,
+      "skipped": 0,
+      "failed": 0
+    },
+    "recipe": {
+      "positive": 2,
+      "expected_rejections": 3,
+      "skipped": 0,
+      "failed": 0
+    }
+  }
+}
