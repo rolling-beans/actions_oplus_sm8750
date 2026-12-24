@@ -1,0 +1,61 @@
+{
+  "prepared_from": "5907d3e4d7cb3d900b58639ab0967ce8e836f4c3",
+  "scope": "offline, partial object store and source-path fixtures, archived CI and ROM metadata",
+  "new_build": false,
+  "new_image": false,
+  "device_test": false,
+  "checks": {
+    "workflow": {
+      "manual_only": true,
+      "steps": 48,
+      "bash_syntax": 46,
+      "python_ast": 25,
+      "dispatch_defaults": 25,
+      "kernel_scripts_config_requests": 10,
+      "resolved_kconfig_tested": false
+    },
+    "merge": {
+      "lts": "a71fed0f85f0424280e772e7dc16b45d32410d39",
+      "asb": "8f12f959881fee24561feb0be11efdb8a08f02ac",
+      "negative_inputs_rejected": 3,
+      "ack_164_exact_tree_wrapped": true,
+      "full_checkout": false
+    },
+    "source_only": {
+      "phases": 9,
+      "patches_in_locked_series": 34,
+      "compared_files": 127,
+      "changed_files": 118,
+      "repeat_rejected": true,
+      "port_mrcxlinux_inputs": 2,
+      "lz4_1.10.0_files": 12,
+      "zstd_1.5.7_files": 61,
+      "susfs_setup_tested": false
+    },
+    "archived_kmi": {
+      "original_sha256_checks": 93,
+      "reference_cases_replayed": 5,
+      "stdout_matches_reference": true
+    },
+    "git": "git version 2.56.1",
+    "unittests": {
+      "test_dependency_kmi.py": 13,
+      "test_zstd_r2.py": 7,
+      "test_lz4_r2.py": 13,
+      "test_production_refresh.py": 19,
+      "test_dependency_versions.py": 24,
+      "test_susfs_kallsyms_verify.py": 3,
+      "test_dodge_gate.py": 10,
+      "test_dodge_candidates.py": 5
+    },
+    "archived_controls_only": {
+      "run348_port_checks": 6,
+      "run348_linked_checks": 10,
+      "layouts_compared": 35,
+      "layout_differences": 0,
+      "crc_contract_objects_symbols": 67,
+      "embedded_config_same_as_343": true,
+      "vermagic_suffix": "SMP preempt mod_unload modversions aarch64"
+    }
+  }
+}
