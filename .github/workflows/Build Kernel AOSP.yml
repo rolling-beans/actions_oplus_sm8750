@@ -1,16 +1,15 @@
-name: OP13 Kernel AOSP Build
-run-name: ${{ inputs.ksu_type }} OP13 AOSP Build
+name: Dodge R2 diagnostic 6.6.164
+run-name: ${{ inputs.ksu_type }} Dodge 6.6.164 · 250 Hz · diagnostics only
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ksu_type }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   TZ: Asia/Shanghai
   ANDROID_VERSION: 'android15'
   KERNEL_VERSION: '6.6'
-  KERNEL_NAME: 'android15-8-g29d86c5fc9dd-abogki428889875-4k'
-  KERNEL_FULL_VERSION: '6.6.144'
+  KERNEL_FULL_VERSION: '6.6.164'
 
 on:
   workflow_dispatch:
@@ -36,7 +35,7 @@ on:
         type: boolean
         default: true
       lz4kd_enable:
-        description: 'Install LZ4KD Patch (ZRAM optimization)'
+        description: 'Retain LZ4K and LZ4KD Crypto API implementations only'
         required: false
         type: boolean
         default: true
@@ -119,7 +118,7 @@ on:
         type: boolean
         default: true
       github_release:
-        description: 'Create GitHub Release'
+        description: 'Keep false for the diagnostic profile'
         required: false
         type: boolean
         default: false
@@ -149,26 +148,22 @@ on:
         type: boolean
         default: true
       ksumi_lkm:
-        description: 'Build Kasumi module'
+        description: 'Keep false for the diagnostic profile'
         required: false
         type: boolean
         default: false
 
 
-      
+
 jobs:
   build:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    outputs:
-      ak3name: ${{ steps.create_zip.outputs.ak3name }}
     permissions:
-      actions: write
       contents: read
     env:
       CLANG_REV: clang-r614150
       CLANG_GIT: f2a51799ed27862d57ebe4e6411f4d6b41f89dd7
-      KERNEL_SHA: 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b
       MRCPATCH_SHA: bb66b906b0c4e2be0682dd488ccbedfe50a183bf
       SUKIPATCH_SHA: 4ee085a39e3c95e44c9cac7af040e83bf926e6fa
       WILDPATCH_SHA: 060d753ed9a088bfcc3f7408690eeaa591291d61
@@ -182,6 +177,7 @@ jobs:
           path: ci-tools
           sparse-checkout: |
             .github/scripts
+            docs/research/dodge-6.6.164
             patches
             lib
           persist-credentials: false
@@ -190,17 +186,14 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
+          python3 ci-tools/docs/research/dodge-6.6.164/kmi/check_kmi.py
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
 
-      - name: Resolve dynamic upstream revisions once
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 ci-tools/.github/scripts/dependency_versions.py resolve "$GITHUB_WORKSPACE"
+      - name: Require CI 343 selections and pin all six dependency revisions for R2
+        run: python3 ci-tools/.github/scripts/dodge_gate.py pin "$GITHUB_WORKSPACE"
 
       - name: 🧠 Add swap space (for LTO link)
         run: |
@@ -220,7 +213,6 @@ jobs:
           sudo mv /usr/lib/jvm /usr/lib/jvm_trash 2>/dev/null || true
           (sudo nice -n 19 ionice -c 3 rm -rf /usr/share/dotnet_trash /usr/local/lib/android_trash /opt/ghc_trash /usr/lib/jvm_trash) &
 
-          rm -rf kernel_workspace/common kernel_workspace/out 2>/dev/null || true
           mkdir -p "kernel_workspace/$CLANG_REV" kernel_workspace/build-tools
           cd kernel_workspace
 
@@ -228,12 +220,7 @@ jobs:
             libelf-dev dos2unix pahole cmake &
           deps_pid=$!
 
-          echo "Cloning source repository..."
-          curl -fL https://github.com/palazik/android_kernel_common_oneplus_sm8750/archive/${KERNEL_SHA}.zip \
-            -o common.zip &&
-          unzip -q common.zip &&
-          mv android_kernel_common_oneplus_sm8750-* common &&
-          rm -f common.zip &
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_merge.py" "$GITHUB_WORKSPACE" &
           source_pid=$!
 
           # Cold toolchain downloads: immutable inputs, independent of Actions cache.
@@ -255,11 +242,11 @@ jobs:
           git -C build-tools rev-parse HEAD > "$GITHUB_WORKSPACE/build-tools-revision.txt"
           wait "$deps_pid"
           wait "$source_pid"
-          test -f common/Makefile
-          printf '%s\n' "$KERNEL_SHA" > "$GITHUB_WORKSPACE/kernel-source-revision.txt"
+          grep -qx 'SUBLEVEL = 164' common/Makefile
+          printf 'KERNEL_SHA=%s\n' "$(cat "$GITHUB_WORKSPACE/kernel-source-revision.txt")" >> "$GITHUB_ENV"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/test_dodge_candidates.py" "$PWD/common"
 
-          echo "Removing ABI protection & dirty suffix..."
-          rm common/android/abi_gki_protected_exports_* || true
+          # Keep the ACK GKI symbol policy. Archive the resulting generated lists.
           for f in common/scripts/setlocalversion; do
             sed -i 's/ -dirty//g' "$f"
             sed -i '$i res=$(echo "$res" | sed '\''s/-dirty//g'\'')' "$f"
@@ -312,6 +299,7 @@ jobs:
             fi
 
             AFDO_SHA256=$(sha256sum "$AFDO_OUT" | cut -d ' ' -f1)
+            test "$AFDO_SHA256" = "$DODGE_AFDO_SHA256"
             printf '%s\n' "$AFDO_SHA256" > "$GITHUB_WORKSPACE/afdo-sha256.txt"
             echo "AUTOFDO_PROFILE=$AFDO_OUT" >> "$GITHUB_ENV"
             echo "AutoFDO profile validated (size $(wc -c < "$AFDO_OUT") bytes; SHA256 $AFDO_SHA256)"
@@ -344,23 +332,12 @@ jobs:
 
       - name: Configure CCache Directory
         run: |
-          echo "CCACHE_KEY=ccache-rc2-llvm23-ecs4be18dd-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
+          echo "CCACHE_KEY=ccache-dodge-r2-hz250-llvm23-ecs4be18dd-${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
           echo "CCACHE_DIR=$HOME/.ccache_${{ env.KERNEL_FULL_VERSION }}" >> $GITHUB_ENV
           echo "CCACHE_MAXSIZE=10G" >> $GITHUB_ENV
           echo "Current Disk Space:"
           df -h
           echo "Current Build Kernel Version: ${{ env.KERNEL_FULL_VERSION }}"
-
-      - name: Restore CCache
-        uses: actions/cache/restore@v4
-        id: ccache-restore
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-
-            ${{ env.CCACHE_KEY }}-${{ runner.os }}-
-            ${{ env.CCACHE_KEY }}-
 
       - name: Init and Config CCache
         run: |
@@ -407,54 +384,6 @@ jobs:
           git -C KernelSU diff --check
           git -C KernelSU diff --stat
 
-      - name: ⚡ Setup SukiSU Ultra
-        if: inputs.ksu_type == 'SukiSU Ultra'
-        run: |
-          cd kernel_workspace/common
-          echo "🛠️ Setting up SukiSU Ultra (builtin)..."
-          curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/builtin/kernel/setup.sh" | bash -s builtin
-          cd KernelSU
-          KSU_VERSION_COUNT=$(git rev-list --count HEAD)
-          export KSUVER=$(expr $KSU_VERSION_COUNT + 37185)
-          echo "KSUVER=$KSUVER" >> $GITHUB_ENV
-          KSU_API_VERSION=$(grep -E "^KSU_VERSION[[:space:]]*=" "../Makefile" | cut -d'=' -f2 | tr -d '[:space:]')
-          [ -z "$KSU_API_VERSION" ] && KSU_API_VERSION="12800"
-          KSU_COMMIT_HASH=$(git rev-parse --short=8 HEAD)
-          KBUILD_FILE="kernel/Makefile"
-          [ -f "kernel/Kbuild" ] && KBUILD_FILE="kernel/Kbuild"
-          sed -i 's/-DKSU_VERSION_FULL=[^ ]*//g' "$KBUILD_FILE"
-          sed -i '/KSU_VERSION_FULL/d' "$KBUILD_FILE"
-          cat >> "$KBUILD_FILE" <<EOF
-          ccflags-y += -DKSU_VERSION_FULL=\"v${KSU_API_VERSION}-${KSU_COMMIT_HASH}@palaziks\"
-          EOF
-          echo "✅ SukiSU $KSUVER (v${KSU_API_VERSION}-${KSU_COMMIT_HASH}@palaziks)"
-
-      - name: ⚡ Setup KernelSU
-        if: inputs.ksu_type == 'KernelSU'
-        run: |
-          cd kernel_workspace/common
-          echo "🛠️ Setting up KernelSU..."
-          curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s main
-          cd KernelSU
-          git fetch --force origin main
-          git checkout -B main origin/main
-          KSU_GIT_VERSION=$(git rev-list --count origin/main)
-          export KSUVER=$(expr 10000 + $KSU_GIT_VERSION + 200)
-          echo "KSUVER=$KSUVER" >> $GITHUB_ENV
-          echo "✅ KernelSU $(git describe --tags 2>/dev/null || git rev-parse --short HEAD)  (ver $KSUVER)"
-
-      - name: ⚡ Setup KernelSU Next
-        if: inputs.ksu_type == 'KernelSU Next'
-        run: |
-          cd kernel_workspace/common
-          echo "🛠️ Setting up KernelSU-Next (dev branch)..."
-          curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -s dev
-          cd KernelSU-Next
-          KSU_GIT_VERSION=$(git rev-list --count HEAD)
-          export KSUVER=$(expr 10000 + $KSU_GIT_VERSION + 200)
-          echo "KSUVER=$KSUVER" >> $GITHUB_ENV
-          echo "✅ KernelSU-Next $(git describe --tags 2>/dev/null || git rev-parse --short HEAD)  (ver $KSUVER)"
-
       - name: 🔧 Setup Patches
         run: |
           cd kernel_workspace
@@ -481,8 +410,7 @@ jobs:
           fi
 
           cd ./common
-          cp ../kernel_patches/common/EnablePOLLY.patch ./
-          git apply -p1 < EnablePOLLY.patch || true
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" polly
           echo "✅ Base patches applied"
 
       - name: 📦 Apply SUSFS (ReSukiSU / SukiSU Ultra)
@@ -505,8 +433,11 @@ jobs:
             perl -i -0pe 's/\t\t\tif \(vma->vm_end > last_vma_end\)\n\t\t\t\tsmap_gather_stats\(vma, &mss, last_vma_end\);/\t\t\tif (vma->vm_end > last_vma_end) {\n\t\t\t\tsmap_gather_stats(vma, \&mss, last_vma_end);\n\t\t\t\tlast_vma_end = vma->vm_end;\n\t\t\t}/' ./fs/proc/task_mmu.c
           fi
 
-          echo "📦 Applying 50_ with --forward (by-design rejects skip cleanly)..."
-          patch -p1 --forward < 50_add_susfs_in_gki-android15-6.6.patch || true
+          # Keep this externally supplied patch separate from the locked local series.
+          susfs=50_add_susfs_in_gki-android15-6.6.patch
+          sha256sum "$susfs" > "$GITHUB_WORKSPACE/production-evidence/susfs-patch.sha256"
+          patch --dry-run --batch -p1 --forward -F0 < "$susfs"
+          patch --batch -p1 --forward --no-backup-if-mismatch -F0 < "$susfs"
 
           grep -q "SUSFS_IS_INODE_SUS_MAP(file_inode(vma->vm_file))" fs/proc/task_mmu.c \
             || { echo "❌ SUS_MAP guard missing — real failure"; exit 1; }
@@ -518,47 +449,6 @@ jobs:
           set -euo pipefail
           python3 ci-tools/.github/scripts/susfs_kallsyms_verify.py source "$GITHUB_WORKSPACE"
           git -C kernel_workspace/common/KernelSU diff --check
-
-      - name: 📦 Apply SUSFS (KernelSU)
-        if: inputs.SUSFS && inputs.ksu_type == 'KernelSU'
-        working-directory: kernel_workspace/common
-        run: |
-          cp ../susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch ./KernelSU/
-          echo "📦 Enabling SUSFS inside KernelSU..."
-          ( cd KernelSU && patch -p1 < 10_enable_susfs_for_ksu.patch )
-          echo "📦 Applying SUSFS kernel patch..."
-          patch -p1 < 50_add_susfs_in_gki-android15-6.6.patch
-
-      - name: 📦 Apply SUSFS (KernelSU Next)
-        if: inputs.SUSFS && inputs.ksu_type == 'KernelSU Next'
-        working-directory: kernel_workspace/common
-        run: |
-          cp ../susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch ./KernelSU-Next/
-          FIX_DIR="../wildkernels_patches/next/susfs_fix_patches/v2.2.0"
-
-          echo "📦 [1/3] Applying 10_enable_susfs_for_ksu (KSUN-specific rejects are expected)..."
-          ( cd KernelSU-Next && patch -p1 --forward < 10_enable_susfs_for_ksu.patch || true )
-
-          echo "📦 [2/3] Applying WildKernels KSUN fix patches (v2.2.0)..."
-          for p in \
-            fix_Kbuild.patch \
-            fix_init.c.patch \
-            fix_kernel_umount.c.patch \
-            fix_setuid_hook.c.patch \
-            fix_sucompat.c.patch \
-            fix_supercall.c.patch \
-            ksu_toolkit.patch \
-            overwrite_hook_mode.patch; do
-            if [ -f "$FIX_DIR/$p" ]; then
-              ( cd KernelSU-Next && patch -p1 --forward < "../$FIX_DIR/$p" ) \
-                && echo "  ✅ $p" || echo "  ⚠️ $p (skipped/conflict)"
-            else
-              echo "  ⚠️ $p not found"
-            fi
-          done
-
-          echo "📦 [3/3] Applying 50_add_susfs kernel patch..."
-          patch -p1 < 50_add_susfs_in_gki-android15-6.6.patch
 
       - name: ⚙️ Configure Kernel Options
         run: |
@@ -596,7 +486,6 @@ jobs:
           echo "CONFIG_TCP_CONG_BIC=y" >> "$DEFCONFIG"
 
           if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
-            echo "CONFIG_ZSMALLOC=y" >> "$DEFCONFIG"
             echo "CONFIG_CRYPTO_LZ4HC=y" >> "$DEFCONFIG"
             echo "CONFIG_CRYPTO_LZ4K=y" >> "$DEFCONFIG"
             echo "CONFIG_CRYPTO_LZ4KD=y" >> "$DEFCONFIG"
@@ -662,15 +551,17 @@ jobs:
 
 
           ./common/scripts/config --file "$DEFCONFIG" \
-            --disable ZRAM_WRITEBACK \
-            --enable ZRAM \
-            --enable ZSMALLOC \
+            --module ZSMALLOC \
+            --module ZRAM \
+            --enable CRYPTO_LZO \
+            --enable ZRAM_DEF_COMP_LZORLE \
+            --enable ZRAM_WRITEBACK \
             --enable ZRAM_MULTI_COMP \
             --enable EXT4_FS
           ./common/scripts/config --file "$DEFCONFIG" \
             --disable HZ_100 \
-            --disable HZ_250 \
-            --enable HZ_300 \
+            --enable HZ_250 \
+            --disable HZ_300 \
             --disable HZ_1000
 
           for option in \
@@ -706,58 +597,9 @@ jobs:
           echo "Adding LZ4 & ZSTD patches..."
           cd kernel_workspace/common
 
-          cp ../kernel_patches/zram/001-lz4.patch ./
-          cp ../kernel_patches/zram/002-zstd.patch ./
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_ports.py" "$PWD" "$PWD/../kernel_patches/zram"
 
-          # 001-lz4.patch requires a terminating empty line after GIT binary patch
-          printf '\n' >> 001-lz4.patch
-
-          # Existing OnePlus source has an extra export which conflicts with 001-lz4.patch
-          sed -i '/^EXPORT_SYMBOL(LZ4_resetStreamHC);$/d' lib/lz4/lz4hc_compress.c
-
-          git apply -p1 < 001-lz4.patch
-
-          # 002-zstd.patch contains one obsolete x86-only hunk in
-          # lib/zstd/common/portability_macros.h. Remove only that hunk.
-          python3 - <<'PY'
-          from pathlib import Path
-
-          p = Path("002-zstd.patch")
-          s = p.read_text()
-
-          start = (
-              "diff --git a/lib/zstd/common/portability_macros.h "
-              "b/lib/zstd/common/portability_macros.h"
-          )
-          pos = s.index(start)
-
-          next_file = s.find("\ndiff --git ", pos + len(start))
-          if next_file == -1:
-              next_file = len(s)
-
-          block = s[pos:next_file]
-
-          hunk_start = block.index("@@ -45,30 +46,35 @@")
-          next_hunk = block.find("\n@@ ", hunk_start + 1)
-
-          if next_hunk == -1:
-              raise RuntimeError("Could not locate end of portability_macros.h hunk #3")
-
-          block = block[:hunk_start] + block[next_hunk + 1:]
-          s = s[:pos] + block + s[next_file:]
-
-          p.write_text(s)
-          PY
-
-          patch -p1 < 002-zstd.patch
-
-          if find . -name '*.rej' -print -quit | grep -q .; then
-            echo "ERROR: patch rejects found"
-            find . -name '*.rej' -print
-            exit 1
-          fi
-
-      - name: Apply LZ4KD Patch
+      - name: Keep crypto LZ4K and LZ4KD for ROM modules
         if: inputs.lz4kd_enable
         run: |
           echo "Adding LZ4KD patch..."
@@ -765,9 +607,8 @@ jobs:
           cp -r ../SukiSU_patch/other/zram/lz4k/include/linux/* ./include/linux/
           cp -r ../SukiSU_patch/other/zram/lz4k/lib/* ./lib
           cp -r ../SukiSU_patch/other/zram/lz4k/crypto/* ./crypto
-          cp ../SukiSU_patch/other/zram/zram_patch/${{ env.KERNEL_VERSION }}/lz4kd.patch ./
-          patch -p1 -F 3 < lz4kd.patch
-          
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" crypto
+
       - name: ⚙️ Configure Fengchi (HMBIRD)
         working-directory: kernel_workspace/common
         run: |
@@ -794,7 +635,7 @@ jobs:
       - name: Apply Unicode Bypass Fix
         working-directory: kernel_workspace/common
         run: |
-          patch -p1 --forward < ../wildkernels_patches/common/unicode_bypass_fix_6.1+.patch || true
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" unicode
           echo "Unicode fix applied"
 
       - name: Apply BORE Scheduler
@@ -802,7 +643,7 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           echo "CONFIG_SCHED_BORE=y" >> arch/arm64/configs/gki_defconfig
-          patch -p1 -F 3 < "$GITHUB_WORKSPACE/ci-tools/patches/bore.patch"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" bore
           echo "✅ BORE scheduler applied"
 
       - name: Apply Memory & Scheduler Optimization Patches
@@ -810,43 +651,7 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           echo "Applying WildKernels optimization patches..."
-          PATCHES_DIR="../wildkernels_patches/common"
-
-          apply_patch() {
-            local patch="$1"
-            if [ -f "$PATCHES_DIR/$patch" ]; then
-              patch -p1 --forward < "$PATCHES_DIR/$patch" && \
-                echo "✅ $patch" || echo "⚠️ $patch (skipped/conflict)"
-            else
-              echo "⚠️ $patch not found, skipping"
-            fi
-          }
-
-          apply_patch "optimized_mem_operations.patch"
-          apply_patch "file_struct_8bytes_align.patch"
-          apply_patch "reduce_cache_pressure.patch"
-          apply_patch "mem_opt_prefetch.patch"
-          apply_patch "optimise_memcmp.patch"
-          apply_patch "minimise_wakeup_time.patch"
-          apply_patch "int_sqrt.patch"
-          apply_patch "reduce_gc_thread_sleep_time.patch"
-          apply_patch "add_timeout_wakelocks_globally.patch"
-          apply_patch "f2fs_reduce_congestion.patch"
-          apply_patch "reduce_freeze_timeout.patch"
-          apply_patch "clear_page_16bytes_align.patch"
-          apply_patch "add_limitation_scaling_min_freq.patch"
-          apply_patch "re_write_limitation_scaling_min_freq.patch"
-          apply_patch "adjust_cpu_scan_order.patch"
-          apply_patch "avoid_extra_s2idle_wake_attempts.patch"
-          apply_patch "disable_cache_hot_buddy.patch"
-          apply_patch "f2fs_enlarge_min_fsync_blocks.patch"
-          apply_patch "increase_ext4_default_commit_age.patch"
-          apply_patch "increase_sk_mem_packets.patch"
-          apply_patch "reduce_pci_pme_wakeups.patch"
-          apply_patch "silence_irq_cpu_logspam.patch"
-          apply_patch "silence_system_logspam.patch"
-          apply_patch "use_unlikely_wrap_cpufreq.patch"
-
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" opt
           echo "✅ Optimization patches applied"
 
       - name: Apply NTSync Patch
@@ -854,36 +659,7 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           echo "Enabling NTSync (NT kernel sync primitives)..."
-          NTSYNC_DIR="../wildkernels_patches/common/ntsync"
-
-          NTSYNC_PATCH=""
-          for candidate in \
-            "$NTSYNC_DIR/ntsync_compat_android15-6.6.patch" \
-            "$NTSYNC_DIR/ntsync_compat_android15-6.6_OOS16.patch" \
-            "$NTSYNC_DIR/ntsync_compat_android15-6.6_OOS15.patch"; do
-            if [ -f "$candidate" ]; then
-              NTSYNC_PATCH="$candidate"
-              break
-            fi
-          done
-
-          if [ -z "$NTSYNC_PATCH" ]; then
-            echo "⚠️ NTSync compat patch for android15-6.6 not found in wildkernels_patches."
-            echo "   Falling back to upstream ntsync driver (mainline backport)..."
-            if [ -f "$NTSYNC_DIR/ntsync_base.patch" ]; then
-              patch -p1 --forward < "$NTSYNC_DIR/ntsync_base.patch" || true
-            else
-              echo "::warning::NTSync base patch also not found. Skipping NTSync."
-              exit 0
-            fi
-          else
-            echo "Using: $(basename $NTSYNC_PATCH)"
-            patch -p1 --forward < "$NTSYNC_PATCH" || true
-            if [ -f "$NTSYNC_DIR/ntsync_base.patch" ]; then
-              patch -p1 --forward < "$NTSYNC_DIR/ntsync_base.patch" || true
-            fi
-          fi
-
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" ntsync
           echo "CONFIG_NTSYNC=y" >> arch/arm64/configs/gki_defconfig
           echo "✅ NTSync enabled"
 
@@ -892,18 +668,7 @@ jobs:
         working-directory: kernel_workspace/common
         run: |
           echo "Enabling Droidspaces (portable Linux containers)..."
-          DS_DIR="../wildkernels_patches/common/droidspaces"
-
-          if [ -f "$DS_DIR/fix_sysvipc_kabi_6_7_8.patch" ]; then
-            patch -p1 --forward < "$DS_DIR/fix_sysvipc_kabi_6_7_8.patch" || true
-          else
-            echo "⚠️ fix_sysvipc_kabi_6_7_8.patch not found, skipping KABI fix"
-          fi
-
-          if [ -f "$DS_DIR/0001-Return-ghost-task-if-task-is-null-and-is-requested-b.patch" ]; then
-            patch -p1 --forward < "$DS_DIR/0001-Return-ghost-task-if-task-is-null-and-is-requested-b.patch" || true
-          fi
-
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" ipc
           cat >> arch/arm64/configs/gki_defconfig << 'EOF'
           CONFIG_SYSVIPC=y
           CONFIG_DEVTMPFS=y
@@ -1020,7 +785,7 @@ jobs:
         if: inputs.lrng_enable
         working-directory: kernel_workspace/common
         run: |
-          patch -p1 --forward --no-backup-if-mismatch < ../wildkernels_patches/common/lrng/lrng_v60_android15-6.6.patch
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" lrng
           cat >> arch/arm64/configs/gki_defconfig << 'EOF'
           CONFIG_RANDOM_DEFAULT_IMPL=n
           CONFIG_LRNG=y
@@ -1068,13 +833,7 @@ jobs:
           echo "::group::Apply BBRv3 patches"
           echo "CONFIG_TCP_CONG_ADVANCED=y" >> arch/arm64/configs/gki_defconfig
           echo "CONFIG_TCP_CONG_BBR3=y"     >> arch/arm64/configs/gki_defconfig
-          BBRV3_PATCH="../wildkernels_patches/common/bbrv3/0001-net-tcp-backport-BBRv3-to-${ANDROID_VERSION}-${KERNEL_VERSION}.patch"
-          if [ -f "$BBRV3_PATCH" ]; then
-            patch -p1 -F 3 < "$BBRV3_PATCH"
-            echo "✅ BBRv3 patch applied"
-          else
-            echo "::warning::BBRv3 patch not found at $BBRV3_PATCH — skipping"
-          fi
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" bbr3
           echo "::endgroup::"
 
       - name: Configure LTO
@@ -1130,7 +889,7 @@ jobs:
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
           echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
 
-      - name: Integrate latest stable VPNHide Next (upstream KMI fix)
+      - name: Integrate the CI 343 VPNHide Next revision
         working-directory: kernel_workspace/common
         run: |
           set -euo pipefail
@@ -1212,6 +971,7 @@ jobs:
           W="$GITHUB_WORKSPACE"
           E="$W/experiment-evidence"
           mkdir -p "$E"
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_series.py" "$GITHUB_WORKSPACE" verify
           python3 ci-tools/.github/scripts/dependency_versions.py record "$W"
           cd kernel_workspace
           {
@@ -1302,7 +1062,7 @@ jobs:
             echo "|---|---|---|"
             for symbol in \
               LTO_NONE LTO_CLANG_FULL LTO_CLANG_THIN AUTOFDO_CLANG \
-              SWAP ZRAM ZSMALLOC ZRAM_WRITEBACK ZRAM_MULTI_COMP EXT4_FS \
+              SWAP ZRAM ZSMALLOC ZRAM_WRITEBACK ZRAM_MULTI_COMP ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE ZSMALLOC_CHAIN_SIZE EXT4_FS \
               HZ HZ_100 HZ_250 HZ_300 HZ_1000 NO_HZ_IDLE NO_HZ_FULL \
               NETWORK_FILESYSTEMS NFS_FS NFS_V2 NFS_V3 NFS_V3_ACL \
               NFS_V4 NFS_V4_1 NFS_V4_2 NFS_V4_2_READ_PLUS \
@@ -1352,8 +1112,8 @@ jobs:
           grep -qx 'CONFIG_VPNHIDE=y' "$CFG" || { echo "::error::VPNHIDE is not built in"; exit 1; }
           grep -qx 'CONFIG_MODVERSIONS=y' "$CFG" || { echo "::error::MODVERSIONS is not enabled"; exit 1; }
 
-          # Bind the actual configured build to the reviewed default before compiling.
-          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/production_refresh.py" preflight "$GITHUB_WORKSPACE"
+          # Check R2 requirements and record drift from the unchanged .144 release contract.
+          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_gate.py" preflight "$GITHUB_WORKSPACE"
 
           # Check the resolved configuration and pass the profile via the
           # documented Kbuild variable, not via KCFLAGS.
@@ -1429,6 +1189,10 @@ jobs:
           ccache -s
           df -h
 
+      - name: Capture DLKM and vendor_boot evidence before library gates
+        id: rom_checks
+        run: python3 ci-tools/.github/scripts/dodge_gate.py rom "$GITHUB_WORKSPACE"
+
       - name: Verify actual linked kernel and embedded configuration
         run: |
           set -euo pipefail
@@ -1446,7 +1210,7 @@ jobs:
           # Record actual compiled versions even if the linked ABI gate rejects
           # a newly resolved dependency.
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
-          python3 ci-tools/.github/scripts/production_refresh.py linked "$W"
+          python3 ci-tools/.github/scripts/dodge_gate.py linked "$W"
 
       - name: SUSFS — verify linked kallsyms
         if: always() && inputs.SUSFS && inputs.ksu_type == 'ReSukiSU' && steps.kernel_build.outcome == 'success'
@@ -1459,7 +1223,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kernel-config-diagnostics-${{ github.run_id }}
+          name: dodge-6.6.164-r2-diagnostics-${{ github.run_id }}
           path: |
             kout/.config
             resolved-kernel.config
@@ -1467,6 +1231,10 @@ jobs:
             autofdo-profile-summary.txt
             kout/autofdo-linker-args.log
             kout/vmlinux.symvers
+            kout/include/generated/gki_module_protected_exports.h
+            kout/include/generated/gki_module_unprotected.h
+            kout/include/config/kernel.release
+            kernel-source-revision.txt
             vpnhide-backend-revision.txt
             production-evidence/
             experiment-evidence/
@@ -1484,355 +1252,3 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
-      - name: 🧩 Build Kasumi LKM
-        if: inputs.ksumi_lkm
-        run: |
-          set -e
-          cd $GITHUB_WORKSPACE/kernel_workspace
-
-          echo "📦 Cloning Kasumi..."
-          rm -rf kasumi
-          git clone --depth=1 https://github.com/Rouyashiki/Kasumi.git kasumi
-
-          echo "🔧 Preparing the same AOSP toolchain used for the 6.6.143 kernel..."
-          export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$GITHUB_WORKSPACE/kernel_workspace/build-tools/linux-x86/bin:$PATH"
-          CLANG_DIR="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin"
-          echo "Clang: $($CLANG_DIR/clang --version | head -n 1)"
-          echo "LLD:   $($CLANG_DIR/ld.lld --version | head -n 1)"
-
-          # Each GitHub Actions step has its own shell, so the ld-wrapper
-          # created by the kernel build step is not guaranteed to exist here.
-          cat > "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" <<'EOF'
-          #!/bin/bash
-          # Keep the same cache-free LLD policy as the Image build (Linux aba091547ef6).
-          exec ld.lld "$@" --thinlto-jobs=$(($(nproc --all) / 2))
-          EOF
-          chmod +x "$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper"
-
-          # The Image build may leave generated ARM64 UAPI wrapper headers in
-          # the source tree (arch/arm64/include/generated). Linux 6.6 refuses
-          # modules_prepare when this source-tree path exists. It was absent
-          # after source extraction, so remove only this generated directory.
-          echo "🧹 Removing generated ARM64 headers from source tree..."
-          rm -rf "$GITHUB_WORKSPACE/kernel_workspace/common/arch/arm64/include/generated"
-
-          # Prepare the output tree for an external module; Linux 6.6 generates
-          # scripts/module.lds through modules_prepare, required by the final link.
-          echo "🔧 Preparing kernel tree for external modules..."
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="/usr/local/bin/ccache clang" \
-            O=$GITHUB_WORKSPACE/kout \
-            modules_prepare
-
-          if [ ! -s "$GITHUB_WORKSPACE/kout/scripts/module.lds" ]; then
-            echo "::error::kout/scripts/module.lds was not generated by modules_prepare"
-            exit 1
-          fi
-
-          # The kernel workflow does not build in-tree modules, so the external
-          # module's Module.symvers is absent. vmlinux.symvers is generated
-          # during the vmlinux link and contains the exported kernel symbols
-          # required by modpost for Kasumi.
-          if [ ! -s "$GITHUB_WORKSPACE/kout/Module.symvers" ]; then
-            if [ ! -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers" ]; then
-              echo "::error::Neither kout/Module.symvers nor kout/vmlinux.symvers exists"
-              exit 1
-            fi
-            cp "$GITHUB_WORKSPACE/kout/vmlinux.symvers" \
-               "$GITHUB_WORKSPACE/kout/Module.symvers"
-            echo "✅ Prepared kout/Module.symvers from kout/vmlinux.symvers"
-          fi
-
-          echo "🔧 Building Kasumi against the prepared 6.6.143 kernel..."
-          set -o pipefail
-          make -C common \
-            ARCH=arm64 \
-            LLVM=1 \
-            LLVM_IAS=1 \
-            CC="/usr/local/bin/ccache clang" \
-            LD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            HOSTLD="$GITHUB_WORKSPACE/kernel_workspace/ld-wrapper" \
-            O=$GITHUB_WORKSPACE/kout \
-            M=$GITHUB_WORKSPACE/kernel_workspace/kasumi/src \
-            modules 2>&1 | tee -a /tmp/kasumi-kbuild.log
-
-          KASUMI_KO="$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/kasumi_lkm.ko"
-          if [ ! -f "$KASUMI_KO" ]; then
-            echo "::error::Kasumi module was not produced: $KASUMI_KO"
-            find "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src" -maxdepth 1 -type f -name '*.ko' -print
-            exit 1
-          fi
-
-          mkdir -p "$GITHUB_WORKSPACE/kasumi-artifact"
-          cp "$KASUMI_KO" "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-          cp "$GITHUB_WORKSPACE/kernel_workspace/kasumi/src/Module.symvers" "$GITHUB_WORKSPACE/kasumi-artifact/" 2>/dev/null || true
-
-          echo "✅ Kasumi LKM built successfully:"
-          ls -lh "$GITHUB_WORKSPACE/kasumi-artifact/"
-          file "$GITHUB_WORKSPACE/kasumi-artifact/kasumi_lkm.ko"
-
-      - name: 📦 Save New CCache
-        if: success()
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ${{ env.CCACHE_KEY }}-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
-
-      - name: 🧠 Package AK3 ZIP
-        id: create_zip
-        run: |
-          set -euo pipefail
-          umask 022
-          cd kernel_workspace
-          git init AnyKernel3
-          git -C AnyKernel3 remote add origin https://github.com/palazik/AnyKernel3.git
-          git -C AnyKernel3 fetch --depth=1 origin fcb882bee47bba5efd4076f8d5c2a00609c533fd
-          git -C AnyKernel3 checkout --detach FETCH_HEAD
-          test "$(git -C AnyKernel3 rev-parse HEAD^{tree})" = 604a903df9c86fdb7eb05672395995f980897b73
-          python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dependency_versions.py" installer "$GITHUB_WORKSPACE" "$PWD/AnyKernel3"
-          rm -rf ./AnyKernel3/.git
-          cd AnyKernel3
-          (cd "$GITHUB_WORKSPACE" && sha256sum --check production-evidence/image.sha256)
-          cp "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image" ./Image
-          cmp Image "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
-          if [[ ! -f ./Image ]]; then
-            echo "Kernel Image not found, build may have failed."
-            exit 1
-          fi
-          case "${{ inputs.ksu_type }}" in
-            "SukiSU Ultra") KSU_TYPENAME="SukiSU-Ultra" ;;
-            "KernelSU Next") KSU_TYPENAME="KSUNext" ;;
-            *) KSU_TYPENAME="${{ inputs.ksu_type }}" ;;
-          esac
-          if [[ "${{ github.event.inputs.lz4kd_enable }}" == "true" ]]; then
-            wget "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/zram.zip" || true
-          fi
-          AK3_NAME=AnyKernel3_${KSU_TYPENAME}_${{ env.KSUVER }}_${{ env.KERNEL_FULL_VERSION }}_palaziks_AOSP-ShiftPorts.zip
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          zip -r ../$AK3_NAME ./*
-          echo "ak3name=$AK3_NAME" >> $GITHUB_OUTPUT
-
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "Author: $GITHUB_ACTOR" > ./ak3.log
-          echo "Repo: $GITHUB_REPOSITORY" >> ./ak3.log
-          echo "Branch: $GITHUB_REF_NAME" >> ./ak3.log
-          echo "Run ID: $GITHUB_RUN_ID" >> ./ak3.log
-          echo "Commit: $GITHUB_SHA" >> ./ak3.log
-          echo "Time: $TIME_NOW" >> ./ak3.log
-          echo "Kernel Ver: $FULL_VERSION" >> ./ak3.log
-          echo "KSU Branch: ${KSU_TYPENAME}" >> ./ak3.log
-          echo "KSU Ver: ${KSUVER}" >> ./ak3.log
-          echo "SuSFS: ${{ github.event.inputs.SUSFS }}" >> ./ak3.log
-          echo "LZ4: ${{ github.event.inputs.lz4_enable }}" >> ./ak3.log
-          echo "LZ4KD: ${{ github.event.inputs.lz4kd_enable }}" >> ./ak3.log
-          echo "BBR&Brutal: ${{ github.event.inputs.bbr_enable }}" >> ./ak3.log
-          echo "BBRv3: true (stock)" >> ./ak3.log
-          echo "ADIOS: ${{ github.event.inputs.adios_enable }}" >> ./ak3.log
-          echo "Re-Kernel: ${{ github.event.inputs.rekernel_enable }}" >> ./ak3.log
-          echo "BBG: ${{ github.event.inputs.baseband_guard }}" >> ./ak3.log
-          echo "NTSync: ${{ github.event.inputs.ntsync_enable }}" >> ./ak3.log
-          echo "Droidspaces: ${{ github.event.inputs.droidspaces_enable }}" >> ./ak3.log
-          echo "IP_SET+IPv6NAT: ${{ github.event.inputs.ip_set_enable }}" >> ./ak3.log
-          echo "TTL: ${{ github.event.inputs.ttl_enable }}" >> ./ak3.log
-          echo "MemOpt: ${{ github.event.inputs.mem_opt_patches }}" >> ./ak3.log
-          echo "BORE: ${{ github.event.inputs.bore_enable }}" >> ./ak3.log
-          GATE_STATUS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$GITHUB_WORKSPACE/production-evidence/linked-report.json")
-          echo "Kernel gate: $GATE_STATUS" >> ./ak3.log
-          echo "Image SHA256: $(sha256sum Image | cut -d' ' -f1)" >> ./ak3.log
-          printf '\n' >> ./ak3.log
-          cat "$GITHUB_WORKSPACE/production-evidence/dependencies.log" >> ./ak3.log
-          zip -z ../$AK3_NAME < ./ak3.log
-          unzip -p "../$AK3_NAME" Image | sha256sum | cut -d' ' -f1 > /tmp/packed-image.sha256
-          test "$(cat /tmp/packed-image.sha256)" = "$(sha256sum Image | cut -d' ' -f1)"
-
-      - name: Preserve final dependency versions
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-versions-${{ github.run_id }}
-          path: |
-            production-evidence/dynamic-resolved.json
-            production-evidence/dependency-versions.json
-            production-evidence/dependency-versions-final.json
-            production-evidence/dependencies.log
-            production-evidence/source-diagnostics.json
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: 📤 Upload Kasumi LKM
-        if: inputs.ksumi_lkm
-        uses: actions/upload-artifact@v4
-        with:
-          name: kasumi-lkm-${{ env.KERNEL_FULL_VERSION }}
-          path: |
-            ${{ github.workspace }}/kasumi-artifact/kasumi_lkm.ko
-            ${{ github.workspace }}/kasumi-artifact/Module.symvers
-
-      - name: 📤 Upload AnyKernel3
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.create_zip.outputs.ak3name }}
-          path: ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip
-
-      - name: 📝 Make ZRAM module
-        run: |
-          ZRAM_KO=$(find $GITHUB_WORKSPACE/kout -name "zram.ko" | head -1)
-          if [ -z "$ZRAM_KO" ]; then
-            echo "⚠️ zram.ko not found, skipping"
-            exit 0
-          fi
-          curl -L "https://github.com/cctv18/oppo_oplus_realme_sm8750/raw/refs/heads/main/zram.zip" -o zram.zip
-          unzip -q zram.zip -d zram
-          find zram -name "zram.ko" -exec cp "$ZRAM_KO" {} \;
-          rm -f zram.zip
-          echo "✅ Done!"
-
-      - name: 📤 Upload zram.zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: zram-module
-          path: ./zram/*
-
-      - name: Send Telegram Notification (Success)
-        if: success()
-        continue-on-error: true
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_HASH=$(echo "${{ github.sha }}" | cut -c1-8)
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          TIME_NOW="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-
-
-          CAPTION="✅ <b>Kernel Build Successful!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$COMMIT_HASH</a>
-          🔧 <b>Kernel features:</b> see workflow configuration"
-
-          ZIP_PATH=$(ls ${{ github.workspace }}/kernel_workspace/AnyKernel*.zip | head -n 1)
-          curl --silent --show-error --fail-with-body \
-            --retry 4 --retry-all-errors --retry-delay 2 \
-            --connect-timeout 15 --max-time 180 \
-            -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-            -F chat_id="$TELEGRAM_CHAT_ID" \
-            -F document="@$ZIP_PATH" \
-            -F caption="$CAPTION" \
-            -F parse_mode="HTML"
-
-      - name: Send Telegram Notification (Failure)
-        if: failure()
-        continue-on-error: true
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          DATE=$(date +"%Y-%m-%d %H:%M:%S %Z")
-          COMMIT_MSG="Workflow Dispatch: ${{ env.KERNEL_FULL_VERSION }}"
-          REPO_URL="https://github.com/${{ github.repository }}"
-          CAPTION="❌ <b>Kernel Build Failed!</b>
-
-          📱 <b>Device:</b> <code>OnePlus 13 AOSP</code>
-          ⚡ <b>KSU:</b> <code>${{ inputs.ksu_type }}</code>
-          📅 <b>Date:</b> $DATE
-          📝 <b>Commit:</b> <code>$COMMIT_MSG</code>
-          🔢 <b>Hash:</b> <a href=\"$REPO_URL/commit/${{ github.sha }}\">$(echo "${{ github.sha }}" | cut -c1-8)</a>"
-
-          if [ -s /tmp/kbuild.log ]; then
-            tail -n 3000 /tmp/kbuild.log > /tmp/kbuild_tail.log
-            curl --silent --show-error --fail-with-body \
-              --retry 4 --retry-all-errors --retry-delay 2 \
-              --connect-timeout 15 --max-time 180 \
-              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendDocument" \
-              -F chat_id="$TELEGRAM_CHAT_ID" \
-              -F document="@/tmp/kbuild_tail.log" \
-              -F caption="$CAPTION" \
-              -F parse_mode="HTML"
-          else
-            curl --silent --show-error --fail-with-body \
-              --retry 4 --retry-all-errors --retry-delay 2 \
-              --connect-timeout 15 --max-time 180 \
-              -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
-              -d chat_id="$TELEGRAM_CHAT_ID" \
-              -d text="$CAPTION" \
-              -d parse_mode="HTML"
-          fi
-
-  release:
-    needs: build
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
-      actions: read
-
-    steps:
-      - name: Download ZIP Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.build.outputs.ak3name }}
-          path: ./release_zips
-
-      - name: Set Environment Variables
-        run: |
-          FULL_VERSION=${{ env.KERNEL_FULL_VERSION }}-palaziks_AOSP-ShiftPorts
-          echo "FULL_VERSION=$FULL_VERSION" >> $GITHUB_ENV
-          TIME="$(TZ='Asia/Shanghai' date +'%y%m%d%H%M%S')"
-          TIME_FORM="$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
-          echo "TIME=$TIME" >> $GITHUB_ENV
-          echo "TIME_FORM=$TIME_FORM" >> $GITHUB_ENV
-          TAG_HEAD="OPPO-OPlus-Realme-build"
-          echo "TAG_HEAD=$TAG_HEAD" >> $GITHUB_ENV
-          echo "KSU_TYPENAME=${{ inputs.ksu_type }}" >> $GITHUB_ENV
-
-      - name: Create Release
-        if: ${{ github.event.inputs.github_release == 'true' }}
-        id: create_release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cat << 'EOF' > release_notes.md
-          ### 📱 OnePlus 13 ${{ inputs.ksu_type }} SM8750 AOSP Clang
-          > ⚠️ **ROM Compatibility:** Built with **AOSP Clang** for **AOSP-based ROMs** only. To flash on **ColorOS / OxygenOS**, run the `OP13 Kernel Build` workflow yourself (ZyCromerZ Clang builds are for ColorOS / OxygenOS only).
-
-          - **Kernel Version:** ${{ env.FULL_VERSION }}
-          - **Build Time:** ${{ env.TIME_FORM }}
-          - **KSU Branch:** ${{ inputs.ksu_type }}
-          - **SuSFS:** ${{ github.event.inputs.SUSFS }}
-          - **NTSync:** ${{ github.event.inputs.ntsync_enable }}
-          - **Droidspaces:** ${{ github.event.inputs.droidspaces_enable }}
-          - **IP_SET + IPv6 NAT:** ${{ github.event.inputs.ip_set_enable }}
-          - **TTL Target:** ${{ github.event.inputs.ttl_enable }}
-          - **Memory & Scheduler Optimizations:** ${{ github.event.inputs.mem_opt_patches }}
-          - **Multi-Manager:** true
-          - **LZ4:** ${{ github.event.inputs.lz4_enable }}
-          - **LZ4KD:** ${{ github.event.inputs.lz4kd_enable }}
-          - **BTF + eBPF + FUSE-BPF:** ${{ github.event.inputs.bpf_stack_enable }}
-          - **BBR/Brutal:** ${{ github.event.inputs.bbr_enable }}
-          - **BBRv3:** true (stock)
-          - **ADIOS IO:** ${{ github.event.inputs.adios_enable }}
-          - **Baseband Guard:** ${{ github.event.inputs.baseband_guard }}
-          - **Fengchi:** ${{ github.event.inputs.fengchi }}
-          - **Oryon CPU Optimizations:** ${{ github.event.inputs.cpu_opt }}
-          - **Unicode Fix:** true (stock)
-          - **BORE Scheduler:** ${{ github.event.inputs.bore_enable }}
-          - **WireGuard:** ${{ github.event.inputs.wireguard }}
-          - **LRNG v60:** ${{ github.event.inputs.lrng_enable }}
-          - **Wakelock Blocker:** ${{ github.event.inputs.wakelock_blocker }}
-          EOF
-
-          gh release create "${{ env.TAG_HEAD }}-${{ env.TIME }}" \
-            --repo "${{ github.repository }}" \
-            --title "${{ env.TAG_HEAD }}-${{ env.FULL_VERSION }}" \
-            --notes-file release_notes.md \
-            release_zips/AnyKernel3_*.zip
