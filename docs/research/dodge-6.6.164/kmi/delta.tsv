@@ -1,0 +1,107 @@
+partition	module	symbol	13.1	13.2	change	13.2_provider_with_current_kernel
+system_dlkm	8021q.ko	__skb_vlan_pop		0xd74853da	ADDED	vmlinux
+system_dlkm	8021q.ko	dev_kfree_skb_any_reason		0x969da5d4	ADDED	vmlinux
+system_dlkm	8021q.ko	pskb_expand_head		0x4e4a78f3	ADDED	vmlinux
+system_dlkm	9pnet.ko	kvfree		0x7aa1756e	ADDED	vmlinux
+system_dlkm	9pnet.ko	strnlen	0xa916b694		REMOVED	
+system_dlkm	9pnet.ko	strscpy	0xdd64e639		REMOVED	
+vendor_dlkm	bam_dma.ko	devm_free_irq	0x6048921f		REMOVED	
+vendor_dlkm	bam_dma.ko	devm_request_threaded_irq	0xe3625e2		REMOVED	
+vendor_dlkm	bam_dma.ko	free_irq		0xc1514a3b	ADDED	vmlinux
+vendor_dlkm	bam_dma.ko	request_threaded_irq		0x92d5838e	ADDED	vmlinux
+system_dlkm	bluetooth.ko	device_find_any_child	0x69c5f8ab		REMOVED	
+system_dlkm	bluetooth.ko	device_find_child		0x8a40a67a	ADDED	vmlinux
+system_dlkm	bluetooth.ko	strncmp		0x5a921311	ADDED	vmlinux
+system_dlkm	can-dev.ko	consume_skb	0x21ee9387		REMOVED	
+system_dlkm	can-raw.ko	kmemdup		0x66b4cc41	ADDED	vmlinux
+system_dlkm	cdc-acm.ko	__tty_port_tty_hangup	0x40151650		REMOVED	
+system_dlkm	cdc-acm.ko	tty_kref_put		0xdefe7bea	ADDED	vmlinux
+system_dlkm	cdc-acm.ko	tty_port_tty_get		0xaa467661	ADDED	vmlinux
+system_dlkm	cdc-acm.ko	tty_port_tty_vhangup		0x36ff3bc9	ADDED	MISSING
+vendor_dlkm	clk-qcom.ko	pm_genpd_remove		0xf05d9192	ADDED	vmlinux
+system_dlkm	gzvm.ko	memcpy		0x4829a47e	ADDED	vmlinux
+system_dlkm	gzvm.ko	mutex_lock_killable		0xbc532593	ADDED	vmlinux
+system_dlkm	hci_uart.ko	debugfs_remove		0x3ef04b32	ADDED	vmlinux
+system_dlkm	hidp.ko	l2cap_conn_get	0xe0fa0035	0xe9504957	CRC	bluetooth.ko
+system_dlkm	hidp.ko	l2cap_conn_put	0xb26b9452	0xac9fa643	CRC	bluetooth.ko
+system_dlkm	hidp.ko	l2cap_register_user	0xb94af7b2	0x74e67487	CRC	bluetooth.ko
+system_dlkm	hidp.ko	l2cap_unregister_user	0xc6278fb2	0xfdc7dd3b	CRC	bluetooth.ko
+system_dlkm	hidp.ko	skb_pull	0x225a4143		REMOVED	
+vendor_dlkm	icnss2.ko	devm_kfree		0xadd4c239	ADDED	vmlinux
+vendor_dlkm	icnss2.ko	of_get_child_by_name		0xb61dc095	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	__put_net		0xa8655358	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	__seq_open_private		0x99b5b087	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	l2tp_session_dec_refcount		0x6a6286a	ADDED	l2tp_core.ko
+system_dlkm	l2tp_ppp.ko	l2tp_tunnel_dec_refcount		0xcb9b992b	ADDED	l2tp_core.ko
+system_dlkm	l2tp_ppp.ko	proc_create_data		0xfb9270b9	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	proc_create_net_data	0x38e6f9b6		REMOVED	
+system_dlkm	l2tp_ppp.ko	seq_lseek		0x200073c	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	seq_read		0xace43a6c	ADDED	vmlinux
+system_dlkm	l2tp_ppp.ko	seq_release_private		0xe0b925f0	ADDED	vmlinux
+vendor_dlkm	mac80211.ko	timer_shutdown_sync		0x2a50775e	ADDED	vmlinux
+vendor_dlkm	machine_dlkm.ko	oplus_add_analog_pa_manager_wcd9378_dapm		0xab6e9a28	ADDED	oplus_audio_pa_manager.ko
+vendor_dlkm	machine_dlkm.ko	set_pa_index_order		0xae5a7114	ADDED	oplus_audio_pa_manager.ko
+vendor_dlkm	machine_dlkm.ko	snd_soc_dapm_add_routes		0xbc01c37	ADDED	vmlinux
+vendor_dlkm	machine_dlkm.ko	soc_aux_init_only_sia81xx		0xfb18a54d	ADDED	oplus_audio_sipa.ko
+system_dlkm	nfc.ko	__pskb_pull_tail		0x7c712a5	ADDED	vmlinux
+system_dlkm	ppp_generic.ko	call_rcu		0x28aa6a67	ADDED	vmlinux
+system_dlkm	ppp_generic.ko	dev_fetch_sw_netstats		0xa1051fd8	ADDED	vmlinux
+system_dlkm	ppp_generic.ko	rcu_barrier		0x60a13e90	ADDED	vmlinux
+system_dlkm	pppox.ko	ppp_input		0xe842bc15	ADDED	ppp_generic.ko
+system_dlkm	pppox.ko	skb_dequeue		0xa3149350	ADDED	vmlinux
+system_dlkm	pppox.ko	synchronize_net		0x609f1c7e	ADDED	vmlinux
+system_dlkm	pps_core.ko	timespec64_to_jiffies		0xdf93b9d8	ADDED	vmlinux
+system_dlkm	ptp.ko	device_remove_file		0xd2343620	ADDED	vmlinux
+system_dlkm	ptp.ko	jiffies		0x15ba50a6	ADDED	vmlinux
+vendor_dlkm	qcom-ipcc.ko	_raw_spin_lock_irqsave		0x34db050b	ADDED	vmlinux
+vendor_dlkm	qcom-ipcc.ko	_raw_spin_unlock_irqrestore		0xd35cce70	ADDED	vmlinux
+vendor_dlkm	qcom-ipcc.ko	irq_set_irq_wake	0xce2840e7		REMOVED	
+vendor_dlkm	qcom-ipcc.ko	mbox_controller_unregister	0x10b36b11		REMOVED	
+vendor_dlkm	qcom_rpmh.ko	__devm_add_action		0x3abdf628	ADDED	vmlinux
+vendor_dlkm	qcom_rpmh.ko	__pm_runtime_disable	0xddf61fed		REMOVED	
+vendor_dlkm	qcom_rpmh.ko	cpu_pm_unregister_notifier		0x58fab4fb	ADDED	vmlinux
+vendor_dlkm	qcom_rpmh.ko	dev_pm_genpd_remove_notifier		0x9042bd38	ADDED	vmlinux
+vendor_dlkm	qcom_rpmh.ko	devm_pm_runtime_enable		0x8ad58651	ADDED	vmlinux
+vendor_dlkm	qcom_rpmh.ko	pm_runtime_enable	0xd79a9125		REMOVED	
+vendor_dlkm	qrtr-mhi.ko	devm_kfree		0xadd4c239	ADDED	vmlinux
+vendor_dlkm	qrtr-mhi.ko	mhi_get_free_desc_count		0xe933800d	ADDED	mhi.ko
+vendor_dlkm	qrtr-mhi.ko	mhi_prepare_for_transfer		0x47c6f04b	ADDED	mhi.ko
+vendor_dlkm	qrtr-mhi.ko	mhi_prepare_for_transfer_autoqueue	0x7a7314ac		REMOVED	
+vendor_dlkm	qrtr-mhi.ko	mhi_queue_buf		0xce5e6cb0	ADDED	mhi.ko
+vendor_dlkm	qti-fixed-regulator.ko	__dev_fwnode		0x5be47850	ADDED	vmlinux
+vendor_dlkm	qti-fixed-regulator.ko	devm_request_threaded_irq		0xe3625e2	ADDED	vmlinux
+vendor_dlkm	qti-fixed-regulator.ko	fwnode_irq_get		0x9f7c1455	ADDED	vmlinux
+vendor_dlkm	qti-fixed-regulator.ko	regulator_notifier_call_chain		0x24f10abe	ADDED	vmlinux
+vendor_dlkm	qti-fixed-regulator.ko	strcmp		0xe2d5255a	ADDED	vmlinux
+system_dlkm	rfcomm.ko	__tty_port_tty_hangup	0x40151650		REMOVED	
+system_dlkm	rfcomm.ko	hci_conn_check_secure	0x7166641d	0xa7474928	CRC	bluetooth.ko
+system_dlkm	rfcomm.ko	hci_conn_security	0xfb7726b2	0x8161061a	CRC	bluetooth.ko
+system_dlkm	rfcomm.ko	hci_conn_switch_role	0x5c68a9db	0x1d7ce09d	CRC	bluetooth.ko
+system_dlkm	rfcomm.ko	hci_register_cb	0xbb6987c5	0x8a6f9ccd	CRC	bluetooth.ko
+system_dlkm	rfcomm.ko	hci_unregister_cb	0xc7962475	0x5e683ae7	CRC	bluetooth.ko
+system_dlkm	rfcomm.ko	tty_port_tty_vhangup		0x36ff3bc9	ADDED	MISSING
+system_dlkm	slcan.ko	dev_kfree_skb_any_reason		0x969da5d4	ADDED	vmlinux
+system_dlkm	tipc.ko	__dev_get_by_name		0x4d679078	ADDED	vmlinux
+system_dlkm	tipc.ko	__var_waitqueue		0x5e332b52	ADDED	vmlinux
+system_dlkm	tipc.ko	call_rcu_hurry		0x5424cf81	ADDED	vmlinux
+system_dlkm	tipc.ko	finish_wait		0x92540fbf	ADDED	vmlinux
+system_dlkm	tipc.ko	init_wait_var_entry		0x5d49aabc	ADDED	vmlinux
+system_dlkm	tipc.ko	prepare_to_wait_event		0x8c26d495	ADDED	vmlinux
+system_dlkm	tipc.ko	rcu_barrier		0x60a13e90	ADDED	vmlinux
+system_dlkm	tipc.ko	schedule		0x1000e51	ADDED	vmlinux
+system_dlkm	tipc.ko	wake_up_var		0xf8f61ebc	ADDED	vmlinux
+vendor_dlkm	usb_f_rndis.ko	gether_attach_gadget		0x7a2e2251	ADDED	vmlinux
+vendor_dlkm	usb_f_rndis.ko	gether_detach_gadget		0x1f9596f	ADDED	vmlinux
+system_dlkm	usbnet.ko	preempt_schedule		0x43b0c9c3	ADDED	vmlinux
+system_dlkm	usbnet.ko	skb_queue_tail	0x33a7e2b0		REMOVED	
+system_dlkm	usbserial.ko	__tty_port_tty_hangup	0x40151650		REMOVED	
+system_dlkm	usbserial.ko	down_write		0x28ed2847	ADDED	vmlinux
+system_dlkm	usbserial.ko	driver_remove_file		0x7d5d3727	ADDED	vmlinux
+system_dlkm	usbserial.ko	tty_port_tty_vhangup		0x36ff3bc9	ADDED	MISSING
+system_dlkm	usbserial.ko	up_write		0x20d81059	ADDED	vmlinux
+system_dlkm	vcan.ko	dev_kfree_skb_any_reason		0x969da5d4	ADDED	vmlinux
+system_dlkm	vcan.ko	kfree_skb_reason	0xb20770c		REMOVED	
+system_dlkm	virtio_blk.ko	blk_mq_quiesce_queue		0x319912e9	ADDED	vmlinux
+system_dlkm	virtio_blk.ko	blk_mq_quiesce_queue_nowait	0x76764e3a		REMOVED	
+vendor_dlkm	xhci-pci.ko	xhci_portsc_readl		0xeeaa1680	ADDED	MISSING
+vendor_dlkm	xhci-pci.ko	xhci_portsc_writel		0x42986242	ADDED	MISSING

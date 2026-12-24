@@ -1,0 +1,12 @@
+{
+  "changed_paths": [
+    "lib/lz4/lz4.c",
+    "lib/lz4/lz4.h",
+    "lib/lz4/lz4hc.c",
+    "lib/lz4/lz4hc.h"
+  ],
+  "host_tests_passed": true,
+  "status": "APPLIED_FOR_RESEARCH",
+  "unreviewed_internal_state_or_removed_helper_hits": [],
+  "upstream_commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+}

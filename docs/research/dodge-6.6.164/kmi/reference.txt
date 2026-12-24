@@ -1,0 +1,14 @@
+6.6.144-palaziks-ShiftPorts + 13.1 | modules=593 symbols=5634 missing_names=0 crc_errors=0 overlap=11
+  REVIEW duplicate providers in vmlinux and: ['zsmalloc.ko']
+6.6.144-palaziks-ShiftPorts + 13.2 | modules=593 symbols=5651 missing_names=3 crc_errors=0 overlap=11
+  MISSING  cdc-acm.ko -> tty_port_tty_vhangup 0x36ff3bc9
+  MISSING  rfcomm.ko -> tty_port_tty_vhangup 0x36ff3bc9
+  MISSING  usbserial.ko -> tty_port_tty_vhangup 0x36ff3bc9
+  MISSING  xhci-pci.ko -> xhci_portsc_readl 0xeeaa1680
+  MISSING  xhci-pci.ko -> xhci_portsc_writel 0x42986242
+  INDIRECT ftdi_sio.ko
+  REVIEW duplicate providers in vmlinux and: ['zsmalloc.ko']
+stock 13.2 + 13.2 | modules=593 symbols=5651 missing_names=0 crc_errors=0 overlap=0
+6.6.144-palaziks-ShiftPorts + 13.2 vendor_boot | modules=399 symbols=3288 missing_names=0 crc_errors=0 overlap=0
+stock 13.2 + 13.2 vendor_boot | modules=399 symbols=3288 missing_names=0 crc_errors=0 overlap=0
+Reference results reproduced. The known failures above are expected.

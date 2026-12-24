@@ -1,0 +1,213 @@
+9234918e5b20b60af4317970cf3795b3b7320124
+100644 372c1d744bc27be8e72d84a21ac23f000d15d9e6 1	Documentation/devicetree/bindings/clock/mediatek,apmixedsys.yaml
+100644 8a0e19705a5412d3ffd8c63013f5f6096e71334f 3	Documentation/devicetree/bindings/clock/mediatek,apmixedsys.yaml
+100644 6d087ded7437ab914dd40662984e6ab1acc9dc9a 1	Documentation/devicetree/bindings/clock/mediatek,topckgen.yaml
+100644 2dd00adec3c97998f3233eff915bb4b6e8e9edc2 3	Documentation/devicetree/bindings/clock/mediatek,topckgen.yaml
+100644 8f0c43683729b36914aa66e1e5f1694fab96c263 1	Documentation/devicetree/bindings/clock/nuvoton,ma35d1-clk.yaml
+100644 9649feda8d7a52fdbf321ed2621519e947c84933 3	Documentation/devicetree/bindings/clock/nuvoton,ma35d1-clk.yaml
+100644 7da9aa82d8374e9b0717981ab9e83a783106fe34 1	Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+100644 69731ff62c6530545971f043e014704d4d854dcd 3	Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+100644 6b57ce41c95f2221d7bbf2eb76ab05975c6fced0 1	Documentation/devicetree/bindings/display/msm/dsi-phy-common.yaml
+100644 d0ce85a08b6dc25be6ee80f3132fa66455fe9321 3	Documentation/devicetree/bindings/display/msm/dsi-phy-common.yaml
+100644 47e97669821c354a1f7291e4e6a5cdf22e70d778 1	Documentation/devicetree/bindings/display/msm/hdmi.yaml
+100644 80c642e05cf9190ec6a68965766fa03f3e51d865 3	Documentation/devicetree/bindings/display/msm/hdmi.yaml
+100644 7b94d24d5ef42e8a1d205f106ab3a997611ae387 1	Documentation/devicetree/bindings/dma/stericsson,dma40.yaml
+100644 73a69a15477011ecc366776882f6e212455a691e 3	Documentation/devicetree/bindings/dma/stericsson,dma40.yaml
+100644 5c08d8b6e9951deaf7085d3bda4cfec885a5052a 1	Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
+100644 de74809543819ac39547cb78d6a9e2c1e58adece 3	Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml
+100644 c8074f180a7936e07fa9b525cbcfeb1b13a49b9a 1	Documentation/devicetree/bindings/iio/light/liteon,ltr501.yaml
+100644 6234e2eaec2e495b7b1a9739ce51e5f64181b92b 3	Documentation/devicetree/bindings/iio/light/liteon,ltr501.yaml
+100644 541325f900a1d38ceed49ebea19b8792160bdc4b 1	Documentation/devicetree/bindings/media/allwinner,sun4i-a10-video-engine.yaml
+100644 932043d7f0cc4a72955f7e0f907ccc3de02cf31d 3	Documentation/devicetree/bindings/media/allwinner,sun4i-a10-video-engine.yaml
+100644 06b38c9bc6ec38e46609ddaa45d5356dbab80a08 1	Documentation/devicetree/bindings/net/renesas,ether.yaml
+100644 f1b0b03df83843cc39314353d47785699d31e143 3	Documentation/devicetree/bindings/net/renesas,ether.yaml
+100644 f3deda9f7127fd53b04c2e8f29064d780a338799 1	Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux-aon.yaml
+100644 3c19147af91e37df94a2e9ef0574a9c951d131c1 3	Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux-aon.yaml
+100644 17b865ecfcdaa0410c8c8f0358946ceee64b4505 1	Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux.yaml
+100644 4f79dbc1bde66e296afff07350410dc927803f91 3	Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux.yaml
+100644 e33329b3af6196c8d66f0b32f57cfb14e38f22f8 1	Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml
+100644 b653fc9c45436203dea74b3de5b70f2c6bdecb72 3	Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml
+100644 d6b3b5a5c0b346eb346967dcbd016cfe8d1ce3ba 1	Documentation/devicetree/bindings/regulator/mt6359-regulator.yaml
+100644 5e4b1e7417950056c6eb3be9a68e6e758454e53e 3	Documentation/devicetree/bindings/regulator/mt6359-regulator.yaml
+100644 7376a924e9aca1dc5c25ae08b9b7e53094920ef2 1	Documentation/devicetree/bindings/vendor-prefixes.yaml
+100644 31ee8466ff83824f17bdf926e032965b704c1b98 3	Documentation/devicetree/bindings/vendor-prefixes.yaml
+120000 2977badf1905b15340640fa6714b585ee77af62e 2	Documentation/devicetree/bindings~3d770a3bd624603e8179512698a16bc2fe04e1c7
+100644 20bb72565f0edb3661f32121c32acdc29b4eb4df 1	drivers/clk/qcom/clk-rcg2.c
+100644 ed1bece1950f51d3ce47c9edc41b184b31cfbb55 2	drivers/clk/qcom/clk-rcg2.c
+100644 a87bb670a4c0d3ba899318e0f4caec6aa97a90f7 3	drivers/clk/qcom/clk-rcg2.c
+100644 92c0fc4a3cf60b07f5b829ead2ec6c4bfff0de84 1	drivers/cpufreq/qcom-cpufreq-hw.c
+100644 0d2aafa9e8e1d3049edc09d28ef20e03d1ebacea 2	drivers/cpufreq/qcom-cpufreq-hw.c
+100644 a479651cb6035ded13fc14b9cc8eb19b38cc4b57 3	drivers/cpufreq/qcom-cpufreq-hw.c
+100644 d5882c8537e52b48c46a1d0535e99cf0c8b2752f 1	drivers/dma/qcom/bam_dma.c
+100644 580d4371d172641769b236a71285f5689a4903e8 2	drivers/dma/qcom/bam_dma.c
+100644 5955d92498861f9a7c5116408e4defac28362e2c 3	drivers/dma/qcom/bam_dma.c
+100644 0a2a2c794d0eda4bc1da91512e9558b3b5b71742 1	drivers/firmware/qcom_scm-smc.c
+100644 9579a11685cdf284488c53440015d499ed8806a8 2	drivers/firmware/qcom_scm-smc.c
+100644 ed57c22715b6cd0ddc3d532156cc0a360721992e 3	drivers/firmware/qcom_scm-smc.c
+100644 4c5c2b73d42c21eb4555463df1abbfea26385d4d 1	drivers/firmware/qcom_scm.c
+100644 7bbaf60befa1ee455af51093fcc775b149ffc5f9 2	drivers/firmware/qcom_scm.c
+100644 b5ada925f8da0772b3bf49ae946c725d05e545a5 3	drivers/firmware/qcom_scm.c
+100644 e6e512bd57d1b95d77735400c669a9832def8768 1	drivers/firmware/qcom_scm.h
+100644 49b72552cd6b0054167cb3b2263a125cf8784a84 2	drivers/firmware/qcom_scm.h
+100644 2bbf65442239fae6bae396fd340e9bb17a20d288 3	drivers/firmware/qcom_scm.h
+100644 c5928f63475a065531a714eaef0b7ebc2956baeb 1	drivers/hwtracing/coresight/coresight-etm4x-core.c
+100644 bb30fe74c82c26a52508a9ec2552dba7561a3f23 2	drivers/hwtracing/coresight/coresight-etm4x-core.c
+100644 55b20d23b505d221fd9e98e2c004d383743ba48e 3	drivers/hwtracing/coresight/coresight-etm4x-core.c
+100644 f3312fbcdc0f8269f8a26f1efb0b89db50ea9802 1	drivers/hwtracing/coresight/coresight-tmc-etr.c
+100644 93001d42bd56932b77e1bc74686abad9bb9147d7 2	drivers/hwtracing/coresight/coresight-tmc-etr.c
+100644 f8e59cf69b93d50b0d5b5f5aa1b6205e94f0ac98 3	drivers/hwtracing/coresight/coresight-tmc-etr.c
+100644 e76356f91125f569dfac27d7c71f117bd464c3f6 1	drivers/interconnect/qcom/icc-rpm.c
+100644 fb08e427c795dca07e5b01dbd3353f06a294d0d5 2	drivers/interconnect/qcom/icc-rpm.c
+100644 1f9d31441ed6b5acbf49382bedb11230f95cad3b 3	drivers/interconnect/qcom/icc-rpm.c
+100644 eed3451af3e6e75f859a15bf7770780bbaf25432 1	drivers/interconnect/qcom/icc-rpm.h
+100644 3eca7c18820666775889ac3245babee754ac9720 2	drivers/interconnect/qcom/icc-rpm.h
+100644 4545e9d50ff5f43eff793f2bc61ad3204b5e80aa 3	drivers/interconnect/qcom/icc-rpm.h
+100644 03e5f5d533eb37421f7508731053a1667fc5eea7 1	drivers/remoteproc/qcom_common.c
+100644 205f23546cadfd3a5f069a6029ecb963f3eda25d 2	drivers/remoteproc/qcom_common.c
+100644 301cd16723709bddf481037b9cc1f78723ad1114 3	drivers/remoteproc/qcom_common.c
+100644 da2fe69ba20482a6d0963452c90f5f76768ede51 1	drivers/rpmsg/qcom_glink_native.c
+100644 789e7a5aa54418dae1e0baf7139d6b8c3f2cda43 2	drivers/rpmsg/qcom_glink_native.c
+100644 3679f66a8957a3779fda47aea55942ddc4b73757 3	drivers/rpmsg/qcom_glink_native.c
+100644 7a982c60a8ddc1c7442ae7c027f48f4a2d4fa511 1	drivers/rpmsg/qcom_glink_smem.c
+100644 485085cfb9cc58af5ed52b84d01c346e0ba37f9c 2	drivers/rpmsg/qcom_glink_smem.c
+100644 17c885f4ed5015eddd4bb21e60ac5b312c3e1c6a 3	drivers/rpmsg/qcom_glink_smem.c
+100644 94e91835062b266bb864f43859328dd47a7baca9 1	drivers/soc/qcom/ice.c
+100644 c4214ef896a1d5102c52b1e053f623a9b9cfee1e 2	drivers/soc/qcom/ice.c
+100644 b20214027fc260820e999ba64c048ec6fa00b5a5 3	drivers/soc/qcom/ice.c
+100644 d0ec42ec0d0419b49d6f7fe201a8b63f3827eef6 1	drivers/soc/qcom/rpmh-rsc.c
+100644 51f782843630e5e4f948c6aca21fc9d5ed3b04fc 2	drivers/soc/qcom/rpmh-rsc.c
+100644 2f1336af77949b21db423442752e727409195ab5 3	drivers/soc/qcom/rpmh-rsc.c
+100644 0aff3318aa19a7e667f41d9a949890aabb18dcfe 1	drivers/thermal/qcom/tsens.c
+100644 bc71c249ba4842cf9c3713b11dd1d73ca6aa630f 2	drivers/thermal/qcom/tsens.c
+100644 d2dc97653ce3fe834312f843352035ce0f47b5d9 3	drivers/thermal/qcom/tsens.c
+100644 405ad7b3d8054be226942bcc362d8cda0af61093 1	drivers/ufs/host/ufs-qcom.c
+100644 0b589d22409e3d9e89c001a42a3f49e80de702a6 2	drivers/ufs/host/ufs-qcom.c
+100644 1d66fe8aca66a81269c014ad942d112569c9ea82 3	drivers/ufs/host/ufs-qcom.c
+100644 59892a31cf761cced6ac50134bc250146c89c4aa 1	drivers/virtio/virtio_mmio.c
+100644 5575a7dfae3e3440b12be1b9c11d72b95228b82a 2	drivers/virtio/virtio_mmio.c
+100644 649e9d5aa1329e03874da5888f3b0e76d038a35c 3	drivers/virtio/virtio_mmio.c
+100644 401ea1890ce45fd21ac057b448f093c4f42f0baf 1	kernel/dma/swiotlb.c
+100644 ba14a0197a4a2cdb9e7d008d90c96b4bd25ac4e0 2	kernel/dma/swiotlb.c
+100644 48b93734caf1ac00dc9ef715e6326112d6b7eb46 3	kernel/dma/swiotlb.c
+100644 9ced13c0627a7f7e6cac0c8532eeb4155b6b4e93 1	net/qrtr/mhi.c
+100644 714095354867597d6e4cdb21c4696c642b24580b 2	net/qrtr/mhi.c
+100644 aa9cd496b549fde527f72e3bf1f2623b5778a805 3	net/qrtr/mhi.c
+100644 ecf49172307f1b429609af6bd63467eb7ca953e6 1	net/qrtr/ns.c
+100644 bc7ee8dff868f7703790983fe671112844f04ebd 2	net/qrtr/ns.c
+100644 ea278dd62eea90fcbeaf21d9f4ef40a4fe59c103 3	net/qrtr/ns.c
+
+Auto-merging .gitignore
+Auto-merging BUILD.bazel
+CONFLICT (modify/delete): Documentation/devicetree/bindings/clock/mediatek,apmixedsys.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/clock/mediatek,apmixedsys.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/clock/mediatek,topckgen.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/clock/mediatek,topckgen.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/clock/nuvoton,ma35d1-clk.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/clock/nuvoton,ma35d1-clk.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/display/msm/dsi-phy-common.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/display/msm/dsi-phy-common.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/display/msm/hdmi.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/display/msm/hdmi.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/dma/stericsson,dma40.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/dma/stericsson,dma40.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/iio/adc/aspeed,ast2600-adc.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/iio/light/liteon,ltr501.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/iio/light/liteon,ltr501.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/media/allwinner,sun4i-a10-video-engine.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/media/allwinner,sun4i-a10-video-engine.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/net/renesas,ether.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/net/renesas,ether.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux-aon.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux-aon.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/pinctrl/nvidia,tegra234-pinmux.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/regulator/mt6359-regulator.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/regulator/mt6359-regulator.yaml left in tree.
+CONFLICT (modify/delete): Documentation/devicetree/bindings/vendor-prefixes.yaml deleted in 3d770a3bd624603e8179512698a16bc2fe04e1c7 and modified in 6ea7748b14655fd5e258600975326ef5543b2156.  Version 6ea7748b14655fd5e258600975326ef5543b2156 of Documentation/devicetree/bindings/vendor-prefixes.yaml left in tree.
+CONFLICT (file/directory): directory in the way of Documentation/devicetree/bindings from 3d770a3bd624603e8179512698a16bc2fe04e1c7; moving it to Documentation/devicetree/bindings~3d770a3bd624603e8179512698a16bc2fe04e1c7 instead.
+Auto-merging Makefile
+Auto-merging android/abi_gki_aarch64_qcom
+Auto-merging arch/arm64/Kconfig
+Auto-merging arch/arm64/Kconfig.platforms
+Auto-merging arch/arm64/kvm/mmu.c
+Auto-merging arch/arm64/mm/mmu.c
+Auto-merging drivers/block/virtio_blk.c
+Auto-merging drivers/block/zram/zram_drv.c
+Auto-merging drivers/bluetooth/Kconfig
+Auto-merging drivers/bus/mhi/host/main.c
+Auto-merging drivers/clk/qcom/clk-rcg2.c
+CONFLICT (content): Merge conflict in drivers/clk/qcom/clk-rcg2.c
+Auto-merging drivers/clk/qcom/common.c
+Auto-merging drivers/clk/qcom/gdsc.c
+Auto-merging drivers/cpufreq/qcom-cpufreq-hw.c
+CONFLICT (content): Merge conflict in drivers/cpufreq/qcom-cpufreq-hw.c
+Auto-merging drivers/dma/qcom/bam_dma.c
+CONFLICT (content): Merge conflict in drivers/dma/qcom/bam_dma.c
+Auto-merging drivers/firmware/qcom_scm-smc.c
+CONFLICT (content): Merge conflict in drivers/firmware/qcom_scm-smc.c
+Auto-merging drivers/firmware/qcom_scm.c
+CONFLICT (content): Merge conflict in drivers/firmware/qcom_scm.c
+Auto-merging drivers/firmware/qcom_scm.h
+CONFLICT (content): Merge conflict in drivers/firmware/qcom_scm.h
+Auto-merging drivers/gpu/drm/display/drm_dp_mst_topology.c
+Auto-merging drivers/hid/hid-core.c
+Auto-merging drivers/hwmon/Kconfig
+Auto-merging drivers/hwspinlock/qcom_hwspinlock.c
+Auto-merging drivers/hwtracing/coresight/coresight-cti-platform.c
+Auto-merging drivers/hwtracing/coresight/coresight-etm3x-sysfs.c
+Auto-merging drivers/hwtracing/coresight/coresight-etm4x-core.c
+CONFLICT (content): Merge conflict in drivers/hwtracing/coresight/coresight-etm4x-core.c
+Auto-merging drivers/hwtracing/coresight/coresight-etm4x-sysfs.c
+Auto-merging drivers/hwtracing/coresight/coresight-etm4x.h
+Auto-merging drivers/hwtracing/coresight/coresight-platform.c
+Auto-merging drivers/hwtracing/coresight/coresight-tmc-etr.c
+CONFLICT (content): Merge conflict in drivers/hwtracing/coresight/coresight-tmc-etr.c
+Auto-merging drivers/interconnect/qcom/icc-rpm.c
+CONFLICT (content): Merge conflict in drivers/interconnect/qcom/icc-rpm.c
+Auto-merging drivers/interconnect/qcom/icc-rpm.h
+CONFLICT (content): Merge conflict in drivers/interconnect/qcom/icc-rpm.h
+Auto-merging drivers/mailbox/qcom-ipcc.c
+Auto-merging drivers/md/dm-verity-target.c
+Auto-merging drivers/md/dm.c
+Auto-merging drivers/mmc/host/cqhci-core.c
+Auto-merging drivers/net/ethernet/stmicro/stmmac/chain_mode.c
+Auto-merging drivers/net/ethernet/stmicro/stmmac/ring_mode.c
+Auto-merging drivers/net/ethernet/stmicro/stmmac/stmmac.h
+Auto-merging drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
+Auto-merging drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+Auto-merging drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+Auto-merging drivers/regulator/Kconfig
+Auto-merging drivers/regulator/fixed.c
+Auto-merging drivers/remoteproc/qcom_common.c
+CONFLICT (content): Merge conflict in drivers/remoteproc/qcom_common.c
+Auto-merging drivers/remoteproc/qcom_q6v5_adsp.c
+Auto-merging drivers/rpmsg/qcom_glink_native.c
+CONFLICT (content): Merge conflict in drivers/rpmsg/qcom_glink_native.c
+Auto-merging drivers/rpmsg/qcom_glink_smem.c
+CONFLICT (content): Merge conflict in drivers/rpmsg/qcom_glink_smem.c
+Auto-merging drivers/slimbus/messaging.c
+Auto-merging drivers/soc/qcom/ice.c
+CONFLICT (content): Merge conflict in drivers/soc/qcom/ice.c
+Auto-merging drivers/soc/qcom/rpmh-rsc.c
+CONFLICT (content): Merge conflict in drivers/soc/qcom/rpmh-rsc.c
+Auto-merging drivers/soc/qcom/socinfo.c
+Auto-merging drivers/thermal/qcom/tsens.c
+CONFLICT (content): Merge conflict in drivers/thermal/qcom/tsens.c
+Auto-merging drivers/thermal/qcom/tsens.h
+Auto-merging drivers/tty/hvc/Kconfig
+Auto-merging drivers/ufs/core/ufshcd.c
+Auto-merging drivers/ufs/host/ufs-qcom.c
+CONFLICT (content): Merge conflict in drivers/ufs/host/ufs-qcom.c
+Auto-merging drivers/usb/gadget/function/f_midi.c
+Auto-merging drivers/virtio/virtio_mmio.c
+CONFLICT (content): Merge conflict in drivers/virtio/virtio_mmio.c
+Auto-merging drivers/virtio/virtio_ring.c
+Auto-merging fs/crypto/keysetup.c
+Auto-merging include/dt-bindings/arm/qcom,ids.h
+Auto-merging include/linux/ieee80211.h
+Auto-merging include/linux/sched.h
+Auto-merging include/ufs/ufshcd.h
+Auto-merging init/Kconfig
+Auto-merging kernel/dma/Kconfig
+Auto-merging kernel/dma/swiotlb.c
+CONFLICT (content): Merge conflict in kernel/dma/swiotlb.c
+Auto-merging kernel/trace/Makefile
+Auto-merging kernel/trace/trace_events_filter.c
+Auto-merging net/ipv4/af_inet.c
+Auto-merging net/ipv4/tcp_ipv4.c
+Auto-merging net/mac80211/util.c
+Auto-merging net/qrtr/af_qrtr.c
+Auto-merging net/qrtr/mhi.c
+CONFLICT (content): Merge conflict in net/qrtr/mhi.c
+Auto-merging net/qrtr/ns.c
+CONFLICT (content): Merge conflict in net/qrtr/ns.c

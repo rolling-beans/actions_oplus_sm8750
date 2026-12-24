@@ -1,0 +1,170 @@
+patching file Makefile
+Hunk #1 succeeded at 843 (offset -6 lines).
+patching file arch/Kconfig
+patching file lib/Kconfig
+Hunk #1 succeeded at 338 (offset 2 lines).
+patching file lib/Makefile
+Hunk #1 succeeded at 198 (offset 11 lines).
+patching file crypto/Kconfig
+Hunk #1 succeeded at 1264 (offset 4 lines).
+patching file crypto/Makefile
+Hunk #1 succeeded at 158 with fuzz 3 (offset 7 lines).
+patching file drivers/block/zram/Kconfig
+patching file drivers/block/zram/zcomp.c
+Hunk #1 succeeded at 23 (offset 1 line).
+patching file kernel/module/main.c
+Hunk #1 succeeded at 2591 (offset 209 lines).
+Hunk #2 succeeded at 3073 (offset 209 lines).
+Hunk #3 succeeded at 3133 (offset 209 lines).
+patching file include/linux/sched.h
+patching file include/linux/sched/bore.h
+patching file init/Kconfig
+patching file kernel/Kconfig.hz
+patching file kernel/fork.c
+Hunk #3 succeeded at 1160 (offset -6 lines).
+Hunk #4 succeeded at 1177 (offset -6 lines).
+Hunk #5 succeeded at 1270 (offset -1 lines).
+Hunk #6 succeeded at 2727 (offset 6 lines).
+patching file kernel/sched/Makefile
+patching file kernel/sched/bore.c
+patching file kernel/sched/core.c
+Hunk #2 succeeded at 10418 (offset 52 lines).
+patching file kernel/sched/debug.c
+patching file kernel/sched/fair.c
+Hunk #10 succeeded at 3895 (offset 3 lines).
+Hunk #11 succeeded at 5347 (offset 4 lines).
+Hunk #12 succeeded at 5467 (offset 4 lines).
+Hunk #13 succeeded at 5495 (offset 4 lines).
+Hunk #14 succeeded at 6953 (offset 4 lines).
+Hunk #15 succeeded at 8755 (offset 11 lines).
+Hunk #16 succeeded at 12928 (offset 20 lines).
+Hunk #17 succeeded at 13043 (offset 20 lines).
+patching file kernel/sched/features.h
+patching file kernel/sched/sched.h
+Hunk #1 succeeded at 2023 (offset 20 lines).
+Hunk #2 succeeded at 2613 (offset 20 lines).
+../p/common/optimized_mem_operations.patch
+patching file lib/string.c
+Hunk #1 succeeded at 29 (offset -5 lines).
+Hunk #2 succeeded at 555 (offset -256 lines).
+Hunk #3 succeeded at 659 (offset -256 lines).
+Hunk #4 succeeded at 677 (offset -256 lines).
+Hunk #5 succeeded at 748 (offset -256 lines).
+../p/common/file_struct_8bytes_align.patch
+patching file include/linux/fs.h
+Hunk #1 succeeded at 1023 (offset -11 lines).
+../p/common/reduce_cache_pressure.patch
+patching file fs/dcache.c
+Hunk #1 succeeded at 72 (offset 1 line).
+../p/common/mem_opt_prefetch.patch
+patching file arch/arm64/lib/copy_template.S
+../p/common/optimise_memcmp.patch
+patching file arch/arm64/lib/memcmp.S
+../p/common/minimise_wakeup_time.patch
+patching file kernel/time/alarmtimer.c
+../p/common/int_sqrt.patch
+patching file lib/math/int_sqrt.c
+../p/common/reduce_gc_thread_sleep_time.patch
+patching file fs/f2fs/gc.h
+../p/common/add_timeout_wakelocks_globally.patch
+patching file kernel/power/wakelock.c
+../p/common/f2fs_reduce_congestion.patch
+patching file fs/f2fs/f2fs.h
+Hunk #1 succeeded at 628 with fuzz 2 (offset 32 lines).
+../p/common/reduce_freeze_timeout.patch
+patching file kernel/power/main.c
+Hunk #1 succeeded at 979 (offset 57 lines).
+patching file kernel/power/process.c
+../p/common/clear_page_16bytes_align.patch
+patching file arch/arm64/lib/clear_page.S
+../p/common/add_limitation_scaling_min_freq.patch
+patching file drivers/cpufreq/cpufreq.c
+Hunk #1 succeeded at 35 (offset -1 lines).
+Hunk #2 succeeded at 766 (offset 36 lines).
+Hunk #3 succeeded at 816 (offset 28 lines).
+Hunk #4 succeeded at 1020 (offset 15 lines).
+Hunk #5 succeeded at 1030 with fuzz 2 (offset 14 lines).
+Hunk #6 succeeded at 2679 (offset -6 lines).
+../p/common/re_write_limitation_scaling_min_freq.patch
+patching file drivers/cpufreq/cpufreq.c
+Hunk #1 succeeded at 35 (offset -1 lines).
+Hunk #2 succeeded at 786 (offset 36 lines).
+Hunk #3 succeeded at 844 (offset 28 lines).
+Hunk #4 succeeded at 2697 (offset -6 lines).
+../p/common/adjust_cpu_scan_order.patch
+patching file kernel/sched/fair.c
+Hunk #1 succeeded at 7626 (offset -142 lines).
+../p/common/avoid_extra_s2idle_wake_attempts.patch
+patching file drivers/base/power/wakeup.c
+Hunk #1 succeeded at 936 (offset 1 line).
+../p/common/disable_cache_hot_buddy.patch
+patching file kernel/sched/features.h
+Hunk #1 succeeded at 22 with fuzz 1 (offset -22 lines).
+../p/common/f2fs_enlarge_min_fsync_blocks.patch
+patching file fs/f2fs/segment.h
+Hunk #1 succeeded at 737 (offset -40 lines).
+../p/common/increase_ext4_default_commit_age.patch
+patching file include/linux/jbd2.h
+../p/common/increase_sk_mem_packets.patch
+patching file include/net/sock.h
+Hunk #1 succeeded at 3027 with fuzz 2 (offset -3 lines).
+../p/common/reduce_pci_pme_wakeups.patch
+patching file drivers/pci/pci.c
+Hunk #1 succeeded at 62 (offset 2 lines).
+../p/common/silence_irq_cpu_logspam.patch
+patching file kernel/irq/cpuhotplug.c
+../p/common/silence_system_logspam.patch
+patching file kernel/printk/printk.c
+Hunk #1 succeeded at 786 (offset -11 lines).
+../p/common/use_unlikely_wrap_cpufreq.patch
+patching file drivers/cpufreq/cpufreq.c
+Hunk #1 succeeded at 47 (offset -1 lines).
+patching file include/linux/sched.h
+Hunk #1 succeeded at 1085 (offset 11 lines).
+Hunk #2 succeeded at 1547 with fuzz 2 (offset 34 lines).
+patching file kernel/sched/core.c
+Hunk #2 succeeded at 3902 (offset 13 lines).
+patching file include/linux/tcp.h
+patching file include/net/tcp.h
+Hunk #1 succeeded at 377 (offset 2 lines).
+Hunk #2 succeeded at 729 (offset -18 lines).
+Hunk #3 succeeded at 834 (offset -18 lines).
+Hunk #4 succeeded at 913 (offset -18 lines).
+Hunk #5 succeeded at 1044 (offset -17 lines).
+Hunk #6 succeeded at 1069 (offset -17 lines).
+Hunk #7 succeeded at 1108 (offset -17 lines).
+Hunk #8 succeeded at 1205 (offset -17 lines).
+Hunk #9 succeeded at 1244 (offset -17 lines).
+Hunk #10 succeeded at 2362 (offset 42 lines).
+patching file include/uapi/linux/inet_diag.h
+patching file include/uapi/linux/rtnetlink.h
+patching file net/ipv4/Kconfig
+Hunk #1 succeeded at 691 with fuzz 2 (offset 13 lines).
+Hunk #2 succeeded at 749 with fuzz 2 (offset 16 lines).
+Hunk #3 succeeded at 777 with fuzz 2 (offset 17 lines).
+patching file net/ipv4/Makefile
+Hunk #1 succeeded at 47 with fuzz 2.
+patching file net/ipv4/tcp.c
+Hunk #1 succeeded at 3136 (offset 9 lines).
+patching file net/ipv4/tcp_bbr3.c
+patching file net/ipv4/tcp_cong.c
+patching file net/ipv4/tcp_input.c
+Hunk #1 succeeded at 384 (offset 1 line).
+Hunk #2 succeeded at 395 (offset 1 line).
+Hunk #3 succeeded at 1121 (offset 9 lines).
+Hunk #5 succeeded at 3813 (offset 13 lines).
+Hunk #6 succeeded at 3831 (offset 13 lines).
+Hunk #7 succeeded at 3842 (offset 13 lines).
+Hunk #8 succeeded at 3966 (offset 24 lines).
+Hunk #9 succeeded at 4031 with fuzz 1 (offset 14 lines).
+Hunk #10 succeeded at 4055 (offset 14 lines).
+Hunk #11 succeeded at 4076 (offset 15 lines).
+Hunk #12 succeeded at 5672 with fuzz 1 (offset 33 lines).
+Hunk #13 succeeded at 5710 (offset 33 lines).
+patching file net/ipv4/tcp_minisocks.c
+Hunk #1 succeeded at 443 (offset 9 lines).
+patching file net/ipv4/tcp_output.c
+Hunk #4 succeeded at 1565 (offset 2 lines).
+Hunk #5 succeeded at 1640 (offset 2 lines).
+Hunk #6 succeeded at 2967 (offset 14 lines).
+patching file net/ipv4/tcp_rate.c

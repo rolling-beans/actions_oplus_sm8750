@@ -1,0 +1,8 @@
+{
+  "status": "SOURCE_PREPARED",
+  "upstream_commit": "916e8e70b33317d469a41ee837e47317807815c8",
+  "baseline_manifest_sha256": "d6f72095bb610db34bb9700b03571100c764cf97c290d996a1ff5de83c7cb82e",
+  "candidate_manifest_sha256": "b3bc12e8a850c4cbf9d4df23cef7916c37f1ccb91314ccf973d49b2d5872b931",
+  "host_tests_passed": false,
+  "applied": false
+}

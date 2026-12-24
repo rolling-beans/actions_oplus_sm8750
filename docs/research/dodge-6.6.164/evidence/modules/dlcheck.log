@@ -1,0 +1,21 @@
+system_dlkm order 77 True
+sig Counter({681: 95}) BTF 95 scm 95 GPL 262 ordinary 262
+vendor_dlkm order 362 True
+sig Counter({0: 498}) BTF 498 scm 334 GPL 1052 ordinary 4806
+dep keys mismatch set() extra prereqs set() toposort 593
+edges 994 5718 miss []
+ELF missing []
+no license 0
+no modversions 0
+exports count mismatch []
+absent soft [('pinctrl_tuna', 'qcom_tlmm_vm_irqchip'), ('oplus_bsp_uff_fp_driver', 'mtk_disp_notify'), ('msm_video', 'subsys_pil_tz'), ('pinctrl_kera', 'qcom_tlmm_vm_irqchip'), ('video', 'subsys_pil_tz'), ('dwc3_msm', 'phy_msm_snps_hs'), ('ipam', 'subsys_pil_tz'), ('ipam', 'qcom_arm_smmu_mod')]
+namespaces 0 [] 122
+blocklist ['ipclite_test', 'llcc_perfmon', 'vmw_vsock_virtio_transport']
+hard closure system_dlkm 77 blocked ['vmw_vsock_virtio_transport'] only dependencies 0 outside soft [] outside files set()
+direct [('msm_drm', '-', False), ('bluetooth', 55, True), ('rfcomm', 57, True), ('cdc_acm', 34, True), ('usbserial', 37, True), ('ftdi_sio', 36, True), ('xhci_pci', '-', False), ('zram', 2, True), ('zsmalloc', 43, True), ('xhci_sideband', '-', False), ('snd_usb_audio_qmi', '-', False)]
+hard closure vendor_dlkm 414 blocked ['ipclite_test', 'llcc_perfmon'] only dependencies 52 outside soft ['mtk_disp_notify', 'phy_msm_snps_hs', 'qcom_arm_smmu_mod', 'subsys_pil_tz'] outside files set()
+direct [('msm_drm', 347, True), ('bluetooth', '-', False), ('rfcomm', '-', False), ('cdc_acm', '-', False), ('usbserial', '-', False), ('ftdi_sio', '-', False), ('xhci_pci', '-', False), ('zram', '-', False), ('zsmalloc', '-', False), ('xhci_sideband', 106, True), ('snd_usb_audio_qmi', 200, True)]
+hard closure both 489 blocked ['ipclite_test', 'llcc_perfmon', 'vmw_vsock_virtio_transport'] only dependencies 50 outside soft ['mtk_disp_notify', 'phy_msm_snps_hs', 'qcom_arm_smmu_mod', 'subsys_pil_tz'] outside files set()
+direct [('msm_drm', 424, True), ('bluetooth', 55, True), ('rfcomm', 57, True), ('cdc_acm', 34, True), ('usbserial', 37, True), ('ftdi_sio', 36, True), ('xhci_pci', '-', False), ('zram', 2, True), ('zsmalloc', 43, True), ('xhci_sideband', 183, True), ('snd_usb_audio_qmi', 277, True)]
+early+normal 564
+dep+soft 593

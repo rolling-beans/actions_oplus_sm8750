@@ -1,0 +1,11 @@
+--- 343
++++ 348
+@@ -89 +89 @@
+-37d1d53a07930e9cfc43361f36fde5d620ca229147e91016342c760330c53ad9  KernelSU/kernel/policy/uid_policy.c
++a29ddf26a08c73859ba972587a1323f0d4802546cf901ffcefd32556c7be79d0  KernelSU/kernel/policy/uid_policy.c
+@@ -157 +157 @@
+-88fc061f9782f874aaabe32cf368e4f7d5810cf47cb555b6d0e636c123bc9017  KernelSU/kernel/supercall/dispatch.c
++4eac0bd6ad18154f7ed963cc6013a26995bed8cb443975b6ed2e96846b1c7f86  KernelSU/kernel/supercall/dispatch.c
+@@ -180 +180 @@
+-ab6a5a07e9cdf2ec59c0c6a51c43097e29ff97b8349e32af00c8b12af6c85a65  NoMount/kernel/src/nomount.h
++7b2c8029ead3af107e3ff48bb5fb046f38b78df4dbe8c8c977222c7888ebb41a  NoMount/kernel/src/nomount.h

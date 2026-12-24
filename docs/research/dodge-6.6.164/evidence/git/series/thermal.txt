@@ -1,0 +1,12 @@
+daf92b085aa174f5007928e4acfc951bf48106ed
+d557d6a960ea5722501bdc8f0cfaefe39800ca23
+5b7c2b71a1f66ab046bb981cefc9a2865395fe01
+fb35890ea731d2e956855eb13c8680e8df84a87b
+dc634b43fa8d192a11b139ff86cd6aeac7ef3e7a
+cb7480a3866d8a25fadea7692a8e53bf513215e3
+c6cec48469fe44c130958ff6be644ccd902bf354
+drivers/thermal/thermal_core.h True
+drivers/thermal/thermal_core.c True
+drivers/thermal/gov_step_wise.c True
+drivers/thermal/thermal_trip.c True
+include/linux/thermal.h True

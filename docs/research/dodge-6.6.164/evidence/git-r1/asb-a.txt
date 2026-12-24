@@ -1,0 +1,4 @@
+:100644 100644 c8934103989147f2e36e76a119d1c404e04fe4f0 c02cc5f68bcc8ed1e10ef80dd1e8cf8f494fe892 M	drivers/usb/gadget/android_configfs_uevent.c
+:100644 100644 cadbd1a11922007ae75d401b2f0b320de86a153f 4e8e9b283e8e3a260d022e04f7dde32be9b6b597 M	drivers/usb/gadget/composite.c
+:100644 100644 fae4036b5b34c36ea22058ff033ba857ae460b91 212def36dd1cd63fb3ad98c7dfdb874c6da6b2c0 M	drivers/usb/gadget/function/android_f_accessory.c
+:100644 100644 384ec3d02b48f1503206b164253e958acb93603c 666fe8733a2a820b21d165f2d9677aed596e4d09 M	include/linux/usb/android_accessory.h

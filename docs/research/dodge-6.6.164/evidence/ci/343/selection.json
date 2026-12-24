@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "SUSFS": true,
+    "adios_enable": true,
+    "baseband_guard": true,
+    "bbr_enable": "default",
+    "bore_enable": true,
+    "bpf_stack_enable": true,
+    "cpu_opt": true,
+    "droidspaces_enable": true,
+    "f2fs_opt": true,
+    "fengchi": true,
+    "github_release": false,
+    "ip_set_enable": true,
+    "ksu_type": "ReSukiSU",
+    "ksumi_lkm": false,
+    "lrng_enable": true,
+    "lto_type": "thin",
+    "lz4_enable": true,
+    "lz4kd_enable": true,
+    "mem_opt_patches": true,
+    "netfilter_full": false,
+    "ntsync_enable": true,
+    "rekernel_enable": true,
+    "ttl_enable": true,
+    "wakelock_blocker": true,
+    "wireguard": true
+  },
+  "kernel_input_differences": {},
+  "profile": "DEFAULT_INPUTS_RC2_ABI_CONTRACT",
+  "reviewed_default": true
+}

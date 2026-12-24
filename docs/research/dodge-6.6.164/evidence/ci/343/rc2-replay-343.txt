@@ -1,0 +1,6 @@
+../d343 17453 6365
+BTF 164109 35 0fa790c2ed130332d931cd9d9b5e1ff14167b1e836bed5db87334da9863b1339
+lz4 19
+zstd 48
+OK
+{'lz4_port_contract': True, 'zstd_port_contract': True, 'lz4_host_semantics': True, 'lz4_exact_sources_and_host_gate': True, 'zstd_exact_sources_and_host_gate': True, 'lz4_no_new_private_references': True}
