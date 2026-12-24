@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess as sp
 import sys
+import dodge_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "patches/dodge-6.6.164/series.json"
@@ -72,6 +73,8 @@ def apply(w, phase):
     if phase == "verify":
         require(done == manifest, "Not all phases completed")
         validate_source(source)
+        info = dodge_manifest.capture(source, log.parent / "prepared-files.jsonl.gz")
+        (log.parent / "prepared-manifest.json").write_text(json.dumps(info, indent=2) + "\n")
         return
     require(phase in PHASES and len(done) < len(manifest) and
             phase == manifest[len(done)]["phase"], "Wrong phase " + phase)

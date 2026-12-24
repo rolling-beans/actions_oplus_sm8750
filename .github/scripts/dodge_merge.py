@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Materialize the reviewed Dodge R2 base, independently of moving branch tips."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import dodge_manifest
 
 # a = ACK .164, b = common ACK .144, p = palazik, j = ASB base, s = December ASB
 ROOTS = {
@@ -50,9 +52,10 @@ SCHED = "kernel/sched/core.c"
 USB = "drivers/usb/gadget/composite.c"
 LTS_TREE = "a71fed0f85f0424280e772e7dc16b45d32410d39"
 FINAL_TREE = "8f12f959881fee24561feb0be11efdb8a08f02ac"
+PATH_DELTA = "7b13c23f9a8181eb46f176057a088b9ba7bad6848220c6fc4d585bc2e8d0acab"
 SOURCES = {
     "p": ["https://github.com/palazik/android_kernel_common_oneplus_sm8750.git"],
-    "bajs": ["https://android.googlesource.com/kernel/common",
+    "abjs": ["https://android.googlesource.com/kernel/common",
              "https://github.com/crdroidandroid/android_kernel_oneplus_sm8750.git"],
 }
 
@@ -155,9 +158,12 @@ class Merger:
                         "--no-renames", first, final).decode().strip()
         require(diff == ASB, "Unexpected December ASB delta")
         require(final == FINAL_TREE, "Unreviewed ASB tree " + final)
+        paths = self.git("diff-tree", "--name-status", "-r", "--no-renames", ROOTS["p"][1], final)
+        require(hashlib.sha256(paths).hexdigest() == PATH_DELTA, "Unexpected palazik path delta")
         tip = self.oid("commit-tree", final, "-p", parent, "-p", refs["s"],
                        "-m", "Dodge: integrate ASB-2026-12-07_15-6.6")
         return dict(roots=ROOTS, resolutions=changes, lts_tree=first, source_tree=final,
+                    path_delta_sha256=PATH_DELTA, changed_paths=len(paths.splitlines()),
                     lts_commit=parent, local_commit=tip, asb_delta=diff.splitlines())
 
     def fetch(self):
@@ -190,6 +196,7 @@ def main(workspace):
                    result["source_tree"])
     evidence = workspace / "production-evidence"
     evidence.mkdir(exist_ok=True)
+    result["base_manifest"] = dodge_manifest.capture(src, evidence / "base-files.jsonl.gz")
     (evidence / "source-merge.json").write_text(json.dumps(result, indent=2) + "\n")
     (workspace / "kernel-source-revision.txt").write_text(result["local_commit"] + "\n")
     print("Reviewed pre-patch tree", result["source_tree"])

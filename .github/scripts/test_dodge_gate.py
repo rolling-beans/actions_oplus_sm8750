@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline verification of actual controls, intentionally incompatible cases and guardrails."""
 import contextlib
+import gzip
+import hashlib
 import io
 import json
 import lzma
@@ -12,6 +14,7 @@ from unittest.mock import patch
 
 import dodge_gate as g
 import dodge_modules as modules
+import dodge_manifest
 import dodge_series as series
 
 
@@ -147,6 +150,28 @@ class DodgeTests(unittest.TestCase):
         self.assertEqual(modules.vermagic(marker, "test"), "SMP modversions aarch64")
         with self.assertRaises(ValueError):
             modules.vermagic(marker, "wrong")
+
+    def test_manifest_and_tree_delta(self):
+        stored = g.DOC / "evidence/r2/palazik-to-r2-before-patches.tsv.xz"
+        changed = lzma.decompress(stored.read_bytes())
+        self.assertEqual(hashlib.sha256(changed).hexdigest(), g.dodge_merge.PATH_DELTA)
+        self.assertEqual(len(changed.splitlines()), 6960)
+        root = self.w / "sample"
+        root.mkdir()
+        (root / ".git").mkdir()
+        (root / ".git/ignored").write_text("metadata")
+        (root / "link").symlink_to("source.S")
+        (root / "source.S").write_text("fixture")
+        (root / "Kbuild").touch(mode=0o755)
+        path = self.out / "test.gz"
+        first = dodge_manifest.capture(root, path)
+        data = gzip.decompress(path.read_bytes())
+        self.assertEqual(first["entries"], 3)
+        self.assertEqual(hashlib.sha256(data).hexdigest(), first["sha256_uncompressed"])
+        self.assertEqual({json.loads(x)[0] for x in data.splitlines()}, {"120000", "100755", "100644"})
+        self.assertEqual(first, dodge_manifest.capture(root, path))
+        (root / "source.S").write_text("changed")
+        self.assertNotEqual(first, dodge_manifest.capture(root, path))
 
 if __name__ == "__main__":
     unittest.main()
