@@ -1,0 +1,40 @@
+{
+  "zip_sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+  "real_blocks": false,
+  "actual_manager": false,
+  "host_dd_sha256": "3e06b1d53515cc95aacb7ca1b838739e401d5c4516ccd1f6fe93a3de792922a0",
+  "host_mktemp_sha256": "edb83c6d7444589457095dcef3819b6948f31cf173cb093e7481cae2cbefa230",
+  "control": {
+    "exit": 20,
+    "marker": "CHECK_OK",
+    "backups": [
+      "prior-boot",
+      "prior-init"
+    ],
+    "stderr": "",
+    "fixture_writes": [],
+    "both_fixture_digests_unchanged": true
+  },
+  "toybox": {
+    "exit": 1,
+    "marker": "STOP BACKUP_BOOT",
+    "backups": [],
+    "stderr": "dd: bad conv=excl",
+    "fixture_writes": [],
+    "both_fixture_digests_unchanged": true
+  },
+  "separate_regular_file_probe": [
+    {
+      "bytes": 100663296,
+      "same_inode": true,
+      "sha256_match": true,
+      "missing_refused": true
+    },
+    {
+      "bytes": 8388608,
+      "same_inode": true,
+      "sha256_match": true,
+      "missing_refused": true
+    }
+  ]
+}

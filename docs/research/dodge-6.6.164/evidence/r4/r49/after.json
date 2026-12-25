@@ -1,0 +1,118 @@
+{
+  "stage": "R4.9",
+  "phase": "after_manager",
+  "source_revision": "0a8864e9b798b73bf42a0ef70b482e9919d50d4f",
+  "scope": "single owner-run AnyKernel3 check, no retry",
+  "result": "STOP BACKUP_BOOT",
+  "log_evidence": {
+    "bytes": 408,
+    "sha256": "267d53acf92b06a97e7e61b22296c77f7bf74d55824b33784d4fc3997cce2f74",
+    "events": [
+      "- Extracting AnyKernel3",
+      "- Executing AnyKernel3 installer",
+      "B: known LKM on disk. Plan clean init_boot first.",
+      "B: stock boot, OTA clear, package hashes OK.",
+      "dd: bad conv=excl",
+      "STOP BACKUP_BOOT",
+      "Error: AnyKernel3 update-binary exited with status exit status: 1"
+    ]
+  },
+  "installer_exit": 1,
+  "manager_process_exit": null,
+  "manager_screen": "Flash failed",
+  "manager_logcat_independent_timestamp": null,
+  "check_ok_no_flash_reached": false,
+  "write_boot_reached_by_control_flow": false,
+  "post_read": {
+    "utc": "2026-12-25T22:12:36Z",
+    "extra_observations_utc": "2026-12-25T22:12:56Z",
+    "same_boot_as_before": true,
+    "read_checker_sha256": "4a130f75e543fdea7c21db4a7ebfea02aed09b720dbe2f9c68011ef13f127be4",
+    "check": "R49 READ_OK | 37 B/B | stock boot + known LKM | both ksud OK | ZIP OK | no permit",
+    "checker_exit": 0,
+    "zip_sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true,
+      "slot_property_and_bootconfig_agree": true
+    },
+    "selinux": "Enforcing",
+    "kernel": "6.6.164-4k-g8dc24ab4282d",
+    "partition_sha256": {
+      "boot_b": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+      "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+    },
+    "partition_bytes": {
+      "boot_b": 100663296,
+      "init_boot_b": 8388608
+    },
+    "init_boot_b_known_lkm_sha256_match": true,
+    "manager": {
+      "version_code": 35351,
+      "installed_ksud_and_apk_native_match_pinned_r48": true,
+      "anykernel3_cache_present": false,
+      "anykernel3_workspace_present": false,
+      "permit_present": false,
+      "free_data_at_least_512_MiB": true
+    },
+    "read_only_match_partitions": 6
+  },
+  "dd_device": {
+    "parser_probe_utc": "2026-12-25T22:13:29Z",
+    "binary": "/system/bin/toybox",
+    "version": "toybox 0.8.13-android",
+    "sha256": "b12f89f569719b1de92503f40f981227be97c765b1fb9e7c9acd9d863f49d5ac",
+    "help_lists_excl": true,
+    "probe": "bs=1048576 count=0 status=none, stdin and stdout /dev/null, no if= or of=",
+    "results": [
+      {
+        "conv": null,
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "conv": "excl",
+        "exit": 1,
+        "stderr": "dd: bad conv=excl"
+      },
+      {
+        "conv": "nocreat,notrunc",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "conv": "nocreat,notrunc,fsync",
+        "exit": 1,
+        "stderr": "dd: stdout: fsync: Invalid argument"
+      },
+      {
+        "conv": "fsync",
+        "exit": 1,
+        "stderr": "dd: stdout: fsync: Invalid argument"
+      }
+    ]
+  },
+  "comparison_source": {
+    "repository": "https://android.googlesource.com/platform/external/toybox",
+    "tag": "android-17.0.0_r1",
+    "commit": "962f9d0777975da7dd508bbb8db9a09715b1f692",
+    "dd_c_sha256": "a1683dfa2d88118d6d8becbd83decc3e97b7be7c2a27b702374775120e209b5f",
+    "mktemp_c_sha256": "b44b8fae691f87efe261571ec8b71ab9d939030c19c7de41b2e5a4ee254dfea4",
+    "device_build_from_this_commit_proven": false
+  },
+  "host_control": "GNU coreutils 9.7",
+  "retry_allowed": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
