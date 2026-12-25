@@ -1,0 +1,18 @@
+diff --git a/.github/workflows/Build Kernel AOSP.yml b/.github/workflows/Build Kernel AOSP.yml
+index ad8cba9..db58232 100644
+--- a/.github/workflows/Build Kernel AOSP.yml
++++ b/.github/workflows/Build Kernel AOSP.yml
+@@ -1007,2 +1007,5 @@ jobs:
+         id: kernel_build
++        env:
++          KBUILD_BUILD_USER: runner
++          KBUILD_BUILD_HOST: dodge-builder
+         run: |
+@@ -1191,2 +1194,7 @@ jobs:
+           test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
++          LC_ALL=C awk -F '"' '/^#define (LINUX_COMPILE_BY|LINUX_COMPILE_HOST|LINUX_COMPILER|UTS_VERSION)[[:space:]]/ {
++            print "R4.2a", FILENAME, $1, "bytes", length($2)
++          }' "$GITHUB_WORKSPACE/kout/include/generated/compile.h" \
++             "$GITHUB_WORKSPACE/kout/init/utsversion-tmp.h" \
++             "$GITHUB_WORKSPACE/kout/include/generated/utsversion.h"
+           test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"

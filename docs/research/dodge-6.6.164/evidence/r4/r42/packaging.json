@@ -1,0 +1,93 @@
+{
+  "method": "static review only, GitHub commit/tree/blob identity, no installer execution",
+  "repos": [
+    {
+      "repo": "rolling-beans/actions_oplus_sm8750",
+      "commit": "0fc7f25fd2a0075f17b3b94582ca2e8285f6ec8b",
+      "tree": "6980582b63a11ee989c589d02897b2cf20f81dd9",
+      "entries_recursive": 43,
+      "blobs": {
+        ".github/workflows/Build Kernel AOSP.yml": "27fd16fb3c7294bb52d9214df60a2f5b13dbfcad"
+      },
+      "includes_root_zram_zip": false,
+      "includes_root_kpn_zip": false
+    },
+    {
+      "repo": "palazik/AnyKernel3",
+      "commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+      "tree": "604a903df9c86fdb7eb05672395995f980897b73",
+      "entries_recursive": 17,
+      "blobs": {
+        "anykernel.sh": "02dd954f75ba8bc9ee9b39c1f581d5cc520d7263",
+        "tools/ak3-core.sh": "ce3f27681edef1c88977ab9429bced63ad81b060",
+        "META-INF/com/google/android/update-binary": "9b321d0e6e785ee59deaf232cb54b6333a38bdb0"
+      },
+      "includes_root_zram_zip": false,
+      "includes_root_kpn_zip": false
+    },
+    {
+      "repo": "rolling-beans/actions_oplus_sm8750",
+      "commit": "05ad60f88f336417c36e0c9116c54d8184a979cf",
+      "tree": "42a0bc0c722c81515ec8c34dd13d572f3cf866c8",
+      "entries_recursive": 316,
+      "blobs": {
+        ".github/workflows/Build Kernel AOSP.yml": "ad8cba9a550930d894d1a2dc0ab9556f4d7e9f9b"
+      },
+      "includes_root_zram_zip": false,
+      "includes_root_kpn_zip": false
+    }
+  ],
+  "master": {
+    "workflow_lines": [
+      [
+        1588,
+        1616
+      ],
+      [
+        1680,
+        1697
+      ]
+    ],
+    "default_lz4kd_enable": true,
+    "optional_zram_zip_fetch": true,
+    "zram_ko_search_in_separate_step": true
+  },
+  "template": {
+    "anykernel_lines": [
+      [
+        6,
+        32
+      ],
+      [
+        41,
+        65
+      ]
+    ],
+    "core_lines": [
+      [
+        819,
+        856
+      ],
+      [
+        865,
+        925
+      ]
+    ],
+    "slot_select_set_in_update_binary": false,
+    "devicecheck": false,
+    "block": "boot",
+    "slot_device": "auto",
+    "postinstall_tmp_default_if_no_override": "inactive",
+    "without_postinstall_or_override": "current slot when suffix resolves",
+    "automatic_clean_37_init_boot_binding": false,
+    "optional_zram_install_requires_archive_and_ksud": true
+  },
+  "review_workflow": {
+    "upload_actions": 2,
+    "anykernel_step": false,
+    "boot_image": false,
+    "release": false
+  },
+  "device_observation": null,
+  "boot_allowed": false
+}

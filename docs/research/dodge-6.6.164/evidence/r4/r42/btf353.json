@@ -1,0 +1,41 @@
+{
+  "before": {
+    "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+    "types": 164541,
+    "str_len": 2925418,
+    "type_sha256": "4f142e2fbcdf4c40b722993efc120c7072d9ec5ac6142b194222ea82a13502f6",
+    "strings_sha256": "57565f163e66e22456b56fff3e4187ae9d8e1ba55f743e768f6b8863c0cf3c64",
+    "incoming_references": 0
+  },
+  "after": {
+    "sha256": "aba42ba76abf6b04a6e106b5677f91edd1dd10a609fb99bb3c4df941f3a276f6",
+    "types": 164541,
+    "str_len": 2925418,
+    "type_sha256": "0ad5bf66e88d272ce34c3754aaac56f18e78b1901871802608e566b1eade4a69",
+    "strings_sha256": "57565f163e66e22456b56fff3e4187ae9d8e1ba55f743e768f6b8863c0cf3c64",
+    "incoming_references": 0
+  },
+  "equal_selected_layouts": 35,
+  "different_bytes": 3,
+  "offsets_zero_based": true,
+  "arrays": [
+    {
+      "id": 4508,
+      "nelems_offset": 174420,
+      "old": 369,
+      "new": 371
+    },
+    {
+      "id": 4516,
+      "nelems_offset": 174648,
+      "old": 409,
+      "new": 411
+    },
+    {
+      "id": 65127,
+      "nelems_offset": 2317704,
+      "old": 438,
+      "new": 440
+    }
+  ]
+}

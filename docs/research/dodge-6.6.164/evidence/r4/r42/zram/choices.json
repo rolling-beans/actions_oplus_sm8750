@@ -1,0 +1,127 @@
+{
+  "attempts": {
+    "842": {
+      "exists": true,
+      "local_delta": {
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lzo-rle\"",
+          "\"842\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_842": [
+          "n",
+          "y"
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "y",
+          "n"
+        ]
+      },
+      "resolved": "842"
+    },
+    "LZ4": {
+      "exists": true,
+      "local_delta": {
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lzo-rle\"",
+          "\"lz4\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZ4": [
+          "n",
+          "y"
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "y",
+          "n"
+        ]
+      },
+      "resolved": "lz4"
+    },
+    "LZ4HC": {
+      "exists": true,
+      "local_delta": {
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lzo-rle\"",
+          "\"lz4hc\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZ4HC": [
+          "n",
+          "y"
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "y",
+          "n"
+        ]
+      },
+      "resolved": "lz4hc"
+    },
+    "LZ4K": {
+      "exists": false,
+      "local_delta": {},
+      "resolved": "lzo-rle"
+    },
+    "LZ4KD": {
+      "exists": false,
+      "local_delta": {},
+      "resolved": "lzo-rle"
+    },
+    "LZO": {
+      "exists": true,
+      "local_delta": {
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lzo-rle\"",
+          "\"lzo\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZO": [
+          "n",
+          "y"
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "y",
+          "n"
+        ]
+      },
+      "resolved": "lzo"
+    },
+    "LZORLE": {
+      "exists": true,
+      "local_delta": {},
+      "resolved": "lzo-rle"
+    },
+    "ZSTD": {
+      "exists": true,
+      "local_delta": {
+        "CONFIG_ZRAM_DEF_COMP": [
+          "\"lzo-rle\"",
+          "\"zstd\""
+        ],
+        "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+          "y",
+          "n"
+        ],
+        "CONFIG_ZRAM_DEF_COMP_ZSTD": [
+          "n",
+          "y"
+        ]
+      },
+      "resolved": "zstd"
+    }
+  },
+  "compared_options": {
+    "CONFIG_CRYPTO_842": "y",
+    "CONFIG_CRYPTO_LZ4": "y",
+    "CONFIG_CRYPTO_LZ4HC": "y",
+    "CONFIG_CRYPTO_LZ4K": "y",
+    "CONFIG_CRYPTO_LZ4KD": "y",
+    "CONFIG_CRYPTO_LZO": "y",
+    "CONFIG_CRYPTO_ZSTD": "y",
+    "CONFIG_SWAP": "y",
+    "CONFIG_ZRAM": "y",
+    "CONFIG_ZRAM_MULTI_COMP": "y",
+    "CONFIG_ZRAM_WRITEBACK": "n",
+    "CONFIG_ZSMALLOC": "y",
+    "CONFIG_ZSMALLOC_CHAIN_SIZE": "8"
+  },
+  "input_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "kconfig_sha256": "af51ea63d503712f327d94af5243a296b312a9956d6e2cf68b0192787bbab56a",
+  "local_reference_differences": 37
+}

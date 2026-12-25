@@ -1,0 +1,996 @@
+{
+  "metadata": {
+    "compiler": "14.2.0",
+    "cpu_ns": "per nonuniform page, median/min/max",
+    "machine": "x86_64",
+    "pagesize": 4096,
+    "passes": 7,
+    "raw_threshold": 3625
+  },
+  "samples": {
+    "boundary": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            1951,
+            1203,
+            18468
+          ],
+          "lengths_sha256": "f2cc2fd2bf30dc3ff0836497767de75a0e37e2f4ab553bfeebcaaba6a5db68ad",
+          "modeled_pool_pages": 455,
+          "payload": 1765551,
+          "pool_16x_pages": 7000,
+          "raw_pages": 126,
+          "read_ns": [
+            466,
+            401,
+            2412
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            46276,
+            34386,
+            88070
+          ],
+          "lengths_sha256": "00e7f410c59e28035456c7cbae3d89e414df2ff0e837603abe4c4e2b0640a4bb",
+          "modeled_pool_pages": 450,
+          "payload": 1759682,
+          "pool_16x_pages": 6983,
+          "raw_pages": 121,
+          "read_ns": [
+            1078,
+            701,
+            7834
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            1432,
+            831,
+            46642
+          ],
+          "lengths_sha256": "4a21f88dbe154e7f256133fa3c4ab89bcd2e5138d040b54f9813aed32f1fc142",
+          "modeled_pool_pages": 457,
+          "payload": 1764621,
+          "pool_16x_pages": 7002,
+          "raw_pages": 125,
+          "read_ns": [
+            1794,
+            1367,
+            23598
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            1832,
+            1351,
+            29957
+          ],
+          "lengths_sha256": "ae47542b6c4485abc4236bded325d37fedcdde73c14032a04bac15ed04e76e76",
+          "modeled_pool_pages": 464,
+          "payload": 1760241,
+          "pool_16x_pages": 6990,
+          "raw_pages": 121,
+          "read_ns": [
+            394,
+            368,
+            4243
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            1084,
+            810,
+            3479
+          ],
+          "lengths_sha256": "d65ed773716585016997e0295ae9ddba885b2c6fac6069de5a174947beb53d52",
+          "modeled_pool_pages": 471,
+          "payload": 1849384,
+          "pool_16x_pages": 7320,
+          "raw_pages": 190,
+          "read_ns": [
+            341,
+            283,
+            710
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            1492,
+            1057,
+            3930
+          ],
+          "lengths_sha256": "983aab06bb72146ce6171c99bb7608ac56ab9a2b8109e5b9552aa7d91d45b3c6",
+          "modeled_pool_pages": 467,
+          "payload": 1791290,
+          "pool_16x_pages": 7104,
+          "raw_pages": 135,
+          "read_ns": [
+            538,
+            408,
+            1221
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            12594,
+            8607,
+            21899
+          ],
+          "lengths_sha256": "18f011ad1a7a8c263bcadbb4a31befcaf60f438a89287f11031b399a3131ac78",
+          "modeled_pool_pages": 471,
+          "payload": 1765350,
+          "pool_16x_pages": 7004,
+          "raw_pages": 129,
+          "read_ns": [
+            1270,
+            554,
+            5211
+          ]
+        }
+      },
+      "pages": 512,
+      "same": 0,
+      "sha256": "070bae869859cc350c0b8887cbae0297bd02c04b33efa565491b73063580b39d"
+    },
+    "manifest.gz": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            2134,
+            1546,
+            3837
+          ],
+          "lengths_sha256": "52212bbff412f23d2a0722e075c30c30efa0f48e5c86d763b862c4f246dd6537",
+          "modeled_pool_pages": 998,
+          "payload": 4059270,
+          "pool_16x_pages": 15863,
+          "raw_pages": 991,
+          "read_ns": [
+            450,
+            385,
+            878
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            43862,
+            39280,
+            81962
+          ],
+          "lengths_sha256": "a212f1ad494dff6df101206464a67f16f3caab3fc1f9f02cca5d92e767efb79f",
+          "modeled_pool_pages": 998,
+          "payload": 4059269,
+          "pool_16x_pages": 15863,
+          "raw_pages": 991,
+          "read_ns": [
+            820,
+            672,
+            1287
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            1176,
+            741,
+            2224
+          ],
+          "lengths_sha256": "61dd50bf2113f8308edd00060a0434b5e1b03e74b4c76ebc0871433d56856e31",
+          "modeled_pool_pages": 998,
+          "payload": 4059266,
+          "pool_16x_pages": 15863,
+          "raw_pages": 991,
+          "read_ns": [
+            325,
+            281,
+            460
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            2145,
+            1277,
+            2618
+          ],
+          "lengths_sha256": "a8b4176afc9f481c3623ea22c5d4409f49b4fe755c626c865699f7ae904e0044",
+          "modeled_pool_pages": 998,
+          "payload": 4059265,
+          "pool_16x_pages": 15863,
+          "raw_pages": 991,
+          "read_ns": [
+            455,
+            274,
+            1300
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            1737,
+            1187,
+            2519
+          ],
+          "lengths_sha256": "66a70639a01861ecd905b775669b2fc514d7edc6308d392b5058390c30416d97",
+          "modeled_pool_pages": 995,
+          "payload": 4059294,
+          "pool_16x_pages": 15860,
+          "raw_pages": 991,
+          "read_ns": [
+            453,
+            289,
+            845
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            1620,
+            1249,
+            2318
+          ],
+          "lengths_sha256": "e176311b5b539afa1352d95d08cbfff7c404a4fbc2bef5b66b2daaa80142aca6",
+          "modeled_pool_pages": 996,
+          "payload": 4059282,
+          "pool_16x_pages": 15861,
+          "raw_pages": 991,
+          "read_ns": [
+            390,
+            300,
+            641
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            5434,
+            4803,
+            6453
+          ],
+          "lengths_sha256": "83cd79712cc77e511eb9eecf7ca929d47222606445cce6514072c790ffbcafae",
+          "modeled_pool_pages": 998,
+          "payload": 4059262,
+          "pool_16x_pages": 15863,
+          "raw_pages": 991,
+          "read_ns": [
+            676,
+            556,
+            1102
+          ]
+        }
+      },
+      "pages": 992,
+      "same": 0,
+      "sha256": "1bab12147c361de54c3b527298bf6e59cfab6ab0c1772ebc82d5d7b05f157190"
+    },
+    "manifest.jsonl": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            8362,
+            7095,
+            13704
+          ],
+          "lengths_sha256": "8f4d350405a6485c858c4acc7dc016925329d6562766999862c04104cea9bb48",
+          "modeled_pool_pages": 1698,
+          "payload": 6543810,
+          "pool_16x_pages": 26170,
+          "raw_pages": 0,
+          "read_ns": [
+            1541,
+            1318,
+            2501
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            44238,
+            38189,
+            51676
+          ],
+          "lengths_sha256": "4db1f8d10d404d7e0941c54743b038150b1e95365ae1c8bc6720baa948431df0",
+          "modeled_pool_pages": 1689,
+          "payload": 6432792,
+          "pool_16x_pages": 25749,
+          "raw_pages": 0,
+          "read_ns": [
+            1625,
+            1208,
+            2477
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            5449,
+            4816,
+            8231
+          ],
+          "lengths_sha256": "327462d236eab5356400bdfeafa5062219c2d0e43ae85987ab9ed0bffd02e1fe",
+          "modeled_pool_pages": 1706,
+          "payload": 6516336,
+          "pool_16x_pages": 26063,
+          "raw_pages": 0,
+          "read_ns": [
+            1118,
+            1017,
+            1742
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            6575,
+            5117,
+            8373
+          ],
+          "lengths_sha256": "6b88e53548feab6708c48aea449b8dd35bd0fd8daf54d2bba45418043988f7b5",
+          "modeled_pool_pages": 1691,
+          "payload": 6534429,
+          "pool_16x_pages": 26130,
+          "raw_pages": 0,
+          "read_ns": [
+            1178,
+            998,
+            1473
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            7509,
+            7026,
+            8816
+          ],
+          "lengths_sha256": "b0a7512a4b02dcaf177e94377591ab465d4c495634aababcccedbec8dfa6ecdb",
+          "modeled_pool_pages": 1730,
+          "payload": 6651370,
+          "pool_16x_pages": 26616,
+          "raw_pages": 0,
+          "read_ns": [
+            2015,
+            1728,
+            3549
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            7835,
+            6306,
+            13148
+          ],
+          "lengths_sha256": "9f385e93a8a196d3e21b27675c045ade0dd99cba9fce24b6f9390745002c9487",
+          "modeled_pool_pages": 1731,
+          "payload": 6656221,
+          "pool_16x_pages": 26629,
+          "raw_pages": 0,
+          "read_ns": [
+            1930,
+            1508,
+            2895
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            19986,
+            17842,
+            22201
+          ],
+          "lengths_sha256": "42662a09e1c5319b926f53d957688875d5c644341377cf1a40400667cf9b5b18",
+          "modeled_pool_pages": 1042,
+          "payload": 3800178,
+          "pool_16x_pages": 15205,
+          "raw_pages": 0,
+          "read_ns": [
+            8693,
+            7312,
+            11393
+          ]
+        }
+      },
+      "pages": 2426,
+      "same": 0,
+      "sha256": "4e8e29d88ce810d8c7532418e763788ace548929ea5cd5c416c642f61f5938d1"
+    },
+    "random": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            1493,
+            1272,
+            3247
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            278,
+            265,
+            2825
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            45017,
+            37653,
+            51062
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            750,
+            637,
+            918
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            792,
+            668,
+            5707
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            268,
+            266,
+            31670
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            1437,
+            1152,
+            6357
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            333,
+            262,
+            1337
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            1114,
+            758,
+            1598
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            270,
+            266,
+            1341
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            1153,
+            811,
+            1621
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            298,
+            272,
+            384
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            5550,
+            4067,
+            6491
+          ],
+          "lengths_sha256": "0b76765f3741938828e1e9108ced8ddb0f39a48ce95f9fd8b95f1577d9aa466c",
+          "modeled_pool_pages": 512,
+          "payload": 2097152,
+          "pool_16x_pages": 8192,
+          "raw_pages": 512,
+          "read_ns": [
+            361,
+            271,
+            724
+          ]
+        }
+      },
+      "pages": 512,
+      "same": 0,
+      "sha256": "864ad0f1e286b1635228779a8ba5ffdc2f9a5cfc9ae2fe44ac2ddbb098a09bfb"
+    },
+    "same": {
+      "pages": 512,
+      "same": 512,
+      "sha256": "33e3aa0bf79727a179ee1f29d77878ec1d9fd7fc6753ef3ef41f5f4318c8e919"
+    },
+    "sparse": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            4622,
+            2749,
+            8190
+          ],
+          "lengths_sha256": "1833702bdd92a174c84ed07b0660d3fbb25a05927084b1957fdd2e6bbdc066d6",
+          "modeled_pool_pages": 192,
+          "payload": 429184,
+          "pool_16x_pages": 1791,
+          "raw_pages": 0,
+          "read_ns": [
+            1919,
+            1321,
+            2943
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            150001,
+            122236,
+            235206
+          ],
+          "lengths_sha256": "46ede4169f38178a6cf0b2efb48b9d7fc766be7daa62837ee9eea62f84d80baa",
+          "modeled_pool_pages": 171,
+          "payload": 378394,
+          "pool_16x_pages": 1564,
+          "raw_pages": 0,
+          "read_ns": [
+            1253,
+            1022,
+            32197
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            4871,
+            3700,
+            7051
+          ],
+          "lengths_sha256": "85a6fc43715dcc2ad7d317b1abcf4e5b0cf366a4fd1c4f8b730a1d8119ac7df8",
+          "modeled_pool_pages": 169,
+          "payload": 402769,
+          "pool_16x_pages": 1678,
+          "raw_pages": 0,
+          "read_ns": [
+            2249,
+            1738,
+            3546
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            5498,
+            3051,
+            8143
+          ],
+          "lengths_sha256": "26053153f4dec3e210ff0dbf70c855b1469b97481292619c585b016fe6b174d1",
+          "modeled_pool_pages": 174,
+          "payload": 402727,
+          "pool_16x_pages": 1677,
+          "raw_pages": 0,
+          "read_ns": [
+            1730,
+            1143,
+            5909
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            5265,
+            2872,
+            12848
+          ],
+          "lengths_sha256": "ac9851a11a7f938b37f251f218d31b40f555d0ee0dc05b2ee60cc8358e63dbe5",
+          "modeled_pool_pages": 184,
+          "payload": 445067,
+          "pool_16x_pages": 1846,
+          "raw_pages": 0,
+          "read_ns": [
+            2551,
+            1800,
+            8980
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            6028,
+            3675,
+            32406
+          ],
+          "lengths_sha256": "4334f007b0f88dcea236c4bf24c551a7633fad734cf30c649998e70a309c59fa",
+          "modeled_pool_pages": 165,
+          "payload": 423407,
+          "pool_16x_pages": 1757,
+          "raw_pages": 0,
+          "read_ns": [
+            2493,
+            1357,
+            20460
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            17443,
+            15840,
+            29562
+          ],
+          "lengths_sha256": "2a0b12b6f040a3b1408b0ac02b5648ec1809df6f7246844c952e21db36021a50",
+          "modeled_pool_pages": 167,
+          "payload": 353619,
+          "pool_16x_pages": 1479,
+          "raw_pages": 0,
+          "read_ns": [
+            4091,
+            3248,
+            12971
+          ]
+        }
+      },
+      "pages": 512,
+      "same": 0,
+      "sha256": "9eff433e04aa9b31c37d98dfced9cd74acce4d92879a6c80bfacc1dc89bc24bc"
+    },
+    "vmlinux.btf": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            14022,
+            11351,
+            24622
+          ],
+          "lengths_sha256": "68537139231879f97aa7c76e11f12927657550fe2aa5b105fc9d74c3158b04c7",
+          "modeled_pool_pages": 1162,
+          "payload": 3952753,
+          "pool_16x_pages": 15914,
+          "raw_pages": 0,
+          "read_ns": [
+            3411,
+            2436,
+            15435
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            142840,
+            105563,
+            185235
+          ],
+          "lengths_sha256": "c429bb38366960eef52c61c34d0d795d53ce4a88794327bd32935ddfbe9d4ddb",
+          "modeled_pool_pages": 1078,
+          "payload": 3531522,
+          "pool_16x_pages": 14278,
+          "raw_pages": 0,
+          "read_ns": [
+            2803,
+            2174,
+            4937
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            15123,
+            11897,
+            71227
+          ],
+          "lengths_sha256": "a1ec05999b6bbaeb01704165fdbb5e841204e0e9b9e2cfe542aea7ff5146b647",
+          "modeled_pool_pages": 1194,
+          "payload": 3981095,
+          "pool_16x_pages": 16051,
+          "raw_pages": 0,
+          "read_ns": [
+            3109,
+            1818,
+            6302
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            15617,
+            10031,
+            34414
+          ],
+          "lengths_sha256": "a2b3decda853659b78f14adeaacd24bc0509e99c27734892d9b9f5ea6bfaf409",
+          "modeled_pool_pages": 1161,
+          "payload": 3938225,
+          "pool_16x_pages": 15854,
+          "raw_pages": 0,
+          "read_ns": [
+            3519,
+            2557,
+            3991
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            15811,
+            13868,
+            29543
+          ],
+          "lengths_sha256": "e97a7d65798d64c769a5f257268dcc645a382d2e911103845109ffe428c95f52",
+          "modeled_pool_pages": 1113,
+          "payload": 3663807,
+          "pool_16x_pages": 14800,
+          "raw_pages": 0,
+          "read_ns": [
+            5067,
+            3756,
+            11120
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            16758,
+            11799,
+            20864
+          ],
+          "lengths_sha256": "d6984123b36f3c19b6728d1c34e51c38d9bce9723f691c247a271e49a024f70c",
+          "modeled_pool_pages": 1141,
+          "payload": 3729002,
+          "pool_16x_pages": 15053,
+          "raw_pages": 0,
+          "read_ns": [
+            5497,
+            4050,
+            10030
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            33826,
+            27764,
+            55759
+          ],
+          "lengths_sha256": "0e7a1389dea3980dfff633d3f074c3485ced680a16a9c72a4a560852a45005dc",
+          "modeled_pool_pages": 873,
+          "payload": 2603907,
+          "pool_16x_pages": 10529,
+          "raw_pages": 0,
+          "read_ns": [
+            13079,
+            10879,
+            22390
+          ]
+        }
+      },
+      "pages": 1738,
+      "same": 0,
+      "sha256": "92bb59350038dc997d467fd7eecf4f19f332b83644036a5b3c4164b8c79986b4"
+    },
+    "vmlinux.symvers": {
+      "codecs": {
+        "lz4": {
+          "compress_ns": [
+            9591,
+            6219,
+            13613
+          ],
+          "lengths_sha256": "74cccdc04eda018cdecc739d1137069a05241766c7054d7f2b557c0c82ef4dbf",
+          "modeled_pool_pages": 212,
+          "payload": 405394,
+          "pool_16x_pages": 1678,
+          "raw_pages": 0,
+          "read_ns": [
+            1444,
+            1247,
+            7067
+          ]
+        },
+        "lz4hc-9": {
+          "compress_ns": [
+            41763,
+            35156,
+            63112
+          ],
+          "lengths_sha256": "973c0e96dea909d8ab7dfbee0a8f0936af2ab462304488ffc6e982b3f24bd4f7",
+          "modeled_pool_pages": 205,
+          "payload": 373714,
+          "pool_16x_pages": 1557,
+          "raw_pages": 0,
+          "read_ns": [
+            1820,
+            1272,
+            3237
+          ]
+        },
+        "lz4k": {
+          "compress_ns": [
+            9540,
+            5616,
+            15985
+          ],
+          "lengths_sha256": "e50e2bc5be30741bdaf6c8d2e0e6689efecaf60a55cddfbfee1c0e97c21f1135",
+          "modeled_pool_pages": 215,
+          "payload": 387184,
+          "pool_16x_pages": 1613,
+          "raw_pages": 0,
+          "read_ns": [
+            1012,
+            930,
+            1893
+          ]
+        },
+        "lz4kd": {
+          "compress_ns": [
+            11137,
+            5785,
+            12114
+          ],
+          "lengths_sha256": "dffbc14b33b30d270cea787afb979d525dc142c3b14e7928732734d1ed61b691",
+          "modeled_pool_pages": 208,
+          "payload": 385777,
+          "pool_16x_pages": 1602,
+          "raw_pages": 0,
+          "read_ns": [
+            1231,
+            954,
+            2981
+          ]
+        },
+        "lzo": {
+          "compress_ns": [
+            9821,
+            7414,
+            14339
+          ],
+          "lengths_sha256": "7b2d8e46003dd46c2974ed13fc876301457e8eb26941018b415cc1fa17b5ee6c",
+          "modeled_pool_pages": 196,
+          "payload": 403900,
+          "pool_16x_pages": 1673,
+          "raw_pages": 0,
+          "read_ns": [
+            3214,
+            2157,
+            5749
+          ]
+        },
+        "lzo-rle": {
+          "compress_ns": [
+            7506,
+            6767,
+            14462
+          ],
+          "lengths_sha256": "5c89a01608a6148602314e8b662a7b128aa1e2e58e6d801fae50711d9229c2c7",
+          "modeled_pool_pages": 198,
+          "payload": 404431,
+          "pool_16x_pages": 1669,
+          "raw_pages": 0,
+          "read_ns": [
+            2248,
+            2146,
+            12470
+          ]
+        },
+        "zstd-1": {
+          "compress_ns": [
+            25238,
+            19991,
+            34252
+          ],
+          "lengths_sha256": "96bbf57fa5b48c164418a14cc57fad531c1ef0cdaabab92cecc1966f6194f113",
+          "modeled_pool_pages": 186,
+          "payload": 271612,
+          "pool_16x_pages": 1157,
+          "raw_pages": 0,
+          "read_ns": [
+            8846,
+            6828,
+            13870
+          ]
+        }
+      },
+      "pages": 266,
+      "same": 0,
+      "sha256": "963d887e6d6c99d3cd364dbc6e2d3fd55a8112aeebc9c0d115383bbeed99b2b2"
+    }
+  },
+  "source_sha256": {
+    "crypto/lz4.c": "9e01760b6d060a1e9fed957cdd8ba4c4af4c2b0bbe2271dd8b28ccd9f7888f3a",
+    "crypto/lz4hc.c": "c756139c6be2302add659306705e0a3dca7ea97be684ce4e333e2e94b784eeb4",
+    "crypto/lz4k.c": "cc4086ea7d77085cc05da00cbd9bdcbfabad07a08a11bddc2a62af35166cb173",
+    "crypto/lz4kd.c": "d033407caef02e6cbd8c747029dc5b7a6d77ad9a532c5d099eea4ee38f1f99c5",
+    "crypto/lzo-rle.c": "1b2cf0e38d52cb92541e1ffe654562655e36171fda1d36d6831fc886b75d884f",
+    "crypto/lzo.c": "eb96c56338982bbf96f1221295d65230512b7779c205d11a0388c223ae4a3d3c",
+    "crypto/zstd.c": "93312bb53ce2ad83acdc0034eb734e4a40c575af5a61e5c3e2b12f5c511c08ce",
+    "drivers/block/zram/zcomp.c": "794445c5b07edf551f345bd74b0af36970871a03b4286748a96ca7ef503df2e4",
+    "drivers/block/zram/zram_drv.c": "002563e66aa4a75a20ad9b124680f35aa798cee38b484799025b1995e45aa61f",
+    "include/linux/lz4.h": "2cbb41b944724a8b5efb121fd874a13a7c767bec68cc720ffb365ed8a28ff4fb",
+    "include/linux/lz4k.h": "bd7671e721d8da43dcdde69e3ca5ef10d9e56cc921f91ef279420b14756e53b1",
+    "include/linux/lz4kd.h": "bfae66282c709251ac2cf6d73446c16cc88ccb491afe7155efcd5ae9b2a96c35",
+    "include/linux/lzo.h": "6323519cb8c1a03a9651027d6e576573fcfe1b196ff1798f8ebf441d0c217cb4",
+    "include/linux/zstd.h": "e329b67503d85e8ad3b7532874759c32d8d6c783bbad95ad6fba2a18d139ffc6",
+    "include/linux/zstd_errors.h": "3841e07bb6a889424a25d9e4f081e65a7205e778d899dd7c58b59fe8f078be4c",
+    "include/linux/zstd_lib.h": "e11f3c5948591c2ca22ad2f895f595366d611471619b05076a781045a515433f",
+    "lib/lz4/lz4.c": "8dcba60ab895fb64a10bf45526de313e1a91ab4c91be0d9f473648e8d663cbef",
+    "lib/lz4/lz4.h": "31918058568810502f24b420ca9b9be4299623f87a159e58dd99c9b11dec2781",
+    "lib/lz4/lz4armv8/lz4accel.c": "c9c12814fd447d0f92947b9968432bafffab44298b72833dd2de04627ba9dc3e",
+    "lib/lz4/lz4armv8/lz4accel.h": "e7ad3b96e7b8e58a3176ea6cc93c071846a6fca8e37d09aec2b406658457b2b1",
+    "lib/lz4/lz4armv8/lz4armv8.S": "83a28faf39a422dc104d321102fec63d4634c266348c0d7d589d3985ebade0ef",
+    "lib/lz4/lz4hc.c": "af1f7442a1535ce5a46fc3fddb1608f11c9f535e8819332fd255b3fce7f32ebb",
+    "lib/lz4/lz4hc.h": "9ed327190890156a50c680dcae75bced6367b2b4f724d1fa6788efe1ea1a9810",
+    "lib/lz4k/lz4k_decode.c": "e0742a1afcaeb2fcc5eeea59a872477d174d35abf81c02cabaa0837b6a2481df",
+    "lib/lz4k/lz4k_encode.c": "b04e2f9945c53c0c461782efd70c41d2cfa5680b80e6f0a76ffe36db37e09f24",
+    "lib/lz4k/lz4k_encode_private.h": "9cb4b41d089f5dfd71730ad49f3fdc6466c5eb55b4351b940923b2fa3d40a7fb",
+    "lib/lz4k/lz4k_private.h": "be7d09e6a13ef0fc9f2a8f71248c9e0b5fe55e24ce23e9ddc66f4274fb2d8234",
+    "lib/lz4kd/lz4kd_decode.c": "13fb36c502017e6875e939b40ea22b7a7f9a8ec4a38a874675d1561952de569d",
+    "lib/lz4kd/lz4kd_decode_delta.c": "9ec94c7bcb1477420f0e20d5f13695f02bbf5bac59588631de034805bfdab510",
+    "lib/lz4kd/lz4kd_encode.c": "d496dbc4c9afb0bce67b1d25464a29123d2ba74e04c8a86bfce130294e676706",
+    "lib/lz4kd/lz4kd_encode_delta.c": "b6ada89a4a0f8186e656ae4c2cb70371829d2b098f1158f94ff0f8e8e6fbecd0",
+    "lib/lz4kd/lz4kd_encode_private.h": "1c7a33b74d2cc8e8a06359f10b565958524aad8cbbf16b93ac5a9247e66f1c54",
+    "lib/lz4kd/lz4kd_private.h": "03864ddf7b811b39d86abb88e403ef0efee5a6c8ffadf3d340ae6ba7ed5e6c34",
+    "lib/lzo/lzo1x_compress.c": "408eb891f979666ba58b31943b7b985ad8f951e32c74f8f13507974207774c42",
+    "lib/lzo/lzo1x_compress_safe.c": "e999b0f527f066696da13c7a509592ee9c4d5b6563e06a99e6a2662b4e60fbe8",
+    "lib/lzo/lzo1x_decompress_safe.c": "b84a6a680ab38328761aef96c456b7f2560256281b132a41c54149557eaf467c",
+    "lib/lzo/lzodefs.h": "e2e1bab42551bd544d5798ba75570386e0af53f4300a9cca561640c4480c3a94",
+    "lib/zstd/common/allocations.h": "2b7cb2fd8e909b570b243c674e61be0727adb662edb6e1525ccfc161998a4412",
+    "lib/zstd/common/bits.h": "5f431028dcc4eca524bca0f32ac162f48bff1abcebc38c467b24a0e7d40e31f1",
+    "lib/zstd/common/bitstream.h": "9ff36791873d32bbb78c63f17ef400d18a76c66d49d9006bf74f9cbb26ab3a1c",
+    "lib/zstd/common/bmi2.h": "3db8dabfbe84df9965fb93937d5226cf80f32f62deb9ea543b30829d768939b6",
+    "lib/zstd/common/compiler.h": "0793cfb15e979b5fccbadb7ad6804ac0cdea01bb60fc7790bb9d256b559a051b",
+    "lib/zstd/common/cpu.h": "053526af8536ce3ff826d7e445836b6388c651f1b99018648f938eda090a079d",
+    "lib/zstd/common/debug.c": "649e6f32be9b88f646f05cb63a74cbdc387389aa91c6f7bc1b7b2a131f37c0bb",
+    "lib/zstd/common/debug.h": "3c026c145c6303d18c66fcd0ce908acc321821e0af5ef922249965404d2c36fd",
+    "lib/zstd/common/entropy_common.c": "b5ebab2f99d32e6ba2d3be3b2e92a90633697773120a86adb64a8025d6e1593d",
+    "lib/zstd/common/error_private.c": "0992b74973496150c5b4effe16ab7b4ba8fdaf1f03c1489ab68d009ee5a1fd33",
+    "lib/zstd/common/error_private.h": "2f7127a67409a28b77de5e9764df2417bb93ed1d23db2bcbaf1dbe89bdd92e79",
+    "lib/zstd/common/fse.h": "41d2c5b1f0e341983c4fbfdf404987f1a842397c799593b3d7f94f9e650e0b7a",
+    "lib/zstd/common/fse_decompress.c": "ffb5ae65bc34fc4724cf63d1de864dbb1dc5f30d2bd1b06fc17ae0077b3b4ae2",
+    "lib/zstd/common/huf.h": "c5fdeb4149eded80bc6c22be4cddcc493848379ed1ce80482673c4ce6a6b792a",
+    "lib/zstd/common/mem.h": "986b6c2fd92f4e3488d448f22dd79d26e8cdbe07685f54905e009981aae9f4f8",
+    "lib/zstd/common/portability_macros.h": "6f38cab485336aa34467cd8ee1b8f9cc0c0a6648c1d63c4ac7e0d71664d6d371",
+    "lib/zstd/common/zstd_common.c": "f6b44f2907d0b0da5607ba6b17ff17ecada8942db33a4b4efa64639b8cde2d19",
+    "lib/zstd/common/zstd_deps.h": "009b50af10a528ad885723e5b804f6f30a61d9aafc88558f92c155a2ed7e3203",
+    "lib/zstd/common/zstd_internal.h": "0044d09d1d9564f7e0d14bf299530654ec87d2045172bac29878dac7a814c568",
+    "lib/zstd/compress/clevels.h": "ef8d4618afbdfcb128bea100ade4747598f0b4acc6e3eb53999864c74d823a5d",
+    "lib/zstd/compress/fse_compress.c": "3e35d84251966052744debbab940d2a786e7cd3fbb14d517d90a2957dde0b419",
+    "lib/zstd/compress/hist.c": "4314381da7dd7c9702a047fa51b6d4754e07969dfbcecf93cfe3e2abb55d6e59",
+    "lib/zstd/compress/hist.h": "ef29a90ea42c28242760ce8b82af149eeca53f3dcb4d8fd28d0566a10da7eb24",
+    "lib/zstd/compress/huf_compress.c": "87da7c5cd819fbb1d1a3bd8118eaac7022e965cfa601a08b59a9bcd5b3363d67",
+    "lib/zstd/compress/zstd_compress.c": "e183522f0d80a5779bef4fd862e82796f1434ca423659a774fcfdf8980be589b",
+    "lib/zstd/compress/zstd_compress_internal.h": "128621e33ca39acb649f01dcea390d23d8863f4d9273ce93d66dc08995cdf428",
+    "lib/zstd/compress/zstd_compress_literals.c": "b88aef757a157f1669d3f5c5b1833051b026d8b3090ad06e9a2ce45b5959dd68",
+    "lib/zstd/compress/zstd_compress_literals.h": "ac5b5f75460b1de0981c6a0abd737e07e9b14f8ce8c0543213316e85359c5b29",
+    "lib/zstd/compress/zstd_compress_sequences.c": "4b1c95599263154add1d3502f3bf6aaed1f910c304f4195cff78f034da65594b",
+    "lib/zstd/compress/zstd_compress_sequences.h": "61e4e14154da3a9a82a4bcf30b9b972224a5237a12f8cb0086b16d33b5a52ce4",
+    "lib/zstd/compress/zstd_compress_superblock.c": "7a482d52c8c226e4de079f40fc9d76bb98f52fe302f4611933cd4cdff9bbb4c1",
+    "lib/zstd/compress/zstd_compress_superblock.h": "fd3793191871f10758ccda346b68e0a12dd2243919d8d7b5f97865c2a3620605",
+    "lib/zstd/compress/zstd_cwksp.h": "f9a3f67d1d7941b419a037c46ea49127e5d7e5213f8f839eeb3356d0fc3553fa",
+    "lib/zstd/compress/zstd_double_fast.c": "c0ba868b3ba60aec6e3961fbdad05fe13255b37847d4f8d2459396000f7581d5",
+    "lib/zstd/compress/zstd_double_fast.h": "7146d4b5201fb96c6e25b5baed9d9c516e0dc2fa183dbc15f90179672c11e916",
+    "lib/zstd/compress/zstd_fast.c": "7b78882cc6df4d871972e926eca85540de5463b25dace636f6c777d032779d07",
+    "lib/zstd/compress/zstd_fast.h": "1a48f03d8b312c832c01b970efe556bc6589c8eeb118f0495aa943223c748484",
+    "lib/zstd/compress/zstd_lazy.c": "d12fd9657f25e001e5f9429d199d11628b9a7fbaf86af5473faaf525201d1214",
+    "lib/zstd/compress/zstd_lazy.h": "e60532ff5ada5e338def22255a545dd4cd22a0da24bc3da81052f4a051d9f170",
+    "lib/zstd/compress/zstd_ldm.c": "4a275367e0c57c9c368c0ba36cc57ce1eaa10c0535c18527321d5b1d5d896950",
+    "lib/zstd/compress/zstd_ldm.h": "aec376f2dcf3fcc5122dcc25487ac3fc6394dc72fbc9f2f6ae0d40dc1c877e19",
+    "lib/zstd/compress/zstd_ldm_geartab.h": "73c15fbc829c148d20cbeedbadcb41d48323cf41e8f235132ababbda9d336820",
+    "lib/zstd/compress/zstd_opt.c": "5c2ffbd571029c109fd0928a1b658e071ecf7d1e43d3d3ae1abf112150dc715a",
+    "lib/zstd/compress/zstd_opt.h": "e6bf24efe50a54057f6dbca6ba256f4a3882e08639b6c1a6a1436afe469492af",
+    "lib/zstd/compress/zstd_preSplit.c": "6797b391b76217ad2614350b86c642bd24bb4e012bf7492e847942b9beaa055a",
+    "lib/zstd/compress/zstd_preSplit.h": "1076ed8d34be618d13ad749de055c3a2cc89f332924a0b9858fb74e0c4a07f05",
+    "lib/zstd/decompress/huf_decompress.c": "eda2c5f00c511c65a6a86cab0ab01446593c832df0abb24ce2935ed2558a8cd0",
+    "lib/zstd/decompress/zstd_ddict.c": "61c32be0a16798239ac2749717a11f59d385df8ddb4d6942e7e0bd8996e42687",
+    "lib/zstd/decompress/zstd_ddict.h": "af20954ce71ab0ee996e63f6afceb530703acefbcf38fbde8a91364ad8c10db5",
+    "lib/zstd/decompress/zstd_decompress.c": "379714e53665b086046390af24f06f1a48e03f628d643f9cc615bdb29668c029",
+    "lib/zstd/decompress/zstd_decompress_block.c": "a1c821fa13cbe3804f324758bec21f76c3bf98531f5921602c512eea6fb640ba",
+    "lib/zstd/decompress/zstd_decompress_block.h": "41ad5feb2f32f11145bd32eb98ce28b5594bd10dbb3cccfa0ec1966080e234f9",
+    "lib/zstd/decompress/zstd_decompress_internal.h": "36b8115baa6e0dcd7fb90a5c176a841465c32bf2853f291c6090622631675fa0",
+    "lib/zstd/decompress_sources.h": "0c30d37211246feef5fbf43d15b9948312d4fc7e8aa03ffae37afae5c9920f85",
+    "lib/zstd/zstd_common_module.c": "d13fade9725dca9a6248e919073b23dff209a84d7dfe8566d79a97242bd79664",
+    "lib/zstd/zstd_compress_module.c": "d4763cc6b8c3d58d6b76dd40dd8b0ac1792b63cccbce8a5bf028a583d9b1ae26",
+    "lib/zstd/zstd_decompress_module.c": "e8c325e429ed62e88f3b5d8ecebe4ef2a9f104771ca756cc8e2a32b2c9512305",
+    "mm/zsmalloc.c": "bcac47ba016872316cc99256d6119bf4a98e06c622c124111320960874c89358"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "certificates": [
+    {
+      "bytes": 1324,
+      "der_sha256": "c61896fb6fa84ec27c3dcf864a8f1432e328ecbd379b638215023c05b83d7f47",
+      "origin": "module",
+      "reachable_by_list_parser": true,
+      "spki_sha256": "899d1b909b82319d8a7e71bfdc97155743d8bfba13fbd45296a39ecae8697fed"
+    }
+  ],
+  "image_list_offset": 41708336,
+  "image_sha256": "f43e6cfd004e9e6ed9829f075bce71457c779b7cb5cb1c3c4ed6e97ea5756959",
+  "keys_loaded": null,
+  "list_sha256": "9a959c41fcb637877fca5ecb38c9bc827e82d2fa759e0cc84034f2bb32d8953d",
+  "list_size": 1328,
+  "module_acceptance": null,
+  "module_padding": 4,
+  "module_region_size": 1328,
+  "parser_stops_on_padding": true,
+  "profile": {
+    "MODULE_SIG": "y",
+    "MODULE_SIG_FORCE": "n",
+    "MODULE_SIG_PROTECT": "y",
+    "SECONDARY_TRUSTED_KEYRING": "n",
+    "SYSTEM_EXTRA_CERTIFICATE": "n",
+    "SYSTEM_TRUSTED_KEYRING": "y",
+    "SYSTEM_TRUSTED_KEYS": "\"\""
+  },
+  "release_allowed": false,
+  "rom_key_trusted": null,
+  "source_sha256": {
+    "certs/system_certificates.S": "23b927e393266e50fc790f4763dc6558c81df8cd62f91baf418960b21aeb87cb",
+    "certs/system_keyring.c": "2b56aa9066e5bae4c27ded90d34fabd5d4c748d8767f0189b4f5a9390e19a91f",
+    "crypto/asymmetric_keys/x509_loader.c": "331a2399d2e14305d836eae6aa3945eaffba0d1be3babe3bf2c389158d62b081",
+    "kernel/module/gki_module.c": "fe29ab30b710549ffd4457df5d511adb74ec815c7ab8a22fc23ec7139e61ee86",
+    "kernel/module/main.c": "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+    "kernel/module/signing.c": "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f"
+  },
+  "stock_der_in_list": false,
+  "stock_der_sha256": "370041eabf9f7bff6e66b5c18b305143ffd04d34f3145eb0cbebc75a15ba3f61",
+  "stock_spki_in_list": false,
+  "stock_spki_sha256": "5ad321e4d51b320ec6a0c526ce11cc40c8a8ee0c75baaf7b1f5847885bbd94ce",
+  "unreachable_extra_bytes": 0,
+  "vmlinux_sha256": "48e36ae9d6766ecbb12388f741a9bbe7db0124261fb46a8738c9cfcd9657929e"
+}

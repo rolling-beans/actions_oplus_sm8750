@@ -1,0 +1,66 @@
+{
+  "model": {
+    "controlled_inputs": {
+      "user": "runner",
+      "host_base": "dodge-builder",
+      "release": "6.6.164-palaziks-ShiftPorts"
+    },
+    "compiler": 182,
+    "linker_after_filter": 141,
+    "trials": [
+      {
+        "host_bytes": 13,
+        "array_bytes": [
+          369,
+          409,
+          438
+        ]
+      },
+      {
+        "host_bytes": 14,
+        "array_bytes": [
+          370,
+          410,
+          439
+        ]
+      },
+      {
+        "host_bytes": 15,
+        "array_bytes": [
+          371,
+          411,
+          440
+        ]
+      }
+    ],
+    "actual_352_353_hostname_observed": false
+  },
+  "old": {
+    "run": 50615834196,
+    "artifact_id": 17361614752,
+    "archive_sha256": "c5d1ccc3b1eb039950ad6ca3322b6612fb5e23a1187d3711ed73928a8092b036",
+    "image_sha256": "fef1af19e49bfd3b070a711af1ed2f0478d6af5d109292d7537dcfed04c9d63f",
+    "banner_offsets": [
+      25755664,
+      25756033,
+      28148120
+    ],
+    "array_bytes": [
+      369,
+      409,
+      438
+    ],
+    "user_bytes": 6,
+    "host_bytes": 13,
+    "matching_tool_strings": true,
+    "gnu_candidates": [
+      21303932,
+      21307928,
+      29144156
+    ],
+    "immediately_before_btf": 29144156,
+    "btf_offset": 29144192,
+    "nested_zram_zip": false,
+    "device_identity_inferred": false
+  }
+}

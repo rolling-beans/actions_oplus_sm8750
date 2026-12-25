@@ -1,0 +1,12 @@
+{
+  "Makefile": "691b21b73afb6c96999ef9551516e800766ad358d86b3c5932e96597b4728876",
+  "arch/arm64/boot/Makefile": "b05d10c3c342fb125f76941b027deee9c322ac1ae47ca793465d50875d4a4908",
+  "arch/arm64/kernel/vmlinux.lds.S": "fe9c0c7e7a110468c05f7e2f3debee37c79dbcd0830108f24817a634e1d3f245",
+  "include/asm-generic/vmlinux.lds.h": "e6f6bbfee62655199c7b51094c0e5685677678018cbb1eff30f6489f3694d7b8",
+  "init/Makefile": "08efa7d1912d1800ba8c10f3d5862bc032373d1a621ce599a2a5a4b864e6b93b",
+  "init/version-timestamp.c": "9a8b678dab90dafd2b8b531f63c564d8abffcc6153a36846367963d712a6d24a",
+  "init/version.c": "9e0989ea63d100caf37f68b481891ab2096c25ad01862fd6f770ab590fa0993a",
+  "kernel/bpf/sysfs_btf.c": "6eb21533291a5a91aa9bcbb2a60bb9a994e00f9174f5ba568a77cdc345f9d722",
+  "kernel/ksysfs.c": "088400abb33d80d78aaf796d98f81edfb7ed842c81d9c43ae73616bf16976e3a",
+  "scripts/mkcompile_h": "90168d5d196c13754ce9ee3ad6abdd258ec4cab3fd2b70993f74b60308bd79fd"
+}

@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    159964953584,
+    160026066220
+  ],
+  "cc": "Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)",
+  "ld": "LLD 23.0.1 (/mnt/disks/build-disk/src/googleplex-android/llvm-r614150-release/out/llvm-project/llvm 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e) (compatible with GNU linkers)",
+  "pahole": "v1.25"
+}
