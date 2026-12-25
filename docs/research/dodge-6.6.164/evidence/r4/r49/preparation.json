@@ -1,0 +1,48 @@
+{
+  "branch": "migration/dodge-6.6.164-r2",
+  "parent": "3d2f2977cb8e1b768c46e488e1c203d481c1c5fc",
+  "apk_code_expected": 35351,
+  "bakasu": "Baka-SU/BakaSU",
+  "revision": "4ccbfff022d30158990098e915066f10dc273534",
+  "additional_source_blobs": {
+    "manager/build.gradle.kts": "04dbf56b26b78dfb019d193b961685f679a13a61",
+    "manager/common/src/main/java/org/bakasu/bakasu/data/flash/FlashRepository.kt": "2c8f9b923f3b8cd00cabbcd5932b468551151b13",
+    "manager/common/src/main/java/org/bakasu/bakasu/di/AppModules.kt": "ecb6d5ce001c03fed02c2772053e9bcb8b90a18c",
+    "manager/common/src/main/java/org/bakasu/bakasu/domain/usecase/FlashUseCases.kt": "81e5a41568ef0cdf1a864b9f7285ac34ae2f820c",
+    "manager/common/src/main/res/values-ru/strings.xml": "bbab29617c72f43a2431ae41ccc8aae75e0be164",
+    "manager/mobile/src/main/java/org/bakasu/bakasu/ui/component/settings/SettingsChooseWidget.kt": "f33c037b425b92d369a1a736d26846403671531e"
+  },
+  "installer_zip_sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+  "read_checker_sha256": "4a130f75e543fdea7c21db4a7ebfea02aed09b720dbe2f9c68011ef13f127be4",
+  "scope": "read-only preflight, one separate NO_FLASH check permitted after successful preflight",
+  "local": {
+    "mocked_readonly_dash": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mocked_readonly_mksh": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    "r48_python": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "r48_zip_mksh_cases": {
+      "check": 20,
+      "clean_check": 20,
+      "wrong_zip": 1,
+      "no_slot": 1,
+      "slot_a": 1
+    },
+    "actual_manager_run": false
+  },
+  "device_result": null,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
