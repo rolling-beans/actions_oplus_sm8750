@@ -1,0 +1,124 @@
+{
+  "stage": "R4.12",
+  "phase": "before_authorisation",
+  "source_revision": "fc781d96bd3b373518513a093734f5f2c7cb50bb",
+  "owner_approved_scope": "one B installation via R4.10 after recovery readiness check, no reboot",
+  "artifact_id": 17877305074,
+  "artifact_head": "4114de85dd8cfba43b1bdf01501bd12d50d912a0",
+  "name": "Dodge-6.6.164-354-R4.10-AnyKernel3-B-TEST.zip",
+  "bytes": 20770241,
+  "zip_sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+  "initial_read": {
+    "start_utc": "2026-12-25T23:29:06Z",
+    "end_utc": "2026-12-25T23:29:08Z",
+    "checker_sha256": "1a97d9f267f0644f4e04df2b4a08e46c22bc6e8662545aaff18d2bfbf476e1c6",
+    "check": "R410 READ_OK | 37 B/B | stock boot + known LKM | both ksud OK | ZIP OK | no permit",
+    "exit": 0,
+    "platform": {
+      "crdroid_display": "v13.2-20261222",
+      "incremental": 37,
+      "product_device": "OP5D0DL1",
+      "device": "dodge",
+      "sdk": 37,
+      "selinux": "Enforcing",
+      "kernel": "6.6.164-4k-g8dc24ab4282d",
+      "live_modules_checked": [
+        "kernelsu",
+        "zram",
+        "zsmalloc"
+      ]
+    },
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true,
+      "slot_property_and_bootconfig_agree": true,
+      "bootable_a": false,
+      "successful_a": true
+    },
+    "partition_sha256": {
+      "boot_b": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+      "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+    },
+    "partition_bytes": {
+      "boot_b": 100663296,
+      "init_boot_b": 8388608
+    },
+    "boot_and_init_blockdev_ro": [
+      0,
+      0
+    ],
+    "init_boot_b_matches_pinned_lkm_binding": true,
+    "manager": {
+      "version_code": 35351,
+      "both_ksud_match_pin": true,
+      "anykernel3_cache_present": false,
+      "anykernel3_workspace_present": false,
+      "old_permit_present": false,
+      "r410_permit_present": false,
+      "free_data_at_least_512_MiB": true
+    },
+    "battery_percent": 70
+  },
+  "manager_process_utc": "2026-12-25T23:31:50Z",
+  "manager_started_before_previous_log_estimate": true,
+  "autoload": {
+    "utc": "2026-12-25T23:29:21Z",
+    "module_dirs": 29,
+    "pending_module_dirs": 0,
+    "max_depth": 6,
+    "active_ko": 2,
+    "disabled_ko": 7,
+    "active_module_shell_or_rc": 70,
+    "active_script_matches": 3,
+    "common_shell_or_rc": 11,
+    "disabled_shell_or_rc": 28,
+    "other_explicit_kernel_su_in_scanned_active_scripts": false,
+    "active_ko_names": [
+      "nomount.ko",
+      "vpnhide_kmod.ko"
+    ],
+    "nomount_package": 875,
+    "nomount_lkm_fallback_if_driver_query_fails": true,
+    "vpnhide_temporary_release_condition": "6.6.164-4k-g8dc24ab4282d",
+    "vpnhide_temporary_slot_condition": "_b",
+    "candidate_release": "6.6.164-palaziks-ShiftPorts"
+  },
+  "toybox_cmp_s_exit": {
+    "equal": 0,
+    "different": 1
+  },
+  "observer": {
+    "start_utc": "2026-12-25T23:31:28Z",
+    "end_utc": "2026-12-25T23:31:30Z",
+    "same_boot_as_initial_read": true,
+    "result": "BASELINE_BYTES",
+    "exit": 10,
+    "boot_b": "STOCK37",
+    "init_boot_b": "KNOWN_LKM",
+    "other_b_partitions_matched": 4
+  },
+  "host_model": {
+    "dash_pass": 22,
+    "mksh_pass": 22,
+    "failed": 0,
+    "skipped": 0,
+    "real_blocks": false
+  },
+  "recovery_ready": "not yet established at this checkpoint",
+  "permit_created": false,
+  "installer_invoked": false,
+  "partitions_written": false,
+  "rebooted": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}

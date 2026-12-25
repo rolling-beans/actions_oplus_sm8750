@@ -1,0 +1,10 @@
+230b7239f12c6bc6e881648e75bc6dd6b6ac3ef0c088f0f87d26d5bad33541b9  docs/research/dodge-6.6.164/R4.12-before.ru.md
+a617632a62f28cff8fa05422f049e5f293eb49ca4bceb68c772463f68ab1535c  docs/research/dodge-6.6.164/evidence/r4/r412/before.json
+1b146bd16270abe2c258d18346408a447eaa5729b09fc6a268ca1fced560d598  docs/research/dodge-6.6.164/evidence/r4/r412/observe412.py
+83c302c698a3d214f456ce46daf6e14877b6ad31dbc4707680064a48822815f3  docs/research/dodge-6.6.164/evidence/r4/r412/test_observe412.py
+1a97d9f267f0644f4e04df2b4a08e46c22bc6e8662545aaff18d2bfbf476e1c6  docs/research/dodge-6.6.164/evidence/r4/r410/read410.sh
+67254e8654b9d88f93dff480abd5a5a3eafecccaf4e84d74fe2ceca3969a5ea9  docs/research/dodge-6.6.164/evidence/r4/r410/test_read410.py
+7592440b9068fedf0df6fa82c563877748a23ae2d67ab9bf685573797405b371  docs/research/dodge-6.6.164/evidence/r4/r410/package.json
+a06a12fd60c8c14cf2b8506d082b3085311fcc927d87f5f78c0103402baa8809  docs/research/dodge-6.6.164/evidence/r4/r49/test_read49.py
+47e5dcefaa927d09baf33085b1d290039d2233e6053999040351fef23c239c07  tools/dodge-ak3/inputs410.json
+912daee9b8d044c174492f396efb7b3856baf08616d8aad49b4eb9219fc7d11c  tools/dodge-ak3/model-android.sh
