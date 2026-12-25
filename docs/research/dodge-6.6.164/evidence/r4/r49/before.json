@@ -1,0 +1,79 @@
+{
+  "stage": "R4.9",
+  "phase": "before_manager",
+  "source_revision": "dd803cfb9dff4535d8c0ab37ae3474af4755864e",
+  "read_checker_sha256": "4a130f75e543fdea7c21db4a7ebfea02aed09b720dbe2f9c68011ef13f127be4",
+  "device_read_utc": "2026-12-25T21:50:15Z",
+  "extra_observations_utc": "2026-12-25T21:50:37Z",
+  "check": "R49 READ_OK | 37 B/B | stock boot + known LKM | both ksud OK | ZIP OK | no permit",
+  "checker_exit": 0,
+  "zip": {
+    "name": "Dodge-6.6.164-354-R4.8-AnyKernel3-B-TEST.zip",
+    "bytes": 20769542,
+    "sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+    "regular_non_symlink": true,
+    "checked_twice_in_script": true
+  },
+  "platform": {
+    "crdroid_display": "v13.2-20261222",
+    "incremental": 37,
+    "product_device": "OP5D0DL1",
+    "device": "dodge",
+    "sdk": 37,
+    "selinux": "Enforcing",
+    "kernel": "6.6.164-4k-g8dc24ab4282d",
+    "live_modules_checked": [
+      "kernelsu",
+      "zram",
+      "zsmalloc"
+    ]
+  },
+  "boot_control": {
+    "current": "b",
+    "active": "b",
+    "slots": 2,
+    "bootable_b": true,
+    "successful_b": true,
+    "merge": 0,
+    "snapshots_empty": true,
+    "ota_state_empty": true,
+    "slot_property_and_bootconfig_agree": true
+  },
+  "partition_sha256": {
+    "boot_b": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+    "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+    "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+    "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+    "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+  },
+  "partition_bytes": {
+    "boot_b": 100663296,
+    "init_boot_b": 8388608
+  },
+  "init_boot_b_known_lkm_sha256_match": true,
+  "manager": {
+    "version_code": 35351,
+    "installed_ksud_and_apk_native_match_pinned_r48": true,
+    "anykernel3_cache_present": false,
+    "anykernel3_workspace_present": false,
+    "permit_present": false,
+    "free_data_at_least_512_MiB": true
+  },
+  "stock_memory_snapshot": {
+    "swap_total_kib": 0,
+    "zram0_disksize_bytes": 0,
+    "comp_algorithm": "lzo [lzo-rle] lz4 zstd",
+    "backing_dev": "none",
+    "bd_stat": [
+      0,
+      0,
+      0
+    ]
+  },
+  "manager_invoked_by_check": false,
+  "partition_writes_by_check": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
