@@ -1,0 +1,150 @@
+{
+  "cases": 26,
+  "cmdline": "console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc",
+  "controls": {
+    "board_source": {
+      "dt_buffer_used": 304,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "bootconfig_kernel_prefix": {
+      "dt_buffer_used": 304,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "chosen_at_zero": {
+      "dt_buffer_used": 304,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "dt_empty_value": {
+      "dt_buffer_used": 322,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "dt_limit": {
+      "dt_buffer_used": 2047,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "dt_over_limit": {
+      "dt_buffer_used": 2047,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "empty_bootargs": {
+      "dt_buffer_used": 162,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "invalid_oversize_param": {
+      "dt_buffer_used": 1205,
+      "parse_error": -28,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "json_sized_negative": {
+      "dt_buffer_used": 200,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "later_dt_after_separator": {
+      "dt_buffer_used": 330,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "later_dt_dash_spelling": {
+      "dt_buffer_used": 330,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": 0,
+      "zsmalloc": -1
+    },
+    "later_dt_param": {
+      "dt_buffer_used": 327,
+      "parse_error": 0,
+      "unrelated": -1,
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "missing_chosen": {
+      "dt_buffer_used": 0,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "other_also_in_later_list": {
+      "dt_buffer_used": 341,
+      "parse_error": 0,
+      "unrelated": -1,
+      "zram": -1,
+      "zsmalloc": -1
+    },
+    "prepopulated_buffer": {
+      "dt_buffer_used": 153,
+      "parse_error": 0,
+      "unrelated": 0,
+      "zram": 0,
+      "zsmalloc": 0
+    }
+  },
+  "dtb_bytes": {
+    "464": 2,
+    "492": 8,
+    "561": 3
+  },
+  "extra": {
+    "limit": 2047,
+    "observed_a_length": 1536,
+    "over": 2047
+  },
+  "header_bytes": 152,
+  "inputs": {
+    "arch/arm64/include/uapi/asm/setup.h": "f6a50ff1548f7980161fa79ab367a7cafcf65e15a5257132cb03b0aa4975835d",
+    "arch/arm64/kernel/setup.c": "6ac276443e380577b5b762f3618f37a450d418a146caf0bc433414e56d40d4ce",
+    "certs/Makefile": "62594f6f19cde20d46563869b5c20bc6c6bcb782fae6b9a0e04e6fa2c5ffcd5f",
+    "certs/system_certificates.S": "23b927e393266e50fc790f4763dc6558c81df8cd62f91baf418960b21aeb87cb",
+    "certs/system_keyring.c": "2b56aa9066e5bae4c27ded90d34fabd5d4c748d8767f0189b4f5a9390e19a91f",
+    "crypto/asymmetric_keys/pkcs7_trust.c": "4f8f1af0592a79a18fe60870a6d2b829d4992eb055920c6f760b4645f08f6617",
+    "drivers/block/zram/zcomp.c": "794445c5b07edf551f345bd74b0af36970871a03b4286748a96ca7ef503df2e4",
+    "drivers/block/zram/zram_drv.c": "002563e66aa4a75a20ad9b124680f35aa798cee38b484799025b1995e45aa61f",
+    "drivers/of/fdt.c": "f945382b848a0399a465dd7a072b994595b89d2f520058cd515df83997ab7ea2",
+    "fs/proc/bootconfig.c": "eb33b3664977592b9a2b47e9879fffd46b44b106d9f511532ee939d8abad996d",
+    "fs/proc/cmdline.c": "04d555d42ca53cc6adb524fdeeb9ad19cd4ebbdc7cc23d0add1626c312d36350",
+    "init/main.c": "b218ee801452573bab268619a3294fd0019cdd03204c917d38c25e5667578685",
+    "kernel/module/gki_module.c": "fe29ab30b710549ffd4457df5d511adb74ec815c7ab8a22fc23ec7139e61ee86",
+    "kernel/module/main.c": "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+    "kernel/module/signing.c": "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f",
+    "kernel/module/version.c": "59e095d2e241f81f9148ace8e62a557376ec74f904a349f27aa1504737165ac0",
+    "kernel/params.c": "3cf258d2b38689b8acaaa50ab663aa1b25e2c8de7f97c0489c83b3d8570b839d",
+    "lib/cmdline.c": "3e2229a2e56060a6490de39fff002132c95253a1cba037583f5cbed70b03a1e0",
+    "lib/string.c": "58c0fd42f58508e412a68a2e0549f138f0a1a47ed970a12574b214425ec6130f",
+    "security/selinux/hooks.c": "7f95688b187093c22313daffa597b7b3eb532f156fdb0e62f7cc3c25f5633a12"
+  },
+  "merged_lengths": [
+    780,
+    808,
+    877
+  ],
+  "model_both_denied": 26
+}

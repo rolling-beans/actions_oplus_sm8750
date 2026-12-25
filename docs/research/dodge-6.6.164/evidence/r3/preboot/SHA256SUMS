@@ -1,0 +1,14 @@
+afe5b5404df4a74e6c6769673b7c4d63e7b347e800d0243255f751f49528bbb4  docs/research/dodge-6.6.164/R3.2-preboot.ru.md
+894a1315909ffc4e67368294a6f73cdaf66d75bd5fd393c65ad4976678da3ae1  docs/research/dodge-6.6.164/evidence/r3/preboot/avb.json
+ab3207da41ee666e64a2381d9fdc69195a1532486771a8da4225ee45477c9bad  docs/research/dodge-6.6.164/evidence/r3/preboot/boot.json
+27a6ce77d5835861585aebe1f5524f7195695dd28f78e4d87c351e277d15111e  docs/research/dodge-6.6.164/evidence/r3/preboot/check_preboot.py
+164b3efc76a5b07a0a8cf7056b85540e5006d913d41eaa6f0a08ef3499401639  docs/research/dodge-6.6.164/evidence/r3/preboot/cmdline.json
+8140c935f6df5aea2c05fa9adb65530c8d9c0d82513f608a4284c6dc6c8e9ca8  docs/research/dodge-6.6.164/evidence/r3/preboot/cms.json
+e9d8335a7d1e7859c022c71c6ee662419e594b29348a2e8e5c9f645964bdf7bc  docs/research/dodge-6.6.164/evidence/r3/preboot/gki-loader.json
+b85bab7de0d66aacf38e32a492f0af0a5bce2448019fae957b2d24fe2577289f  docs/research/dodge-6.6.164/evidence/r3/preboot/ota.json
+e4578a1eb294aee5db714ae4429511b9b8db8c51e4b2a57d38a435b4d6d37bb5  docs/research/dodge-6.6.164/evidence/r3/preboot/review.json
+c1d28b695d93c3b41544821c80e573f2970a11572bbca135972982106f1a7fa8  docs/research/dodge-6.6.164/evidence/r3/preboot/selinux.json
+6655e40a1f6f0de1f60f8f3f192e3a4453eafc8ead0e9e01bfb6cd540c8cd2f4  docs/research/dodge-6.6.164/evidence/r3/preboot/test_preboot.py
+3539ac03e32cb827cdf0095ce20cbef1c1798e261fcf06af68e19c22cd3fef52  docs/research/dodge-6.6.164/evidence/r3/preboot/vendor-loader.json
+969f946b24486b41341b258a2561bce5f5f8c7ff536f63225dea7a119b6819b2  docs/research/dodge-6.6.164/evidence/r3/preboot/verify_images.py
+651d00567796c9251986040e86b87957b35a63d4e8bb1c27e283ba8ff34546de  docs/research/dodge-6.6.164/evidence/r3/preboot/verity.json

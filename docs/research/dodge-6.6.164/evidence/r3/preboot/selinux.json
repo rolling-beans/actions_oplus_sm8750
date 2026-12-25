@@ -1,0 +1,65 @@
+{
+  "allowed": {
+    "u:r:init:s0 u:r:vendor_modprobe:s0 process transition": 1,
+    "u:r:init:s0 u:r:vendor_qti_init_shell:s0 process transition": 1,
+    "u:r:mmd_setup:s0 u:object_r:swap_block_device:s0 blk_file write": 1,
+    "u:r:mmd_setup:s0 u:object_r:sysfs_zram:s0 file write": 1,
+    "u:r:mmd_setup:s0 u:r:mmd_setup:s0 capability sys_admin": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 dir read": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 dir search": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 file open": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 file read": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 file write": 0,
+    "u:r:vendor_modprobe:s0 u:object_r:system_dlkm_file:s0 system module_load": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_file:s0 dir search": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_file:s0 file open": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_file:s0 file read": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_file:s0 file write": 0,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_file:s0 system module_load": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_modinstall-sh_exec:s0 file entrypoint": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_modinstall-sh_exec:s0 file execute": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_modinstall-sh_exec:s0 file execute_no_trans": 0,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_modinstall-sh_exec:s0 file read": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_modprobe_prop:s0 property_service set": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_shell_exec:s0 file entrypoint": 0,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_shell_exec:s0 file execute_no_trans": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_toolbox_exec:s0 file execute": 1,
+    "u:r:vendor_modprobe:s0 u:object_r:vendor_toolbox_exec:s0 file execute_no_trans": 1,
+    "u:r:vendor_modprobe:s0 u:r:vendor_modprobe:s0 capability sys_module": 1,
+    "u:r:vendor_modprobe:s0 u:r:vendor_modprobe:s0 system module_load": 0,
+    "u:r:vendor_qti_init_shell:s0 u:object_r:swap_block_device:s0 blk_file open": 1,
+    "u:r:vendor_qti_init_shell:s0 u:object_r:swap_block_device:s0 blk_file write": 1,
+    "u:r:vendor_qti_init_shell:s0 u:object_r:sysfs_zram:s0 file open": 1,
+    "u:r:vendor_qti_init_shell:s0 u:object_r:sysfs_zram:s0 file write": 1,
+    "u:r:vendor_qti_init_shell:s0 u:object_r:vendor_shell_exec:s0 file entrypoint": 1,
+    "u:r:vendor_qti_init_shell:s0 u:r:vendor_qti_init_shell:s0 capability sys_admin": 1
+  },
+  "labels": {
+    "system_dlkm": {
+      "u:object_r:system_dlkm_file:s0": 95
+    },
+    "vendor_dlkm": {
+      "u:object_r:vendor_file:s0": 498
+    }
+  },
+  "libsepol": "fbd5d3e731d34bc2ad6e5cacc43efa3a14a863c4",
+  "policy": "odm:/etc/selinux/precompiled_sepolicy",
+  "policycaps": "0x1227",
+  "transitions_from_init": {
+    "u:object_r:vendor_modinstall-sh_exec:s0": "u:r:init:s0",
+    "u:object_r:vendor_qti_init_shell_exec:s0": "u:r:vendor_qti_init_shell:s0",
+    "u:object_r:vendor_shell_exec:s0": "u:r:vendor_qti_init_shell:s0"
+  },
+  "vendor": {
+    "/bin/find": "u:object_r:vendor_file:s0",
+    "/bin/init.kernel.post_boot-memory.sh": "u:object_r:vendor_file:s0",
+    "/bin/modprobe": "u:object_r:vendor_file:s0",
+    "/bin/sh": "u:object_r:vendor_shell_exec:s0",
+    "/bin/system_dlkm_modprobe.sh": "u:object_r:vendor_modinstall-sh_exec:s0",
+    "/bin/toolbox": "u:object_r:vendor_toolbox_exec:s0",
+    "/bin/toybox_vendor": "u:object_r:vendor_toolbox_exec:s0",
+    "/bin/vendor_modprobe.sh": "u:object_r:vendor_modinstall-sh_exec:s0",
+    "/lib/modules": "u:object_r:vendor_file:s0"
+  },
+  "version": 30
+}

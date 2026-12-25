@@ -1,0 +1,218 @@
+{
+  "boot": {
+    "chains": {},
+    "cmdlines": [],
+    "flags": 0,
+    "hashes": {
+      "boot": {
+        "algorithm": "sha256",
+        "flags": 0,
+        "size": 36614144,
+        "verified_original": true
+      }
+    },
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 1796083200,
+    "sha256": "9337bb26552aa731841ade1310815da3e0c62150f960e9828529988cc635a2c8",
+    "signature_self_consistent": true,
+    "size": 2368,
+    "trees": {}
+  },
+  "dtbo": {
+    "chains": {},
+    "cmdlines": [],
+    "flags": 0,
+    "hashes": {
+      "dtbo": {
+        "algorithm": "sha256",
+        "flags": 0,
+        "size": 7278592,
+        "verified_original": true
+      }
+    },
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 1796083200,
+    "sha256": "4d769f30f755cd4a006a82c899b11e907fbde3da73a94b16d9a08c1bc355166b",
+    "signature_self_consistent": true,
+    "size": 2240,
+    "trees": {}
+  },
+  "vbmeta": {
+    "chains": {
+      "boot": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 4
+      },
+      "dtbo": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 3
+      },
+      "recovery": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 1
+      },
+      "vbmeta_system": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 2
+      },
+      "vbmeta_vendor": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 5
+      },
+      "vendor_boot": {
+        "flags": 0,
+        "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+        "location": 6
+      }
+    },
+    "cmdlines": [],
+    "flags": 3,
+    "hashes": {
+      "init_boot": {
+        "algorithm": "sha256",
+        "flags": 0,
+        "size": 2764800,
+        "verified_original": true
+      }
+    },
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 0,
+    "sha256": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a",
+    "signature_self_consistent": true,
+    "size": 12288,
+    "trees": {}
+  },
+  "vbmeta_system": {
+    "chains": {},
+    "cmdlines": [],
+    "flags": 0,
+    "hashes": {
+      "pvmfw": {
+        "algorithm": "sha256",
+        "flags": 0,
+        "size": 761856
+      }
+    },
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 1796083200,
+    "sha256": "19dd3c21b3fab2dd44d07ab727f25ad668aeef51c54f5763432a5388fb9df1a8",
+    "signature_self_consistent": true,
+    "size": 8192,
+    "trees": {
+      "product": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "880c934ee86d1615484922be02b707ae8d069aa3eee9c32f131e7e61fa4b155d",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 2738352128,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 2738352128,
+        "tree_size": 21565440
+      },
+      "system": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "7295038a4aea71d057bee78752d76a5859b58a6fae123f13291ddd80c78ec721",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 1071030272,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 1071030272,
+        "tree_size": 8437760
+      },
+      "system_dlkm": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "0fdfbf40b110eed3a85d381638437e127b11e1695cd0ff6541e55c8be6783cde",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 7323648,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 7323648,
+        "tree_size": 61440
+      },
+      "system_ext": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "4ccb32742fd699e007f8c12b347550a7af74c0b731192fd023ed4464336f7d94",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 928587776,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 928587776,
+        "tree_size": 7319552
+      }
+    }
+  },
+  "vbmeta_vendor": {
+    "chains": {},
+    "cmdlines": [],
+    "flags": 0,
+    "hashes": {},
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 1796083200,
+    "sha256": "b2ddd2a5f8e3d28d7e7ba06fd25c0cc9ba6a0d1292845d7d2187a96e2e18933c",
+    "signature_self_consistent": true,
+    "size": 4096,
+    "trees": {
+      "odm": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "0d4a6af86da94cb0a5393d075312eff3aa14c2727b0448658b346949c5ccd1c6",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 2453180416,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 2453180416,
+        "tree_size": 19324928
+      },
+      "vendor": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "6c56cd8d639b1c8ea968559ee5667c7bd4ed1afa05972c6fb5a808883c393673",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 352886784,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 352886784,
+        "tree_size": 2789376
+      },
+      "vendor_dlkm": {
+        "algorithm": "sha256",
+        "data_unit": 4096,
+        "digest": "7c33245e1f9c49904050c4d08df898a4e19e726f113c30a3262da3021b497123",
+        "flags": 0,
+        "hash_unit": 4096,
+        "offset": 59379712,
+        "salt": "7e4519bf870eac277685798fdcd82b3e8c602a104976de0e1300584dd383fc09",
+        "size": 59379712,
+        "tree_size": 471040
+      }
+    }
+  },
+  "vendor_boot": {
+    "chains": {},
+    "cmdlines": [],
+    "flags": 0,
+    "hashes": {
+      "vendor_boot": {
+        "algorithm": "sha256",
+        "flags": 0,
+        "size": 23957504,
+        "verified_original": true
+      }
+    },
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "rollback_index": 1796083200,
+    "sha256": "1f15a35d053a8bf85d0881f10ec2f4af87e18762aba6c86e02123663fff04288",
+    "signature_self_consistent": true,
+    "size": 2240,
+    "trees": {}
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "both_blocked": {
+    "exit": 0,
+    "first": "6lowpan",
+    "individual_failures": [
+      "zram",
+      "zsmalloc"
+    ],
+    "mock_errors": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 2
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      },
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 90
+  },
+  "control_success": {
+    "exit": 0,
+    "first": "6lowpan",
+    "individual_failures": [],
+    "mock_errors": {},
+    "pair_calls": {
+      "zram": 1,
+      "zsmalloc": 2
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            0
+          ],
+          [
+            "zram",
+            0
+          ]
+        ],
+        "rc": 0
+      },
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            0
+          ]
+        ],
+        "rc": 0
+      }
+    },
+    "requests": 90
+  },
+  "first_other_failure": {
+    "exit": 1,
+    "first": "6lowpan",
+    "individual_failures": [
+      "6lowpan"
+    ],
+    "mock_errors": {
+      "6lowpan": 13,
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "pair_detail": {},
+    "requests": 1
+  },
+  "first_signature_rejected": {
+    "exit": 1,
+    "first": "6lowpan",
+    "individual_failures": [
+      "6lowpan"
+    ],
+    "mock_errors": {
+      "6lowpan": 129,
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "pair_detail": {},
+    "requests": 1
+  },
+  "first_zram": {
+    "exit": 1,
+    "first": "zram",
+    "individual_failures": [
+      "zram"
+    ],
+    "mock_errors": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 1
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 1
+  },
+  "first_zsmalloc": {
+    "exit": 1,
+    "first": "zsmalloc",
+    "individual_failures": [
+      "zsmalloc"
+    ],
+    "mock_errors": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 1
+    },
+    "pair_detail": {
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 1
+  },
+  "only_zram_blocked": {
+    "exit": 0,
+    "first": "6lowpan",
+    "individual_failures": [
+      "zram"
+    ],
+    "mock_errors": {
+      "zram": 1
+    },
+    "pair_calls": {
+      "zram": 1,
+      "zsmalloc": 2
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            0
+          ],
+          [
+            "zram",
+            1
+          ]
+        ],
+        "rc": 1
+      },
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            0
+          ]
+        ],
+        "rc": 0
+      }
+    },
+    "requests": 90
+  },
+  "only_zsmalloc_blocked": {
+    "exit": 0,
+    "first": "6lowpan",
+    "individual_failures": [
+      "zram",
+      "zsmalloc"
+    ],
+    "mock_errors": {
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 2
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      },
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 90
+  },
+  "other_signature_rejected": {
+    "exit": 0,
+    "first": "6lowpan",
+    "individual_failures": [
+      "rfcomm",
+      "zram",
+      "zsmalloc"
+    ],
+    "mock_errors": {
+      "rfcomm": 129,
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 2
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      },
+      "zsmalloc": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 90
+  },
+  "separate_EEXIST": {
+    "exit": 0,
+    "first": "zram",
+    "individual_failures": [],
+    "mock_errors": {
+      "zram": 17,
+      "zsmalloc": 17
+    },
+    "pair_calls": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            17
+          ],
+          [
+            "zram",
+            17
+          ]
+        ],
+        "rc": 0
+      }
+    },
+    "requests": 1
+  },
+  "separate_EPERM": {
+    "exit": 1,
+    "first": "zram",
+    "individual_failures": [
+      "zram"
+    ],
+    "mock_errors": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 1
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [
+          [
+            "zsmalloc",
+            1
+          ]
+        ],
+        "rc": 1
+      }
+    },
+    "requests": 1
+  },
+  "separate_filter_control": {
+    "exit": 0,
+    "first": "zram",
+    "individual_failures": [],
+    "mock_errors": {
+      "zram": 1,
+      "zsmalloc": 1
+    },
+    "pair_calls": {
+      "zram": 0,
+      "zsmalloc": 0
+    },
+    "pair_detail": {
+      "zram": {
+        "calls": [],
+        "rc": 0
+      }
+    },
+    "requests": 1
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "boot": {
+    "bytes": 100663296,
+    "cmdline": "",
+    "header": 4,
+    "kernel_size": 36608512,
+    "ramdisk_size": 0,
+    "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+  },
+  "dtbo": {
+    "bytes": 25165824,
+    "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+    "trees": [
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 224,
+        "properties": 18886,
+        "sha256": "072772e690b7327065928c87d5a6240bcd774a7408373657c146ab3f4943fd25",
+        "size": 1211237,
+        "type": "dtbo"
+      },
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 1211461,
+        "properties": 18888,
+        "sha256": "646eb4c1ac6de24a764e438dc11fa5932d99bde392d5486d65d87e9a505067d1",
+        "size": 1211112,
+        "type": "dtbo"
+      },
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 2422573,
+        "properties": 18931,
+        "sha256": "42ad4f2a3bb9bddbe2dbb3a77b7970b1aa8957a74a938ab671ea4689230fa4c8",
+        "size": 1217072,
+        "type": "dtbo"
+      },
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 3639645,
+        "properties": 18888,
+        "sha256": "3cd188580ae8dd7da0f9cbf3cbd8ab2c9f2c7938bda0f33d7f8e6f6b50dfaf53",
+        "size": 1210416,
+        "type": "dtbo"
+      },
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 4850061,
+        "properties": 18890,
+        "sha256": "edcabbc83aa282c9cc6c6988138ec1c7ae9049271a2c01f28edc2b3e262daeeb",
+        "size": 1210291,
+        "type": "dtbo"
+      },
+      {
+        "args": [],
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 6060352,
+        "properties": 18935,
+        "sha256": "7804456f5f0db7d9463836fa4ef87f5cfbeba9d635cfb20b7826733d0ec93d4f",
+        "size": 1216435,
+        "type": "dtbo"
+      }
+    ]
+  },
+  "init_boot": {
+    "bytes": 8388608,
+    "cmdline": "",
+    "cpio": 36,
+    "header": 4,
+    "kernel_size": 0,
+    "modules": [],
+    "ramdisk_size": 2756962,
+    "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+  },
+  "vendor_boot": {
+    "arguments": {
+      "53943c42d4c79eb06100265d673967e2610b510cfd34d45b2f418409af940ddd": "log_buf_len=512K loglevel=6 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance page_poison=on cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 restrict_cma_redirect=false",
+      "837df87646619d955995f2b28dddadba2681b231cd428e6dc72923264f205473": "log_buf_len=512K loglevel=6 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-2 printk.console_no_auto_verbose=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops page_poison=on cgroup.memory=nokmem,nosocket restrict_cma_redirect=false",
+      "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85": "log_buf_len=512K loglevel=6 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 irqaffinity=0-1 pcie_ports=compat printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 ftrace_dump_on_oops slub_debug=- restrict_cma_redirect=false"
+    },
+    "bootconfig": "androidboot.hardware=qcom\nandroidboot.hypervisor.protected_vm.supported=true\nandroidboot.load_modules_parallel=true\nandroidboot.memcg=1\nandroidboot.serialconsole=0\nandroidboot.usbcontroller=a600000.dwc3\nandroidboot.vendor.qspa=true\n",
+    "bootconfig_offset": 23953408,
+    "bytes": 100663296,
+    "cmdline": "console=ttynull log_buf_len=2M nohugevmalloc nosoftlockup qcom_geni_serial.con_enabled=0 sysctl.kernel.firmware_config.force_sysfs_fallback=1 bootconfig",
+    "dtb_offset": 17281024,
+    "dtb_size": 6665550,
+    "fstab": {
+      "system/etc/fstab.default": "f7f857bf87dbb3e1ef7dfb8821abc4daabcc31e7440a571b99a3b8ce933c5142"
+    },
+    "header": 4,
+    "indices": {
+      "lib/modules/modules.alias": "69f9a282dc8a60aece167149a9a8602d6280fab18ed879d861d20e88d4424042",
+      "lib/modules/modules.blocklist": "e58ac6660d6c6fee8a9e928c001682571c3daca35f30ae7a3698383e7f57e90b",
+      "lib/modules/modules.dep": "0bfc43ea4662426a0ff39fe4b58c290dba21500e4bab48dd252210dd26850812",
+      "lib/modules/modules.load": "95b8b6c86cd4cca007e8a06896859fb383d026e48d9e09bd1b9e506b819bf4af",
+      "lib/modules/modules.load.recovery": "e91fec94da619ba0f7cc4bb6bf9ad0cb723206bdef1cfc4e5cd9d78b5d261154",
+      "lib/modules/modules.softdep": "fe6b30b3f3dd1249a09fb3ec66342986a1a034d47a6a301937624ec905bed26e"
+    },
+    "modules": 399,
+    "pair": [],
+    "ramdisk_hits": {},
+    "ramdisk_size": 17276225,
+    "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+    "trees": [
+      {
+        "chosen_bootargs_sha256": "837df87646619d955995f2b28dddadba2681b231cd428e6dc72923264f205473",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 17281024,
+        "properties": 11386,
+        "sha256": "3caed2203af61876eeef45e767acdc07855ea96b0e4ddf17d1a218fe7bfd1f58",
+        "size": 395265,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "837df87646619d955995f2b28dddadba2681b231cd428e6dc72923264f205473",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 17676289,
+        "properties": 11271,
+        "sha256": "44aac6ba40ee0e1973792ded8c96121094d71f349ab8f278256ba5f8910a5622",
+        "size": 390879,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 18067168,
+        "properties": 15103,
+        "sha256": "049a60a5a3aacdfed46a426892450fe037acc541b3538d2b80157c88e3647254",
+        "size": 557855,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 18625023,
+        "properties": 14727,
+        "sha256": "884f18e809d4163766b8b4731f7ba8c3cdbb435c61f3fe31c9ba86c8cea85f9e",
+        "size": 550138,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 19175161,
+        "properties": 15154,
+        "sha256": "f261138307296d732008b80720199da0d9e0b4d8c4b9f366bea05207008626c1",
+        "size": 559630,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 19734791,
+        "properties": 14778,
+        "sha256": "3268aec935491d92e058f4baaa623404c28ccf0590cdc6f31b9da078dc1e821e",
+        "size": 551909,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 20286700,
+        "properties": 14984,
+        "sha256": "591c5db28a90f28cb5de89b1948c18ae8d7122938782c76d2106de5b70b173fd",
+        "size": 553333,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 20840033,
+        "properties": 14608,
+        "sha256": "be4547bf29022ed1adfb9eaf7646b54817865d9230577b87ddb9bb3fd455ec0e",
+        "size": 545612,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 21385645,
+        "properties": 15035,
+        "sha256": "35ab7350a45cdf228ff11055f3465491e1c7ab483372e5bd6ad200791c56a8fd",
+        "size": 555104,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "89ad8ab79c991a4e3ae99914c7af0151fb0483e69772f689713cc39a53578f85",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 21940749,
+        "properties": 14659,
+        "sha256": "e20315948cc5d4bba65fd41c263942b9633811c10064e6c7cea8e3594911cd27",
+        "size": 547387,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "53943c42d4c79eb06100265d673967e2610b510cfd34d45b2f418409af940ddd",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 22488136,
+        "properties": 14140,
+        "sha256": "6a07f6f2a928652f94f2c5ed29ebf5b5cd3451c846f5ab81d47fa2d7c61ed389",
+        "size": 487614,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "53943c42d4c79eb06100265d673967e2610b510cfd34d45b2f418409af940ddd",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 22975750,
+        "properties": 14141,
+        "sha256": "b6e7d7d2d62c1e3ba8c17b98a499c09fb049153f32d25052b6c60d5d6e0ebff7",
+        "size": 487454,
+        "type": "dtb"
+      },
+      {
+        "chosen_bootargs_sha256": "53943c42d4c79eb06100265d673967e2610b510cfd34d45b2f418409af940ddd",
+        "chosen_targets": [],
+        "matches": [],
+        "offset": 23463204,
+        "properties": 14028,
+        "sha256": "4f46f979bcf827d74d6bb18df236ccf055b1cfe6cd633ff56462540aae307b43",
+        "size": 483370,
+        "type": "dtb"
+      }
+    ]
+  }
+}

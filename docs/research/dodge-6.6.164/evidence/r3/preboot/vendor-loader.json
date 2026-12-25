@@ -1,0 +1,113 @@
+{
+  "already_present": {
+    "called_unique": 419,
+    "direct_hash": "ac3ccbb1e67b445b57d318545698ca0863c6ebb639f2b6042bbb5281eff18d5c",
+    "errors": [],
+    "exit": 0,
+    "first": "msm_sysstats",
+    "last": "oplus_nfc",
+    "pair": [],
+    "ready": true,
+    "requests": 360,
+    "system": [
+      "libarc4",
+      "rfkill"
+    ]
+  },
+  "audioreach": {
+    "called_unique": 419,
+    "direct_hash": "ac3ccbb1e67b445b57d318545698ca0863c6ebb639f2b6042bbb5281eff18d5c",
+    "errors": [],
+    "exit": 0,
+    "first": "msm_sysstats",
+    "last": "oplus_nfc",
+    "pair": [],
+    "ready": true,
+    "requests": 360,
+    "system": [
+      "libarc4",
+      "rfkill"
+    ]
+  },
+  "background_fault": {
+    "called_unique": 417,
+    "direct_hash": "ac3ccbb1e67b445b57d318545698ca0863c6ebb639f2b6042bbb5281eff18d5c",
+    "errors": [
+      "nxp_nci",
+      "tms_device_modules",
+      "oplus_nfc"
+    ],
+    "exit": 0,
+    "first": "msm_sysstats",
+    "last": "oplus_nfc",
+    "pair": [],
+    "ready": true,
+    "requests": 360,
+    "system": [
+      "libarc4",
+      "rfkill"
+    ]
+  },
+  "dependency_failure": {
+    "called_unique": 1,
+    "direct_hash": "42fd31a02f000e50292f66a95bc839ee32e1adf7924acaa12c369a5d8f14c630",
+    "errors": [
+      "msm_sysstats",
+      "msm_sysstats"
+    ],
+    "exit": 1,
+    "first": "msm_sysstats",
+    "last": "msm_sysstats",
+    "pair": [],
+    "ready": false,
+    "requests": 2,
+    "system": []
+  },
+  "first_fail": {
+    "called_unique": 10,
+    "direct_hash": "42fd31a02f000e50292f66a95bc839ee32e1adf7924acaa12c369a5d8f14c630",
+    "errors": [
+      "msm_sysstats",
+      "msm_sysstats"
+    ],
+    "exit": 1,
+    "first": "msm_sysstats",
+    "last": "msm_sysstats",
+    "pair": [],
+    "ready": false,
+    "requests": 2,
+    "system": []
+  },
+  "legacy": {
+    "called_unique": 419,
+    "direct_hash": "ac3ccbb1e67b445b57d318545698ca0863c6ebb639f2b6042bbb5281eff18d5c",
+    "errors": [],
+    "exit": 0,
+    "first": "msm_sysstats",
+    "last": "oplus_nfc",
+    "pair": [],
+    "ready": true,
+    "requests": 360,
+    "system": [
+      "libarc4",
+      "rfkill"
+    ]
+  },
+  "transient": {
+    "called_unique": 419,
+    "direct_hash": "adb1071fe62b544b6c45fd0de8cc71cf98a94031e0eb328f94170c10c0f3e571",
+    "errors": [
+      "msm_sysstats"
+    ],
+    "exit": 0,
+    "first": "msm_sysstats",
+    "last": "oplus_nfc",
+    "pair": [],
+    "ready": true,
+    "requests": 361,
+    "system": [
+      "libarc4",
+      "rfkill"
+    ]
+  }
+}

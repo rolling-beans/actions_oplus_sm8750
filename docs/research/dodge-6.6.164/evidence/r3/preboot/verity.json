@@ -1,0 +1,108 @@
+{
+  "odm": {
+    "all_data_blocks": 598921,
+    "checked_layers": [
+      60,
+      6,
+      1
+    ],
+    "data_blocks": 7680,
+    "full": false,
+    "matched_root": true,
+    "tree_operation_indices": [
+      1169,
+      1170,
+      1171,
+      1175
+    ]
+  },
+  "product": {
+    "all_data_blocks": 668543,
+    "checked_layers": [
+      12,
+      2,
+      1
+    ],
+    "data_blocks": 1536,
+    "full": false,
+    "matched_root": true,
+    "tree_operation_indices": [
+      1305,
+      1307
+    ]
+  },
+  "system": {
+    "all_data_blocks": 261482,
+    "checked_layers": [
+      72,
+      7,
+      1
+    ],
+    "data_blocks": 9216,
+    "full": false,
+    "matched_root": true,
+    "tree_operation_indices": [
+      510,
+      511,
+      512,
+      513
+    ]
+  },
+  "system_dlkm": {
+    "all_data_blocks": 1788,
+    "checked_layers": [
+      14,
+      1
+    ],
+    "data_blocks": 1788,
+    "full": true,
+    "matched_root": true,
+    "tree_operation_indices": [
+      3
+    ],
+    "veritysetup_exit": 0
+  },
+  "system_ext": {
+    "all_data_blocks": 226706,
+    "checked_layers": [
+      12,
+      2,
+      1
+    ],
+    "data_blocks": 1536,
+    "full": false,
+    "matched_root": true,
+    "tree_operation_indices": [
+      442,
+      443
+    ]
+  },
+  "vendor": {
+    "all_data_blocks": 86154,
+    "checked_layers": [
+      32,
+      1,
+      1
+    ],
+    "data_blocks": 4096,
+    "full": false,
+    "matched_root": true,
+    "tree_operation_indices": [
+      168
+    ]
+  },
+  "vendor_dlkm": {
+    "all_data_blocks": 14497,
+    "checked_layers": [
+      114,
+      1
+    ],
+    "data_blocks": 14497,
+    "full": true,
+    "matched_root": true,
+    "tree_operation_indices": [
+      28
+    ],
+    "veritysetup_exit": 0
+  }
+}

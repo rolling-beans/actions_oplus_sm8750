@@ -1,0 +1,814 @@
+{
+  "dlkm": {
+    "system_dlkm": {
+      "alias_count": 1296,
+      "aliases_matching_requests": {
+        "6lowpan": [],
+        "msm_sysstats": [],
+        "zram": [],
+        "zsmalloc": []
+      },
+      "count": 95,
+      "first": "6lowpan.ko",
+      "indexes": {
+        "modules.alias": {
+          "bytes": 69228,
+          "sha256": "19750f464482c6f39dad50e1e63ea9cee0471b5c5bd903a3bc3b7ad38e1a2424"
+        },
+        "modules.dep": {
+          "bytes": 7041,
+          "sha256": "4331f53a83ef27a904eeb2d125e5d96d9dc5061dad169011fa1c2adc595545fe"
+        },
+        "modules.load": {
+          "bytes": 702,
+          "sha256": "c6b805d59fbb90ce9581436336bb0ae344a64c97e538563d9b47024ea2e24046"
+        },
+        "modules.softdep": {
+          "bytes": 55,
+          "sha256": "ac2de753255c506934be29e69261f1485f51ee9cf9c2bf467bcc0c4cf95f8713"
+        }
+      },
+      "last": [
+        "zram.ko",
+        "zsmalloc.ko"
+      ],
+      "order_sha256": "8dd60904f769213b18d42531673cc00415058fdadbbbe32c8967c1024956ca76",
+      "sorted": true
+    },
+    "vendor_dlkm": {
+      "alias_count": 3025,
+      "aliases_matching_requests": {
+        "6lowpan": [],
+        "msm_sysstats": [],
+        "zram": [],
+        "zsmalloc": []
+      },
+      "count": 498,
+      "first": "adsp_loader_dlkm.ko",
+      "indexes": {
+        "modules.alias": {
+          "bytes": 145739,
+          "sha256": "4934bc4bedaf53561bcc60b5430b0330ab4973cd5ec61e856543ec804a14acc3"
+        },
+        "modules.blocklist": {
+          "bytes": 1325,
+          "sha256": "e58ac6660d6c6fee8a9e928c001682571c3daca35f30ae7a3698383e7f57e90b"
+        },
+        "modules.dep": {
+          "bytes": 257816,
+          "sha256": "7352e4a7c13ff19cc37197bd5c438d504f9c970c46af884e29a7a76894fed041"
+        },
+        "modules.load": {
+          "bytes": 5595,
+          "sha256": "2ac88b6412bb57e3c142bfe11044e730be75be20635ee1787937bdd46e7a5f36"
+        },
+        "modules.softdep": {
+          "bytes": 1568,
+          "sha256": "d4c189097fe34cb671aaf66a16bd477d98a3ce7e433b525d826dfb7c89fc0b08"
+        },
+        "system_dlkm.modules.blocklist": {
+          "bytes": 207,
+          "sha256": "730709953883756c6ebf4d12d63bb03b8f137adcf635ef784b43a71fbb074b76"
+        }
+      },
+      "last": [
+        "xhci-pci.ko",
+        "xhci-sideband.ko"
+      ],
+      "order_sha256": "c51b21141af4e20167b6ae79227197601b0de5440bccd6094c057ccf4168e638",
+      "sorted": true
+    }
+  },
+  "metadata_bytes": 232063,
+  "ota_incremental": 37,
+  "partitions": {
+    "boot": {
+      "bytes": 100663296,
+      "checked": 48,
+      "complete": true,
+      "compressed_bytes": 10959250,
+      "operations": 48,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    },
+    "dtbo": {
+      "bytes": 25165824,
+      "checked": 12,
+      "complete": true,
+      "compressed_bytes": 493185,
+      "operations": 12,
+      "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d"
+    },
+    "init_boot": {
+      "bytes": 8388608,
+      "checked": 4,
+      "complete": true,
+      "compressed_bytes": 2154315,
+      "operations": 4,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    "odm": {
+      "bytes": 2500075520,
+      "checked": 15,
+      "checked_indices": [
+        0,
+        1,
+        32,
+        57,
+        59,
+        112,
+        143,
+        272,
+        273,
+        673,
+        680,
+        683,
+        684,
+        691,
+        695
+      ],
+      "complete": false,
+      "compressed_bytes": 22201288,
+      "operations": 1193,
+      "sha256": "fc12f08c4a65fc924828326056f9061a5b1984287335f425e2c025e4f4ebf9f6"
+    },
+    "product": {
+      "bytes": 2782334976,
+      "checked": 3,
+      "checked_indices": [
+        0,
+        212,
+        213
+      ],
+      "complete": false,
+      "compressed_bytes": 864684,
+      "operations": 1327,
+      "sha256": "4ddba1c4d53874c26c5f63d05adae49d605e982c9c1ca87354ed804c14c52f80"
+    },
+    "system": {
+      "bytes": 1088290816,
+      "checked": 18,
+      "checked_indices": [
+        0,
+        1,
+        153,
+        164,
+        165,
+        166,
+        169,
+        180,
+        183,
+        185,
+        186,
+        188,
+        319,
+        327,
+        334,
+        357,
+        374,
+        396
+      ],
+      "complete": false,
+      "compressed_bytes": 10899052,
+      "operations": 519,
+      "sha256": "acf8095964a5658bbb3139200da3635e0473599efc0d7990bc2dd6bef5f20186"
+    },
+    "system_dlkm": {
+      "bytes": 7553024,
+      "checked": 4,
+      "complete": true,
+      "compressed_bytes": 6220236,
+      "operations": 4,
+      "sha256": "1d1fa2ce7ac75d62534160802c0e17f21fd62149aaea0b823c0e3b00a1d0c7ba"
+    },
+    "system_ext": {
+      "bytes": 943562752,
+      "checked": 3,
+      "checked_indices": [
+        0,
+        44,
+        45
+      ],
+      "complete": false,
+      "compressed_bytes": 878032,
+      "operations": 450,
+      "sha256": "524eaa799ab99f79eb823a7b8b280d08edb1cfbc09529fb335a2fc2ba8524ad2"
+    },
+    "vbmeta": {
+      "bytes": 12288,
+      "checked": 1,
+      "complete": true,
+      "compressed_bytes": 2104,
+      "operations": 1,
+      "sha256": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a"
+    },
+    "vbmeta_system": {
+      "bytes": 8192,
+      "checked": 1,
+      "complete": true,
+      "compressed_bytes": 2376,
+      "operations": 1,
+      "sha256": "19dd3c21b3fab2dd44d07ab727f25ad668aeef51c54f5763432a5388fb9df1a8"
+    },
+    "vbmeta_vendor": {
+      "bytes": 4096,
+      "checked": 1,
+      "complete": true,
+      "compressed_bytes": 2168,
+      "operations": 1,
+      "sha256": "b2ddd2a5f8e3d28d7e7ba06fd25c0cc9ba6a0d1292845d7d2187a96e2e18933c"
+    },
+    "vendor": {
+      "bytes": 359714816,
+      "checked": 8,
+      "checked_indices": [
+        0,
+        2,
+        5,
+        6,
+        9,
+        10,
+        11,
+        16
+      ],
+      "complete": false,
+      "compressed_bytes": 10590588,
+      "operations": 172,
+      "sha256": "b836168e9c3670cd988e5cbebcd89a0b36b757c8ec8c6ed31bfecbbc436c76c7"
+    },
+    "vendor_boot": {
+      "bytes": 100663296,
+      "checked": 48,
+      "complete": true,
+      "compressed_bytes": 13033593,
+      "operations": 48,
+      "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed"
+    },
+    "vendor_dlkm": {
+      "bytes": 60596224,
+      "checked": 29,
+      "complete": true,
+      "compressed_bytes": 37154592,
+      "operations": 29,
+      "sha256": "99c88841c170e1dc7fdf6eec589efee493a7cbaad74199e2a6200c212587da04"
+    }
+  },
+  "payload_metadata_sha256": "fb34ee56348b0de9edd214e50197b7be6403ea171788b870e5f8ce9ebe2f2989",
+  "payload_offset": 5381,
+  "scan": {
+    "odm": {
+      "counts": {
+        ".prop": 3,
+        ".rc": 25,
+        ".sh": 0
+      },
+      "files_sha256": "a408600f40ab5e4cb3e96217fce422cdd4de926ea4ce6281266050713cba0a1d",
+      "hits": {}
+    },
+    "product": {
+      "counts": {
+        ".prop": 1,
+        ".rc": 1,
+        ".sh": 0
+      },
+      "files_sha256": "86a76d2c5908d4ee9bc1efac731e92d28359df7da1eec2665f9f9a07b0ed63ad",
+      "hits": {}
+    },
+    "system": {
+      "counts": {
+        ".prop": 1,
+        ".rc": 75,
+        ".sh": 0
+      },
+      "files_sha256": "6fcda08a30f65ec97b00d302fe8fac948e6f643af7fe32b993ae416c8871e551",
+      "hits": {
+        "/system/etc/init/hw/init.rc": {
+          "\\bzram[0-9_]*\\b": [
+            1172,
+            1173,
+            1174,
+            1175
+          ]
+        },
+        "/system/etc/init/mmd.rc": {
+          "\\bmmd\\.": [
+            28,
+            36,
+            40
+          ],
+          "\\bzram[0-9_]*\\b": [
+            30,
+            40
+          ]
+        }
+      }
+    },
+    "system_ext": {
+      "counts": {
+        ".prop": 1,
+        ".rc": 10,
+        ".sh": 0
+      },
+      "files_sha256": "13b575cf628b69a1570162d4bfecccc6c74e9dea0a1ea9a07f208a8196f258e0",
+      "hits": {}
+    },
+    "vendor": {
+      "counts": {
+        ".prop": 1,
+        ".rc": 110,
+        ".sh": 21
+      },
+      "files_sha256": "1caa2ed730fed76efbdbab530e7f4c740019304a68b7805377a559160f8a1b3c",
+      "hits": {
+        "/bin/init.kernel.post_boot-memory.sh": {
+          "\\bswapon(?:_all)?\\b": [
+            66
+          ],
+          "\\bzram[0-9_]*\\b": [
+            48,
+            50,
+            51,
+            52,
+            54,
+            65,
+            66
+          ]
+        },
+        "/bin/init.qcom.post_boot.sh": {
+          "\\bswap\\b": [
+            670,
+            679,
+            680,
+            682,
+            683
+          ],
+          "\\bswapon(?:_all)?\\b": [
+            630,
+            683
+          ],
+          "\\bzram[0-9_]*\\b": [
+            611,
+            614,
+            615,
+            616,
+            618,
+            629,
+            630
+          ]
+        },
+        "/etc/init/hw/init.qcom.rc": {
+          "\\bswap\\b": [
+            407,
+            408
+          ]
+        }
+      }
+    }
+  },
+  "selected": {
+    "odm:/etc/23821/build.default.prop": {
+      "bytes": 201,
+      "operations": [
+        0,
+        1
+      ],
+      "sha256": "0862e3bc33d6c2a2a08527c19565961bf6c7bcbb21dcd83ff159c4d3d6a4b8ee"
+    },
+    "odm:/etc/23893/build.default.prop": {
+      "bytes": 248,
+      "operations": [
+        0,
+        1
+      ],
+      "sha256": "a56b0313f9f9c7cbf2abc0c06a69822ea1ce48cb53d4b4aec64439384bb0a3b5"
+    },
+    "odm:/etc/build.prop": {
+      "bytes": 2487,
+      "operations": [
+        0
+      ],
+      "sha256": "c7794ae5e7ec97c93cbbecb4d5c84e1bd86b2156a77824b4ca51783ec5b5a03e"
+    },
+    "odm:/etc/selinux/odm_file_contexts": {
+      "bytes": 0,
+      "operations": [
+        0,
+        1,
+        684
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "odm:/etc/selinux/precompiled_sepolicy": {
+      "bytes": 1647401,
+      "operations": [
+        0,
+        1,
+        695
+      ],
+      "sha256": "31cd5f046f321824600a2ab3f34847f95fd4167ce0a2e204404874a10a129e82"
+    },
+    "odm:/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        1,
+        695
+      ],
+      "sha256": "6159ecb031f3c0bba168eb5030fc85c80a33fdbdd9a3eff68760c84336e3dac2"
+    },
+    "odm:/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        1,
+        695
+      ],
+      "sha256": "b8a67ba7c190322d8e7369e92c135e0783a286dbc60b6d21e2c5d94ffddc4750"
+    },
+    "odm:/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        1,
+        695
+      ],
+      "sha256": "e4fa6d116b58b207512144e8d999f24b83f856c80fb0d7aa7e46dde2978af768"
+    },
+    "product:/etc/build.prop": {
+      "bytes": 5865,
+      "operations": [
+        0,
+        212,
+        213
+      ],
+      "sha256": "a19cf8654aa8988e81feea41f01d962628a7d9d75ac7153852975ecab78667cf"
+    },
+    "product:/etc/selinux/product_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        212,
+        213
+      ],
+      "sha256": "b8a67ba7c190322d8e7369e92c135e0783a286dbc60b6d21e2c5d94ffddc4750"
+    },
+    "system:/system/bin/init": {
+      "bytes": 2837224,
+      "operations": [
+        0,
+        1,
+        153,
+        164,
+        165
+      ],
+      "sha256": "d1cbbdcf0b663b5b8bfd239fb9bdfcd9b1d503ff56c67c49907b94d585377599"
+    },
+    "system:/system/bin/kcmdlinectrl": {
+      "bytes": 51520,
+      "operations": [
+        0,
+        1,
+        153,
+        166
+      ],
+      "sha256": "61d04ae04a22d1f7d4813fd77fb556409d996cf9732abe16d10e34303248a744"
+    },
+    "system:/system/bin/kcmdlinemodprobe": {
+      "bytes": 103432,
+      "operations": [
+        0,
+        1,
+        153,
+        166
+      ],
+      "sha256": "056f1d6cdea0218fbd8cc73ce92874d4bf296584ef5971a5bebde33cdf295e3d"
+    },
+    "system:/system/bin/mmd": {
+      "bytes": 120752,
+      "operations": [
+        0,
+        1,
+        153,
+        169
+      ],
+      "sha256": "ed158ea4b7b31032e409271fb3deaf9b81c1efb917e54f809deef5ff8505feaf"
+    },
+    "system:/system/bin/mmd_setup": {
+      "bytes": 104760,
+      "operations": [
+        0,
+        1,
+        153,
+        169
+      ],
+      "sha256": "c8bc6e905131f7e7458e0a8a3afc7dd5b9e395d9fc2a6d2f6cef5c7abbc00994"
+    },
+    "system:/system/bin/toolbox": {
+      "bytes": 186608,
+      "operations": [
+        0,
+        1,
+        153,
+        169,
+        180
+      ],
+      "sha256": "4f6d397ab7f44f17417e2e2db3145c5ceea37c53c78c79635aa75cea9ccd7273"
+    },
+    "system:/system/build.prop": {
+      "bytes": 5772,
+      "operations": [
+        0,
+        1,
+        183
+      ],
+      "sha256": "cba3eb1cb723d150dc8931b8ab370325fe7d38452873922e0dccab488f8a19b1"
+    },
+    "system:/system/etc/init/hw/init.rc": {
+      "bytes": 58444,
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "f0d5016b3068ad9b5e33c9123bc4cbcff5d2f6dcb9e4cda0c588564d6b60329a"
+    },
+    "system:/system/etc/init/kcmdlinectrl.rc": {
+      "bytes": 944,
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "690982e3b0b3dd0153903b0e463d8c60f7855cc92d9926e9d9a5d921ef6a0730"
+    },
+    "system:/system/etc/init/kcmdlinemodprobe.rc": {
+      "bytes": 713,
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "dd90c0101e90a4e0f8508fd1a0d5c6863fdf43accab8f0314cfa87a4509ec9fd"
+    },
+    "system:/system/etc/init/mmd.rc": {
+      "bytes": 1488,
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "be84e970758bf2bf9abedb4335a764fa77671cc3306961b175bfc33c7edeab7a"
+    },
+    "system:/system/etc/selinux/plat_file_contexts": {
+      "bytes": 50429,
+      "operations": [
+        0,
+        1,
+        183,
+        186
+      ],
+      "sha256": "5a8648bf340c742a8507a1937e02ec1e6a22baa0bc457ef39a1db90c7ad52902"
+    },
+    "system:/system/etc/selinux/plat_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        1,
+        183,
+        186,
+        188
+      ],
+      "sha256": "6159ecb031f3c0bba168eb5030fc85c80a33fdbdd9a3eff68760c84336e3dac2"
+    },
+    "system:/system/lib64/libmmd.dylib.so": {
+      "bytes": 75944,
+      "operations": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        374,
+        396
+      ],
+      "sha256": "4a27a96cb52609ef3711267bdc171f6f740ef823c9a8985110361840be229588"
+    },
+    "system:/system/lib64/libmmd_android.dylib.so": {
+      "bytes": 69552,
+      "operations": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        374,
+        396
+      ],
+      "sha256": "97311b8db5e3738eee1317f0ee3e272f720b203eb662ae1f7417cdbaab662a25"
+    },
+    "system:/system/lib64/libmmd_flags_rust.dylib.so": {
+      "bytes": 18936,
+      "operations": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        374,
+        396
+      ],
+      "sha256": "7812ee1ab97b1b211fcc3146e12f492c10dead3ee52f6681fff086b38210da07"
+    },
+    "system:/system/lib64/libmmdproperties_rust.dylib.so": {
+      "bytes": 19192,
+      "operations": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        374,
+        396
+      ],
+      "sha256": "44aaf2f10412be5176e7e375e76632552dccbc206aeceddb0224ab8d05bdb569"
+    },
+    "system_ext:/etc/build.prop": {
+      "bytes": 3954,
+      "operations": [
+        0,
+        44
+      ],
+      "sha256": "8820055709c423f5d064479f94748bb39719b9da3e7598b67cdb1eb8a630c0ef"
+    },
+    "system_ext:/etc/selinux/system_ext_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "operations": [
+        0,
+        44,
+        45
+      ],
+      "sha256": "e4fa6d116b58b207512144e8d999f24b83f856c80fb0d7aa7e46dde2978af768"
+    },
+    "vendor:/bin/find": {
+      "bytes": 13,
+      "operations": [
+        0,
+        6
+      ],
+      "sha256": "4d92074668f28f79c7749bed00b96dc9f904fa561870ceb0d398a0579ae00074"
+    },
+    "vendor:/bin/init.kernel.post_boot-memory.sh": {
+      "bytes": 6338,
+      "operations": [
+        0,
+        2,
+        6
+      ],
+      "sha256": "4d6e1291856f96fbf449163359e44d44c11e9ba70ca1cf1a0133920471216af7"
+    },
+    "vendor:/bin/init.qcom.post_boot.sh": {
+      "bytes": 278066,
+      "operations": [
+        0,
+        2,
+        6
+      ],
+      "sha256": "7d1a93e4fedf24d35260db90b3779649a7a02a72b40fb77f90d773954705a369"
+    },
+    "vendor:/bin/modprobe": {
+      "bytes": 7,
+      "operations": [
+        0,
+        6
+      ],
+      "sha256": "dd221319b058fd80bf9028981e5d9e892d6102c48eec8b71b97863739a176874"
+    },
+    "vendor:/bin/sh": {
+      "bytes": 334880,
+      "operations": [
+        0,
+        5,
+        6
+      ],
+      "sha256": "99fc414341e7d0c083e6e29984e5b4028f8d66f05c2251c28881a56b04a2eb05"
+    },
+    "vendor:/bin/system_dlkm_modprobe.sh": {
+      "bytes": 1421,
+      "operations": [
+        0,
+        6
+      ],
+      "sha256": "e5871ebdf631c559b0265c4d5854cd220934285fec06dd59d8fc769eca2bbe5c"
+    },
+    "vendor:/bin/toolbox": {
+      "bytes": 186608,
+      "operations": [
+        0,
+        5,
+        6
+      ],
+      "sha256": "04ad13f485bdbc05e26d2dccbe547a1e42ecd282f03b93b884c749245e803b05"
+    },
+    "vendor:/bin/toybox_vendor": {
+      "bytes": 692352,
+      "operations": [
+        0,
+        5,
+        6
+      ],
+      "sha256": "66bd9233073d5f7fa6eaeb1a1e65ee810adef8324cfed5fe11d409b5594e6658"
+    },
+    "vendor:/bin/vendor_modprobe.sh": {
+      "bytes": 2273,
+      "operations": [
+        0,
+        6
+      ],
+      "sha256": "0d773f29a657de1dfabbbc8139cb04468656e6a5755f6e68d08d9815ba74b141"
+    },
+    "vendor:/build.prop": {
+      "bytes": 13025,
+      "operations": [
+        0
+      ],
+      "sha256": "76ec7c8d8944c23f968b83ff7cb9357a3373b2ef644c4d6b6bd3e9b2a8505650"
+    },
+    "vendor:/etc/fstab.default": {
+      "bytes": 6745,
+      "operations": [
+        0,
+        9
+      ],
+      "sha256": "f7f857bf87dbb3e1ef7dfb8821abc4daabcc31e7440a571b99a3b8ce933c5142"
+    },
+    "vendor:/etc/init/hw/init.qcom.rc": {
+      "bytes": 28686,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "0c3888ec5f44781e13626f05fbb722d7a66b2859a9e96b617c1d27a6890d91c6"
+    },
+    "vendor:/etc/init/hw/init.qti.kernel.rc": {
+      "bytes": 7961,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "1a340801b79aac7295ea9c8bf4552352d422399b86320a5e9219214ba7285a7d"
+    },
+    "vendor:/etc/init/hw/init.qti.kernel.target.rc": {
+      "bytes": 846,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "25730918702c2a7da7fe093a6d2ef3bd74c5aab3a87785ad32c5f4ac7ac19da5"
+    },
+    "vendor:/etc/init/hw/init.target.rc": {
+      "bytes": 7512,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "934e1d71c2289b33dc62df05399bb3473bc3b1a4cb7f20c675399eb4c63207ca"
+    },
+    "vendor:/etc/selinux/vendor_file_contexts": {
+      "bytes": 141210,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "2ee1022b31d22c47587c104077a0390540573680669c0aa57d1d7ec8c8b5ae08"
+    },
+    "vendor:/etc/selinux/vendor_property_contexts": {
+      "bytes": 25584,
+      "operations": [
+        0,
+        9,
+        11
+      ],
+      "sha256": "dfdbb0815b69253156a3f59b2b16cd9dce153cf4e95c60e140290893da7b283f"
+    },
+    "vendor:/lib/modules": {
+      "bytes": 24,
+      "operations": [
+        0,
+        16
+      ],
+      "sha256": "681c8bef2e7f89a50f7174b28fbca017354544cdf1e09ff8b37ce16a222b89f7"
+    }
+  }
+}
