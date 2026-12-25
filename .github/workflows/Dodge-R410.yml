@@ -1,0 +1,86 @@
+name: Dodge R4.10 AnyKernel3
+run-name: "Dodge R4.10 · #354 B TEST · verified ZIP"
+on:
+  push:
+    branches: [migration/dodge-6.6.164-r2]
+    paths:
+      - .github/workflows/Dodge-R410.yml
+      - tools/dodge-ak3/*410*
+      - docs/research/dodge-6.6.164/evidence/r4/r410/package.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dodge-r410-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: >-
+      github.repository == 'rolling-beans/actions_oplus_sm8750' &&
+      github.ref == 'refs/heads/migration/dodge-6.6.164-r2' &&
+      startsWith(github.event.head_commit.message, 'Dodge R4.10 build:')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      AK: tools/dodge-ak3
+      EV: docs/research/dodge-6.6.164/evidence/r4/r410
+      ZIP: Dodge-6.6.164-354-R4.10-AnyKernel3-B-TEST.zip
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check revision, assembly rules and critical files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c "$EV/inputs.sha256"
+          python3 "$AK/test_410.py"
+          mktemp -d "$RUNNER_TEMP/r410-XXXXXXXX" | sed 's/^/WORK=/' >> "$GITHUB_ENV"
+      - name: Get the two exact artifacts from this repo (#354 Image and #343 template)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for kind in review template; do
+            id=$(jq -er ".[\"${kind}_artifact\"]" "$AK/inputs410.json")
+            hash=$(jq -er ".[\"${kind}_sha256\"]" "$AK/inputs410.json")
+            [[ "$id" =~ ^[0-9]+$ && "$hash" =~ ^[0-9a-f]{64}$ ]]
+            curl -fsSL --retry 3 --max-time 120 --proto '=https' --proto-redir '=https' \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "$WORK/$kind.zip"
+            printf '%s  %s\n' "$hash" "$WORK/$kind.zip" | sha256sum -c -
+          done
+      - name: Extract the exact clean init_boot range from crDroid 13.2 OTA 37
+        run: python3 "$AK/fetch410.py" "$WORK/init_boot.img"
+      - name: Reassemble, verify both images and compare with the offline test digest
+        run: |
+          set -euo pipefail
+          inputs=("$WORK/review.zip" "$WORK/template.zip" "$WORK/init_boot.img")
+          python3 "$AK/package410.py" "${inputs[@]}" --out "$WORK/$ZIP" > "$WORK/built.json"
+          python3 "$AK/package410.py" "${inputs[@]}" --verify "$WORK/$ZIP" | diff -u "$WORK/built.json" -
+          diff -u "$EV/package.json" "$WORK/built.json"
+          sha256sum "$WORK/$ZIP"
+          unzip -tq "$WORK/$ZIP"
+      - name: Upload single test ZIP without another ZIP wrapper
+        id: artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.WORK }}/${{ env.ZIP }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check GitHub digest and record the download link
+        env:
+          URL: ${{ steps.artifact.outputs.artifact-url }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          test "${DIGEST#sha256:}" = "$(jq -er .sha256 "$EV/package.json")"
+          printf '[%s](%s)\n\nSHA-256 `%s`\n\nREVIEW_REQUIRED · flash, boot and release not approved.\n' \
+            "$ZIP" "$URL" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
