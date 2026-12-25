@@ -1,0 +1,30 @@
+{
+  "mkbootimg": {
+    "commit": "9347fe9841edf51f8386c55a9ef9b6af457c2b9f",
+    "repo": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+    "files": {
+      "mkbootimg.py": {
+        "sha256": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c",
+        "blob": "ec2958179691a434df917cd1b6f196edaa80e31d"
+      },
+      "unpack_bootimg.py": {
+        "sha256": "06b54dd9a07c5281778e29e234e76f6e3faee8bf0c904a5ef88fdee30eeed12e",
+        "blob": "2578fce3db7dc278a52ff81de5b8cb40f1e4f74c"
+      },
+      "gki/generate_gki_certificate.py": {
+        "sha256": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203",
+        "blob": "739c61b04a9dbd95cafa5196533e3a472c31f2d9"
+      }
+    }
+  },
+  "avb": {
+    "commit": "d0168f0691745c7e74c1c2ac6d644feb2f23a63c",
+    "repo": "https://android.googlesource.com/platform/external/avb",
+    "files": {
+      "avbtool.py": {
+        "sha256": "5698656733ef5077d62ee30395b5ad34295a0f170fb1ba570026c760ead83782",
+        "blob": "3625c2740fc618196ca29e13be20432032024cb2"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "avbtool": "avbtool 1.4.0",
+  "avbtool_stock_boot_verified": true,
+  "binding": {
+    "boot_chain_location": 4,
+    "boot_key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "device_trust": null,
+    "init_boot_hash_verified_bytes": 2764800,
+    "original_flags": 3,
+    "top_signature_verified": true,
+    "vbmeta_sha256": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a"
+  },
+  "boot_allowed": false,
+  "boot_tested": false,
+  "init_boot_ko": [],
+  "init_boot_paths": 36,
+  "pair": {
+    "boot": {
+      "bytes": 36614144,
+      "empty_cmdline": true,
+      "header_sha256": "980318c47e5c9f8718c28f1f2f498c860b1ccf87ec8fc6d9d594ce26e429f89f",
+      "kernel_bytes": 36608512,
+      "metadata": [
+        "--header_version",
+        "4",
+        "--os_version",
+        "17.0.0",
+        "--os_patch_level",
+        "2026-12"
+      ],
+      "partition_bytes": 100663296,
+      "partition_sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "ramdisk_bytes": 0,
+      "roundtrip": true,
+      "sha256": "d43b97baa2dabf45de51a51e87b10361cf28ede40d53b7e0e0fd423625ca16f9",
+      "vbmeta_bytes": 2368,
+      "vbmeta_sha256": "9337bb26552aa731841ade1310815da3e0c62150f960e9828529988cc635a2c8"
+    },
+    "init_boot": {
+      "bytes": 2764800,
+      "empty_cmdline": true,
+      "header_sha256": "5e9691f79c8ddfa0bf6a989052fa6aa3815fb26115feb1e009b31b2a33b3c272",
+      "kernel_bytes": 0,
+      "metadata": [
+        "--header_version",
+        "4",
+        "--os_version",
+        "17.0.0",
+        "--os_patch_level",
+        "2026-12"
+      ],
+      "partition_bytes": 8388608,
+      "partition_sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "ramdisk_bytes": 2756962,
+      "roundtrip": true,
+      "sha256": "b519210ba07999697d6ef58f7a65e8bd756288c99696c33b1a267f24966e5680",
+      "vbmeta_bytes": 832,
+      "vbmeta_sha256": "8462abd1c3f4de8473121c830a7f70997dd3e9b30c62d9c7c086e9a655f14a64"
+    }
+  },
+  "release_allowed": false
+}

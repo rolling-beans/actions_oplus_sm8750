@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "avb": {
+    "digest_matches_at_new_length": false,
+    "digest_matches_at_original_length": false,
+    "increase": 8155136,
+    "loader_decision": null,
+    "new_covered_bytes": 44769280,
+    "original_chain_valid_for_candidate": false,
+    "original_covered_bytes": 36614144,
+    "original_key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "original_length_matches": false,
+    "original_vbmeta_sha256": "9337bb26552aa731841ade1310815da3e0c62150f960e9828529988cc635a2c8"
+  },
+  "boot_allowed": false,
+  "boot_tested": false,
+  "comparison": {
+    "default_header_delta": [
+      16,
+      17,
+      19
+    ],
+    "default_os_field": 0,
+    "default_sha256": "d230b3d14d0de7f674634d989971508da8a0a5a0f0a34737aa2af9a5fb8f3a9f",
+    "explicit": {
+      "bytes": 44769280,
+      "empty_cmdline": true,
+      "header_sha256": "2f65796470039a85537e88115add4ac1db14db44b6ebe4663fe467c8f6388a18",
+      "kernel_bytes": 44763648,
+      "metadata": [
+        "--header_version",
+        "4",
+        "--os_version",
+        "17.0.0",
+        "--os_patch_level",
+        "2026-12"
+      ],
+      "ramdisk_bytes": 0,
+      "roundtrip": true,
+      "sha256": "525d1d6babecfd532fba6fcf8208eba010cc0d5eb551c40441a6761269834e63"
+    },
+    "matched_extracted_image": true
+  },
+  "flashable": false,
+  "head": "3c2df7d7174dca1994181d131b12c29a80a13358",
+  "pre_avb": {
+    "avb_footer": false,
+    "bytes": 44769280,
+    "changed_header_bytes": [
+      9,
+      10
+    ],
+    "header_sha256": "2f65796470039a85537e88115add4ac1db14db44b6ebe4663fe467c8f6388a18",
+    "kernel_bytes": 44763648,
+    "kernel_sha256": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+    "layout": {
+      "avb_original_bytes": 44769280,
+      "header_version": 4,
+      "kernel_bytes": 44763648,
+      "kernel_offset": 4096,
+      "partition_bytes": 100663296,
+      "ramdisk_bytes": 0,
+      "remaining_bytes": 55824384,
+      "reserved_bytes": 69632,
+      "signature_size": 0
+    },
+    "packaged_partition": false,
+    "padding_bytes": 1536,
+    "sha256": "525d1d6babecfd532fba6fcf8208eba010cc0d5eb551c40441a6761269834e63",
+    "signature_verified": false
+  },
+  "release_allowed": false,
+  "required_clean_init_boot_sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+  "review_sha256": "f976407835b5294879b7514e4ab038370b4490de23396f5f8fecb2a7b2ec0abb",
+  "run": 51773071529,
+  "status": "REVIEW_REQUIRED",
+  "stock_boot_sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+  "stock_header_sha256": "980318c47e5c9f8718c28f1f2f498c860b1ccf87ec8fc6d9d594ce26e429f89f"
+}
