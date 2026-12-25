@@ -1,0 +1,359 @@
+{
+  "api": {
+    "qti_battery_charger_get_prop": {
+      "exports": [
+        "oplus_chg_v2.ko"
+      ],
+      "imports": [
+        "leds-qti-flash.ko"
+      ]
+    },
+    "qti_battery_charger_set_prop": {
+      "exports": [],
+      "imports": []
+    },
+    "register_hboost_event_notifier": {
+      "exports": [
+        "oplus_chg_v2.ko"
+      ],
+      "imports": [
+        "qcom-hv-haptics.ko",
+        "swr_haptics_dlkm.ko"
+      ]
+    },
+    "unregister_hboost_event_notifier": {
+      "exports": [
+        "oplus_chg_v2.ko"
+      ],
+      "imports": [
+        "qcom-hv-haptics.ko",
+        "swr_haptics_dlkm.ko"
+      ]
+    }
+  },
+  "boot_tested": false,
+  "exports": {
+    "added": 754,
+    "candidate": 17555,
+    "consumers": {
+      "LZ4_compress_HC": [],
+      "LZ4_compress_HC_continue": [],
+      "LZ4_compress_default": [],
+      "LZ4_compress_destSize": [],
+      "LZ4_compress_fast": [],
+      "LZ4_compress_fast_continue": [],
+      "LZ4_decompress_fast": [],
+      "LZ4_decompress_fast_continue": [],
+      "LZ4_decompress_fast_usingDict": [],
+      "LZ4_decompress_safe": [],
+      "LZ4_decompress_safe_continue": [],
+      "LZ4_decompress_safe_partial": [],
+      "LZ4_decompress_safe_usingDict": [],
+      "LZ4_loadDict": [],
+      "LZ4_loadDictHC": [],
+      "LZ4_resetStreamHC": [],
+      "LZ4_saveDict": [],
+      "LZ4_saveDictHC": [],
+      "LZ4_setStreamDecode": [],
+      "ZSTD_customCalloc": [],
+      "ZSTD_customFree": [],
+      "ZSTD_customMalloc": [],
+      "ZSTD_getErrorCode": [],
+      "ZSTD_getErrorName": [],
+      "ZSTD_isError": [],
+      "add_disk_randomness": [],
+      "sysctl_sched_base_slice": [],
+      "zstd_compress_cctx": [],
+      "zstd_compress_stream": [],
+      "zstd_compress_using_cdict": [],
+      "zstd_create_cctx_advanced": [],
+      "zstd_end_stream": [],
+      "zstd_flush_stream": [],
+      "zstd_free_cctx": [],
+      "zstd_get_error_code": [],
+      "zstd_get_frame_header": [],
+      "zstd_init_cctx": [],
+      "zstd_init_cstream": [],
+      "zstd_reset_cstream": []
+    },
+    "crc_differences": {
+      "LZ4_compress_HC": [
+        "0xddf86133",
+        "0x927798f2"
+      ],
+      "LZ4_compress_HC_continue": [
+        "0x38f7b6e0",
+        "0xf1e19247"
+      ],
+      "LZ4_compress_default": [
+        "0x4f4d78c5",
+        "0x1f46eb66"
+      ],
+      "LZ4_compress_destSize": [
+        "0x5bc92e85",
+        "0x4d49cdbd"
+      ],
+      "LZ4_compress_fast": [
+        "0x6004858d",
+        "0x768466b5"
+      ],
+      "LZ4_decompress_fast": [
+        "0x4c416eb9",
+        "0xc4e5f5ba"
+      ],
+      "LZ4_decompress_fast_continue": [
+        "0x389617b0",
+        "0x9f22f1ac"
+      ],
+      "LZ4_decompress_fast_usingDict": [
+        "0xb78debe3",
+        "0x22a05c45"
+      ],
+      "LZ4_decompress_safe": [
+        "0xc7c1107a",
+        "0xcaacb0bf"
+      ],
+      "LZ4_decompress_safe_continue": [
+        "0x8a47043d",
+        "0x475a734c"
+      ],
+      "LZ4_decompress_safe_partial": [
+        "0x15bed7a5",
+        "0x3daaefd8"
+      ],
+      "LZ4_decompress_safe_usingDict": [
+        "0x8b0088d1",
+        "0x4f22a3de"
+      ],
+      "LZ4_loadDict": [
+        "0x749849d8",
+        "0xfb35b0d5"
+      ],
+      "LZ4_loadDictHC": [
+        "0x93ff008c",
+        "0x5bc8d85e"
+      ],
+      "LZ4_saveDict": [
+        "0x635ff76d",
+        "0x83ed0f76"
+      ],
+      "LZ4_saveDictHC": [
+        "0x9cef495b",
+        "0xb3f4c597"
+      ],
+      "LZ4_setStreamDecode": [
+        "0x3b321462",
+        "0xab7b3309"
+      ],
+      "ZSTD_getErrorCode": [
+        "0x97e19906",
+        "0x2cd28c56"
+      ],
+      "ZSTD_getErrorName": [
+        "0xca500464",
+        "0xf6ecc31d"
+      ],
+      "ZSTD_isError": [
+        "0xc6250576",
+        "0xb08bea7f"
+      ],
+      "add_disk_randomness": [
+        "0x9626c97",
+        "0xf6e7347d"
+      ],
+      "sysctl_sched_base_slice": [
+        "0xc8eb9e9e",
+        "0xb874bc16"
+      ],
+      "zstd_compress_cctx": [
+        "0xf2628676",
+        "0xf6bc406f"
+      ],
+      "zstd_compress_stream": [
+        "0xffc4f200",
+        "0xf320baec"
+      ],
+      "zstd_compress_using_cdict": [
+        "0xe210316b",
+        "0xf158663f"
+      ],
+      "zstd_create_cctx_advanced": [
+        "0x556d59f5",
+        "0xbb43688a"
+      ],
+      "zstd_end_stream": [
+        "0xd333b64",
+        "0x6af6373f"
+      ],
+      "zstd_flush_stream": [
+        "0xdad1fc3f",
+        "0x9c3f654f"
+      ],
+      "zstd_free_cctx": [
+        "0xeafdafcc",
+        "0x11ed0663"
+      ],
+      "zstd_get_error_code": [
+        "0x608d0267",
+        "0xe028b4b3"
+      ],
+      "zstd_get_frame_header": [
+        "0x46451cee",
+        "0x133c7429"
+      ],
+      "zstd_init_cctx": [
+        "0xa84b15d",
+        "0x2b56d1e8"
+      ],
+      "zstd_init_cstream": [
+        "0xc078d22c",
+        "0xb96cdc14"
+      ],
+      "zstd_reset_cstream": [
+        "0x39d95ca4",
+        "0x1f7e925"
+      ]
+    },
+    "missing": [
+      "LZ4_compress_fast_continue",
+      "LZ4_resetStreamHC",
+      "ZSTD_customCalloc",
+      "ZSTD_customFree",
+      "ZSTD_customMalloc"
+    ],
+    "stock": 16806
+  },
+  "module_mapping": {
+    "changed/api": 1,
+    "changed/composite": 3,
+    "changed/dependency": 1,
+    "changed/direct_candidate": 302,
+    "changed/directory": 11,
+    "changed/related": 15,
+    "changed/selects": 6,
+    "unchanged/direct_candidate": 93,
+    "unchanged/menu_or_dependency": 4
+  },
+  "release_allowed": false,
+  "runtime_provider": null,
+  "runtime_writeback": null,
+  "split": {
+    "all": {
+      "changed": 585,
+      "count": 593,
+      "inspected_names": 585,
+      "invalid": 504
+    },
+    "early": {
+      "changed": 393,
+      "count": 399,
+      "inspected_names": 393,
+      "invalid": 331
+    },
+    "early_closure": {
+      "changed": 121,
+      "count": 125,
+      "inspected_names": 121,
+      "invalid": 97
+    },
+    "system_dlkm": {
+      "changed": 95,
+      "count": 95,
+      "inspected_names": 95,
+      "invalid": 81
+    },
+    "vendor_dlkm": {
+      "changed": 490,
+      "count": 498,
+      "inspected_names": 490,
+      "invalid": 423
+    }
+  },
+  "stock_builtins": [
+    "DM_SNAPSHOT",
+    "DM_USER",
+    "BLK_DEV_DM",
+    "DM_DEFAULT_KEY",
+    "DM_CRYPT",
+    "DM_VERITY",
+    "EROFS_FS",
+    "F2FS_FS",
+    "F2FS_FS_COMPRESSION",
+    "SWAP",
+    "PREEMPT",
+    "PM_SLEEP",
+    "PSI",
+    "ARM64_4K_PAGES",
+    "SECURITY_SELINUX",
+    "NETFILTER_XT_TARGET_HL",
+    "SND_USB_AUDIO",
+    "USB_XHCI_HCD",
+    "MODULE_SIG_PROTECT",
+    "MODULE_ALLOW_BTF_MISMATCH"
+  ],
+  "type_mentions": {
+    "struct ZSTD_CCtx_params_s": [],
+    "struct ZSTD_CCtx_s": [],
+    "struct ZSTD_CDict_s": [],
+    "struct ZSTD_DCtx_s": [],
+    "struct ZSTD_DDict_s": [],
+    "struct compat_getdents_callback": [],
+    "struct compat_readdir_callback": [],
+    "struct getdents_callback64": [],
+    "struct mb_cache": [],
+    "struct rate_sample": [],
+    "struct sched_entity": [
+      "minidump.ko",
+      "sched-walt.ko"
+    ],
+    "struct tcp_bbr_info": [],
+    "struct tcp_sock": [],
+    "struct thermal_governor": [],
+    "struct thermal_zone_device": [
+      "bcl_pmic5.ko",
+      "bcl_soc.ko",
+      "horae_shell_temp.ko",
+      "hwmon.ko",
+      "oplus_bsp_cs_press_f71.ko",
+      "oplus_bsp_tp_common.ko",
+      "oplus_bsp_tp_custom.ko",
+      "oplus_bsp_tp_focal_common.ko",
+      "oplus_bsp_tp_ft3518.ko",
+      "oplus_bsp_tp_ft3658u_spi.ko",
+      "oplus_bsp_tp_ft3681.ko",
+      "oplus_bsp_tp_ft3683g.ko",
+      "oplus_bsp_tp_ft8057p.ko",
+      "oplus_bsp_tp_goodix_comnon.ko",
+      "oplus_bsp_tp_gt9916.ko",
+      "oplus_bsp_tp_gt9966.ko",
+      "oplus_bsp_tp_ilitek7807s.ko",
+      "oplus_bsp_tp_ilitek_common.ko",
+      "oplus_bsp_tp_novatek_common.ko",
+      "oplus_bsp_tp_nt36528_noflash.ko",
+      "oplus_bsp_tp_nt36532_noflash.ko",
+      "oplus_bsp_tp_nt36536_noflash.ko",
+      "oplus_bsp_tp_nt36672c_noflash.ko",
+      "oplus_bsp_tp_syna_common.ko",
+      "oplus_bsp_tp_tcm_S3908.ko",
+      "oplus_bsp_tp_tcm_S3910.ko",
+      "oplus_bsp_tp_td4377_noflash.ko",
+      "oplus_chg_v2.ko",
+      "oplus_fan.ko",
+      "oplus_ipa_thermal.ko",
+      "qcom-spmi-adc5-gen3.ko",
+      "qcom-spmi-temp-alarm.ko",
+      "qcom_tsens.ko",
+      "qti_qmi_sensor_v2.ko",
+      "qti_thermal_vendor_hooks.ko",
+      "thermal_pa_adc.ko"
+    ],
+    "struct wakelock": [],
+    "union tcp_cc_info": []
+  },
+  "unchanged_wrappers": [
+    "CONFIG_6LOWPAN_NHC",
+    "CONFIG_IEEE802154_DRIVERS",
+    "CONFIG_PTP_1588_CLOCK_OPTIONAL",
+    "CONFIG_USB_NET_DRIVERS"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "actual_exports": 17555,
+  "boot_tested": false,
+  "checks": {
+    "actual_btf_matches_record": true,
+    "actual_dependencies_match_resolved": true,
+    "all_13_2_and_early": false,
+    "bakasu_343": true,
+    "builtin_paths_ok": true,
+    "config_ikconfig": true,
+    "config_modversions": true,
+    "config_no_stream_parser": true,
+    "config_requested_ipv6_nat": true,
+    "config_vpnhide": true,
+    "dodge_afdo_bytes": true,
+    "dodge_dependency_commits": true,
+    "dodge_required_config": true,
+    "dodge_required_ikconfig": true,
+    "dodge_series": true,
+    "dodge_source": true,
+    "early_swap_export_ok": true,
+    "ecs_binary_attested": true,
+    "ecs_version_and_features": true,
+    "embedded_config_byte_identical_to_build_config": true,
+    "exact_build_tools_files": true,
+    "exact_build_tools_revision": true,
+    "exact_clang_binaries": true,
+    "exact_clang_version": true,
+    "exact_compiler_invocation": true,
+    "exact_ecs_source": true,
+    "exact_rc2_build_config": false,
+    "exact_rc2_linked_exports": false,
+    "exact_rc2_selected_btf": true,
+    "gki_headers": true,
+    "individual_layouts": true,
+    "ipv6_nat_reporting_patch_not_present": true,
+    "lz4_exact_genksyms_lz4": true,
+    "lz4_exact_genksyms_lz4hc": true,
+    "lz4_exact_object_and_linked_CRCs": true,
+    "lz4_exact_sources_and_host_gate": true,
+    "lz4_host_semantics": true,
+    "lz4_no_new_private_references": true,
+    "lz4_port_contract": true,
+    "module_policy_and_dependencies": false,
+    "preflight_reproduced": true,
+    "prepared_source_manifest_recorded": true,
+    "raw_expected_only": true,
+    "recorded_clang_binary_hashes": true,
+    "resolved_afdo_profile": true,
+    "resolved_backend_revision": true,
+    "tty_xhci_gpl_crc": true,
+    "unique_zsmalloc": false,
+    "valid_linked_export_table": true,
+    "zs_gpl_crc_ok": true,
+    "zstd_exact_genksyms_zstd_common_module": true,
+    "zstd_exact_genksyms_zstd_compress_module": true,
+    "zstd_exact_genksyms_zstd_decompress_module": true,
+    "zstd_exact_object_and_linked_CRCs": true,
+    "zstd_exact_sources_and_host_gate": true,
+    "zstd_port_contract": true
+  },
+  "image_sha256": "73092123c9e7fb178ee01dcfd9aea3a5b516f7b232c5b856b3511744d44fb029",
+  "reference_run": 47328871879,
+  "release_allowed": false,
+  "rom": {
+    "gpl_crc_ok": true,
+    "legacy_only": {
+      "__tty_port_tty_hangup": {
+        "providers_13_1": {},
+        "vmlinux": null
+      },
+      "blk_mq_quiesce_queue_nowait": {
+        "providers_13_1": {},
+        "vmlinux": [
+          "0x76764e3a",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ]
+      },
+      "device_find_any_child": {
+        "providers_13_1": {},
+        "vmlinux": [
+          "0x69c5f8ab",
+          "vmlinux",
+          "EXPORT_SYMBOL_GPL"
+        ]
+      },
+      "mhi_prepare_for_transfer_autoqueue": {
+        "providers_13_1": {
+          "mhi.ko": "0x7a7314ac"
+        },
+        "vmlinux": null
+      }
+    },
+    "mandatory": {
+      "tty_port_tty_vhangup": [
+        "0x36ff3bc9",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_readl": [
+        "0xeeaa1680",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ],
+      "xhci_portsc_writel": [
+        "0x42986242",
+        "vmlinux",
+        "EXPORT_SYMBOL_GPL"
+      ]
+    },
+    "rom_codes": {
+      "13.1": 1,
+      "13.2": 2
+    },
+    "total": 17555,
+    "zs_duplicates": [
+      "zs_compact",
+      "zs_create_pool",
+      "zs_destroy_pool",
+      "zs_free",
+      "zs_get_total_pages",
+      "zs_huge_class_size",
+      "zs_lookup_class_index",
+      "zs_malloc",
+      "zs_map_object",
+      "zs_pool_stats",
+      "zs_unmap_object"
+    ]
+  },
+  "source_diagnostics": {
+    "actual_count": 45381,
+    "actual_revisions_sha256": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39",
+    "actual_sha256": "24ce267405f2e573b5973a2b82198d0b0141349485148881264f5ee0c18f4f4e",
+    "actual_top_level_sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070",
+    "matches_reference": false,
+    "policy": "diagnostic_only_not_a_fixed_source_gate",
+    "reference_count": 45412,
+    "reference_revisions_sha256": "f0c84e70748cc6f828a66c8a824a8c3335bba10ca747cbfb0aef22ce6833dea7",
+    "reference_sha256": "6a24a5a32e63d10aeb09ac5546546f0768e57769bceb2cc4842bdfea574a0c12",
+    "reference_top_level_sha256": "9d07ab941b5485557aa1f112ee5df252b52fa544b599283e276a40d7867a0ed2"
+  },
+  "status": "REVIEW_REQUIRED"
+}

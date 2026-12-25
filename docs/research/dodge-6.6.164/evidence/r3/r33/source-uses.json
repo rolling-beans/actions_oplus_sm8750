@@ -1,0 +1,298 @@
+{
+  "CONFIG_ARCH_KERA": [],
+  "CONFIG_ARCH_SUN": [
+    "drivers/remoteproc/qcom_spss.c"
+  ],
+  "CONFIG_ARCH_TUNA": [],
+  "CONFIG_ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT": [
+    "drivers/iommu/arm/arm-smmu/arm-smmu.c"
+  ],
+  "CONFIG_AS_VERSION": [],
+  "CONFIG_AW_HAPTIC": [],
+  "CONFIG_CC_VERSION_TEXT": [
+    "include/linux/compiler-version.h",
+    "tools/include/linux/kconfig.h"
+  ],
+  "CONFIG_CFG80211_DEFAULT_PS": [
+    "net/wireless/core.c"
+  ],
+  "CONFIG_CFG80211_REQUIRE_SIGNED_REGDB": [
+    "net/wireless/reg.c"
+  ],
+  "CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS": [
+    "net/wireless/reg.c"
+  ],
+  "CONFIG_CLANG_VERSION": [
+    "arch/arm/include/asm/current.h",
+    "arch/powerpc/include/asm/inst.h",
+    "arch/riscv/include/asm/ftrace.h",
+    "include/linux/compiler-clang.h"
+  ],
+  "CONFIG_CMDLINE": [
+    "arch/arm/kernel/atags_parse.c",
+    "arch/arm64/kernel/idreg-override.c",
+    "arch/arm64/kernel/pi/kaslr_early.c",
+    "arch/hexagon/kernel/setup.c",
+    "arch/loongarch/kernel/relocate.c",
+    "arch/loongarch/kernel/setup.c",
+    "arch/mips/kernel/relocate.c",
+    "arch/mips/kernel/setup.c",
+    "arch/mips/pic32/pic32mzda/early_console.c",
+    "arch/mips/pic32/pic32mzda/init.c",
+    "arch/nios2/kernel/setup.c",
+    "arch/powerpc/kernel/prom_init.c",
+    "arch/riscv/kernel/pi/cmdline_early.c",
+    "arch/riscv/kernel/setup.c",
+    "arch/sh/kernel/setup.c",
+    "arch/sparc/prom/bootstr_64.c",
+    "arch/x86/kernel/setup.c",
+    "arch/xtensa/kernel/setup.c",
+    "drivers/firmware/efi/libstub/efi-stub.c",
+    "drivers/firmware/efi/libstub/x86-stub.c",
+    "drivers/of/fdt.c",
+    "include/linux/of_fdt.h"
+  ],
+  "CONFIG_DRM_DISPLAY_DP_HELPER": [],
+  "CONFIG_GENERIC_TRACER": [],
+  "CONFIG_GUNYAH_DRIVERS": [],
+  "CONFIG_HEADERS_INSTALL": [],
+  "CONFIG_IOMMU_IO_PGTABLE_FAST": [
+    "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+    "drivers/iommu/arm/arm-smmu/arm-smmu.c",
+    "drivers/iommu/iommu-logger.c",
+    "drivers/iommu/qcom-dma-iommu-generic.h",
+    "drivers/iommu/qcom-iommu-debug-user.c",
+    "drivers/iommu/qcom-iommu-util.c",
+    "include/linux/dma-mapping-fast.h",
+    "include/linux/io-pgtable-fast.h",
+    "include/linux/qcom-io-pgtable.h"
+  ],
+  "CONFIG_IPC_LOG_MINIDUMP_BUFFERS": [
+    "kernel/trace/ipc_logging.c"
+  ],
+  "CONFIG_LLD_VERSION": [],
+  "CONFIG_LOCALVERSION": [],
+  "CONFIG_LOCALVERSION_AUTO": [],
+  "CONFIG_LSM": [
+    "include/linux/lsm_hooks.h",
+    "samples/landlock/sandboxer.c",
+    "security/security.c"
+  ],
+  "CONFIG_LTO_NONE": [],
+  "CONFIG_MAC80211_RC_DEFAULT": [
+    "net/mac80211/rate.c"
+  ],
+  "CONFIG_MHI_BUS_MISC": [
+    "drivers/bus/mhi/host/misc.h",
+    "include/linux/mhi_misc.h"
+  ],
+  "CONFIG_MINIDUMP_MAX_ENTRIES": [
+    "drivers/soc/qcom/msm_minidump.c"
+  ],
+  "CONFIG_MODULE_SCMVERSION": [],
+  "CONFIG_MSM_SYSSTATS_STUB_NONEXPORTED_SYMBOLS": [
+    "kernel/msm_sysstats.c"
+  ],
+  "CONFIG_NL80211_TESTMODE": [
+    "drivers/net/wireless/ath/ath10k/debug.c",
+    "drivers/net/wireless/ath/ath10k/testmode.h",
+    "drivers/net/wireless/ath/ath11k/core.h",
+    "drivers/net/wireless/ath/ath11k/testmode.h",
+    "drivers/net/wireless/ath/ath6kl/testmode.h",
+    "drivers/net/wireless/ath/wcn36xx/testmode.h",
+    "drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+    "drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c",
+    "drivers/net/wireless/intel/iwlwifi/mvm/mvm.h",
+    "drivers/net/wireless/intel/iwlwifi/mvm/quota.c",
+    "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+    "drivers/net/wireless/mediatek/mt76/dma.c",
+    "drivers/net/wireless/mediatek/mt76/eeprom.c",
+    "drivers/net/wireless/mediatek/mt76/mac80211.c",
+    "drivers/net/wireless/mediatek/mt76/mt76.h",
+    "drivers/net/wireless/mediatek/mt76/mt7615/init.c",
+    "drivers/net/wireless/mediatek/mt76/mt7615/mac.c",
+    "drivers/net/wireless/mediatek/mt76/mt7615/main.c",
+    "drivers/net/wireless/mediatek/mt76/mt7615/mt7615.h",
+    "drivers/net/wireless/mediatek/mt76/mt7915/init.c",
+    "drivers/net/wireless/mediatek/mt76/mt7915/mac.c",
+    "drivers/net/wireless/mediatek/mt76/mt7915/main.c",
+    "drivers/net/wireless/mediatek/mt76/mt7915/mcu.c",
+    "drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h",
+    "drivers/net/wireless/mediatek/mt76/tx.c",
+    "drivers/net/wireless/virtual/mac80211_hwsim.c",
+    "include/net/cfg80211.h",
+    "include/net/mac80211.h",
+    "net/mac80211/cfg.c",
+    "net/wireless/nl80211.c",
+    "net/wireless/rdev-ops.h",
+    "net/wireless/trace.h"
+  ],
+  "CONFIG_OPLUS_ADSP_CHARGER": [],
+  "CONFIG_OPLUS_AUDIO_SWITCH_GLINK": [],
+  "CONFIG_OPLUS_CALL_MODE_SUPPORT": [],
+  "CONFIG_OPLUS_CHARGER": [],
+  "CONFIG_OPLUS_CHARGER_MAXIM": [],
+  "CONFIG_OPLUS_CHECK_CHARGERID_VOLT": [],
+  "CONFIG_OPLUS_CHG_ADSP_VOOCPHY": [],
+  "CONFIG_OPLUS_CHG_AP_VOOCPHY": [],
+  "CONFIG_OPLUS_CHG_DRM_PANEL_NOTIFY": [],
+  "CONFIG_OPLUS_CHG_IC_DEBUG": [],
+  "CONFIG_OPLUS_CHG_MMS_DEBUG": [],
+  "CONFIG_OPLUS_CHG_VOOCPHY": [],
+  "CONFIG_OPLUS_CHG_VOOCPHY_CHGLIB": [],
+  "CONFIG_OPLUS_CHIP_SOC_NODE": [],
+  "CONFIG_OPLUS_GAUGE_BQ27Z561": [],
+  "CONFIG_OPLUS_GAUGE_MPC7022": [],
+  "CONFIG_OPLUS_GAUGE_NFG8011B": [],
+  "CONFIG_OPLUS_GAUGE_SN28Z729": [],
+  "CONFIG_OPLUS_PHY_SC8547D": [],
+  "CONFIG_OPLUS_POGOPIN_FUNCTION": [
+    "drivers/tty/serial/msm_geni_serial.c"
+  ],
+  "CONFIG_OPLUS_QCOM_UFS_DRIVER": [],
+  "CONFIG_OPLUS_RTC_DET_SUPPORT": [],
+  "CONFIG_OPLUS_SC7637_LEVEL_SHIFT": [],
+  "CONFIG_OPLUS_SHIP_MODE_SUPPORT": [],
+  "CONFIG_OPLUS_SMART_CHARGER_SUPPORT": [],
+  "CONFIG_OPLUS_STATE_RETENTION": [],
+  "CONFIG_OPLUS_SY6603_BATT_BAL": [],
+  "CONFIG_OPLUS_SYSTEM_KERNEL_QCOM": [],
+  "CONFIG_OPLUS_TPS6128XD_CHARGER": [],
+  "CONFIG_OPLUS_UFCS_SC8547A": [],
+  "CONFIG_OPLUS_VOOCPHY_SC8517": [],
+  "CONFIG_OPLUS_VOOCPHY_SLAVE_SC8547": [],
+  "CONFIG_OPLUS_WIRELESS_NU1669": [],
+  "CONFIG_OPLUS_WIRELESS_PEN_CPS8601": [],
+  "CONFIG_OPLUS_WIRELESS_SC96257": [],
+  "CONFIG_PDR_INDICATION_NOTIF_TIMEOUT": [
+    "drivers/soc/qcom/pdr_interface.c"
+  ],
+  "CONFIG_PM_WAKELOCKS_LIMIT": [
+    "kernel/power/wakelock.c"
+  ],
+  "CONFIG_POWER_RESET_QCOM_DOWNLOAD_MODE_DEFAULT": [
+    "drivers/power/reset/qcom-dload-mode.c"
+  ],
+  "CONFIG_QCOM_DMABUF_HEAPS_CARVEOUT": [
+    "drivers/dma-buf/heaps/qcom_carveout_heap.h"
+  ],
+  "CONFIG_QCOM_DMABUF_HEAPS_CMA": [
+    "drivers/dma-buf/heaps/qcom_cma_heap.h"
+  ],
+  "CONFIG_QCOM_DMABUF_HEAPS_PAGE_POOL_REFILL": [
+    "drivers/dma-buf/heaps/qcom_system_heap.c"
+  ],
+  "CONFIG_QCOM_DMABUF_HEAPS_SYSTEM": [
+    "drivers/dma-buf/heaps/qcom_system_heap.h"
+  ],
+  "CONFIG_QCOM_DMABUF_HEAPS_SYSTEM_SECURE": [
+    "drivers/dma-buf/heaps/qcom_secure_system_heap.h"
+  ],
+  "CONFIG_QCOM_FORCE_WDOG_BITE_ON_PANIC": [
+    "include/soc/qcom/watchdog.h"
+  ],
+  "CONFIG_QCOM_IRQ_STAT": [
+    "drivers/soc/qcom/qcom_wdt_core.c"
+  ],
+  "CONFIG_QCOM_MEM_BUF_DEV_GH": [
+    "drivers/soc/qcom/mem_buf/mem-buf-dev.h"
+  ],
+  "CONFIG_QCOM_MEM_BUF_GH": [
+    "drivers/soc/qcom/mem_buf/mem-buf-gh.h"
+  ],
+  "CONFIG_QCOM_MINIDUMP_FTRACE": [
+    "drivers/soc/qcom/minidump_log.c"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PANIC_CPUFREQ_INFO": [
+    "drivers/soc/qcom/minidump_log.c"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PANIC_CPU_CONTEXT": [
+    "drivers/soc/qcom/minidump_log.c"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PANIC_DUMP": [
+    "drivers/soc/qcom/minidump_log.c",
+    "drivers/soc/qcom/qcom_wdt_core.c",
+    "include/soc/qcom/minidump.h"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PANIC_KTASK_STACK": [
+    "drivers/soc/qcom/minidump_log.c"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PANIC_MEMORY_INFO": [
+    "drivers/soc/qcom/minidump_memory.h"
+  ],
+  "CONFIG_QCOM_MINIDUMP_PSTORE": [
+    "drivers/soc/qcom/minidump_log.c"
+  ],
+  "CONFIG_QCOM_PANIC_ON_NOTIF_TIMEOUT": [
+    "drivers/remoteproc/qcom_common.c",
+    "drivers/remoteproc/qcom_sysmon.c"
+  ],
+  "CONFIG_QCOM_PANIC_ON_PDR_NOTIF_TIMEOUT": [
+    "drivers/soc/qcom/pdr_interface.c"
+  ],
+  "CONFIG_QCOM_RPMH_TIMEOUT": [
+    "drivers/soc/qcom/crm-v2.c",
+    "drivers/soc/qcom/crm.c",
+    "drivers/soc/qcom/rpmh.c"
+  ],
+  "CONFIG_QCOM_RPROC_BOTH_DUMPS": [
+    "drivers/remoteproc/qcom_common.c"
+  ],
+  "CONFIG_QCOM_SI_CORE_WQ": [
+    "drivers/firmware/qcom/si_core/si_core.h",
+    "drivers/firmware/qcom/si_core/si_core_async.c"
+  ],
+  "CONFIG_QCOM_VM_ALIVE_LOG_DUMPER": [
+    "drivers/soc/qcom/dmesg_dumper.c"
+  ],
+  "CONFIG_QCOM_WATCHDOG_BARK_TIME": [
+    "include/soc/qcom/watchdog.h"
+  ],
+  "CONFIG_QCOM_WATCHDOG_IPI_PING": [
+    "include/soc/qcom/watchdog.h"
+  ],
+  "CONFIG_QCOM_WATCHDOG_PET_TIME": [
+    "include/soc/qcom/watchdog.h"
+  ],
+  "CONFIG_QCOM_WATCHDOG_WAKEUP_ENABLE": [
+    "include/soc/qcom/watchdog.h"
+  ],
+  "CONFIG_QRTR_NODE_ID": [
+    "net/qrtr/af_qrtr.c"
+  ],
+  "CONFIG_QRTR_WAKEUP_MS": [
+    "net/qrtr/af_qrtr.c"
+  ],
+  "CONFIG_QTEE_SHM_BRIDGE": [],
+  "CONFIG_RPROC_SSR_NOTIF_TIMEOUT": [
+    "drivers/remoteproc/qcom_common.c"
+  ],
+  "CONFIG_RPROC_SYSMON_NOTIF_TIMEOUT": [
+    "drivers/remoteproc/qcom_sysmon.c"
+  ],
+  "CONFIG_RPROC_SYSMON_SHUTDOWN_NOTIF_TIMEOUT": [
+    "drivers/remoteproc/qcom_sysmon.c"
+  ],
+  "CONFIG_RUST_IS_AVAILABLE": [],
+  "CONFIG_SIH_HAPTIC": [],
+  "CONFIG_SPS_SUPPORT_NDP_BAM": [
+    "drivers/soc/qcom/sps/bam.c",
+    "drivers/soc/qcom/sps/sps_dma.c"
+  ],
+  "CONFIG_UFSFEATURE": [
+    "drivers/ufs/host/ufs-qcom.c",
+    "drivers/ufs/host/ufs-qcom.h"
+  ],
+  "CONFIG_UFSHID": [
+    "drivers/ufs/host/ufsfeature.c",
+    "drivers/ufs/host/ufsfeature.h"
+  ],
+  "CONFIG_UFSHID_POC": [
+    "drivers/ufs/host/ufshid.c",
+    "drivers/ufs/host/ufshid.h"
+  ],
+  "CONFIG_ZRAM_WRITEBACK": [
+    "drivers/block/zram/zram_drv.c",
+    "drivers/block/zram/zram_drv.h"
+  ]
+}

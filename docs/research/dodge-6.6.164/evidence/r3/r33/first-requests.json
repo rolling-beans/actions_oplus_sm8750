@@ -1,0 +1,91 @@
+{
+  "6lowpan.ko": {
+    "already_in_early_set": [],
+    "closure_import_names": 29,
+    "dependencies": [],
+    "files": {
+      "6lowpan.ko": "0b7a8bd5eeb44f8f944e319da582c40467d7c60668162f88eba9e59575e4549d"
+    },
+    "missing_namespaces": [],
+    "namespaced": {},
+    "problems": {
+      "direct": [],
+      "indirect": [],
+      "missing": [],
+      "overlap": [],
+      "wrong": []
+    },
+    "request_imports": 29,
+    "restrictions": {
+      "no_rom_key": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      },
+      "system_trusted": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      }
+    },
+    "runtime_result": null,
+    "static_clear_both_hypotheses": true
+  },
+  "msm_sysstats.ko": {
+    "already_in_early_set": [
+      "gh_arm_drv.ko",
+      "gh_dbl.ko",
+      "gh_msgq.ko",
+      "gh_rm_drv.ko",
+      "mem_buf_dev.ko",
+      "msm_dma_iommu_mapping.ko",
+      "qcom-scm.ko",
+      "qcom_dma_heaps.ko",
+      "secure_buffer.ko"
+    ],
+    "closure_import_names": 298,
+    "dependencies": [
+      "gh_arm_drv.ko",
+      "gh_dbl.ko",
+      "gh_msgq.ko",
+      "gh_rm_drv.ko",
+      "mem_buf_dev.ko",
+      "msm_dma_iommu_mapping.ko",
+      "qcom-scm.ko",
+      "qcom_dma_heaps.ko",
+      "secure_buffer.ko"
+    ],
+    "files": {
+      "gh_arm_drv.ko": "21fe138dced38017c38dcfe3a8e6bdfb6dc493b3d398d66aff2df4c1fa05b9ae",
+      "gh_dbl.ko": "e3a43c201d7fdf2f31e0a3975c03609df78b9f8b1dfe4803f435ea37fbf07108",
+      "gh_msgq.ko": "c018c6aa246be177c6f5fce0a76bc8d2a16bf2e3a1eb89851272d877443617d4",
+      "gh_rm_drv.ko": "55128c601a6110c5fa127c119b071f1891368d033303381280d4148a38a97ffb",
+      "mem_buf_dev.ko": "1c83464551afaffb0da138d6c912ddf71449510f6bf078d498d9ec425220a7b1",
+      "msm_dma_iommu_mapping.ko": "975e0440ac1de19024b772409e111361f0e96d2fea2ccbabe08c1970c631a127",
+      "msm_sysstats.ko": "ad13b7e8e442fcbceac52f2d6b8bcce345bee8771509653e1df79aab66cf031f",
+      "qcom-scm.ko": "0e267a2bb063561e685ebb281387e99d7e671d05baf4da99385cf2d438fc9433",
+      "qcom_dma_heaps.ko": "ca1c30f78a4c1cfee60fb2d436a2f1d88d5debbfc3ebde56f3d3e56b4fb9af29",
+      "secure_buffer.ko": "3c55b2734420506673888d592bdb7ec0169f509d787c175f8c023edb212cbd82"
+    },
+    "missing_namespaces": [],
+    "namespaced": {},
+    "problems": {
+      "direct": [],
+      "indirect": [],
+      "missing": [],
+      "overlap": [],
+      "wrong": []
+    },
+    "request_imports": 47,
+    "restrictions": {
+      "no_rom_key": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      },
+      "system_trusted": {
+        "restricted_exports": [],
+        "restricted_imports": []
+      }
+    },
+    "runtime_result": null,
+    "static_clear_both_hypotheses": true
+  }
+}

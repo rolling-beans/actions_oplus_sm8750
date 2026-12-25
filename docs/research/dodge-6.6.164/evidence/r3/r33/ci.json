@@ -1,0 +1,858 @@
+{
+  "run": {
+    "repo": "rolling-beans/actions_oplus_sm8750",
+    "id": 51726044923,
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/51726044923",
+    "number": 351,
+    "workflow": ".github/workflows/Build Kernel AOSP.yml",
+    "workflow_id": 359056441,
+    "branch": "migration/dodge-6.6.164-r2",
+    "head_sha": "ee7c5dc0565e3a2efefae32fe7ad728fa81e12f3",
+    "head_tree": "be7588d4fd48e9d3b0a96cfce0b5ab52a428d554",
+    "title": "ReSukiSU Dodge 6.6.164 · 250 Hz · diagnostics only",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-25T04:40:10Z",
+    "updated_at": "2026-12-25T05:17:18Z",
+    "conclusion": "failure"
+  },
+  "job": {
+    "id": 159903828086,
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/51726044923/job/159903828086",
+    "started_at": "2026-12-25T04:40:19Z",
+    "completed_at": "2026-12-25T05:17:18Z",
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-25T04:40:20Z",
+        "completed_at": "2026-12-25T04:40:21Z"
+      },
+      {
+        "name": "📥 Checkout CI patch helpers",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-25T04:40:21Z",
+        "completed_at": "2026-12-25T04:40:22Z"
+      },
+      {
+        "name": "Check reviewed dependency profile",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-25T04:40:22Z",
+        "completed_at": "2026-12-25T04:40:25Z"
+      },
+      {
+        "name": "Require CI 343 selections and pin all six dependency revisions for R2",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-25T04:40:25Z",
+        "completed_at": "2026-12-25T04:40:26Z"
+      },
+      {
+        "name": "🧠 Add swap space (for LTO link)",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-25T04:40:26Z",
+        "completed_at": "2026-12-25T04:40:26Z"
+      },
+      {
+        "name": "Install dependencies & Init Source",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-25T04:40:26Z",
+        "completed_at": "2026-12-25T04:44:53Z"
+      },
+      {
+        "name": "Build & Install pinned ccache-ECS",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-25T04:44:53Z",
+        "completed_at": "2026-12-25T04:48:44Z"
+      },
+      {
+        "name": "Configure CCache Directory",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-25T04:48:44Z",
+        "completed_at": "2026-12-25T04:48:44Z"
+      },
+      {
+        "name": "Init and Config CCache",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-25T04:48:44Z",
+        "completed_at": "2026-12-25T04:48:44Z"
+      },
+      {
+        "name": "⚡ Setup ReSukiSU",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-25T04:48:44Z",
+        "completed_at": "2026-12-25T04:48:49Z"
+      },
+      {
+        "name": "🔧 ReSukiSU policydb.len — apply or verify upstream",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-25T04:48:49Z",
+        "completed_at": "2026-12-25T04:48:49Z"
+      },
+      {
+        "name": "🔧 Setup Patches",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-25T04:48:49Z",
+        "completed_at": "2026-12-25T04:48:53Z"
+      },
+      {
+        "name": "📦 Apply SUSFS (ReSukiSU / SukiSU Ultra)",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-25T04:48:53Z",
+        "completed_at": "2026-12-25T04:48:53Z"
+      },
+      {
+        "name": "SUSFS — verify upstream kallsyms source",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-25T04:48:53Z",
+        "completed_at": "2026-12-25T04:48:53Z"
+      },
+      {
+        "name": "⚙️ Configure Kernel Options",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-25T04:48:53Z",
+        "completed_at": "2026-12-25T04:48:54Z"
+      },
+      {
+        "name": "⚡ Setup NoMount",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-25T04:48:54Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Prepare reviewed LZ4 1.10.0 / ZSTD 1.5.7 port baseline",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Keep crypto LZ4K and LZ4KD for ROM modules",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "⚙️ Configure Fengchi (HMBIRD)",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Prepare CPU Optimizations (Oryon SM8750)",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Apply Unicode Bypass Fix",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Apply BORE Scheduler",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Apply Memory & Scheduler Optimization Patches",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Apply NTSync Patch",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:55Z"
+      },
+      {
+        "name": "Add Droidspaces Support",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-25T04:48:55Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Add IP_SET + IPv6 NAT Support",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Add TTL/HL Target Support",
+        "conclusion": "success",
+        "number": 27,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "F2FS Optimizations",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Enable WireGuard",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Enable Full Netfilter",
+        "conclusion": "skipped",
+        "number": 30,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Enable LRNG v60",
+        "conclusion": "success",
+        "number": 31,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Enable Wakelock Blocker",
+        "conclusion": "success",
+        "number": 32,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Configure BBR & Brutal",
+        "conclusion": "success",
+        "number": 33,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Apply BBRv3",
+        "conclusion": "success",
+        "number": 34,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Configure LTO",
+        "conclusion": "success",
+        "number": 35,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Configure ADIOS IO",
+        "conclusion": "success",
+        "number": 36,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Configure Re-Kernel",
+        "conclusion": "success",
+        "number": 37,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:56Z"
+      },
+      {
+        "name": "Configure Baseband Guard",
+        "conclusion": "success",
+        "number": 38,
+        "started_at": "2026-12-25T04:48:56Z",
+        "completed_at": "2026-12-25T04:48:57Z"
+      },
+      {
+        "name": "📦 Add build name",
+        "conclusion": "success",
+        "number": 39,
+        "started_at": "2026-12-25T04:48:57Z",
+        "completed_at": "2026-12-25T04:48:57Z"
+      },
+      {
+        "name": "Integrate the CI 343 VPNHide Next revision",
+        "conclusion": "success",
+        "number": 40,
+        "started_at": "2026-12-25T04:48:57Z",
+        "completed_at": "2026-12-25T04:48:57Z"
+      },
+      {
+        "name": "Prepare and test ZSTD 1.6.0 kernel port",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-25T04:48:57Z",
+        "completed_at": "2026-12-25T04:49:42Z"
+      },
+      {
+        "name": "Prepare and test LZ4 1.11.1 kernel port",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-25T04:49:42Z",
+        "completed_at": "2026-12-25T04:50:31Z"
+      },
+      {
+        "name": "Record exact LZ4 source identity (includes assembly)",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-25T04:50:31Z",
+        "completed_at": "2026-12-25T04:50:31Z"
+      },
+      {
+        "name": "Record actual source and tool provenance",
+        "conclusion": "success",
+        "number": 44,
+        "started_at": "2026-12-25T04:50:31Z",
+        "completed_at": "2026-12-25T04:50:39Z"
+      },
+      {
+        "name": "🔨 Build Kernel",
+        "conclusion": "success",
+        "number": 45,
+        "started_at": "2026-12-25T04:50:39Z",
+        "completed_at": "2026-12-25T05:17:07Z"
+      },
+      {
+        "name": "Capture DLKM and vendor_boot evidence before library gates",
+        "conclusion": "success",
+        "number": 46,
+        "started_at": "2026-12-25T05:17:07Z",
+        "completed_at": "2026-12-25T05:17:08Z"
+      },
+      {
+        "name": "Verify actual linked kernel and embedded configuration",
+        "conclusion": "failure",
+        "number": 47,
+        "started_at": "2026-12-25T05:17:08Z",
+        "completed_at": "2026-12-25T05:17:10Z"
+      },
+      {
+        "name": "Dodge R3.3 post-link certificate and first request diagnostics",
+        "conclusion": "success",
+        "number": 48,
+        "started_at": "2026-12-25T05:17:10Z",
+        "completed_at": "2026-12-25T05:17:11Z"
+      },
+      {
+        "name": "SUSFS — verify linked kallsyms",
+        "conclusion": "success",
+        "number": 49,
+        "started_at": "2026-12-25T05:17:11Z",
+        "completed_at": "2026-12-25T05:17:13Z"
+      },
+      {
+        "name": "📋 Preserve resolved kernel config",
+        "conclusion": "success",
+        "number": 50,
+        "started_at": "2026-12-25T05:17:13Z",
+        "completed_at": "2026-12-25T05:17:16Z"
+      },
+      {
+        "name": "Post 📥 Checkout CI patch helpers",
+        "conclusion": "success",
+        "number": 100,
+        "started_at": "2026-12-25T05:17:16Z",
+        "completed_at": "2026-12-25T05:17:16Z"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success",
+        "number": 101,
+        "started_at": "2026-12-25T05:17:16Z",
+        "completed_at": "2026-12-25T05:17:16Z"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 17826767062,
+    "name": "dodge-6.6.164-r2-diagnostics-51726044923",
+    "bytes": 16537688,
+    "sha256": "497255f5787b2ead517f24ca90f9f4c8e3318eefb40da8e56f729ee6b2968911",
+    "created_at": "2026-12-25T05:17:15Z",
+    "expires_at": "2027-01-08T05:17:13Z",
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/51726044923/artifacts/17826767062",
+    "entries": {
+      "kout/.config": {
+        "size": 218184,
+        "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+      },
+      "resolved-kernel.config": {
+        "size": 218184,
+        "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+      },
+      "kernel-config-diagnostics.md": {
+        "size": 3309,
+        "sha256": "357eee7fd9c984619655b718035aa6edf4870baef87d94cf7ceb12eea1a6375f"
+      },
+      "autofdo-profile-summary.txt": {
+        "size": 36886891,
+        "sha256": "fc5778d4d193f23ddb59fccca1318518d20eaba516a4e1e451e2181b24c809c4"
+      },
+      "kout/autofdo-linker-args.log": {
+        "size": 1209,
+        "sha256": "356ef6bcdaefb5aa2d49a2d8503fe1266df2a0ed8bb6e8872ec1ba35610b58b0"
+      },
+      "kout/vmlinux.symvers": {
+        "size": 1086501,
+        "sha256": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135"
+      },
+      "kout/modules.builtin": {
+        "size": 23934,
+        "sha256": "fe82c33111a66b98fa6e48996449706f190da35502374da3e4c46e597de505b7"
+      },
+      "kout/modules.builtin.modinfo": {
+        "size": 166050,
+        "sha256": "c6bb01d394085f8fa626e84e6143c16b43145cdac11cf6fcc6504a1fc78b3570"
+      },
+      "kout/include/generated/gki_module_protected_exports.h": {
+        "size": 12648,
+        "sha256": "f8d74622e6caf129b2265b64fb6918fc7893b7e71174f1cfa8516b6fb92f9ceb"
+      },
+      "kout/include/generated/gki_module_unprotected.h": {
+        "size": 261,
+        "sha256": "f05a809950ba1917acb62bf160fb60af8ed69e7489cc1a8db5033a53d5d39b7b"
+      },
+      "kout/include/config/kernel.release": {
+        "size": 28,
+        "sha256": "9b1ac2f3c03436498c41ed209dc5cf2109fbb4ce1f514a4549a05ace983abd09"
+      },
+      "kernel-source-revision.txt": {
+        "size": 41,
+        "sha256": "eb1eece4df24577095a28fc18df9fbc125b62f49bb2b4442bc202e0fdfc5fe92"
+      },
+      "vpnhide-backend-revision.txt": {
+        "size": 41,
+        "sha256": "7249459d9d8dc6532d4908eb16959a42b9182d8ef6cd29a49c233e224b9e93a9"
+      },
+      "production-evidence/base-files.jsonl.gz": {
+        "size": 4002774,
+        "sha256": "a0b4d344fb5e9f6883da74f3e89688e029d2ee5e9f64a9d3f6de98fe82dc92f9"
+      },
+      "production-evidence/btf-delta.json": {
+        "size": 65,
+        "sha256": "91004ea2afe9dd63433e7cb5c6d394f6503c212c6355c8ee952969b9fb9aaf27"
+      },
+      "production-evidence/config-delta.json": {
+        "size": 1602,
+        "sha256": "a74a9e99db1dc7c7589ea434d064de19231fcf2dd1825439d706a681a5849d7a"
+      },
+      "production-evidence/dependencies.log": {
+        "size": 7331,
+        "sha256": "13c305f715eedd4e7aab0f5fc509f6d18ee673aa7e0dc25d87ed276f085f2aed"
+      },
+      "production-evidence/dependency-versions-final.json": {
+        "size": 8284,
+        "sha256": "ab8bdd135f740e3c289d8720873875a0a4908343654141563bc04b754ab0ad7b"
+      },
+      "production-evidence/dependency-versions.json": {
+        "size": 7222,
+        "sha256": "8be59814efb36d2a2dc978fc680828825ba69f6ffc965db9bfd9df3e59cfd5d0"
+      },
+      "production-evidence/diagnostic-review.json": {
+        "size": 1387,
+        "sha256": "ec76407829429cd940c528ffb1a3f5f135bf77b1e143482fdfae17b7654df6d2"
+      },
+      "production-evidence/dynamic-resolved.json": {
+        "size": 1334,
+        "sha256": "ac50a2d46161dfa1cb856ab83aabc81ad5ef34ea9a1e880da75eb694c645dab6"
+      },
+      "production-evidence/embedded.config": {
+        "size": 218184,
+        "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+      },
+      "production-evidence/exports-delta.json": {
+        "size": 75872,
+        "sha256": "61e98cdb55b5887a9a6e97135f075f460c82a939928f30bb376df7ffbe389b94"
+      },
+      "production-evidence/first-requests.json": {
+        "size": 2728,
+        "sha256": "dd9eab1a7d87247e7e2dccff63af10b89ec910f7cde5672705ef49f160bae638"
+      },
+      "production-evidence/image.sha256": {
+        "size": 93,
+        "sha256": "74acdc6b942adf1c9c9a9781dcd0836970322d179a4a86e85ffe4a94bc3669b4"
+      },
+      "production-evidence/kmi-13.1.json": {
+        "size": 1585,
+        "sha256": "1b504ab89fa1f78db4365b1fd64c1e37ca13dd6edc6efa5cfd859084284eb9f2"
+      },
+      "production-evidence/kmi-13.1.txt": {
+        "size": 343,
+        "sha256": "134b1ad084e169725a74e089ff3c2441f87e4f836f3ae19c0ca0f308be5f30df"
+      },
+      "production-evidence/kmi-13.2.json": {
+        "size": 1336,
+        "sha256": "f4ea7c256868e653e03dad561dfdc3c0f44f455eaaf92a29e6f5aa8dbdf70a84"
+      },
+      "production-evidence/kmi-13.2.txt": {
+        "size": 240,
+        "sha256": "3ecf39c8502e7ad2df48e7ace7cc831d75ca820d322d46abd7d49a0960afe672"
+      },
+      "production-evidence/linked-report.json": {
+        "size": 4489,
+        "sha256": "efcebbc73020c31c113e7e589ad1b0ae74bbed7a2d34b9114545a6451e6b74cf"
+      },
+      "production-evidence/module-review.json": {
+        "size": 3447,
+        "sha256": "540fe0721f95eb65e1213d40d8db672e779989e73eb7999b8d8a0a92402aa0c1"
+      },
+      "production-evidence/preflight.json": {
+        "size": 4284,
+        "sha256": "6ae495d22034dc2ef4d21fbb4a5d707d6b42d55b52ba59ac05cbe4e387758fe1"
+      },
+      "production-evidence/prepared-files.jsonl.gz": {
+        "size": 4059238,
+        "sha256": "8c604dc0759d44ee0a5248eeed543f89676c554d713a345a43f8c5746eb65b6d"
+      },
+      "production-evidence/prepared-manifest.json": {
+        "size": 116,
+        "sha256": "5e052ebb245a713dcfc383be32d1680c61448a9dd1a74088c469484cd0b1b114"
+      },
+      "production-evidence/rom-review.json": {
+        "size": 1256,
+        "sha256": "3d2e4df6bc036a3122a7f99a44512ea017166884a1974caa9ad94faafc194dd3"
+      },
+      "production-evidence/selection.json": {
+        "size": 782,
+        "sha256": "f93b08ed0e0951e80325176ff3efa0d914dd0a0c534e0ded5e7b386370700cf1"
+      },
+      "production-evidence/series.json": {
+        "size": 12271,
+        "sha256": "1a1a9c14d9657d9929e85776b2ec94e25b55028a54a0347839182d6f8f036f75"
+      },
+      "production-evidence/source-diagnostics.json": {
+        "size": 712,
+        "sha256": "9a0f5d111ce1f2c061d0efcf8d81e9f34888969a8ae8b75084e7485954f6e76f"
+      },
+      "production-evidence/source-merge.json": {
+        "size": 2379,
+        "sha256": "ab7e92b98dab8f8b687d60c3c92b65b9ced401b4d10fb2dc4c0c7cdb010453da"
+      },
+      "production-evidence/susfs-context.json": {
+        "size": 863,
+        "sha256": "2a7641c9b00195ceef28a2fe0083e80a43fe23611f7ec422b3e0094904a86103"
+      },
+      "production-evidence/susfs-dry-run.txt": {
+        "size": 3293,
+        "sha256": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4"
+      },
+      "production-evidence/susfs-apply.txt": {
+        "size": 3293,
+        "sha256": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97"
+      },
+      "production-evidence/susfs-patch.sha256": {
+        "size": 106,
+        "sha256": "b250351afea869ece5240da9a4bd555b59d2f2b7bf4df5979c6c47d0e3d5a1fe"
+      },
+      "production-evidence/trust-review.json": {
+        "size": 1967,
+        "sha256": "4bdb77902684f11c420f850d3d0eb340cfd5b98df0e52cfe2e8368137db39bc3"
+      },
+      "production-evidence/zram-provider.json": {
+        "size": 1289,
+        "sha256": "b2827e1625e1f2431e207cb57a01029534a0283caeedf82fe3b8ca8be38a8a58"
+      },
+      "experiment-evidence/btf-layouts.json": {
+        "size": 2354873,
+        "sha256": "c84390adca222838b10215f45150f2d667fc825599ca5f23d9187e9b85fd10d1"
+      },
+      "experiment-evidence/lz4-callers.json": {
+        "size": 2064,
+        "sha256": "5c8e933ce3d49ab922a2dddb7056dc1ae0bc64fbffaf79b0e1bf4014d7b6be75"
+      },
+      "experiment-evidence/lz4-host-build.log": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "experiment-evidence/lz4-host-tests.json": {
+        "size": 821,
+        "sha256": "4566c9ed112f8786078b4d342ae21067b4f031dc1ff273df802198236db60167"
+      },
+      "experiment-evidence/lz4-kmi/.lz4.o.cmd": {
+        "size": 27810,
+        "sha256": "aa7d00295668c0073eeda07210062b07826f93ebe24c64bf09981cd660efea78"
+      },
+      "experiment-evidence/lz4-kmi/.lz4hc.o.cmd": {
+        "size": 39933,
+        "sha256": "0605f04f6925d3cfe6f0c91e52b9d775014de5aebc45b3b3d6e32cf45ad3caa8"
+      },
+      "experiment-evidence/lz4-kmi/linked-report.json": {
+        "size": 958,
+        "sha256": "3f6750b7b9f6c115a007db797477b3c708ff924f43c230296799a48390744792"
+      },
+      "experiment-evidence/lz4-kmi/lz4.symtypes": {
+        "size": 3745,
+        "sha256": "c76f8b65c442440e579b70eb1e581403355722898c6dd524f4006453c243270f"
+      },
+      "experiment-evidence/lz4-kmi/lz4hc.symtypes": {
+        "size": 1722,
+        "sha256": "699ae9db214071bee097151dd246ac01269dd10f90d7efbebc89fc05799d5f2e"
+      },
+      "experiment-evidence/lz4-kmi/objects.log": {
+        "size": 669,
+        "sha256": "7c612e82b257347e0db1b9c22a21e8d6bc7ebb418396b1e62d9bd0c097c7cd24"
+      },
+      "experiment-evidence/lz4-kmi/prepare.log": {
+        "size": 662,
+        "sha256": "194de4f7bce7d128efb8968e3e526cedd7455fc39581bbe2ed25e696fcdd5afc"
+      },
+      "experiment-evidence/lz4-port.json": {
+        "size": 304,
+        "sha256": "c13f8282ce06d87e0a9b6eff7688beddd5432a063bdc007018c7ca351a19f798"
+      },
+      "experiment-evidence/lz4-source.json": {
+        "size": 1109,
+        "sha256": "31591c5d64ef310f234201a0b5ba019c2a2ddea0868bb237cc4eb2004e99369f"
+      },
+      "experiment-evidence/source-files.sha256": {
+        "size": 4616235,
+        "sha256": "9f3af65245cf13856fa73d9203ea1d761bc626920c890a3b4692fd9a216d7f31"
+      },
+      "experiment-evidence/source-revisions.txt": {
+        "size": 508,
+        "sha256": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39"
+      },
+      "experiment-evidence/source-top-level.sha256": {
+        "size": 248,
+        "sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070"
+      },
+      "experiment-evidence/susfs-kallsyms-linked.json": {
+        "size": 192,
+        "sha256": "8c504e360fd84a58efe9c1584e4dc785424540038d859b081c1ba30502569bb8"
+      },
+      "experiment-evidence/susfs-kallsyms-source.json": {
+        "size": 439,
+        "sha256": "0d564828c4f2e05752129e876ca5c0487e996c60f9d78ad42ad98ce276c31fd1"
+      },
+      "experiment-evidence/vmlinux.btf": {
+        "size": 7116294,
+        "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98"
+      },
+      "experiment-evidence/zstd-generator.log": {
+        "size": 99038,
+        "sha256": "2576a225cb6fc0e781fda26e50382fe5d6de7702987809fc0f5922f58247d7b5"
+      },
+      "experiment-evidence/zstd-host-tests.log": {
+        "size": 30872,
+        "sha256": "bbc1248d00efeff832831c8a1c6b3336721ab592fbd209789180db3cb0adee6f"
+      },
+      "experiment-evidence/zstd-host-tests.ok": {
+        "size": 41,
+        "sha256": "483194a39d8b8939e08c5e7e53d860abbdd0de78ea5377aba6111cba3acdc12a"
+      },
+      "experiment-evidence/zstd-kmi/.zstd_common_module.o.cmd": {
+        "size": 57639,
+        "sha256": "736c5b656b24014054bd8e32370a8eb80fb57114ec009c0d57da61e26e5359b1"
+      },
+      "experiment-evidence/zstd-kmi/.zstd_compress_module.o.cmd": {
+        "size": 59146,
+        "sha256": "2be0ece33c144bd5a28cda8014ea2fb550b16f63047398b300bac5e9f8810e41"
+      },
+      "experiment-evidence/zstd-kmi/.zstd_decompress_module.o.cmd": {
+        "size": 57275,
+        "sha256": "2b66918a72582d87a09c8a2c5a0dbc5c40a738ff43ee93143a78654f1ee9b0fa"
+      },
+      "experiment-evidence/zstd-kmi/linked-report.json": {
+        "size": 2257,
+        "sha256": "dc278c22b89e2e49b0eb999ab4ada976d1d8481036c82e1cf3343e925c6ae6ed"
+      },
+      "experiment-evidence/zstd-kmi/objects.log": {
+        "size": 745,
+        "sha256": "aee7e55f34bafbcf7ba924763b938d034a05d2349da8380e6f57bf18cb285ef7"
+      },
+      "experiment-evidence/zstd-kmi/prepare.log": {
+        "size": 15221,
+        "sha256": "c6ec0e4cc95a75ac362f93882df5872d347bd9d4484bcb2b0a501b44e3532053"
+      },
+      "experiment-evidence/zstd-kmi/zstd_common_module.symtypes": {
+        "size": 2391,
+        "sha256": "0503cca89198db59efb4d8a3e7dfdaa8d07544a53fd7d1203acf528f31f8c16d"
+      },
+      "experiment-evidence/zstd-kmi/zstd_compress_module.symtypes": {
+        "size": 17189,
+        "sha256": "5ec6339d4123d727089bcbf3e42802ec5edb1c2b89dae5a24ce0bacaf43423e9"
+      },
+      "experiment-evidence/zstd-kmi/zstd_decompress_module.symtypes": {
+        "size": 4743,
+        "sha256": "8dcc93167b447ab467ada1c5a3f52fc0479e5ee497b48f5b209d9b49e828a1c7"
+      },
+      "experiment-evidence/zstd-literal-capacity.log": {
+        "size": 50,
+        "sha256": "42bc64812b92ce9d87a25a33ee928ab64b67191d08b07e50df1488712e9cfd7b"
+      },
+      "experiment-evidence/zstd-port.json": {
+        "size": 1735,
+        "sha256": "c7e2fbabe8d00bc6995963e50568a248498b8f7532c983cf9038ef785772b816"
+      },
+      "clang-version.txt": {
+        "size": 345,
+        "sha256": "6b28403a86a3d8e8086fc524962446217683be4cc522f73e59d107cf70dce673"
+      },
+      "experiment-evidence/zstd-preflight.json": {
+        "size": 346,
+        "sha256": "050c22951d5458e33480bc6961c6d68efd9d8afb9291b5e4591b9b2a4707de76"
+      },
+      "clang-binaries.sha256": {
+        "size": 145,
+        "sha256": "aa25f4801cbe74fe8bdefcfab0d5b22eb82603140e257c0a67313d0e20ab1c13"
+      },
+      "clang-archive.sha256": {
+        "size": 92,
+        "sha256": "a94053a0dcef25be72cb6552e7004f5df35efb9307ee89921b021b36d24615ea"
+      },
+      "ccache-version.txt": {
+        "size": 571,
+        "sha256": "76a4ced098822dd887fca41e57a9c61d94bf560e839772cf78b6854b04e85815"
+      },
+      "ccache-binary.sha256": {
+        "size": 88,
+        "sha256": "1188b9f24d121257e1caca64c5d0f38e9c709b83297f3342a6765495ecbfe1d0"
+      },
+      "ccache-source-revision.txt": {
+        "size": 41,
+        "sha256": "c96437f8c36f6309bb927b9ae8178e3bfd5f7a4de93c1d3d9435c0534d8b4a06"
+      },
+      "compiler-invocation.txt": {
+        "size": 28,
+        "sha256": "4c0521f0a123650c86fac6b10af3ffc341d8b95c8f28ad9353130af6c457131c"
+      },
+      "build-tools-revision.txt": {
+        "size": 41,
+        "sha256": "774ffd0f62878273462265033af1769f1cc41d71300c29289c7ebe9174d0dc32"
+      },
+      "build-tools-files.sha256": {
+        "size": 3699,
+        "sha256": "a9b35077648240332dc9ac326173e9a1ab466affb53cf15798e20d811f1545f1"
+      },
+      "afdo-sha256.txt": {
+        "size": 65,
+        "sha256": "c01ede04dc3d238385f17c35e38a7cec4aacc42d7e6f3d241c4c5c2904e39e3b"
+      },
+      "tmp/kbuild.log": {
+        "size": 167933,
+        "sha256": "59d142e659bd6bb6f5b6b312d7e54a148be09f7c6ccc094c54d992051328a298"
+      }
+    }
+  },
+  "log_extract": {
+    "test_counts": [
+      13,
+      7,
+      13,
+      19,
+      24,
+      3,
+      14,
+      11,
+      5,
+      7,
+      32
+    ],
+    "ok_lines": 11,
+    "offsets": 206,
+    "fuzz": 0,
+    "archive_sha_in_log": true,
+    "genkey": true,
+    "exit_codes": [
+      1
+    ],
+    "diagnostic_line": "R3.3 REVIEW_REQUIRED {'complete_certificate_path': True, 'synchronous_requests': True, 'same_rom_and_btf': True, 'same_config_and_exports': True, 'same_strict_gate': True, 'unchanged_scope': True, 'linked_image': True} {}",
+    "steps_ok_skipped_failed": {
+      "success": 50,
+      "failure": 1,
+      "skipped": 1
+    },
+    "offsets_match_350": true,
+    "offsets_sha256": "b35681f13a076418568b8facc41f4909daf880587794c9a2e6d70d1688ef3039",
+    "fetch_head": [
+      "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+      "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+      "712c2cd5cdc1c35470b3142e46622c0a8decc7c4",
+      "79b0613b1469034890f89c55eca1f22691874e5b",
+      "1f0e3cc3aee75024821db84aff395f82d9d77195",
+      "434f141b6d22a773a163fa9c707b19b4d254d989",
+      "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+      "bb66b906b0c4e2be0682dd488ccbedfe50a183bf",
+      "4ee085a39e3c95e44c9cac7af040e83bf926e6fa",
+      "060d753ed9a088bfcc3f7408690eeaa591291d61",
+      "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "6022782536db4febb159e57a4efa957c1a3512ee",
+      "916e8e70b33317d469a41ee837e47317807815c8",
+      "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+    ],
+    "gate_error": "ValueError: production gate failed: exact_rc2_build_config, module_policy_and_dependencies, all_13_2_and_early, unique_zsmalloc, exact_rc2_linked_exports",
+    "afdo_and_thinlto_verified": true,
+    "susfs_kallsyms_linked_pass": true,
+    "config_reassignments": 29,
+    "ok_no_skip": 11,
+    "groups": [
+      "dependency_kmi",
+      "zstd_r2",
+      "lz4_r2",
+      "production_refresh",
+      "dependency_versions",
+      "susfs_kallsyms_verify",
+      "dodge_gate",
+      "dodge_r33",
+      "dodge_candidates",
+      "dodge_susfs",
+      "external_backend_tests"
+    ]
+  },
+  "comparison_350": {
+    "changed": [
+      "ccache-binary.sha256",
+      "ccache-version.txt",
+      "clang-archive.sha256",
+      "experiment-evidence/zstd-host-tests.log",
+      "experiment-evidence/zstd-kmi/prepare.log",
+      "production-evidence/dependencies.log",
+      "production-evidence/dependency-versions-final.json",
+      "production-evidence/dependency-versions.json",
+      "production-evidence/image.sha256",
+      "production-evidence/linked-report.json",
+      "production-evidence/preflight.json",
+      "tmp/kbuild.log"
+    ],
+    "missing": [],
+    "added": [
+      "production-evidence/diagnostic-review.json",
+      "production-evidence/first-requests.json",
+      "production-evidence/trust-review.json"
+    ]
+  },
+  "version_evidence": {
+    "ccache-binary.sha256": "2c586af059549b31aab4a8cf332e17e8c33061b1990e28118037ce9a9c1fada4",
+    "clang-archive.sha256": "f41df2a0ebb02c7eaf4afc9804fbfcde8ae71dda0da5427800b4effcf0dc886e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "release_allowed": false,
+  "boot_tested": false
+}

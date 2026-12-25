@@ -1,0 +1,100 @@
+{
+  "files": {
+    "system:/system/bin/hw/android.system.suspend-service": {
+      "bytes": 170232,
+      "operations": [
+        0,
+        1,
+        153,
+        164
+      ],
+      "sha256": "602cf543762c1c7edef6045a40a601eb9ba844ab880b60e7691b10dc0e3dae63",
+      "strings": {
+        "/sys/power/wake_lock": 29936,
+        "/sys/power/wake_unlock": 29957,
+        "enableAutosuspend": 27053,
+        "zygote_kwl": 29996
+      }
+    },
+    "system:/system/etc/init/hw/init.rc": {
+      "bytes": 58444,
+      "hits": [
+        12,
+        497,
+        498,
+        499,
+        500
+      ],
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "f0d5016b3068ad9b5e33c9123bc4cbcff5d2f6dcb9e4cda0c588564d6b60329a"
+    },
+    "system:/system/etc/init/hw/init.zygote32.rc": {
+      "bytes": 1048,
+      "hits": [
+        12
+      ],
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "136910f4fc5887f2af07190d34e034ba5c54c77e231b877bbb72bf0b910b4a45"
+    },
+    "system:/system/etc/init/hw/init.zygote64.rc": {
+      "bytes": 901,
+      "hits": [
+        12
+      ],
+      "operations": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "7be8fde03ec2cc4417aecf1a79163e0e4088fdff02ee6cd2426d02f91127e479"
+    },
+    "vendor:/bin/init.qcom.post_boot.sh": {
+      "bytes": 278066,
+      "hits": [
+        4646
+      ],
+      "operations": [
+        0,
+        2,
+        6
+      ],
+      "sha256": "7d1a93e4fedf24d35260db90b3779649a7a02a72b40fb77f90d773954705a369"
+    },
+    "vendor:/build.prop": {
+      "bytes": 13025,
+      "hits": [
+        304,
+        313
+      ],
+      "operations": [
+        0
+      ],
+      "sha256": "76ec7c8d8944c23f968b83ff7cb9357a3373b2ef644c4d6b6bd3e9b2a8505650"
+    }
+  },
+  "runtime_measured": false,
+  "scan": {
+    "odm": "a408600f40ab5e4cb3e96217fce422cdd4de926ea4ce6281266050713cba0a1d",
+    "product": "86a76d2c5908d4ee9bc1efac731e92d28359df7da1eec2665f9f9a07b0ed63ad",
+    "system": "6fcda08a30f65ec97b00d302fe8fac948e6f643af7fe32b993ae416c8871e551",
+    "system_ext": "13b575cf628b69a1570162d4bfecccc6c74e9dea0a1ea9a07f208a8196f258e0",
+    "vendor": "1caa2ed730fed76efbdbab530e7f4c740019304a68b7805377a559160f8a1b3c"
+  },
+  "vendor_guards": {
+    "revision_2_0": 4644,
+    "target_case_msm8996": 4558,
+    "target_property": 577,
+    "write_pwr_dbg": 4646
+  }
+}
