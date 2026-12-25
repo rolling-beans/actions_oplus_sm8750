@@ -1,0 +1,1 @@
+{"diagnostic_strings": 4, "executed": false, "init_sha256": "73775ffb5ba7d4993a897fff8535c1297f7e3b19d5b5428a26e4bff2e5ff19ba", "nodes_mode_uid_gid_major_minor": {"dev/console": ["0o20755", 0, 0, 5, 1], "dev/kmsg": ["0o20755", 0, 0, 1, 11], "dev/null": ["0o20755", 0, 0, 1, 3], "dev/urandom": ["0o20755", 0, 0, 1, 9]}}
