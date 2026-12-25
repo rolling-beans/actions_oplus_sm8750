@@ -186,7 +186,7 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py test_dodge_r33.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/docs/research/dodge-6.6.164/kmi/check_kmi.py
@@ -1219,6 +1219,10 @@ jobs:
           # a newly resolved dependency.
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/dodge_gate.py linked "$W"
+
+      - name: Dodge R3.3 post-link certificate and first request diagnostics
+        if: always() && steps.kernel_build.outcome == 'success'
+        run: python3 -B ci-tools/.github/scripts/dodge_r33.py "$GITHUB_WORKSPACE"
 
       - name: SUSFS — verify linked kallsyms
         if: always() && inputs.SUSFS && inputs.ksu_type == 'ReSukiSU' && steps.kernel_build.outcome == 'success'
