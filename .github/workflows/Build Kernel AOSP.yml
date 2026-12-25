@@ -1005,6 +1005,9 @@ jobs:
 
       - name: 🔨 Build Kernel
         id: kernel_build
+        env:
+          KBUILD_BUILD_USER: runner
+          KBUILD_BUILD_HOST: dodge-builder
         run: |
           WORKDIR="$(pwd)"
           export MAP="-fdebug-prefix-map=${GITHUB_WORKSPACE}=. -fmacro-prefix-map=${GITHUB_WORKSPACE}=. -ffile-prefix-map=${GITHUB_WORKSPACE}=."
@@ -1189,6 +1192,11 @@ jobs:
           fi
 
           test -s "$GITHUB_WORKSPACE/kout/arch/arm64/boot/Image"
+          LC_ALL=C awk -F '"' '/^#define (LINUX_COMPILE_BY|LINUX_COMPILE_HOST|LINUX_COMPILER|UTS_VERSION)[[:space:]]/ {
+            print "R4.2a", FILENAME, $1, "bytes", length($2)
+          }' "$GITHUB_WORKSPACE/kout/include/generated/compile.h" \
+             "$GITHUB_WORKSPACE/kout/init/utsversion-tmp.h" \
+             "$GITHUB_WORKSPACE/kout/include/generated/utsversion.h"
           test -s "$GITHUB_WORKSPACE/kout/vmlinux.symvers"
           test -s "$GITHUB_WORKSPACE/kout/security/vpnhide/built-in.a"
 
