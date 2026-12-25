@@ -1,0 +1,72 @@
+{
+  "zip_sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+  "simulator": "Linux bubblewrap and files",
+  "shell": "/system/bin/sh",
+  "real_blocks": false,
+  "actual_manager": false,
+  "lkm_source": "synthetic fixture",
+  "host_tools_sha256": {
+    "dd": "3e06b1d53515cc95aacb7ca1b838739e401d5c4516ccd1f6fe93a3de792922a0",
+    "mktemp": "edb83c6d7444589457095dcef3819b6948f31cf173cb093e7481cae2cbefa230",
+    "stat": "98e3e8cca0ff14c18122539b1b8d0f0115a8621c1f1445cd8badbf5f9571868b",
+    "mksh": "332253891188a2b61ba6fa79cbc962a953219787be0a07fcc3680e9faed22758"
+  },
+  "results": [
+    {
+      "case": "check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "clean_check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "legacy_auth",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backup_attempts": []
+    },
+    {
+      "case": "swap_before_check",
+      "exit": 1,
+      "marker": "BACKUP_ID",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "full_init",
+      "exit": 1,
+      "marker": "BACKUP_INIT",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "missing_file",
+      "exit": 1,
+      "marker": "BACKUP_BOOT",
+      "writes": [],
+      "backup_attempts": [
+        "boot"
+      ]
+    }
+  ]
+}

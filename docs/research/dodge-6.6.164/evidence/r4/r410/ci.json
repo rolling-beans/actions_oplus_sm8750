@@ -1,0 +1,81 @@
+{
+  "run": {
+    "html_url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/51858484092",
+    "id": 51858484092,
+    "head_branch": "migration/dodge-6.6.164-r2",
+    "head_sha": "4114de85dd8cfba43b1bdf01501bd12d50d912a0",
+    "event": "push",
+    "path": ".github/workflows/Dodge-R410.yml",
+    "run_number": 1,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-25T22:36:53Z",
+    "updated_at": "2026-12-25T22:37:20Z"
+  },
+  "job": {
+    "id": 160327648261,
+    "steps": [
+      {
+        "number": 1,
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/51858484092/artifacts/17877305074",
+    "id": 17877305074,
+    "name": "Dodge-6.6.164-354-R4.10-AnyKernel3-B-TEST.zip",
+    "bytes": 20770241,
+    "digest": "sha256:6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+    "expires_at": "2027-01-08T22:37:15Z"
+  },
+  "download": {
+    "byte_equal_to_host_zip": true,
+    "sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+    "verified_members": 9,
+    "wrapper": false,
+    "simulator_rerun": "download-smoke.json"
+  },
+  "status": "REVIEW_REQUIRED",
+  "phone_tested_this_stage": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false
+}
