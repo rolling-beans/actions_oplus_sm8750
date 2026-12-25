@@ -1,0 +1,129 @@
+{
+  "stage": "R4.11",
+  "phase": "after_manager",
+  "source_revision": "34afa729d3dd69a48ecaf0df7ed5528a3cdb33b8",
+  "scope": "one owner-run BakaSU AnyKernel3 check, no retry",
+  "result": "CHECK_OK_NO_FLASH",
+  "zip": "Dodge-6.6.164-354-R4.10-AnyKernel3-B-TEST.zip",
+  "log_evidence": {
+    "bytes": 440,
+    "sha256": "b87da18a829b84268a53dff2ddd96252c61e9d681dbbdd7f52e6cb2a09fa8cd6",
+    "events": [
+      "- Extracting AnyKernel3",
+      "- Executing AnyKernel3 installer",
+      "B: known LKM on disk. Plan clean init_boot first.",
+      "B: stock boot, OTA clear, package hashes OK.",
+      "R410 CHECK_OK | NO_FLASH | no authorisation | intentional exit 20",
+      "Error: AnyKernel3 update-binary exited with status exit status: 20"
+    ]
+  },
+  "installer_exit": 20,
+  "manager_process_exit": null,
+  "manager_screen": null,
+  "skip_ksud_selection": null,
+  "installer_reached": "write_boot / no authorisation / exit 20",
+  "copies_verified_by_installer_control_flow": [
+    "boot_b",
+    "init_boot_b"
+  ],
+  "partition_write_path_reached": false,
+  "post_read": {
+    "start_utc": "2026-12-25T22:56:24Z",
+    "checker_utc": "2026-12-25T22:56:25Z",
+    "end_utc": "2026-12-25T22:56:26Z",
+    "same_boot_as_before": true,
+    "read_checker_sha256": "1a97d9f267f0644f4e04df2b4a08e46c22bc6e8662545aaff18d2bfbf476e1c6",
+    "check": "R410 READ_OK | 37 B/B | stock boot + known LKM | both ksud OK | ZIP OK | no permit",
+    "checker_exit": 0,
+    "zip_sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+    "platform": {
+      "crdroid_display": "v13.2-20261222",
+      "incremental": 37,
+      "product_device": "OP5D0DL1",
+      "device": "dodge",
+      "sdk": 37,
+      "selinux": "Enforcing",
+      "kernel": "6.6.164-4k-g8dc24ab4282d",
+      "live_modules_checked": [
+        "kernelsu",
+        "zram",
+        "zsmalloc"
+      ]
+    },
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true,
+      "slot_property_and_bootconfig_agree": true
+    },
+    "partition_sha256": {
+      "boot_b": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+      "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+    },
+    "partition_bytes": {
+      "boot_b": 100663296,
+      "init_boot_b": 8388608
+    },
+    "init_boot_b_matches_pinned_lkm_binding": true,
+    "partition_matches": 6,
+    "manager": {
+      "version_code": 35351,
+      "both_ksud_match_pin": true,
+      "anykernel3_cache_present": false,
+      "anykernel3_workspace_present": false,
+      "old_permit_present": false,
+      "r410_permit_present": false,
+      "free_data_at_least_512_MiB": true
+    },
+    "toybox": {
+      "applets": [
+        "dd",
+        "mktemp",
+        "stat"
+      ],
+      "sha256": "b12f89f569719b1de92503f40f981227be97c765b1fb9e7c9acd9d863f49d5ac"
+    },
+    "stock_memory_snapshot": {
+      "swap_total_kib": 0,
+      "zram0_disksize_bytes": 0,
+      "comp_algorithm": "lzo [lzo-rle] lz4 zstd",
+      "backing_dev": "none",
+      "bd_stat": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "additional_read": {
+    "utc": "2026-12-25T22:57:00Z",
+    "same_boot_as_before": true,
+    "slot_a": {
+      "bootable": false,
+      "marked_successful": true
+    },
+    "slot_b": {
+      "bootable": true,
+      "marked_successful": true
+    },
+    "live_modules_checked": [
+      "kernelsu",
+      "nomount",
+      "vpnhide_kmod"
+    ]
+  },
+  "candidate_boot_tested": false,
+  "retry_allowed": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
