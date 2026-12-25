@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "actual_dependencies_match_resolved": true,
+    "config_ikconfig": true,
+    "config_modversions": true,
+    "config_no_stream_parser": true,
+    "config_requested_ipv6_nat": true,
+    "config_vpnhide": true,
+    "dodge_afdo_bytes": true,
+    "dodge_dependency_commits": true,
+    "dodge_required_config": true,
+    "dodge_series": true,
+    "dodge_source": true,
+    "ecs_binary_attested": true,
+    "ecs_version_and_features": true,
+    "exact_build_tools_revision": true,
+    "exact_clang_binaries": true,
+    "exact_clang_version": true,
+    "exact_compiler_invocation": true,
+    "exact_ecs_source": true,
+    "exact_rc2_build_config": false,
+    "ipv6_nat_reporting_patch_not_present": true,
+    "lz4_exact_sources_and_host_gate": true,
+    "lz4_host_semantics": true,
+    "lz4_no_new_private_references": true,
+    "lz4_port_contract": true,
+    "prepared_source_manifest_recorded": true,
+    "resolved_afdo_profile": true,
+    "resolved_backend_revision": true,
+    "zstd_exact_sources_and_host_gate": true,
+    "zstd_port_contract": true
+  },
+  "config": {
+    "canonical_sha256": "28097c495701113a8b86135fd9d92dcfb6598d731436cbfe8ebd96a411e7c6f7",
+    "changes_from_343": {
+      "CONFIG_ANDROID_WRAPFD_KUNIT_TEST": [
+        null,
+        "n"
+      ],
+      "CONFIG_ARM64_ERRATUM_2738461": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_ERRATUM_3821522": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT": [
+        null,
+        "y"
+      ],
+      "CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT": [
+        null,
+        "y"
+      ],
+      "CONFIG_CMDLINE": [
+        "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard\"",
+        "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc\""
+      ],
+      "CONFIG_HZ": [
+        "300",
+        "250"
+      ],
+      "CONFIG_HZ_250": [
+        "n",
+        "y"
+      ],
+      "CONFIG_HZ_300": [
+        "y",
+        "n"
+      ],
+      "CONFIG_NTFS_FS": [
+        "n",
+        null
+      ],
+      "CONFIG_ROHM_BU27034": [
+        "n",
+        null
+      ],
+      "CONFIG_TCP_AO": [
+        null,
+        "n"
+      ],
+      "CONFIG_ZRAM_DEF_COMP": [
+        "\"lz4kd\"",
+        "\"lzo-rle\""
+      ],
+      "CONFIG_ZRAM_DEF_COMP_DEFLATE": [
+        "n",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZ4K": [
+        "n",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZ4KD": [
+        "y",
+        null
+      ],
+      "CONFIG_ZRAM_DEF_COMP_LZORLE": [
+        "n",
+        "y"
+      ]
+    },
+    "required_mismatches": {},
+    "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+  },
+  "identity": {
+    "base-files.jsonl.gz": "a0b4d344fb5e9f6883da74f3e89688e029d2ee5e9f64a9d3f6de98fe82dc92f9",
+    "dependency_versions": "c607937784d01c13d30595ce94e414a748159f22bff9b2230bd05f8d1d62c51c",
+    "dynamic_resolved": "ac50a2d46161dfa1cb856ab83aabc81ad5ef34ea9a1e880da75eb694c645dab6",
+    "prepared-files.jsonl.gz": "6dedad332089799387c62ec05efd4ac52ee48f8dcf18af5d46055640f45130b2",
+    "prepared-manifest.json": "faa03a318e5b1ca368e093dba3cbc0ffb4afaa615d73b357a396ea83ce1afd7b",
+    "series.json": "a53bcd4d6060c15ac8e54b8e185e5aecfa0931b8a55dc132ee24de0d25476c86",
+    "source-files.sha256": "18ad961d100ff2ebe3f72d6d052a7824340cfba4c7ec2c9b968d5bc35d1b12fb",
+    "source-merge.json": "ab7e92b98dab8f8b687d60c3c92b65b9ced401b4d10fb2dc4c0c7cdb010453da",
+    "source-revisions.txt": "82f110c7a0b6ea2632ea7c571e8515dc9d5f6f3c11ebc42e7643934e78bc3e39",
+    "source-top-level.sha256": "123d8bbe0ad0c79b16d9484f8e36d3c2d6e9943863d6c59feb96071b4ffd7070",
+    "susfs-apply.txt": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97",
+    "susfs-context.json": "2a7641c9b00195ceef28a2fe0083e80a43fe23611f7ec422b3e0094904a86103",
+    "susfs-dry-run.txt": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
+    "susfs-patch.sha256": "b250351afea869ece5240da9a4bd555b59d2f2b7bf4df5979c6c47d0e3d5a1fe"
+  },
+  "profile": "DEFAULT_INPUTS_RC2_ABI_CONTRACT",
+  "release_allowed": false,
+  "status": "DIAGNOSTIC_ONLY"
+}

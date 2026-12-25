@@ -1,0 +1,312 @@
+{
+  "base": {
+    "candidate_only": 5307,
+    "changed": 452,
+    "mode_only": 18,
+    "same": 76510,
+    "stock_only": 1151
+  },
+  "base_rows": 82287,
+  "builtin_module_name_overlap": [
+    "zram",
+    "zsmalloc"
+  ],
+  "builtin_names": 695,
+  "dlkm_names": 593,
+  "enabled": {
+    "m_different": 339,
+    "m_same": 97,
+    "value_different": 20,
+    "value_same": 108,
+    "y_different": 86,
+    "y_same": 2038
+  },
+  "inputs": {
+    "base-files.jsonl.gz": "a0b4d344fb5e9f6883da74f3e89688e029d2ee5e9f64a9d3f6de98fe82dc92f9",
+    "embedded.config": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "prepared-files.jsonl.gz": "6dedad332089799387c62ec05efd4ac52ee48f8dcf18af5d46055640f45130b2"
+  },
+  "prepared": {
+    "candidate_only": 6391,
+    "changed": 604,
+    "mode_only": 18,
+    "same": 76354,
+    "stock_only": 1155
+  },
+  "prepared_rows": 83367,
+  "source_rows": 78131,
+  "stock_config": "fc5d4d1de2c4d733c150dec742324440eb65750be063ab186beff7a7ba56db5b",
+  "stock_tree": "1ac11440f77800fd22637074e0b6d661ad97a60e",
+  "tracked": {
+    "Makefile": [
+      "mc",
+      "6644ace65b86c8e0c0b849287704bd87103e80d1f3ba36e7b8054fedaa82445e",
+      "691b21b73afb6c96999ef9551516e800766ad358d86b3c5932e96597b4728876",
+      false
+    ],
+    "arch/arm64/configs/gki_defconfig": [
+      "mc",
+      "c4cc594a0a661bae41b65b1e164412fc3c807531e2e1aca24a8e1cf4a78c49e5",
+      "2cffba27bba232c22740efff5220d4831d8d93ee8c77ea04c3709fdd5a744ccc",
+      false
+    ],
+    "arch/arm64/kernel/debug-monitors.c": [
+      "mc",
+      "dac07c69920974c6ed9838d4f13bc4cfeee5cfd578d5dd50c0bde9d2e62d7364",
+      "1234231a23fe15c959f952ef697d6a8cceff7013be1c071c608f0328a267f1a5",
+      false
+    ],
+    "arch/arm64/mm/contpte.c": [
+      "mc",
+      "2f7aacf427a53f98a113aab86ccb2960a7ccb29e17904c65b0ee6462c2d97e6b",
+      "27a3742b305b1e3cba4b5d3582c99879a220d53949be0d0d892b93d39247f689",
+      false
+    ],
+    "certs/Makefile": [
+      "scope",
+      "62594f6f19cde20d46563869b5c20bc6c6bcb782fae6b9a0e04e6fa2c5ffcd5f",
+      "62594f6f19cde20d46563869b5c20bc6c6bcb782fae6b9a0e04e6fa2c5ffcd5f",
+      true
+    ],
+    "certs/system_keyring.c": [
+      "scope",
+      "2b56aa9066e5bae4c27ded90d34fabd5d4c748d8767f0189b4f5a9390e19a91f",
+      "2b56aa9066e5bae4c27ded90d34fabd5d4c748d8767f0189b4f5a9390e19a91f",
+      true
+    ],
+    "crypto/asymmetric_keys/pkcs7_trust.c": [
+      "scope",
+      "4f8f1af0592a79a18fe60870a6d2b829d4992eb055920c6f760b4645f08f6617",
+      "4f8f1af0592a79a18fe60870a6d2b829d4992eb055920c6f760b4645f08f6617",
+      true
+    ],
+    "crypto/asymmetric_keys/x509_loader.c": [
+      "scope",
+      "331a2399d2e14305d836eae6aa3945eaffba0d1be3babe3bf2c389158d62b081",
+      "331a2399d2e14305d836eae6aa3945eaffba0d1be3babe3bf2c389158d62b081",
+      true
+    ],
+    "drivers/block/zram/zram_drv.c": [
+      "scope",
+      "cc934efbb59df08471e84d4f87bd7b466871a53df402ecc5629933017db7bcf5",
+      "002563e66aa4a75a20ad9b124680f35aa798cee38b484799025b1995e45aa61f",
+      false
+    ],
+    "drivers/md/dm.c": [
+      "scope",
+      "65cbf97ad620c3f73c9a0055bad8b1e6a2e048e263842404d8b0466f203a3f61",
+      "9f4c6ff4131fa6721db83dfb00ae011df5784505198f7b767b82daec30d0125c",
+      false
+    ],
+    "drivers/thermal/gov_step_wise.c": [
+      "scope",
+      "a00df6923f7497a7f3bca928566dbf227090fbad8ef883ae7303fbafc9f2117b",
+      "f8138f9a27a727164e0d9a031c63bac69ca9876f7fc9d14e2005c3f36bced170",
+      false
+    ],
+    "drivers/thermal/thermal_core.c": [
+      "scope",
+      "e58f45f8431b8394a8a2b84954c8cb6ccbfd82c6cbc42968e954be8fd1c147f3",
+      "454b76be7cb67e203a87ef3d40149959e9e0889999deeb5da771c1f76b84de97",
+      false
+    ],
+    "drivers/thermal/thermal_core.h": [
+      "scope",
+      "18924564c91304117113eb69eede961421e87bb00f7d677c539fa8f7276f15c4",
+      "b59995c3b2605c9989ff99a6a26e9109d8758584e7494191cab7b83f06f9a0b1",
+      false
+    ],
+    "drivers/thermal/thermal_trip.c": [
+      "scope",
+      "ac212a11973ae7b6975d24db5bfac1ace2f9adc2fd4c815178a33f747ad794cb",
+      "5417d282739d28216b9ff310cff1df8160f92107f2d19fde9bfc439a5aff0295",
+      false
+    ],
+    "drivers/tty/tty_port.c": [
+      "scope",
+      "d0cfd01bc786100296b3e3442e2d088ac999396d6bc49fef6abee67da91304d5",
+      "d0cfd01bc786100296b3e3442e2d088ac999396d6bc49fef6abee67da91304d5",
+      true
+    ],
+    "drivers/ufs/core/ufshcd.c": [
+      "scope",
+      "5f8e4ce6cc3078f5544b863fd8d51f1ad06b0e55ed3aec724001b646c1e18fcc",
+      "23e0cc0477c33ccb1e46432a1f9a51de1a5bb244de8a22fa2cc0fc749849cb04",
+      false
+    ],
+    "drivers/ufs/host/ufs-qcom.c": [
+      "scope",
+      "ef9b9739ba4d2ff72876f18c16724d725cd6093135355ea45a6a7726310cc921",
+      "238370cf7699bb4d7b47e0c8a6332b86038c39244dc78412d2028ae1b99bede0",
+      false
+    ],
+    "drivers/usb/gadget/android_configfs_uevent.c": [
+      "el",
+      "d8233a015fb11222e4b3e7540b90c2f9c54d2aea16ac8dcecb7b72ef6d2210a0",
+      "d8233a015fb11222e4b3e7540b90c2f9c54d2aea16ac8dcecb7b72ef6d2210a0",
+      true
+    ],
+    "drivers/usb/gadget/composite.c": [
+      "el",
+      "2ad5b5fa6ad46a61f6f840a15d1b381a8b7ce455edb0dccc2def73eb4f1fc4c0",
+      "2ad5b5fa6ad46a61f6f840a15d1b381a8b7ce455edb0dccc2def73eb4f1fc4c0",
+      true
+    ],
+    "drivers/usb/gadget/function/android_f_accessory.c": [
+      "el",
+      "a231dc65030de2ee666bea2806c1fa0f34a66278449f6be655d2968ab3e915ce",
+      "a231dc65030de2ee666bea2806c1fa0f34a66278449f6be655d2968ab3e915ce",
+      true
+    ],
+    "drivers/usb/host/Makefile": [
+      "scope",
+      "cb883de2145b48f506686354aa97f72022b92e98055e255cb27c58353f0da3fc",
+      "cb883de2145b48f506686354aa97f72022b92e98055e255cb27c58353f0da3fc",
+      true
+    ],
+    "drivers/usb/host/xhci-sideband.c": [
+      "scope",
+      "c82e808dfd6d7d429eff0bce2d11103e2053d785e0b27acb675e19a59268d9f4",
+      "6bfb52b7e808c94dce45181d945df81fa7f21f767e94a08922164ff52cdfb22b",
+      false
+    ],
+    "drivers/usb/host/xhci.c": [
+      "scope",
+      "434d73d2093d82d65f4ffcbfbaf5374daa5ea1deeba5d569065f1c508d046584",
+      "2a6ba5fdf29f3f8c1b73263bf77d26c34edf158f11efcbcf81b1ade306aa9551",
+      false
+    ],
+    "drivers/usb/host/xhci.h": [
+      "scope",
+      "dc804ebe99204a3848c93a3c9f0cc4e54c21ea6fe7ee8521af5990cdb3cff55c",
+      "b9c2a48b6038fbdb7eeebb67db360d0b7f656c17fdc74579c8efef189af798e1",
+      false
+    ],
+    "fs/f2fs/f2fs.h": [
+      "mc",
+      "18529bd49044adc34a011debf4601f2e15791d6f3f21e2334e70cc29712225f0",
+      "18529bd49044adc34a011debf4601f2e15791d6f3f21e2334e70cc29712225f0",
+      true
+    ],
+    "fs/f2fs/super.c": [
+      "mc",
+      "a2c4108f946607b7fa8c61933e533b197ebcf8e586092bcb9459dadb1210e5a2",
+      "57c562946eac1a4c684eb89ea5b18b4a41968504fa84ecf8a3a363c96e785374",
+      false
+    ],
+    "fs/mbcache.c": [
+      "mc",
+      "6408bc3569685fbb9aa7346897d62a363f64fd383ccdaa0cddcdf765251fcbf3",
+      "59e49e470ec85ed5418b96fba2d5ae47748a7a77d62e4fc9b7b405d4339d2f21",
+      false
+    ],
+    "include/linux/kallsyms.h": [
+      "scope",
+      "6cb35dc19e7f7cdf50615c74236e09da5f163b159eb3bb4608a0ad75b8de504e",
+      "6cb35dc19e7f7cdf50615c74236e09da5f163b159eb3bb4608a0ad75b8de504e",
+      true
+    ],
+    "include/linux/sched.h": [
+      "scope",
+      "c01a1ccc2f4eeab94d375e8e441bf7ae8ebbeb75abf4c8f24571e83a4a2be7da",
+      "1de7a8b727cc90988af22c034e5c2555cab8b4edd80b35423050b6ab31eb6da3",
+      false
+    ],
+    "include/linux/tcp.h": [
+      "scope",
+      "900ca408bf904d3ed59c8bd42f2d819d923ece27f3124a7a2fba19f8cdd224b1",
+      "edd14d9b62891cfe8cca096f23092d6c0d53ac20af08eef45deb42bc89ecb059",
+      false
+    ],
+    "include/linux/thermal.h": [
+      "scope",
+      "a2305961f28f4b9dba175cfc771dd78f2b093094ffac16f55bfa1e39efea665e",
+      "d449d1cd7d8424e998f1a67f0721f164bb8ae26d588f5897d0ebab70712d0fab",
+      false
+    ],
+    "include/linux/usb/android_accessory.h": [
+      "el",
+      "6dac2352fb02ffcfcfcb315bb3db80fdf9fdf3036ad101c6f45b69c416424f28",
+      "6dac2352fb02ffcfcfcb315bb3db80fdf9fdf3036ad101c6f45b69c416424f28",
+      true
+    ],
+    "include/net/tcp.h": [
+      "scope",
+      "56c4ab26dd5f3c4ba153b4c462f840b48d434ff444b0254a6025fad98f19bdfc",
+      "d14f3f46b8a0dc114390e3cb0574377f19ff1315cbf9675190f5c81c4e72fce6",
+      false
+    ],
+    "include/uapi/linux/inet_diag.h": [
+      "scope",
+      "d44c7a3efd53911dfa23e7b3a79aa964e590ba635b50833dc726982b43687467",
+      "d33e2bc75db66d81ed093b5cbb726c3b6b5177d2ec779fb5d138abcae036c764",
+      false
+    ],
+    "include/uapi/linux/videodev2.h": [
+      "mc",
+      "12d9e57b5515cc87ec0650eed0eaaea11b6f51e694c3bff55a9a9518fd727042",
+      "2c37b0811aaf6b1c8e231bf83399455136db44b7ff927e177b8d82d68c07e123",
+      false
+    ],
+    "kernel/bpf/btf.c": [
+      "scope",
+      "7816640a102ad3b9453a1deaa70bf6ecc334ae6482db41cbd45e3e10e9ca7622",
+      "7816640a102ad3b9453a1deaa70bf6ecc334ae6482db41cbd45e3e10e9ca7622",
+      true
+    ],
+    "kernel/module/gki_module.c": [
+      "scope",
+      "fe29ab30b710549ffd4457df5d511adb74ec815c7ab8a22fc23ec7139e61ee86",
+      "fe29ab30b710549ffd4457df5d511adb74ec815c7ab8a22fc23ec7139e61ee86",
+      true
+    ],
+    "kernel/module/main.c": [
+      "scope",
+      "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+      "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+      true
+    ],
+    "kernel/module/signing.c": [
+      "scope",
+      "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f",
+      "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f",
+      true
+    ],
+    "kernel/module/version.c": [
+      "scope",
+      "59e095d2e241f81f9148ace8e62a557376ec74f904a349f27aa1504737165ac0",
+      "59e095d2e241f81f9148ace8e62a557376ec74f904a349f27aa1504737165ac0",
+      true
+    ],
+    "kernel/power/main.c": [
+      "mc",
+      "5fafce703e38a25aac95e4cffe65b2e8952923ea041dbb1715d2cbecf2088072",
+      "5fafce703e38a25aac95e4cffe65b2e8952923ea041dbb1715d2cbecf2088072",
+      true
+    ],
+    "kernel/power/process.c": [
+      "mc",
+      "a1615bbe49c8ac40161686216d6e056c80695250aebec0cbc91347c496c1a62a",
+      "a1615bbe49c8ac40161686216d6e056c80695250aebec0cbc91347c496c1a62a",
+      true
+    ],
+    "kernel/power/wakelock.c": [
+      "scope",
+      "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e",
+      "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e",
+      true
+    ],
+    "lib/debug_locks.c": [
+      "mc",
+      "3b44d5f4f0f173768de91c0931be45e3a324a9f9fea966ce8302dd2d8fae9053",
+      "4f5d8e04f78a5a64fa96d96d08cdecaa5e86d4a46025ff3d0cff66d72ae900ad",
+      false
+    ],
+    "mm/zsmalloc.c": [
+      "scope",
+      "bcac47ba016872316cc99256d6119bf4a98e06c622c124111320960874c89358",
+      "bcac47ba016872316cc99256d6119bf4a98e06c622c124111320960874c89358",
+      true
+    ]
+  }
+}

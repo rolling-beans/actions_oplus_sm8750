@@ -1,0 +1,168 @@
+{
+  "dynamic": {
+    "autofdo": {
+      "bytes": 3426960,
+      "commit": "f2f2b781cc4e4e4ab9720dc08a083a9380b4b483",
+      "enabled": true,
+      "path": "android/gki/aarch64/afdo/kernel.afdo",
+      "repository": "https://android.googlesource.com/kernel/common",
+      "requested_ref": "refs/heads/android15-6.6",
+      "sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+      "url": "https://android.googlesource.com/kernel/common/+/f2f2b781cc4e4e4ab9720dc08a083a9380b4b483/android/gki/aarch64/afdo/kernel.afdo?format=TEXT"
+    },
+    "bakasu": {
+      "commit": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+      "commit_count": 4637,
+      "committed_at": "2026-12-19T17:22:54+08:00",
+      "describe": "07ca95c7-dirty",
+      "enabled": true,
+      "repository": "https://github.com/Baka-SU/BakaSU.git",
+      "requested_ref": "refs/heads/main",
+      "shallow": false,
+      "tree": "d0e624f624cd26bb6bc6e7d0c76ab05370b7058e"
+    },
+    "baseband_guard": {
+      "commit": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "commit_count": null,
+      "committed_at": "2026-03-29T20:28:33+08:00",
+      "describe": "a5b57f1",
+      "enabled": true,
+      "repository": "https://github.com/cctv18/Baseband-guard.git",
+      "requested_ref": "refs/heads/master",
+      "shallow": true,
+      "tree": "079b754a93d1711585d7f5a0a4d4769f00c3486c"
+    },
+    "nomount": {
+      "commit": "1cc85ff017b1156770cf884b32e19748c54c64c6",
+      "commit_count": 877,
+      "committed_at": "2026-12-18T15:55:37-04:00",
+      "describe": "v2.4.0-2-g1cc85ff",
+      "driver_base_version": "24",
+      "enabled": true,
+      "module_version": "v2.4.0",
+      "repository": "https://github.com/maxsteeel/nomount.git",
+      "requested_ref": "refs/heads/dev",
+      "shallow": false,
+      "source_driver_version": "24 (877)",
+      "tree": "1b5d029af337afe87d8161a72b0e9ae53077d6f5"
+    },
+    "susfs": {
+      "commit": "5391c3b97e52e2b3554893cec6ee57f9f921dd61",
+      "commit_count": null,
+      "committed_at": "2026-12-18T19:30:20+08:00",
+      "describe": "5391c3b",
+      "enabled": true,
+      "repository": "https://gitlab.com/simonpunk/susfs4ksu.git",
+      "requested_ref": "refs/heads/gki-android15-6.6",
+      "shallow": true,
+      "source_version": "v2.4.0",
+      "tree": "c6a86fbb72e0441725f7c7e6cda52e7cb0676098"
+    },
+    "vpnhide": {
+      "commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+      "commit_count": null,
+      "committed_at": "2026-12-06T11:50:34+03:00",
+      "describe": "6022782",
+      "enabled": true,
+      "private_header_sha256": "496f48ca2edb0c3f51f47757f57bc9fd29b36e5845b053976e56b5ba0b934e5f",
+      "public_header_sha256": "4ffc010bbf85f757a1092743624820dfc2a6fbcb4891550b70683cf3eecf6e1b",
+      "release_published_at": "2026-12-06T08:51:16Z",
+      "release_tag": "v3.1.1",
+      "repository": "https://github.com/soranerai/vpnhide_next_backend.git",
+      "requested_ref": "refs/tags/v3.1.1",
+      "shallow": true,
+      "tree": "5feb0cdb0c2a758a01cd2168a4d98ee45f59d2c9",
+      "uapi_sha256": "6a136ed8f3e5e4fb94394b3f97fc1002be620a67ec4efe32b00d2e6304ead5f4",
+      "version_code": 30101
+    }
+  },
+  "fixed": {
+    "anykernel3": {
+      "commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+      "status": "selected_for_packaging"
+    },
+    "build_tools": {
+      "commit": "434f141b6d22a773a163fa9c707b19b4d254d989",
+      "commit_count": null,
+      "committed_at": "2024-07-23T16:29:35-07:00",
+      "describe": "434f141",
+      "shallow": true,
+      "tree": "5b038078deabb559e2dc392510385db6fb5838c4"
+    },
+    "ccache_ecs": {
+      "binary_sha256": "f3ed08e1962b70dd553d0f63e370d34614660d3d3757e287e7453ebed275d5e1",
+      "commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "commit_count": 5244,
+      "committed_at": "2026-05-03T06:15:26+08:00",
+      "describe": "ccache-ECS-v1.0",
+      "shallow": false,
+      "tree": "98cdbf5eab90cc6f8f2b12d3ff42702751cc2f29",
+      "version": "ccache version migration/dodge-6.6.164-r2.f58b61ea\nFeatures: avx2 crsh-storage file-storage http-storage redis+unix-storage redis-storage remote-storage\n\nCopyright (C) 2002-2007 Andrew Tridgell\nCopyright (C) 2009-2026 Joel Rosdahl and other contributors\n\nSee <https://ccache.dev/credits.html> for a complete list of contributors.\n\nThis program is free software; you can redistribute it and/or modify it under\nthe terms of the GNU General Public License as published by the Free Software\nFoundation; either version 3 of the License, or (at your option) any later\nversion."
+    },
+    "clang": {
+      "binaries": {
+        "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+        "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+      },
+      "prebuilts_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+      "revision": "clang-r614150",
+      "version": "Android (16165221, +pgo, +bolt, +lto, +mlgo, based on r614150) clang version 23.0.1 (https://android.googlesource.com/toolchain/llvm-project 52d25c7f6cf8d458a5d1cda9729c2ed757ebe86e)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/runner/work/actions_oplus_sm8750/actions_oplus_sm8750/kernel_workspace/clang-r614150/bin"
+    },
+    "kernel": {
+      "commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca"
+    },
+    "lz4": {
+      "commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5",
+      "commit_count": null,
+      "committed_at": "2026-11-09T21:21:42-08:00",
+      "describe": "aa4647f",
+      "enabled": true,
+      "shallow": true,
+      "tree": "c5eb44cf1a00d3f768a87efbcb3996d87ef96a44",
+      "version": "1.11.1"
+    },
+    "mrcx_patches": {
+      "commit": "bb66b906b0c4e2be0682dd488ccbedfe50a183bf",
+      "commit_count": null,
+      "committed_at": "2026-02-10T20:05:56+02:00",
+      "describe": "bb66b90",
+      "shallow": true,
+      "tree": "5b7affed78958d7ee9d2bfd7bf89b6794344e131"
+    },
+    "sukisu_patches": {
+      "commit": "4ee085a39e3c95e44c9cac7af040e83bf926e6fa",
+      "commit_count": null,
+      "committed_at": "2026-11-13T20:08:11+08:00",
+      "describe": "4ee085a",
+      "shallow": true,
+      "tree": "8d52334d73910c5e98e6ce570c2489cb09a37e4c"
+    },
+    "wild_patches": {
+      "commit": "060d753ed9a088bfcc3f7408690eeaa591291d61",
+      "commit_count": null,
+      "committed_at": "2026-09-15T15:03:15+02:00",
+      "describe": "060d753",
+      "shallow": true,
+      "tree": "669604825c48f9f789788895b998c650f98636f5"
+    },
+    "zstd": {
+      "commit": "916e8e70b33317d469a41ee837e47317807815c8",
+      "commit_count": null,
+      "committed_at": "2026-11-23T17:40:52-05:00",
+      "describe": "916e8e7",
+      "enabled": true,
+      "shallow": true,
+      "tree": "c2b3c570a97cad3f9214594a3036897bd1294d0e",
+      "version": "1.6.0"
+    }
+  },
+  "reference_comparison": {
+    "afdo_content_matches_reference": true,
+    "afdo_reference_sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+    "reference_run": 47328871879,
+    "vpnhide_commit_matches_reference": false,
+    "vpnhide_reference_commit": "e7e217c4dae75d567c1097d3dcee69ec0c37c0e8"
+  },
+  "schema": 1,
+  "workflow_commit": "f58b61eaf535fa30f58082fc0c1a62616d30d325"
+}

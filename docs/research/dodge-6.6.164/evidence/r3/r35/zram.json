@@ -1,0 +1,175 @@
+{
+  "btf": {
+    "functions_found": [
+      "comp_algorithm_show",
+      "recomp_algorithm_show",
+      "mm_stat_show",
+      "zram_add",
+      "zcomp_available_show",
+      "zcomp_available_algorithm",
+      "lz4k_compress_crypto",
+      "lz4k_decompress_crypto",
+      "lz4kd_compress_crypto",
+      "lz4kd_decompress_crypto"
+    ],
+    "functions_not_found": [
+      "backing_dev_store",
+      "backing_dev_show",
+      "bd_stat_show",
+      "writeback_store",
+      "writeback_limit_store"
+    ],
+    "init_stubs": {
+      "lz4k": "__initstub__kmod_lz4k__393_90_lz4k_mod_init4",
+      "lz4kd": "__initstub__kmod_lz4kd__393_131_lz4kd_mod_init6",
+      "zram": "__initstub__kmod_zram__539_2492_zram_init6",
+      "zsmalloc": "__initstub__kmod_zsmalloc__566_2358_zs_init6"
+    },
+    "layouts": {
+      "lz4k_ctx": {
+        "bytes": 8,
+        "fields": [
+          "lz4k_comp_mem"
+        ],
+        "id": 30985
+      },
+      "lz4kd_ctx": {
+        "bytes": 8,
+        "fields": [
+          "lz4kd_comp_mem"
+        ],
+        "id": 30989
+      },
+      "zcomp": {
+        "bytes": 32,
+        "fields": [
+          "stream",
+          "name",
+          "node"
+        ],
+        "id": 40431
+      },
+      "zram": {
+        "bytes": 264,
+        "fields": [
+          "table",
+          "mem_pool",
+          "comps",
+          "disk",
+          "init_lock",
+          "limit_pages",
+          "stats",
+          "disksize",
+          "comp_algs",
+          "num_active_comps",
+          "claim"
+        ],
+        "id": 40434
+      },
+      "zram_stats": {
+        "bytes": 88,
+        "fields": [
+          "compr_data_size",
+          "failed_reads",
+          "failed_writes",
+          "notify_free",
+          "same_pages",
+          "huge_pages",
+          "huge_pages_since",
+          "pages_stored",
+          "max_used_pages",
+          "writestall",
+          "miss_free"
+        ],
+        "id": 40439
+      }
+    },
+    "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98"
+  },
+  "builtin": [
+    "kernel/mm/zsmalloc.ko",
+    "kernel/crypto/lz4k.ko",
+    "kernel/crypto/lz4kd.ko",
+    "kernel/drivers/block/zram/zram.ko"
+  ],
+  "config_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "host_display": {
+    "lz4": {
+      "mock_available": true,
+      "shown": [
+        "lzo",
+        "lzo-rle",
+        "[lz4]",
+        "lz4hc",
+        "842",
+        "zstd"
+      ]
+    },
+    "lz4k": {
+      "mock_available": true,
+      "shown": [
+        "lzo",
+        "lzo-rle",
+        "lz4",
+        "lz4hc",
+        "842",
+        "zstd",
+        "[lz4k]"
+      ]
+    },
+    "lz4kd": {
+      "mock_available": true,
+      "shown": [
+        "lzo",
+        "lzo-rle",
+        "lz4",
+        "lz4hc",
+        "842",
+        "zstd",
+        "[lz4kd]"
+      ]
+    },
+    "lzo-rle": {
+      "mock_available": true,
+      "shown": [
+        "lzo",
+        "[lzo-rle]",
+        "lz4",
+        "lz4hc",
+        "842",
+        "zstd"
+      ]
+    },
+    "unregistered": {
+      "mock_available": false,
+      "shown": [
+        "lzo",
+        "lzo-rle",
+        "lz4",
+        "lz4hc",
+        "842",
+        "zstd"
+      ]
+    }
+  },
+  "runtime_crypto": null,
+  "runtime_provider": null,
+  "runtime_swap": null,
+  "runtime_writeback": null,
+  "source_sha256": {
+    "crypto/Kconfig": "1c4953862b9171e096a410836d10ba7bd00aa0b821460f130dc8cea94524d188",
+    "crypto/Makefile": "919e6fb87300bd7f32bad8d1906cc3b240eefe1947986bb137c07864c77e6bca",
+    "crypto/algapi.c": "bde9c166632d44aa51a9ba7de6ccf58735ac0c7f6d72fdfd1bfa1fdce60f6d01",
+    "crypto/lz4k.c": "cc4086ea7d77085cc05da00cbd9bdcbfabad07a08a11bddc2a62af35166cb173",
+    "crypto/lz4kd.c": "d033407caef02e6cbd8c747029dc5b7a6d77ad9a532c5d099eea4ee38f1f99c5",
+    "crypto/proc.c": "058dac0eaec7bf45d8a4899dc2d48e306ce35351e75a736ffd5453069f47d0a1",
+    "drivers/block/zram/Kconfig": "af51ea63d503712f327d94af5243a296b312a9956d6e2cf68b0192787bbab56a",
+    "drivers/block/zram/Makefile": "575a093ddbc5b71cf8eab8712e1f6ac8b75a8209402036243dd9b09ca4a2166e",
+    "drivers/block/zram/zcomp.c": "794445c5b07edf551f345bd74b0af36970871a03b4286748a96ca7ef503df2e4",
+    "drivers/block/zram/zram_drv.c": "002563e66aa4a75a20ad9b124680f35aa798cee38b484799025b1995e45aa61f",
+    "drivers/block/zram/zram_drv.h": "46c947e3c5c5c4583468a4ea3f2d17461a1bdf631b669768f56739dcbfcfb377",
+    "include/linux/init.h": "ffdd4dbcc29f4ab3b25851c1d6f6c24ed2f0600acccf7d1b8cec87ee17f4de43",
+    "include/linux/module.h": "e7f42172d89adc11f0cfd7d5c982e2a5449fe826dc7bf60a41e8bbbf017a899e",
+    "mm/zsmalloc.c": "bcac47ba016872316cc99256d6119bf4a98e06c622c124111320960874c89358"
+  }
+}

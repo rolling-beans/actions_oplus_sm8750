@@ -1,0 +1,28 @@
+{
+  "source_sha256": "23e8cc209b39e34e6bdda1ab9ba89ca7d08376463e5bc057c30b3a9492f86f01",
+  "candidate_sha256": "2c3293ebd718214071ae2b7dd69589aae22fdd052be92cb0620b8fe68c0ceaf4",
+  "insertions": [
+    {
+      "before_line": 4,
+      "bytes": 27,
+      "sha256": "87815dd9377952e2e6cc320d796c4e17ab7cb38ca71492d3bc4251279c66a6f5"
+    },
+    {
+      "before_line": 1500,
+      "bytes": 73,
+      "sha256": "eeaa8a4a5e52f33e7c3c375efd7e6413831bbd868d5bb84f2b98c4b10176ebf6"
+    },
+    {
+      "before_line": 5017,
+      "bytes": 176,
+      "sha256": "a1fb8e0bb7ebadfb9ee92b9edff3d92444f585129ca1e7c4bec424e7f35c5074"
+    }
+  ],
+  "backend_commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+  "script_blob": "77824e7bba629b68c55886dc413ebed460060e8f",
+  "source_path": "kernel/bpf/syscall.c",
+  "source_bytes": 145628,
+  "candidate_bytes": 145904,
+  "method": "SHA256 over successive #37 byte ranges and three literal insertions, no setup script execution",
+  "runtime_verified": false
+}

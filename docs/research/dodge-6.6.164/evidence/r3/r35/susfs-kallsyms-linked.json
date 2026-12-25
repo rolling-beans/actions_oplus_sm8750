@@ -1,0 +1,13 @@
+{
+  "linked_kallsyms": {
+    "g": 2,
+    "g_watch": 0,
+    "get_user_arg_ptr": 2
+  },
+  "symbol_count": 138670,
+  "system_map": {
+    "g": 2,
+    "g_watch": 0,
+    "get_user_arg_ptr": 2
+  }
+}
