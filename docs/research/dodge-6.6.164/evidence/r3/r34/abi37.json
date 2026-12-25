@@ -1,0 +1,1292 @@
+{
+  "alarm": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "state": "same"
+  },
+  "arm_smmu_device": {
+    "copies": [
+      0,
+      0
+    ],
+    "distinct": [
+      0,
+      0
+    ],
+    "group": "startup",
+    "sizes": [
+      [],
+      []
+    ],
+    "state": "missing_definition"
+  },
+  "bio": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        160
+      ],
+      [
+        160
+      ]
+    ],
+    "state": "same"
+  },
+  "block_device": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        1168
+      ],
+      [
+        1168
+      ]
+    ],
+    "state": "same"
+  },
+  "cpufreq_driver": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "sizes": [
+      [
+        208
+      ],
+      [
+        208
+      ]
+    ],
+    "state": "same"
+  },
+  "cpufreq_policy": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        760
+      ],
+      [
+        760
+      ]
+    ],
+    "state": "same"
+  },
+  "cpuidle_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        808
+      ],
+      [
+        808
+      ]
+    ],
+    "state": "same"
+  },
+  "dev_pm_info": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        352
+      ],
+      [
+        352
+      ]
+    ],
+    "state": "same"
+  },
+  "dev_pm_ops": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        192
+      ],
+      [
+        192
+      ]
+    ],
+    "state": "same"
+  },
+  "device": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        936
+      ],
+      [
+        936
+      ]
+    ],
+    "state": "same"
+  },
+  "device_driver": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        176
+      ],
+      [
+        176
+      ]
+    ],
+    "state": "same"
+  },
+  "dma_buf": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        256
+      ],
+      [
+        256
+      ]
+    ],
+    "state": "same"
+  },
+  "dma_fence": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "state": "same"
+  },
+  "drm_connector": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        2512
+      ],
+      [
+        2512
+      ]
+    ],
+    "state": "same"
+  },
+  "drm_crtc": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        2176
+      ],
+      [
+        2176
+      ]
+    ],
+    "state": "same"
+  },
+  "drm_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        1832
+      ],
+      [
+        1832
+      ]
+    ],
+    "state": "same"
+  },
+  "drm_panel": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        120
+      ],
+      [
+        120
+      ]
+    ],
+    "state": "same"
+  },
+  "file": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        264
+      ],
+      [
+        264
+      ]
+    ],
+    "state": "same"
+  },
+  "gendisk": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        696
+      ],
+      [
+        696
+      ]
+    ],
+    "state": "same"
+  },
+  "hci_dev": {
+    "copies": [
+      0,
+      0
+    ],
+    "distinct": [
+      0,
+      0
+    ],
+    "group": "network",
+    "sizes": [
+      [],
+      []
+    ],
+    "state": "missing_definition"
+  },
+  "hrtimer": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        72
+      ],
+      [
+        72
+      ]
+    ],
+    "state": "same"
+  },
+  "ieee80211_hw": {
+    "copies": [
+      0,
+      0
+    ],
+    "distinct": [
+      0,
+      0
+    ],
+    "group": "network",
+    "sizes": [
+      [],
+      []
+    ],
+    "state": "missing_definition"
+  },
+  "inode": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        704
+      ],
+      [
+        704
+      ]
+    ],
+    "state": "same"
+  },
+  "input_dev": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        1632
+      ],
+      [
+        1632
+      ]
+    ],
+    "state": "same"
+  },
+  "iommu_domain": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        88
+      ],
+      [
+        88
+      ]
+    ],
+    "state": "same"
+  },
+  "module": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        1536
+      ],
+      [
+        1536
+      ]
+    ],
+    "state": "same"
+  },
+  "module_kobject": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "startup",
+    "sizes": [
+      [
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "state": "same"
+  },
+  "module_layout": {
+    "copies": [
+      0,
+      0
+    ],
+    "distinct": [
+      0,
+      0
+    ],
+    "group": "startup",
+    "sizes": [
+      [],
+      []
+    ],
+    "state": "missing_definition"
+  },
+  "net_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "network",
+    "sizes": [
+      [
+        2688
+      ],
+      [
+        2688
+      ]
+    ],
+    "state": "same"
+  },
+  "power_supply": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        1304
+      ],
+      [
+        1304
+      ]
+    ],
+    "state": "same"
+  },
+  "power_supply_desc": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        104
+      ],
+      [
+        104
+      ]
+    ],
+    "state": "same"
+  },
+  "regulator_dev": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        1400
+      ],
+      [
+        1400
+      ]
+    ],
+    "state": "same"
+  },
+  "request_queue": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        1168
+      ],
+      [
+        1168
+      ]
+    ],
+    "state": "same"
+  },
+  "rfcomm_dev": {
+    "copies": [
+      0,
+      0
+    ],
+    "distinct": [
+      0,
+      0
+    ],
+    "group": "network",
+    "sizes": [
+      [],
+      []
+    ],
+    "state": "missing_definition"
+  },
+  "rq": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "sizes": [
+      [
+        3840
+      ],
+      [
+        3840
+      ]
+    ],
+    "state": "same"
+  },
+  "sched_entity": {
+    "changed_union_members": {
+      "256": [
+        null,
+        [
+          "bore_stats"
+        ]
+      ]
+    },
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "new_only": [
+      "@bit2048"
+    ],
+    "old_only": [
+      "android_kabi_reserved1"
+    ],
+    "sizes": [
+      [
+        320
+      ],
+      [
+        320
+      ]
+    ],
+    "state": "different"
+  },
+  "scsi_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        2544
+      ],
+      [
+        2544
+      ]
+    ],
+    "state": "same"
+  },
+  "scsi_host_template": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        392
+      ],
+      [
+        392
+      ]
+    ],
+    "state": "same"
+  },
+  "sk_buff": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "network",
+    "sizes": [
+      [
+        240
+      ],
+      [
+        240
+      ]
+    ],
+    "state": "same"
+  },
+  "snd_card": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        1800
+      ],
+      [
+        1800
+      ]
+    ],
+    "state": "same"
+  },
+  "snd_pcm": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        400
+      ],
+      [
+        400
+      ]
+    ],
+    "state": "same"
+  },
+  "snd_pcm_substream": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "display_audio",
+    "sizes": [
+      [
+        384
+      ],
+      [
+        384
+      ]
+    ],
+    "state": "same"
+  },
+  "sock": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "network",
+    "sizes": [
+      [
+        856
+      ],
+      [
+        856
+      ]
+    ],
+    "state": "same"
+  },
+  "task_struct": {
+    "changed_union_members": {
+      "3616": [
+        null,
+        [
+          "sysvsem"
+        ]
+      ],
+      "3624": [
+        null,
+        [
+          "sysvshm"
+        ]
+      ]
+    },
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "new_only": [
+      "@bit28928",
+      "@bit28992"
+    ],
+    "old_only": [
+      "android_kabi_reserved6",
+      "android_kabi_reserved7",
+      "android_kabi_reserved8"
+    ],
+    "sizes": [
+      [
+        4800
+      ],
+      [
+        4800
+      ]
+    ],
+    "state": "different"
+  },
+  "thermal_cooling_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "sizes": [
+      [
+        1088
+      ],
+      [
+        1088
+      ]
+    ],
+    "state": "same"
+  },
+  "thermal_governor": {
+    "changed_union_members": {
+      "64": [
+        [
+          "manage"
+        ],
+        null
+      ]
+    },
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "new_only": [
+      "android_kabi_reserved1"
+    ],
+    "old_only": [
+      "@bit512"
+    ],
+    "sizes": [
+      [
+        72
+      ],
+      [
+        72
+      ]
+    ],
+    "state": "different"
+  },
+  "thermal_trip": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "sizes": [
+      [
+        24
+      ],
+      [
+        24
+      ]
+    ],
+    "state": "same"
+  },
+  "thermal_zone_device": {
+    "changed_union_members": {
+      "1384": [
+        [
+          "trip_thresholds"
+        ],
+        null
+      ]
+    },
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "thermal_cpu",
+    "new_only": [
+      "android_kabi_reserved1"
+    ],
+    "old_only": [
+      "@bit11072"
+    ],
+    "sizes": [
+      [
+        1392
+      ],
+      [
+        1392
+      ]
+    ],
+    "state": "different"
+  },
+  "timer_list": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        56
+      ],
+      [
+        56
+      ]
+    ],
+    "state": "same"
+  },
+  "tty_driver": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        200
+      ],
+      [
+        200
+      ]
+    ],
+    "state": "same"
+  },
+  "tty_port": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        448
+      ],
+      [
+        448
+      ]
+    ],
+    "state": "same"
+  },
+  "ufs_hba": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        5360
+      ],
+      [
+        5360
+      ]
+    ],
+    "state": "same"
+  },
+  "ufs_hba_variant_ops": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "storage",
+    "sizes": [
+      [
+        232
+      ],
+      [
+        232
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_device": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        1592
+      ],
+      [
+        1592
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_driver": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        336
+      ],
+      [
+        336
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_ep": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        80
+      ],
+      [
+        80
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_gadget": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        1096
+      ],
+      [
+        1096
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_hcd": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        736
+      ],
+      [
+        736
+      ]
+    ],
+    "state": "same"
+  },
+  "usb_interface": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "peripherals",
+    "sizes": [
+      [
+        1120
+      ],
+      [
+        1120
+      ]
+    ],
+    "state": "same"
+  },
+  "wakelock": {
+    "changed_union_members": {},
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "new_only": [
+      "lru"
+    ],
+    "old_only": [],
+    "sizes": [
+      [
+        40
+      ],
+      [
+        56
+      ]
+    ],
+    "state": "different"
+  },
+  "wakeup_source": {
+    "copies": [
+      3,
+      3
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "power",
+    "sizes": [
+      [
+        208
+      ],
+      [
+        208
+      ]
+    ],
+    "state": "same"
+  },
+  "wiphy": {
+    "copies": [
+      1,
+      1
+    ],
+    "distinct": [
+      1,
+      1
+    ],
+    "group": "network",
+    "sizes": [
+      [
+        1536
+      ],
+      [
+        1536
+      ]
+    ],
+    "state": "same"
+  }
+}

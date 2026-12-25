@@ -1,0 +1,17 @@
+ab5c62e242d11cf677c636dfa509492cee4c5cc149f734aea2f977b5a9bd47ec  docs/research/dodge-6.6.164/R3.4-replay.ru.md
+88c21c5ead61dd3f4b03fbe1e300e85080cdcf016018d149bf561d01e07b370c  docs/research/dodge-6.6.164/R3.4.ru.md
+231637f858a17f21482a02c1c366b9673693a64d137572206a110128c2644274  docs/research/dodge-6.6.164/evidence/r3/r34/abi37.json
+2555c373f46198d6d1db50f914aa46affb13e98ab18d5535c8cf8012c28b5d3f  docs/research/dodge-6.6.164/evidence/r3/r34/bpf37.py
+44e43cc685f8bb4cc2f2fe4a56c6f9e10153cc7e2d04c4c3020af3913c6821d9  docs/research/dodge-6.6.164/evidence/r3/r34/catalog.json
+afa200b33d9600b27676d32f63e1a1b41404127ebf9919c0d42da10bea6fc35a  docs/research/dodge-6.6.164/evidence/r3/r34/check_core.py
+50b33617c6ef75a089f01676176568950db78db1923e07e18cbd3ced1e445d26  docs/research/dodge-6.6.164/evidence/r3/r34/core37.json
+6d9c70afa9fba0c8720939b78c20f27ca9ab2a51d295b926f0f99170fe5c7277  docs/research/dodge-6.6.164/evidence/r3/r34/interfaces.py
+c121b21d89b49f91f94fea4233f8eb0672a6c5361bf15cf7de49c46c2e5f8d16  docs/research/dodge-6.6.164/evidence/r3/r34/pm.json
+276f02d6dc47d21e5a1f2b9bb65532d74001f9dc86c33b73b8d67263775d29bc  docs/research/dodge-6.6.164/evidence/r3/r34/pm_cases.c
+01227df3f892df8b15d7b56ee91940e384639fe511ac40ce4bda82727523d5a8  docs/research/dodge-6.6.164/evidence/r3/r34/pm_check.py
+133127f40b298c174341dbddfd787920e331161538daff5e14c1d1f5d40a71b4  docs/research/dodge-6.6.164/evidence/r3/r34/pm_policy.c
+be1eaeee5823a36ff887b17773e1a307990b2b7b2157160a73cd42e163672896  docs/research/dodge-6.6.164/evidence/r3/r34/recovery.json
+104decfe04bf2be610c03a9d041fe0fc5c9f2350e1ea10be3536437310d19f1f  docs/research/dodge-6.6.164/evidence/r3/r34/replay37.py
+c8684f98bad4c5019296e1e3edf6e85f26fa28830fba4770acb4fa80da1497f8  docs/research/dodge-6.6.164/evidence/r3/r34/test_review.py
+bf9a220df40e5f751b9d92def5859aa9c3716afcfe511642ef64bd17716513aa  docs/research/dodge-6.6.164/evidence/r3/r34/test_variants.py
+c6565d598fd55e48d3105ede49cdc942cf98f028c0e3372c584f3b6bdbee5266  docs/research/dodge-6.6.164/evidence/r3/r34/variants.json

@@ -1,0 +1,558 @@
+{
+  "files": {
+    "odm:/etc/selinux/precompiled_sepolicy": {
+      "chunks": [
+        0,
+        1,
+        695
+      ],
+      "sha256": "31cd5f046f321824600a2ab3f34847f95fd4167ce0a2e204404874a10a129e82",
+      "size": 1647401
+    },
+    "system:/system/apex/com.android.tethering.capex": {
+      "chunks": [
+        0,
+        1,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "sha256": "896c98f9c41121713c1b7b391aa3a767e5f8a4759fdabe6690605a3e7b6dab43",
+      "size": 13438976
+    },
+    "system:/system/bin/bpfloader": {
+      "chunks": [
+        0,
+        1,
+        153,
+        157
+      ],
+      "sha256": "cb29a368c70b7c83cfb8361107db058d7847b22d85574cbfd088e110bf26019f",
+      "size": 103600
+    },
+    "system:/system/bin/hw/android.system.suspend-service": {
+      "chunks": [
+        0,
+        1,
+        153,
+        164
+      ],
+      "sha256": "602cf543762c1c7edef6045a40a601eb9ba844ab880b60e7691b10dc0e3dae63",
+      "size": 170232
+    },
+    "system:/system/bin/init": {
+      "chunks": [
+        0,
+        1,
+        153,
+        164,
+        165
+      ],
+      "sha256": "d1cbbdcf0b663b5b8bfd239fb9bdfcd9b1d503ff56c67c49907b94d585377599",
+      "size": 2837224
+    },
+    "system:/system/build.prop": {
+      "chunks": [
+        0,
+        1,
+        183
+      ],
+      "sha256": "cba3eb1cb723d150dc8931b8ab370325fe7d38452873922e0dccab488f8a19b1",
+      "size": 5772
+    },
+    "system:/system/etc/bpf/cputimeinstate/timeInState.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "7f8335b0e99a3d875a1630582f26c28dee90611d6a38b7867356b6071964669a",
+      "size": 27136
+    },
+    "system:/system/etc/bpf/dmabuf/dmabufIter.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "624ad63753dcbd5d5379b073477ddf9dd0ddcf2a97192bfce83f1304b0d0fb9c",
+      "size": 19136
+    },
+    "system:/system/etc/bpf/fuseMedia.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "e6453b5b7fa5221de03bb87038b2c3cd36c9c6a9f4e5e1a758aa522d1b5437ba",
+      "size": 3440
+    },
+    "system:/system/etc/bpf/gpuMem.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "c80523c74a49bbfc2c5c9c9cb41578a9fb6aa333af877bb5fea95b12af2d8f15",
+      "size": 2896
+    },
+    "system:/system/etc/bpf/gpuWork.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "97ce2c4035ab6911a1f29375fad594e0165def86c90253a6f5d3b7fbbc930d8d",
+      "size": 5936
+    },
+    "system:/system/etc/bpf/kernelWakelockDuration.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "d315f7e90c9d31dd85ebc10393acf706c63994cbcfb67674e7fe326dc1275275",
+      "size": 6168
+    },
+    "system:/system/etc/bpf/lock_contention/bpfLockContention.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "f2aac0ff0ef307a3634fa4164caff60fd3bc632a477992d657f55a51dfe028c3",
+      "size": 41880
+    },
+    "system:/system/etc/bpf/memevents/bpfMemEvents.bpf": {
+      "chunks": [
+        0,
+        1,
+        183,
+        184
+      ],
+      "sha256": "f5baeb7c8132e71b48e135203aaeeb5eb76741b27d10db6bc4bdd5869848b249",
+      "size": 10040
+    },
+    "system:/system/etc/init/android.system.suspend-service.rc": {
+      "chunks": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "957c6d8bbce641fc3bf1c64fd38bd84e7ce223f9299646d84ff63402a595860b",
+      "size": 276
+    },
+    "system:/system/etc/init/hw/init.rc": {
+      "chunks": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "f0d5016b3068ad9b5e33c9123bc4cbcff5d2f6dcb9e4cda0c588564d6b60329a",
+      "size": 58444
+    },
+    "system:/system/etc/init/hw/init.zygote64.rc": {
+      "chunks": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "7be8fde03ec2cc4417aecf1a79163e0e4088fdff02ee6cd2426d02f91127e479",
+      "size": 901
+    },
+    "system:/system/etc/init/netbpfload.rc": {
+      "chunks": [
+        0,
+        1,
+        183,
+        185
+      ],
+      "sha256": "14c576d0d33894504202743e0a1ea28d16f964a72c6ac1924f78ef371736b05d",
+      "size": 2952
+    },
+    "system:/system/lib64/libbpf.so": {
+      "chunks": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        361,
+        374
+      ],
+      "sha256": "a134ffe57426da02babc560cd30f879a17df4936ea488eaa5da0068739867784",
+      "size": 1039568
+    },
+    "system:/system/lib64/libbpf_android.so": {
+      "chunks": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        361,
+        374
+      ],
+      "sha256": "85d42d2da9921b91c12d31b6cee0250e87bcf34c97ab117558396d2e80ec2632",
+      "size": 85624
+    },
+    "system:/system/lib64/libbpf_minimal.so": {
+      "chunks": [
+        0,
+        1,
+        319,
+        327,
+        334,
+        357,
+        361,
+        374
+      ],
+      "sha256": "1078e768af726176f55268301f98154833b6e2fca3e944c5b01819e74e6cebbb",
+      "size": 68032
+    },
+    "vendor:/build.prop": {
+      "chunks": [
+        0
+      ],
+      "sha256": "76ec7c8d8944c23f968b83ff7cb9357a3373b2ef644c4d6b6bd3e9b2a8505650",
+      "size": 13025
+    },
+    "vendor:/etc/bpf/filterPowerSupplyEvents.o": {
+      "chunks": [
+        0,
+        9
+      ],
+      "sha256": "5b6f83c665da1c05873e95361b51aa94eab0412148b17bca9be27bf9890a1af5",
+      "size": 6304
+    }
+  },
+  "metadata": {
+    "sha256": "fb34ee56348b0de9edd214e50197b7be6403ea171788b870e5f8ce9ebe2f2989",
+    "size": 232063
+  },
+  "nested": {
+    "/bin/netbpfload": {
+      "sha256": "ba437f06f07b68e180545d3083ab9bb47e594597bdaaffdf9c0cbb81444e7768",
+      "size": 102344
+    },
+    "/etc/bpf/mainline/clatd.o": {
+      "sha256": "0f858069d6df33b9954427c098d32b25d1db94b7d4e18823a65595e41d4f8874",
+      "size": 46256
+    },
+    "/etc/bpf/mainline/dscpPolicy.o": {
+      "sha256": "d81801ecb9299db01a7a80c43268b85b4640cbc31ad5fa044c6165d5df1a0be1",
+      "size": 26488
+    },
+    "/etc/bpf/mainline/dscpPolicy@funcs.o": {
+      "sha256": "17c7dec5c6d35f4acc72494c80b99413ae4dbc1c43ebeb7dc43bb0ee58505564",
+      "size": 25792
+    },
+    "/etc/bpf/mainline/netd.o": {
+      "sha256": "2ba0144ba2887c3fa93e6a3e477f988d161fbec7aed1693e275f849c07b63559",
+      "size": 500904
+    },
+    "/etc/bpf/mainline/netd@funcs.o": {
+      "sha256": "9bc4c8f350fcd25990eae5c041c3569cd1e69afe74db4a7f562ef822dab51307",
+      "size": 458096
+    },
+    "/etc/bpf/mainline/offload.o": {
+      "sha256": "7a70924f0bd1c369fbc5755eb4f7d103fe55963f83c09e2a1d7a3c3ac530f715",
+      "size": 374344
+    },
+    "/etc/bpf/mainline/test.o": {
+      "sha256": "5fcff97fdfbb39ab235e229c8632ece56acdab0fe5f0def85e88a1340bac83d2",
+      "size": 8080
+    },
+    "/etc/netbpfload.35rc": {
+      "sha256": "55945ada803b79cbc79e4be49ee6a56ff4c1848fd743bbc6cbc5246265bdbe9d",
+      "size": 3798
+    }
+  },
+  "slices": {
+    "odm": {
+      "0": [
+        168412656,
+        1384400,
+        "4c89961e301b72e8738ca1827854da97d7f8d16e7a996258de57306b19e7bed9",
+        8,
+        2097152
+      ],
+      "1": [
+        169797056,
+        1300424,
+        "24729b9db5ee2407b249d95ea85811782d1376067b38aa7caff7581db51de296",
+        8,
+        2097152
+      ],
+      "695": [
+        1280680744,
+        924548,
+        "b7757c09c3fc3dd3177c240737f0f404985dc3a36fb20c918fe956b9aebc001b",
+        8,
+        2097152
+      ]
+    },
+    "system": {
+      "0": [
+        2323043007,
+        29080,
+        "7b9627b195b7bf3e982d2abcb88be1d51779b94e6b82bcc57b288912c6ccfec7",
+        8,
+        2097152
+      ],
+      "1": [
+        2323072087,
+        1943436,
+        "11299b60b8284f4c3b309326bd0cb1a360579d40c5857fe4e6fa123b13887341",
+        8,
+        2097152
+      ],
+      "97": [
+        2463723032,
+        2005964,
+        "ff48614211973019f5af5f485189db36a4bc3b2c157795314ade0559c7f7fbc0",
+        8,
+        2097152
+      ],
+      "98": [
+        2465728996,
+        2089700,
+        "786b42e7f57efc10fd4d38ba3570cb2b6ea00d5c05ff7b28a1fcf3ffa104ba1c",
+        8,
+        2097152
+      ],
+      "99": [
+        2467818696,
+        2092832,
+        "26a86136ca4609c5ce9eab9f149604bd5e56b46916e0ccbddc41ddfd1e621da1",
+        8,
+        2097152
+      ],
+      "100": [
+        2469911528,
+        2094952,
+        "f35e6909594919c19ce8124e9a607b4d590ec8a342e17ade1ea9d508de79b812",
+        8,
+        2097152
+      ],
+      "101": [
+        2472006480,
+        2096016,
+        "4236027793b3b6d3d48c74d6ab979e203268f669217a3b8581df1a329f6ed6b9",
+        8,
+        2097152
+      ],
+      "102": [
+        2474102496,
+        2089988,
+        "dae1794c346c2d0901cb39b3cf15374ef6edb5bec27cf250b74c7c9d2ffbcbc1",
+        8,
+        2097152
+      ],
+      "103": [
+        2476192484,
+        1444660,
+        "ca227efaf2897c181ff30a1cd239925be367bee17b12e10c7fe908bc7cae29d7",
+        8,
+        2097152
+      ],
+      "153": [
+        2549277021,
+        745956,
+        "303b8b8908f6eea373d9b273b7f1519ee9e803fdde36d40326ebbbd1f205da62",
+        8,
+        2097152
+      ],
+      "157": [
+        2551903757,
+        573592,
+        "9630acae261dc69cbf8779a7d443844cde2f2b2d69c6ac8711b5567e7a46e952",
+        8,
+        2097152
+      ],
+      "164": [
+        2556091329,
+        609824,
+        "41d32d054d97933056da663cfa80bde74290e4bbf7b2a5250255f8a96ea0f9c1",
+        8,
+        2097152
+      ],
+      "165": [
+        2556701153,
+        746100,
+        "bbf467c1fc03ebe6c9ed45a21d1b7d97e0ae8c5b8b91a2f5f1a74042a59f4e71",
+        8,
+        2097152
+      ],
+      "169": [
+        2559380029,
+        642236,
+        "f614a7e9446ebe02db1de1cbed3ce5c67cd4dda66945b2dee5f66c9231047fb7",
+        8,
+        2097152
+      ],
+      "183": [
+        2569113933,
+        671920,
+        "20b4772facdc68c2e2e3e6fd5ea56651df7db63aaa28dbed61de11c1e97d9795",
+        8,
+        2097152
+      ],
+      "184": [
+        2569785853,
+        582788,
+        "7a8e5630723bfbb625bfc7307eca1b2e946959c2ccdb224f21236da029180ef5",
+        8,
+        2097152
+      ],
+      "185": [
+        2570368641,
+        388852,
+        "34f345034c4487640076f1e79b88a7cb6f145e0d2282e466d9b3ccdfc70bbdde",
+        8,
+        2097152
+      ],
+      "319": [
+        2680260846,
+        451808,
+        "8ab66c9b3c5a9e2c4b2818e7fe2876e0b0f4771d9dfdf595071102a9f6988483",
+        8,
+        2097152
+      ],
+      "327": [
+        2682382990,
+        284408,
+        "80e84a39e3d0b1175f21f9b570f4891fcd870e2a65fd4029322f3b8f9b10b36c",
+        8,
+        2097152
+      ],
+      "334": [
+        2685166462,
+        431140,
+        "e66c91b7a4775111256f343345bc5324523136fe9ef791abbe25b8089c9eeeaf",
+        8,
+        2097152
+      ],
+      "357": [
+        2698302646,
+        654252,
+        "9d143f86768f64315f542d0cbb18403996b1d8da0fcd30141181373f0822160d",
+        8,
+        2097152
+      ],
+      "361": [
+        2700814682,
+        609524,
+        "43db02f6d132b3757c3c73d23afecf8c3bdf832af059bf11cdc9575d9ec4fa4c",
+        8,
+        2097152
+      ],
+      "374": [
+        2708096294,
+        588880,
+        "25812bc6019d181bf55a8b52e6141ef9be77c68a746511321b4b9f4ac1cf4b1c",
+        8,
+        2097152
+      ],
+      "401": [
+        2724988343,
+        604476,
+        "ba7e1513a441c0566485f18d2bf6c404a89374e04c590600a7ee45bbc15e2eed",
+        8,
+        2097152
+      ],
+      "416": [
+        2733938379,
+        543104,
+        "70bea304cb318c48e1352fb6441f7646bb384831ec12bf533ac35824e16f4bdf",
+        8,
+        2097152
+      ]
+    },
+    "vendor": {
+      "0": [
+        3049299374,
+        1710732,
+        "e625ea6dffa64f97f14b4c50487a89bd321a36492b1d0c25552da9caa82fb4f4",
+        8,
+        2097152
+      ],
+      "6": [
+        3057801190,
+        1305156,
+        "dcf47d50c20caffbcdbdbf975d3b57b1cfd2066aedbd9438a75dd2136c46f741",
+        8,
+        2097152
+      ],
+      "9": [
+        3061858058,
+        1146372,
+        "b0ea3c83532d56c684bc2c3924c37359cb42e2e24ce2d72eb0159a76c8b19f2d",
+        8,
+        2097152
+      ]
+    }
+  },
+  "sources": {
+    "Loader.cpp": {
+      "sha256": "4795e5bb1d46187f1aa858ba0703185ff9309dcd6d4fa97f2860b12b357f93b7",
+      "size": 20190
+    },
+    "NetBpfLoad.cpp": {
+      "sha256": "3438d20ed7c0510e3ee1f11777c7d134e6571129269556964a5fe6dfeb107055",
+      "size": 72064
+    },
+    "SuspendControlService.cpp": {
+      "sha256": "119bf6e17f1abfbf12e140011c6a64ecf2361ecc05c4b7b31770052ad888a68e",
+      "size": 18746
+    },
+    "SystemSuspend.cpp": {
+      "sha256": "2bb2bfbbeb683d7b03101a88093ab1bc3ee9d3b06fc7d2eb69297a928aa92dee",
+      "size": 29840
+    },
+    "bpfloader.rs": {
+      "sha256": "cced67161745e2bb2382d7cbcd298cf4e48324154abd8dccdc54c177ed62471b",
+      "size": 29156
+    },
+    "libbpf.c": {
+      "sha256": "a834110f00b4fe53618946d3b0dbb74abe04a5a8f290ab081a02e9af6f3fddb0",
+      "size": 380216
+    },
+    "main.cpp": {
+      "sha256": "4512a6d72cbf38a15f4000375d802dbc2b05a7a3c988ae60a731bb7711107b89",
+      "size": 8080
+    },
+    "netbpfload.35rc": {
+      "sha256": "55945ada803b79cbc79e4be49ee6a56ff4c1848fd743bbc6cbc5246265bdbe9d",
+      "size": 3798
+    },
+    "tether.apex": {
+      "sha256": "bf089bc843d8b6926afcec309020cd88c3e24abb1fb58c5ce3d136e38fac47ab",
+      "size": 30990336
+    },
+    "tether.img": {
+      "sha256": "a3a83c61ea550c0b2fb45ec670af3d457137456604938777f9196b566dff60d4",
+      "size": 30703616
+    },
+    "timer.ko": {
+      "sha256": "4faa7ecf5a39ac3c27b997f94b5a8e50019bfacf60a11d7cadbc007b7e04df93",
+      "size": 17616
+    }
+  }
+}

@@ -1,0 +1,1036 @@
+{
+  "bases": [
+    "a44a4af253411946d25f0ac794f7787a98363775a9aaf6ff7b67c13f3e9d9431",
+    "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98"
+  ],
+  "bpf_iter_dmabuf_id": [
+    72541,
+    87588
+  ],
+  "fields": {
+    "bpf_iter__dmabuf.dmabuf": {
+      "byte_offset": [
+        8,
+        8
+      ],
+      "root_ids": [
+        [
+          13604
+        ],
+        [
+          14873
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "bpf_iter__dmabuf.meta": {
+      "byte_offset": [
+        0,
+        0
+      ],
+      "root_ids": [
+        [
+          13604
+        ],
+        [
+          14873
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "bpf_iter_meta.seq": {
+      "byte_offset": [
+        0,
+        0
+      ],
+      "root_ids": [
+        [
+          10377
+        ],
+        [
+          11517
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "dma_buf.exp_name": {
+      "byte_offset": [
+        64,
+        64
+      ],
+      "root_ids": [
+        [
+          13537
+        ],
+        [
+          14806
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "dma_buf.file": {
+      "byte_offset": [
+        8,
+        8
+      ],
+      "root_ids": [
+        [
+          13537
+        ],
+        [
+          14806
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "dma_buf.name": {
+      "byte_offset": [
+        72,
+        72
+      ],
+      "root_ids": [
+        [
+          13537
+        ],
+        [
+          14806
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "dma_buf.size": {
+      "byte_offset": [
+        0,
+        0
+      ],
+      "root_ids": [
+        [
+          13537
+        ],
+        [
+          14806
+        ]
+      ],
+      "shape": [
+        1,
+        "unsigned long",
+        8
+      ]
+    },
+    "file.f_inode": {
+      "byte_offset": [
+        184,
+        184
+      ],
+      "root_ids": [
+        [
+          283,
+          22516,
+          23935
+        ],
+        [
+          216,
+          27458,
+          31693
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "inode.i_ino": {
+      "byte_offset": [
+        64,
+        64
+      ],
+      "root_ids": [
+        [
+          187,
+          22581,
+          23725
+        ],
+        [
+          571,
+          27523,
+          31483
+        ]
+      ],
+      "shape": [
+        1,
+        "unsigned long",
+        8
+      ]
+    },
+    "mm_struct.mmap_lock": {
+      "byte_offset": [
+        144,
+        144
+      ],
+      "root_ids": [
+        [
+          379,
+          22529,
+          23948
+        ],
+        [
+          205,
+          27471,
+          31706
+        ]
+      ],
+      "shape": [
+        4,
+        "rw_semaphore",
+        64
+      ]
+    },
+    "mm_struct.page_table_lock": {
+      "byte_offset": [
+        140,
+        140
+      ],
+      "root_ids": [
+        [
+          379,
+          22529,
+          23948
+        ],
+        [
+          205,
+          27471,
+          31706
+        ]
+      ],
+      "shape": [
+        4,
+        "spinlock",
+        4
+      ]
+    },
+    "task_struct.alloc_lock": {
+      "byte_offset": [
+        2312,
+        2312
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        4,
+        "spinlock",
+        4
+      ]
+    },
+    "task_struct.futex_exit_mutex": {
+      "byte_offset": [
+        2616,
+        2616
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        4,
+        "mutex",
+        48
+      ]
+    },
+    "task_struct.mm": {
+      "byte_offset": [
+        1440,
+        1440
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "task_struct.perf_event_mutex": {
+      "byte_offset": [
+        2680,
+        2680
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        4,
+        "mutex",
+        48
+      ]
+    },
+    "task_struct.pi_lock": {
+      "byte_offset": [
+        2316,
+        2316
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        4,
+        "raw_spinlock",
+        4
+      ]
+    },
+    "task_struct.pid": {
+      "byte_offset": [
+        1560,
+        1560
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        1,
+        "int",
+        4
+      ]
+    },
+    "task_struct.tgid": {
+      "byte_offset": [
+        1564,
+        1564
+      ],
+      "root_ids": [
+        [
+          322,
+          22525,
+          23944
+        ],
+        [
+          251,
+          27467,
+          31702
+        ]
+      ],
+      "shape": [
+        1,
+        "int",
+        4
+      ]
+    },
+    "trace_event_raw_contention_begin.lock_addr": {
+      "byte_offset": [
+        8,
+        8
+      ],
+      "root_ids": [
+        [
+          8996
+        ],
+        [
+          10103
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    },
+    "trace_event_raw_contention_end.lock_addr": {
+      "byte_offset": [
+        8,
+        8
+      ],
+      "root_ids": [
+        [
+          8998
+        ],
+        [
+          10105
+        ]
+      ],
+      "shape": [
+        2,
+        "",
+        8
+      ]
+    }
+  },
+  "objects": {
+    "clatd.o": {
+      "btf_bytes": 13746,
+      "bytes": 46256,
+      "calls": {
+        "helper_1": 5,
+        "helper_23": 5,
+        "helper_31": 5,
+        "helper_39": 9,
+        "helper_40": 5,
+        "helper_50": 2
+      },
+      "code": [
+        "schedcls/ingress6_clat_ether$4_14",
+        "schedcls/ingress6_clat_ether$4_9",
+        "schedcls/ingress6_clat_rawip$4_14",
+        "schedcls/ingress6_clat_rawip$4_9",
+        "schedcls/egress4_clat_rawip$4_9"
+      ],
+      "critical": "",
+      "ext_bytes": 7744,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "0f858069d6df33b9954427c098d32b25d1db94b7d4e18823a65595e41d4f8874"
+    },
+    "dscpPolicy.o": {
+      "btf_bytes": 11799,
+      "bytes": 26488,
+      "calls": {
+        "helper_1": 4,
+        "helper_10": 1,
+        "helper_46": 2,
+        "helper_9": 1
+      },
+      "code": [
+        "schedcls/set_dscp_ether$5_15"
+      ],
+      "critical": "",
+      "ext_bytes": 3504,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "d81801ecb9299db01a7a80c43268b85b4640cbc31ad5fa044c6165d5df1a0be1"
+    },
+    "dscpPolicy@funcs.o": {
+      "btf_bytes": 12221,
+      "bytes": 25792,
+      "calls": {
+        "helper_1": 2,
+        "helper_10": 2,
+        "helper_164": 2,
+        "helper_46": 2,
+        "helper_9": 1
+      },
+      "code": [
+        ".text",
+        "schedcls/set_dscp_ether$5_15"
+      ],
+      "critical": "",
+      "ext_bytes": 3144,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "17c7dec5c6d35f4acc72494c80b99413ae4dbc1c43ebeb7dc43bb0ee58505564"
+    },
+    "etc__bpf__filterPowerSupplyEvents.o": {
+      "btf_bytes": 2989,
+      "bytes": 6304,
+      "calls": {
+        "helper_26": 2
+      },
+      "code": [
+        "skfilter/power_supply"
+      ],
+      "critical": "healthd",
+      "ext_bytes": 400,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "5b6f83c665da1c05873e95361b51aa94eab0412148b17bca9be27bf9890a1af5"
+    },
+    "netd.o": {
+      "btf_bytes": 53624,
+      "bytes": 500904,
+      "calls": {
+        "helper_1": 493,
+        "helper_10": 2,
+        "helper_107": 47,
+        "helper_11": 4,
+        "helper_125": 32,
+        "helper_131": 38,
+        "helper_132": 29,
+        "helper_133": 9,
+        "helper_14": 4,
+        "helper_143": 1,
+        "helper_144": 1,
+        "helper_15": 8,
+        "helper_187": 4,
+        "helper_2": 87,
+        "helper_26": 24,
+        "helper_3": 1,
+        "helper_46": 22,
+        "helper_47": 22,
+        "helper_59": 1,
+        "helper_68": 187,
+        "helper_84": 9,
+        "helper_85": 9,
+        "helper_86": 18,
+        "helper_9": 4,
+        "helper_95": 45
+      },
+      "code": [
+        "sockops/accecn_option$6_1",
+        "schedcls/egress_accecn_eth$6_1",
+        "schedcls/egress_accecn_rawip$6_1",
+        "ingress/stats$6_18_26q2",
+        "ingress/stats$6_1_26q2",
+        "ingress/stats$5_10_26q2",
+        "ingress/stats$5_10_25q4",
+        "ingress/stats$5_10_25q2",
+        "ingress/stats$5_4_25q2",
+        "ingress/stats$5_10_u",
+        "ingress/stats$5_4_t",
+        "ingress/stats$4_19_t",
+        "ingress/stats$4_9_t",
+        "egress/stats$6_1_26q2",
+        "egress/stats$5_10_26q2",
+        "egress/stats$5_10_25q4",
+        "egress/stats$5_10_25q2",
+        "egress/stats$5_4_25q2",
+        "egress/stats$5_10_u",
+        "egress/stats$5_4_t",
+        "egress/stats$4_19_t",
+        "egress/stats$4_9_t",
+        "skfilter/egress_xtbpf$4_9",
+        "skfilter/ingress_xtbpf$4_9",
+        "schedact/ingress_account$4_9",
+        "skfilter/allowlist_xtbpf$4_9",
+        "skfilter/denylist_xtbpf$4_9",
+        "cgroupsock/inet_create$5_10_t",
+        "cgroupsock/inet_create$4_14_t",
+        "cgroupsockrelease/inet_release$5_10_t",
+        "bind4/inet4_bind$5_15_t",
+        "bind4/inet4_bind$4_19_t",
+        "bind6/inet6_bind$5_15_t",
+        "bind6/inet6_bind$4_19_t",
+        "connect4/inet4_connect$4_19_v",
+        "connect6/inet6_connect$4_19_v",
+        "recvmsg4/udp4_recvmsg$4_19_v",
+        "recvmsg6/udp6_recvmsg$4_19_v",
+        "sendmsg4/udp4_sendmsg$4_19_v",
+        "sendmsg6/udp6_sendmsg$4_19_v",
+        "getsockopt/prog$6_18_v",
+        "getsockopt/prog$6_1_26q2",
+        "getsockopt/prog$6_1_v",
+        "getsockopt/prog$5_10_v",
+        "getsockopt/prog$5_4_v",
+        "setsockopt/prog$6_18_v",
+        "setsockopt/prog$6_1_26q2",
+        "setsockopt/prog$6_1_v",
+        "setsockopt/prog$5_10_v",
+        "setsockopt/prog$5_4_v"
+      ],
+      "critical": "",
+      "ext_bytes": 114344,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "2ba0144ba2887c3fa93e6a3e477f988d161fbec7aed1693e275f849c07b63559"
+    },
+    "netd@funcs.o": {
+      "btf_bytes": 54347,
+      "bytes": 458096,
+      "calls": {
+        "helper_1": 465,
+        "helper_10": 2,
+        "helper_107": 37,
+        "helper_11": 4,
+        "helper_125": 22,
+        "helper_131": 22,
+        "helper_132": 21,
+        "helper_133": 1,
+        "helper_14": 4,
+        "helper_143": 1,
+        "helper_144": 1,
+        "helper_15": 8,
+        "helper_187": 4,
+        "helper_2": 79,
+        "helper_26": 24,
+        "helper_3": 1,
+        "helper_46": 22,
+        "helper_47": 22,
+        "helper_59": 1,
+        "helper_68": 187,
+        "helper_84": 1,
+        "helper_85": 1,
+        "helper_86": 2,
+        "helper_9": 4,
+        "helper_95": 45,
+        "local": 6
+      },
+      "code": [
+        ".text",
+        "sockops/accecn_option$6_1",
+        "schedcls/egress_accecn_eth$6_1",
+        "schedcls/egress_accecn_rawip$6_1",
+        "ingress/stats$6_18_26q2",
+        "ingress/stats$6_1_26q2",
+        "ingress/stats$5_10_26q2",
+        "ingress/stats$5_10_25q4",
+        "ingress/stats$5_10_25q2",
+        "ingress/stats$5_4_25q2",
+        "ingress/stats$5_10_u",
+        "ingress/stats$5_4_t",
+        "ingress/stats$4_19_t",
+        "ingress/stats$4_9_t",
+        "egress/stats$6_1_26q2",
+        "egress/stats$5_10_26q2",
+        "egress/stats$5_10_25q4",
+        "egress/stats$5_10_25q2",
+        "egress/stats$5_4_25q2",
+        "egress/stats$5_10_u",
+        "egress/stats$5_4_t",
+        "egress/stats$4_19_t",
+        "egress/stats$4_9_t",
+        "skfilter/egress_xtbpf$4_9",
+        "skfilter/ingress_xtbpf$4_9",
+        "schedact/ingress_account$4_9",
+        "skfilter/allowlist_xtbpf$4_9",
+        "skfilter/denylist_xtbpf$4_9",
+        "cgroupsock/inet_create$5_10_t",
+        "cgroupsock/inet_create$4_14_t",
+        "cgroupsockrelease/inet_release$5_10_t",
+        "bind4/inet4_bind$5_15_t",
+        "bind4/inet4_bind$4_19_t",
+        "bind6/inet6_bind$5_15_t",
+        "bind6/inet6_bind$4_19_t",
+        "connect4/inet4_connect$4_19_v",
+        "connect6/inet6_connect$4_19_v",
+        "recvmsg4/udp4_recvmsg$4_19_v",
+        "recvmsg6/udp6_recvmsg$4_19_v",
+        "sendmsg4/udp4_sendmsg$4_19_v",
+        "sendmsg6/udp6_sendmsg$4_19_v",
+        "getsockopt/prog$6_18_v",
+        "getsockopt/prog$6_1_26q2",
+        "getsockopt/prog$6_1_v",
+        "getsockopt/prog$5_10_v",
+        "getsockopt/prog$5_4_v",
+        "setsockopt/prog$6_18_v",
+        "setsockopt/prog$6_1_26q2",
+        "setsockopt/prog$6_1_v",
+        "setsockopt/prog$5_10_v",
+        "setsockopt/prog$5_4_v"
+      ],
+      "critical": "",
+      "ext_bytes": 102544,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "9bc4c8f350fcd25990eae5c041c3569cd1e69afe74db4a7f562ef822dab51307"
+    },
+    "offload.o": {
+      "btf_bytes": 29027,
+      "bytes": 374344,
+      "calls": {
+        "helper_1": 640,
+        "helper_10": 96,
+        "helper_11": 122,
+        "helper_125": 18,
+        "helper_23": 28,
+        "helper_39": 36,
+        "helper_40": 20,
+        "helper_43": 20,
+        "helper_9": 154
+      },
+      "code": [
+        "schedcls/tether_downstream6_ether$5_4",
+        "schedcls/tether_upstream6_ether$5_4",
+        "schedcls/tether_downstream6_ether$4_9",
+        "schedcls/tether_upstream6_ether$4_9",
+        "schedcls/tether_downstream6_rawip$5_4",
+        "schedcls/tether_upstream6_rawip$5_4",
+        "schedcls/tether_downstream6_rawip$4_14",
+        "schedcls/tether_upstream6_rawip$4_14",
+        "schedcls/tether_downstream6_rawip$4_9",
+        "schedcls/tether_upstream6_rawip$4_9",
+        "schedcls/tether_downstream4_rawip$5_10",
+        "schedcls/tether_upstream4_rawip$5_10",
+        "schedcls/tether_downstream4_ether$5_10",
+        "schedcls/tether_upstream4_ether$5_10",
+        "schedcls/tether_downstream4_rawip$opt5_4",
+        "schedcls/tether_upstream4_rawip$opt5_4",
+        "schedcls/tether_downstream4_ether$opt5_4",
+        "schedcls/tether_upstream4_ether$opt5_4",
+        "schedcls/tether_downstream4_rawip$opt4_14",
+        "schedcls/tether_upstream4_rawip$opt4_14",
+        "schedcls/tether_downstream4_ether$opt4_14",
+        "schedcls/tether_upstream4_ether$opt4_14",
+        "schedcls/tether_downstream4_rawip$5_4",
+        "schedcls/tether_upstream4_rawip$5_4",
+        "schedcls/tether_downstream4_rawip$4_14",
+        "schedcls/tether_upstream4_rawip$4_14",
+        "schedcls/tether_downstream4_ether$5_4",
+        "schedcls/tether_upstream4_ether$5_4",
+        "schedcls/tether_downstream4_ether$4_14",
+        "schedcls/tether_upstream4_ether$4_14",
+        "schedcls/tether_downstream4_rawip$4_9",
+        "schedcls/tether_upstream4_rawip$4_9",
+        "schedcls/tether_downstream4_ether$4_9",
+        "schedcls/tether_upstream4_ether$4_9"
+      ],
+      "critical": "",
+      "ext_bytes": 96840,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "7a70924f0bd1c369fbc5755eb4f7d103fe55963f83c09e2a1d7a3c3ac530f715"
+    },
+    "system__etc__bpf__cputimeinstate__timeInState.bpf": {
+      "btf_bytes": 8916,
+      "bytes": 27136,
+      "calls": {
+        "helper_1": 49,
+        "helper_113": 1,
+        "helper_14": 1,
+        "helper_15": 1,
+        "helper_2": 13,
+        "helper_3": 2,
+        "helper_5": 1,
+        "helper_8": 1
+      },
+      "code": [
+        "tracepoint/sched/sched_switch",
+        "tracepoint/power/cpu_frequency",
+        "raw_tp/sched_process_free"
+      ],
+      "critical": "",
+      "ext_bytes": 5900,
+      "extern": {},
+      "fields": {
+        "task_struct.pid": 1
+      },
+      "kinds": {
+        "0": 1
+      },
+      "records": 1,
+      "sha256": "7f8335b0e99a3d875a1630582f26c28dee90611d6a38b7867356b6071964669a"
+    },
+    "system__etc__bpf__dmabuf__dmabufIter.bpf": {
+      "btf_bytes": 16559,
+      "bytes": 19136,
+      "calls": {
+        "helper_113": 6,
+        "helper_115": 1,
+        "helper_126": 1
+      },
+      "code": [
+        "iter/dmabuf"
+      ],
+      "critical": "",
+      "ext_bytes": 732,
+      "extern": {},
+      "fields": {
+        "bpf_iter__dmabuf.dmabuf": 1,
+        "bpf_iter__dmabuf.meta": 1,
+        "bpf_iter_meta.seq": 1,
+        "dma_buf.exp_name": 1,
+        "dma_buf.file": 1,
+        "dma_buf.name": 1,
+        "dma_buf.size": 1,
+        "file.f_inode": 1,
+        "inode.i_ino": 1
+      },
+      "kinds": {
+        "0": 9
+      },
+      "records": 9,
+      "sha256": "624ad63753dcbd5d5379b073477ddf9dd0ddcf2a97192bfce83f1304b0d0fb9c"
+    },
+    "system__etc__bpf__fuseMedia.bpf": {
+      "btf_bytes": 1576,
+      "bytes": 3440,
+      "calls": {
+        "helper_15": 1,
+        "helper_6": 1
+      },
+      "code": [
+        "fuse/media"
+      ],
+      "critical": "",
+      "ext_bytes": 448,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "e6453b5b7fa5221de03bb87038b2c3cd36c9c6a9f4e5e1a758aa522d1b5437ba"
+    },
+    "system__etc__bpf__gpuMem.bpf": {
+      "btf_bytes": 1166,
+      "bytes": 2896,
+      "calls": {
+        "helper_1": 1,
+        "helper_2": 1,
+        "helper_3": 1
+      },
+      "code": [
+        "tracepoint/gpu_mem/gpu_mem_total"
+      ],
+      "critical": "",
+      "ext_bytes": 320,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "c80523c74a49bbfc2c5c9c9cb41578a9fb6aa333af877bb5fea95b12af2d8f15"
+    },
+    "system__etc__bpf__gpuWork.bpf": {
+      "btf_bytes": 3201,
+      "bytes": 5936,
+      "calls": {
+        "helper_1": 3,
+        "helper_2": 1
+      },
+      "code": [
+        "tracepoint/power/gpu_work_period"
+      ],
+      "critical": "",
+      "ext_bytes": 800,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "97ce2c4035ab6911a1f29375fad594e0165def86c90253a6f5d3b7fbbc930d8d"
+    },
+    "system__etc__bpf__kernelWakelockDuration.bpf": {
+      "btf_bytes": 2520,
+      "bytes": 6168,
+      "calls": {
+        "helper_1": 4,
+        "helper_125": 2,
+        "helper_2": 2
+      },
+      "code": [
+        "raw_tp/wakeup_source_activate",
+        "raw_tp/wakeup_source_deactivate"
+      ],
+      "critical": "",
+      "ext_bytes": 1016,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "d315f7e90c9d31dd85ebc10393acf706c63994cbcfb67674e7fe326dc1275275"
+    },
+    "system__etc__bpf__lock_contention__bpfLockContention.bpf": {
+      "btf_bytes": 33112,
+      "bytes": 41880,
+      "calls": {
+        "helper_1": 2,
+        "helper_115": 3,
+        "helper_158": 2,
+        "helper_16": 1,
+        "helper_2": 2,
+        "helper_3": 1,
+        "helper_5": 2
+      },
+      "code": [
+        "tp/lock/contention_begin",
+        "tp/lock/contention_end"
+      ],
+      "critical": "",
+      "ext_bytes": 2316,
+      "extern": {
+        "buslock_sem": [
+          2,
+          0,
+          ""
+        ],
+        "cgroup_mutex": [
+          2,
+          0,
+          ""
+        ],
+        "console_sem": [
+          2,
+          0,
+          ""
+        ],
+        "dm_bufio_clients_lock": [
+          2,
+          0,
+          ""
+        ],
+        "freezer_mutex": [
+          2,
+          0,
+          ""
+        ],
+        "list_lrus_mutex": [
+          2,
+          0,
+          ""
+        ],
+        "pcpu_drain_mutex": [
+          2,
+          0,
+          ""
+        ],
+        "rcu_state": [
+          2,
+          0,
+          ""
+        ],
+        "rtnl_mutex": [
+          2,
+          0,
+          ""
+        ],
+        "tasklist_lock": [
+          2,
+          0,
+          ""
+        ],
+        "vmap_purge_lock": [
+          2,
+          0,
+          ""
+        ]
+      },
+      "fields": {
+        "mm_struct.mmap_lock": 2,
+        "mm_struct.page_table_lock": 2,
+        "task_struct.alloc_lock": 2,
+        "task_struct.futex_exit_mutex": 2,
+        "task_struct.mm": 4,
+        "task_struct.perf_event_mutex": 2,
+        "task_struct.pi_lock": 2,
+        "task_struct.pid": 2,
+        "task_struct.tgid": 2,
+        "trace_event_raw_contention_begin.lock_addr": 1,
+        "trace_event_raw_contention_end.lock_addr": 1
+      },
+      "kinds": {
+        "0": 22
+      },
+      "records": 22,
+      "sha256": "f2aac0ff0ef307a3634fa4164caff60fd3bc632a477992d657f55a51dfe028c3"
+    },
+    "system__etc__bpf__memevents__bpfMemEvents.bpf": {
+      "btf_bytes": 4488,
+      "bytes": 10040,
+      "calls": {
+        "helper_131": 7,
+        "helper_132": 7,
+        "helper_45": 1,
+        "helper_5": 1
+      },
+      "code": [
+        "tracepoint/oom/mark_victim/ams",
+        "tracepoint/vmscan/mm_vmscan_direct_reclaim_begin/lmkd",
+        "tracepoint/vmscan/mm_vmscan_direct_reclaim_end/lmkd",
+        "tracepoint/vmscan/mm_vmscan_kswapd_wake/lmkd",
+        "tracepoint/vmscan/mm_vmscan_kswapd_sleep/lmkd",
+        "tracepoint/android_vendor_lmk/android_trigger_vendor_lmk_kill/lmkd",
+        "tracepoint/kmem/mm_calculate_totalreserve_pages/lmkd"
+      ],
+      "critical": "",
+      "ext_bytes": 1376,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "f5baeb7c8132e71b48e135203aaeeb5eb76741b27d10db6bc4bdd5869848b249"
+    },
+    "test.o": {
+      "btf_bytes": 4554,
+      "bytes": 8080,
+      "calls": {},
+      "code": [],
+      "critical": "",
+      "ext_bytes": 0,
+      "extern": {},
+      "fields": {},
+      "kinds": {},
+      "records": 0,
+      "sha256": "5fcff97fdfbb39ab235e229c8632ece56acdab0fe5f0def85e88a1340bac83d2"
+    }
+  },
+  "order": [
+    "37",
+    "351"
+  ]
+}

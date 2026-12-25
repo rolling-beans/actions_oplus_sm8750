@@ -1,0 +1,685 @@
+{
+  "columns": [
+    "last_timed_ms",
+    "timer_expires",
+    "bucket",
+    "active",
+    "expire_count"
+  ],
+  "config": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "manifest": "8c604dc0759d44ee0a5248eeed543f89676c554d713a345a43f8c5746eb65b6d",
+  "sources_37_351": {
+    "drivers/base/power/main.c": [
+      "e21f4ddf6a340a654852a86c3cbe6b9d84a514b2688a6e97fe74b8ccec96b9f1",
+      "e21f4ddf6a340a654852a86c3cbe6b9d84a514b2688a6e97fe74b8ccec96b9f1"
+    ],
+    "drivers/base/power/wakeup.c": [
+      "932031589a94c0eecf45479ac9b27fc1c5aa5e8498d59eba9ca6d175ac525380",
+      "e3709df99cd5b8c6a271617050763780a2213a825d6c6ce7bacea5661012cf22"
+    ],
+    "include/linux/jiffies.h": [
+      "9781a3331e2e50dc90814f5f1f83b09bf77afa1018bc716ed384ba67bee9b5fb",
+      "9781a3331e2e50dc90814f5f1f83b09bf77afa1018bc716ed384ba67bee9b5fb"
+    ],
+    "include/linux/ktime.h": [
+      "0dfe17cd3afbfa49e534d9086e2f2e9000237640b218dcbd07d9686c36d4d198",
+      "0dfe17cd3afbfa49e534d9086e2f2e9000237640b218dcbd07d9686c36d4d198"
+    ],
+    "include/linux/pm_wakeup.h": [
+      "1a7043813bb61e7df28d53520c10efa3c8d3b0c8375b8e3808b4f483a840f17b",
+      "1a7043813bb61e7df28d53520c10efa3c8d3b0c8375b8e3808b4f483a840f17b"
+    ],
+    "include/trace/hooks/timer.h": [
+      "bd3e812e17b3ead0da8eb8e0499dd231944f169e9762c872b4486d1b652878ae",
+      "bd3e812e17b3ead0da8eb8e0499dd231944f169e9762c872b4486d1b652878ae"
+    ],
+    "include/uapi/linux/bpf.h": [
+      "5294795439a19422af3685223a23cca23c92acdd3327af4e77938448707a5ea5",
+      "5294795439a19422af3685223a23cca23c92acdd3327af4e77938448707a5ea5"
+    ],
+    "kernel/bpf/btf.c": [
+      "7816640a102ad3b9453a1deaa70bf6ecc334ae6482db41cbd45e3e10e9ca7622",
+      "7816640a102ad3b9453a1deaa70bf6ecc334ae6482db41cbd45e3e10e9ca7622"
+    ],
+    "kernel/bpf/dmabuf_iter.c": [
+      "683cc8c361c27ef34c066352340b2c4414513cabdc1571a4981ed75c26ff8577",
+      "683cc8c361c27ef34c066352340b2c4414513cabdc1571a4981ed75c26ff8577"
+    ],
+    "kernel/bpf/syscall.c": [
+      "23e8cc209b39e34e6bdda1ab9ba89ca7d08376463e5bc057c30b3a9492f86f01",
+      "2c3293ebd718214071ae2b7dd69589aae22fdd052be92cb0620b8fe68c0ceaf4"
+    ],
+    "kernel/bpf/verifier.c": [
+      "d81430c53a274cb2615fceb69cc9fd9f4358526c418fdf2395e41e723bd743ac",
+      "d81430c53a274cb2615fceb69cc9fd9f4358526c418fdf2395e41e723bd743ac"
+    ],
+    "kernel/module/main.c": [
+      "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+      "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e"
+    ],
+    "kernel/module/signing.c": [
+      "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f",
+      "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f"
+    ],
+    "kernel/power/autosleep.c": [
+      "019e4346ca04bab2c10821e1754a2137fb3db82e176accc5efa17fc3d8a65bbb",
+      "019e4346ca04bab2c10821e1754a2137fb3db82e176accc5efa17fc3d8a65bbb"
+    ],
+    "kernel/power/main.c": [
+      "5fafce703e38a25aac95e4cffe65b2e8952923ea041dbb1715d2cbecf2088072",
+      "5fafce703e38a25aac95e4cffe65b2e8952923ea041dbb1715d2cbecf2088072"
+    ],
+    "kernel/power/process.c": [
+      "a1615bbe49c8ac40161686216d6e056c80695250aebec0cbc91347c496c1a62a",
+      "a1615bbe49c8ac40161686216d6e056c80695250aebec0cbc91347c496c1a62a"
+    ],
+    "kernel/power/suspend.c": [
+      "630a34da646943bc82944e3cf223b1ecb6a2df0888867d984eb4db977dc6a14f",
+      "630a34da646943bc82944e3cf223b1ecb6a2df0888867d984eb4db977dc6a14f"
+    ],
+    "kernel/power/wakelock.c": [
+      "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e",
+      "59ba91985375c6835bd6381209fd307c7c4f37e3f9e2b72b599cd60c0b71053b"
+    ],
+    "kernel/sched/idle.c": [
+      "b80fb11c23d7d3453cce55b6a67fe85665bdefedc0b4d45a0814296efa1639fe",
+      "a7dd900096c3e2745120f06d9a23865d88284e362cfb542bceb391936548de0b"
+    ],
+    "kernel/time/alarmtimer.c": [
+      "65da9da0773f84294d5568e9140783d59a3e02ea8b81030e98242ee02a3de37c",
+      "ce8d5162228edc9ce44ea360c2c8d482c1968f2dd99a369263ae7a6d068919da"
+    ],
+    "kernel/time/tick-sched.c": [
+      "dd8498cd0181f6af6bb8a5bf75c8f188f2845f36371818f43f9a15aa2e586d59",
+      "d93656e64f5320dcb1ace55e8ff953654548e519f957e8213fe91b3a6058b47d"
+    ],
+    "kernel/time/time.c": [
+      "d0fe28f6fdfe6b3c2bf1ed0af97a6b50cb2b13a6e4c5fda52f6df9c55e9f655e",
+      "d0fe28f6fdfe6b3c2bf1ed0af97a6b50cb2b13a6e4c5fda52f6df9c55e9f655e"
+    ],
+    "kernel/time/timer.c": [
+      "2043f9635b41967e8c14ca17efb0b6b79e6ac58aeeca3f921be3df1312002fea",
+      "2043f9635b41967e8c14ca17efb0b6b79e6ac58aeeca3f921be3df1312002fea"
+    ]
+  },
+  "stock": {
+    "plain": {
+      "active_after_134_ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bucket_ticks_by_phase": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "late_alarm_at_bucket": [
+        2000,
+        0,
+        0,
+        0,
+        1
+      ],
+      "long": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "long_plain": [
+        2000,
+        0,
+        0,
+        1,
+        0
+      ],
+      "newline": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "ns-1999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns-2000000_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns-999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns0_ret0/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns100000000_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1999999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns2000000000_ret1/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "requested_ticks_by_phase": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "unlock": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "qcom": {
+      "active_after_134_ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bucket_ticks_by_phase": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "late_alarm_at_bucket": [
+        2000,
+        0,
+        0,
+        0,
+        1
+      ],
+      "long": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "long_plain": [
+        2000,
+        0,
+        0,
+        1,
+        0
+      ],
+      "newline": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "ns-1999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns-2000000_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns-999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns0_ret0/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns100000000_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1999999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns2000000000_ret1/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "requested_ticks_by_phase": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unlock": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "trial": {
+    "plain": {
+      "active_after_134_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bucket_ticks_by_phase": [
+        128,
+        127,
+        126,
+        133,
+        132,
+        131,
+        130,
+        129
+      ],
+      "late_alarm_at_bucket": [
+        4294967295,
+        4611686018427387902,
+        0,
+        1,
+        0
+      ],
+      "long": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "long_plain": [
+        500,
+        500,
+        504,
+        1,
+        0
+      ],
+      "newline": [
+        500,
+        125,
+        128,
+        1,
+        0
+      ],
+      "ns-1999999_ret-16/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns-2000000_ret-16/alarm": [
+        4294967295,
+        4611686018427387902,
+        1056964608,
+        1,
+        0
+      ],
+      "ns-999999_ret-16/alarm": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "ns0_ret0/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns100000000_ret-16/alarm": [
+        101,
+        26,
+        27,
+        1,
+        0
+      ],
+      "ns1999999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1_ret-16/alarm": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "ns2000000000_ret1/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        500,
+        200,
+        208,
+        1,
+        0
+      ],
+      "requested_ticks_by_phase": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "round": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "unlock": [
+        500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        500,
+        125,
+        128,
+        1,
+        0
+      ]
+    },
+    "qcom": {
+      "active_after_134_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bucket_ticks_by_phase": [
+        128,
+        127,
+        126,
+        125,
+        132,
+        131,
+        130,
+        129
+      ],
+      "late_alarm_at_bucket": [
+        4294967295,
+        4611686018427387902,
+        0,
+        1,
+        0
+      ],
+      "long": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "long_plain": [
+        500,
+        500,
+        504,
+        1,
+        0
+      ],
+      "newline": [
+        500,
+        125,
+        128,
+        1,
+        0
+      ],
+      "ns-1999999_ret-16/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns-2000000_ret-16/alarm": [
+        4294967295,
+        4611686018427387902,
+        1040187392,
+        1,
+        0
+      ],
+      "ns-999999_ret-16/alarm": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ns0_ret0/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ns100000000_ret-16/alarm": [
+        101,
+        26,
+        26,
+        1,
+        0
+      ],
+      "ns1999999999_ret-16/alarm": [
+        2000,
+        500,
+        504,
+        1,
+        0
+      ],
+      "ns1_ret-16/alarm": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ns2000000000_ret1/alarm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat": [
+        500,
+        200,
+        200,
+        1,
+        0
+      ],
+      "requested_ticks_by_phase": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "round": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unlock": [
+        500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        500,
+        125,
+        128,
+        1,
+        0
+      ]
+    }
+  }
+}
