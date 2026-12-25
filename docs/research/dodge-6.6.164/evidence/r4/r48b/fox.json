@@ -1,0 +1,181 @@
+{
+  "catalog": "https://api.orangefox.download/v3/releases?codename=dodge",
+  "device_id": "68f948ce925318d2eee60fed",
+  "releases": [
+    {
+      "filename": "OrangeFox-R12.0_2-dodge.zip",
+      "release": "69f791533ba4241a6c1e09af",
+      "channel": "stable",
+      "archive": {
+        "bytes": 58082844,
+        "md5": "15617ff6b7942a86096cb0318fd3026d",
+        "sha256": "4257fa676f3f9ae2de9ec163528461273124b4f58cf8e8e6c8d700120f26eb5a"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "b1f6a9565789871e932e010265dba949",
+        "sha256": "259f43e16d76c522aec2625f014c41e1b9729561e1fa208c6fbecd986ab4364e"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 64799651,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 64806912,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "fca2a090ab90afcc3e54e071e3fa7c8c14fcac99c8b49a46ba5b845ddb7170a8"
+    },
+    {
+      "filename": "OrangeFox-R12.0_1-dodge.zip",
+      "release": "69baf46592ddd30a0d733697",
+      "channel": "beta",
+      "archive": {
+        "bytes": 58076719,
+        "md5": "bbc00c806ec5514411762c3eedc86fcc",
+        "sha256": "12975f261a87ac38460804538b3884409660da74ec86223943d314952dda1db6"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "5c6dd7d4d42d03cfd99375ead9c29906",
+        "sha256": "1440f0833e982526aef4beb0409fb1bf737410fddcdcbc5f27668533888666fb"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 64791423,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 64798720,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "9ed3d09993afc6ba747a57d93e7666b062976c0129be4e7218cc4b7fe4e8acff"
+    },
+    {
+      "filename": "OrangeFox-R12.0-dodge.zip",
+      "release": "69b6accf92ddd30a0d7335f8",
+      "channel": "beta",
+      "archive": {
+        "bytes": 58075358,
+        "md5": "0f0da311f87296993a08bf15c9e10f31",
+        "sha256": "21fb28b0e6fc30c225b61b6150f6402ad36d6e953620150034d3560a779b5fba"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "af7b3d1cacf6ca877ca2d0538fed502f",
+        "sha256": "a68467ed8331506884c36467e6b0dface08fc61e9697e331745220675127b8c9"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 64790282,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 64794624,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "c3a7dd4ab1cf0b140505418fc65b7f70f8203c56ea128cc4e03b5c2968586e65"
+    },
+    {
+      "filename": "OrangeFox-R11.3_2-dodge.zip",
+      "release": "69471d8df46547dde3712328",
+      "channel": "stable",
+      "archive": {
+        "bytes": 57500609,
+        "md5": "1fceb36ff5865f1480cbc5e96e9bef51",
+        "sha256": "ec7d04f1978995b1a4b8caebbcb90b388bc20d7e78aae85624d468c2c007284e"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "bd9e4559a311710bdcd11dd3096112fe",
+        "sha256": "d01a8e75890dac5b8556198a1da29c78a8cd13b46103e586b5ec6e337599decd"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 64036881,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 64045056,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "cd3c8304af34419002b7683b0c0b2c606aa9f1594c615c15ce5fce1eb0fcc707"
+    },
+    {
+      "filename": "OrangeFox-R11.3_1-dodge.zip",
+      "release": "6941c477902e7d0208fec4b2",
+      "channel": "beta",
+      "archive": {
+        "bytes": 57500800,
+        "md5": "b0490fcfdc5b66535792ac071c0b7290",
+        "sha256": "9d6d7aea0fa667f19a8b47424c553c7bda53ed01f03d82f6caca9cc154be5f8a"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "efb17fcd6585a3ef2c1d652b191c795b",
+        "sha256": "afed57ed357a30885313176225f14cf495b8531e1e0247fe4de8a8642f97f963"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 64036908,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 64045056,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "fab770fe59d9f21cfbdfe00082e8ee91035eeb8379aa16ae5adc7cce8694baf0"
+    },
+    {
+      "filename": "OrangeFox-R11.3-dodge.zip",
+      "release": "68fa9c690d705f86f7753ceb",
+      "channel": "beta",
+      "archive": {
+        "bytes": 56751584,
+        "md5": "d1eaf76a8aeb7c6aaff7c346da5d7311",
+        "sha256": "a582f76be0a9ecb3fa002795d2975809a44d2169fcdb76ba04081f9bee4b8330"
+      },
+      "image": {
+        "bytes": 104857600,
+        "md5": "4a6f285051fb3f1832a5a9b651ed3f74",
+        "sha256": "0c3f2fa01bf53f648ceb13e2ad19f7b9e10b68ca61f10cafbad10f1cd835afce"
+      },
+      "header": {
+        "version": 4,
+        "kernel_size": 0,
+        "ramdisk_size": 63199736,
+        "ramdisk_offset": 4096,
+        "boot_signature_size": 0,
+        "original_size": 63205376,
+        "vbmeta_algorithm_type": 0,
+        "vbmeta_size": 832
+      },
+      "installer_sha256": "c7c4eef25856e473450640baacab39938df5fffdd26e000e6a4ffdc90d8fe6c7"
+    }
+  ],
+  "modeled_release": "OrangeFox-R12.0_2-dodge.zip",
+  "max_payload": 104787968,
+  "models_only": {
+    "stock37": {
+      "kernel": 36608512,
+      "payload": 101416960,
+      "margin": 3371008
+    },
+    "build354": {
+      "kernel": 44763648,
+      "payload": 109572096,
+      "margin": -4784128
+    }
+  },
+  "bootloader_selection_verified": false,
+  "device_tested": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false
+}
