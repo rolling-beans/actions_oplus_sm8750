@@ -1,0 +1,126 @@
+{
+  "343": {
+    "archive_sha256": "311d38d0190c6975f987b8ed6a470dd09fcfc0cd90ecc5eafccb7131344ebeff",
+    "artifact_id": 17312679118,
+    "banner_sizes": [
+      370,
+      410,
+      439
+    ],
+    "bounds": {
+      "file_bytes": 44628480,
+      "header_bytes": 65536,
+      "memory_bytes": 46137344,
+      "sections": {
+        ".data": {
+          "file_bytes": 3144192,
+          "memory_bytes": 4653056,
+          "offset": 41484288
+        },
+        ".text": {
+          "file_bytes": 41418752,
+          "memory_bytes": 41418752,
+          "offset": 65536
+        }
+      }
+    },
+    "compiled_cmdline_offsets": {
+      ".data": 41576253,
+      ".text": 25677574
+    },
+    "config_sha256": "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
+    "image_sha256": "b3d70caadb04fa6899d22a79910d5a85e4c954e467e078a55792e700b112b91f",
+    "matches_r41_running_a": {
+      "btf_sha256": true,
+      "gnu_build_id": true,
+      "ikconfig_sha256": true
+    },
+    "negative_controls": {
+      "cleared_memory_size": "memory size or alignment",
+      "trailing_byte": "file or memory end",
+      "truncated": "file or memory end"
+    },
+    "notes": {
+      "btf": {
+        "sha256": "44bae961bae00b635426490ad98636ea74fab4b39bab0b24252776fd30e865dd",
+        "size": 7097578
+      },
+      "btf_offset": 29144192,
+      "gnu_build_id": "1bb6e825bb6530f1531eec61348f73f2d1195685",
+      "gnu_candidates": [
+        21303932,
+        21307928,
+        29144156
+      ],
+      "gnu_note_offset": 29144156,
+      "note_sequence": {
+        "sha256": "c52811f50bd1b7829313d69aeb8d02500d5fc24c20ddd5be0c1e8856333ba7d3",
+        "size": 84
+      },
+      "note_start": 29144108
+    },
+    "run": 50494932768
+  },
+  "348": {
+    "archive_sha256": "c5d1ccc3b1eb039950ad6ca3322b6612fb5e23a1187d3711ed73928a8092b036",
+    "artifact_id": 17361614752,
+    "banner_sizes": [
+      369,
+      409,
+      438
+    ],
+    "bounds": {
+      "file_bytes": 44628480,
+      "header_bytes": 65536,
+      "memory_bytes": 46137344,
+      "sections": {
+        ".data": {
+          "file_bytes": 3144192,
+          "memory_bytes": 4653056,
+          "offset": 41484288
+        },
+        ".text": {
+          "file_bytes": 41418752,
+          "memory_bytes": 41418752,
+          "offset": 65536
+        }
+      }
+    },
+    "compiled_cmdline_offsets": {
+      ".data": 41576253,
+      ".text": 25677574
+    },
+    "config_sha256": "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
+    "image_sha256": "fef1af19e49bfd3b070a711af1ed2f0478d6af5d109292d7537dcfed04c9d63f",
+    "matches_r41_running_a": {
+      "btf_sha256": false,
+      "gnu_build_id": false,
+      "ikconfig_sha256": true
+    },
+    "negative_controls": {
+      "cleared_memory_size": "memory size or alignment",
+      "trailing_byte": "file or memory end",
+      "truncated": "file or memory end"
+    },
+    "notes": {
+      "btf": {
+        "sha256": "90d46536a596cc2c06c57393725fded827b98b397f420651eb6388d086616130",
+        "size": 7097578
+      },
+      "btf_offset": 29144192,
+      "gnu_build_id": "4af9f5aab6beaf397cf655a8bce9ee94b20ea62b",
+      "gnu_candidates": [
+        21303932,
+        21307928,
+        29144156
+      ],
+      "gnu_note_offset": 29144156,
+      "note_sequence": {
+        "sha256": "a5b24d6dd5abc3e0a454807a89c6e7a82032074afcab1138bb9c8848298383ea",
+        "size": 84
+      },
+      "note_start": 29144108
+    },
+    "run": 50615834196
+  }
+}

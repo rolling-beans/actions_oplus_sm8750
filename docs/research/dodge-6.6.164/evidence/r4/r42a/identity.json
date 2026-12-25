@@ -1,0 +1,82 @@
+{
+  "banners": {
+    "array_sizes": [
+      369,
+      409,
+      438
+    ],
+    "field_lengths": [
+      6,
+      13,
+      325,
+      14,
+      43
+    ],
+    "final_sha256_including_nul": "e1198edfc7fe97324e167eeafeca36b983bb60618882079209ab54b86e573aa4",
+    "final_version": "#1 SMP PREEMPT Fri Dec 25 19:15:45 CST 2026",
+    "offsets": [
+      25889968,
+      25890337,
+      28285344
+    ]
+  },
+  "bounds": {
+    "file_bytes": 44763648,
+    "header_bytes": 65536,
+    "memory_bytes": 46268416,
+    "sections": {
+      ".data": {
+        "file_bytes": 3148288,
+        "memory_bytes": 4653056,
+        "offset": 41615360
+      },
+      ".text": {
+        "file_bytes": 41549824,
+        "memory_bytes": 41549824,
+        "offset": 65536
+      }
+    }
+  },
+  "compiled_cmdline_offsets": {
+    ".data": 41705864,
+    ".text": 25062037
+  },
+  "ikconfig": {
+    "gzip_bytes": 47349,
+    "offset": 21445408,
+    "raw": {
+      "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+      "size": 218184
+    }
+  },
+  "image_sha256": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+  "module_cert": {
+    "der": {
+      "sha256": "151650d2de020548037ac6dca413822c979d81b9ce44667be5886f1668f04f5c",
+      "size": 1324
+    },
+    "offset": 41708336,
+    "spki_sha256": "ad06606da339ccc4d71d8b742293cec788d1ffeb0b782c5967d2108c93d60946"
+  },
+  "notes": {
+    "btf": {
+      "sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+      "size": 7116294
+    },
+    "btf_offset": 29288096,
+    "gnu_build_id": "748ea58302e4121cfa20dd9c74b8b97398293813",
+    "gnu_candidates": [
+      21435004,
+      21439000,
+      29288060
+    ],
+    "gnu_note_offset": 29288060,
+    "note_sequence": {
+      "sha256": "5270a36ed3090572bc1b6eaf439eb35a521b8f22e777c0acdb97857a50358cde",
+      "size": 84
+    },
+    "note_start": 29288012
+  },
+  "runtime_confirmed": false,
+  "vermagic_offset": 26024232
+}

@@ -1,0 +1,54 @@
+{
+  "boot_tested": false,
+  "changes_since_350": {
+    "config": {},
+    "symvers": {}
+  },
+  "diagnostic_checks": {
+    "complete_certificate_path": true,
+    "linked_image": true,
+    "same_config_and_exports": true,
+    "same_rom_and_btf": true,
+    "same_strict_gate": true,
+    "synchronous_requests": true,
+    "unchanged_scope": true
+  },
+  "errors": {},
+  "head": "3c2df7d7174dca1994181d131b12c29a80a13358",
+  "image_sha256": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+  "release_allowed": false,
+  "run": "51773071529",
+  "runtime_provider": null,
+  "runtime_writeback": null,
+  "same_as_350": {
+    "btf-delta.json": true,
+    "kmi-13.1.json": true,
+    "kmi-13.2.json": true,
+    "module-review.json": true,
+    "rom-review.json": true,
+    "zram-provider.json": true
+  },
+  "status": "REVIEW_REQUIRED",
+  "strict": {
+    "absent_checks": [],
+    "added_checks": [],
+    "changed_checks": {},
+    "isolated_provider_conflict": [
+      "all_13_2_and_early",
+      "module_policy_and_dependencies",
+      "unique_zsmalloc"
+    ],
+    "repeated_343_differences": [
+      "exact_rc2_build_config",
+      "exact_rc2_linked_exports"
+    ],
+    "strict_failed": [
+      "all_13_2_and_early",
+      "exact_rc2_build_config",
+      "exact_rc2_linked_exports",
+      "module_policy_and_dependencies",
+      "unique_zsmalloc"
+    ],
+    "unclassified": []
+  }
+}
