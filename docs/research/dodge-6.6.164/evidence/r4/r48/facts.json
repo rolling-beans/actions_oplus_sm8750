@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-25",
+  "base": "062ae5861fa462ed227141c6b5ae940cad421324",
+  "stage": "R4.8",
+  "run": 51773071529,
+  "attempt": 1,
+  "profile": "AK3 BakaSU on phone only",
+  "review": "REVIEW_REQUIRED",
+  "boot_allowed": false,
+  "release_allowed": false,
+  "flash_allowed": false,
+  "phone_writes": false,
+  "phone_reboot": false,
+  "manager_invoked": false,
+  "root_verified": true,
+  "current": 1,
+  "next": 1,
+  "hal_merge": 0,
+  "hal_number": 2,
+  "rows": [
+    {
+      "suffix": "_a",
+      "bootable": false,
+      "successful": true
+    },
+    {
+      "suffix": "_b",
+      "bootable": true,
+      "successful": true
+    }
+  ],
+  "observations_utc": [
+    "18:06:11",
+    "18:23:16"
+  ],
+  "bootconfig_slot": "_b",
+  "selinux": "Enforcing",
+  "sdk": 37,
+  "incremental": 37,
+  "crdroid_display": "v13.2-20261222",
+  "crdroid_device": "dodge",
+  "product_device": "OP5D0DL1",
+  "kernel": "6.6.164-4k-g8dc24ab4282d",
+  "original_boot_match": true,
+  "init_lkm_matched_across_reads": true,
+  "download_init_matched": "standalone",
+  "live_modules": [
+    "kernelsu",
+    "nomount",
+    "vpnhide_kmod",
+    "zram",
+    "zsmalloc"
+  ],
+  "swap_total_kib": 0,
+  "disksize": 0,
+  "backing_dev": "none",
+  "bd_stat": [
+    0,
+    0,
+    0
+  ],
+  "comp_algorithm": "lzo [lzo-rle] lz4 zstd",
+  "snapshots": 0,
+  "misc_prefix": "02b00a74560001",
+  "unmodified_recovery_sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+  "permit_seen": false,
+  "ota_node_query_only_passed": true,
+  "unmodified_stock_vbmeta": true,
+  "device_mksh": "MIRBSD KSH R59 2020/10/31 Android",
+  "device_fd9_inherited": false,
+  "device_fd0_dup_of_fd9_seen": true,
+  "otg_flash_drive_reported_available": true,
+  "otg_flash_drive_tested": false,
+  "independent_recovery_verified": false,
+  "manager": {
+    "version": "v1.0.0",
+    "code": 35351,
+    "apk_ksud_bytes": 6077490,
+    "daemon_sha256": "19945274734af308897f1872f634bb49dc0caf42c450c4b9ec838cad4ce7cb06",
+    "installed_daemon_matches_apk": true
+  },
+  "bakasu": {
+    "repo": "Baka-SU/BakaSU",
+    "revision": "4ccbfff022d30158990098e915066f10dc273534",
+    "files": {
+      "userspace/ksud/src/anykernel3.rs": "a2c8cd244a1f2ec0f2c9f3aaaf22731f2041a2c6",
+      "manager/common/src/main/java/org/bakasu/bakasu/data/flash/HorizonKernelDataSource.kt": "3b41257ef89f600a853082a419b4e794c5411449",
+      "manager/common/src/main/java/org/bakasu/bakasu/data/shell/KsuCli.kt": "66d979416dd5aabc7589a7bf94077bca7e4a397d",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/KernelFlash.kt": "53cefa9757c60108d2adec27552b59038e547c5a",
+      "manager/common/src/main/java/org/bakasu/bakasu/ui/viewmodel/KernelFlashViewModel.kt": "1b5871ed8801d58791ac469f9f669b9e3754fc5b",
+      "userspace/ksud/src/defs.rs": "a1b56a732d44aa4c097e349c128b53e7cdcf9875",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/Install.kt": "aa7e6aa576b946d761947f37ba6f5437d11cb9ab",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/Flash.kt": "235a82e54ea2dae992d4b4e20e2d38a2906455d1"
+    }
+  },
+  "rom_recovery_source": {
+    "repo": "crdroidandroid/android_bootable_recovery",
+    "rev": "d00f5f7eb26f3166aec700bf92a81296fd4cd94f",
+    "exact_binary_build_relation": null,
+    "files": {
+      "recovery_ui/device.cpp": "a0da362336bb0b341fe3014aabe60e5e12b44531",
+      "recovery.cpp": "92b8cdec89a8ed718219c638b2446a3036da1560",
+      "install/install.cpp": "fa4b51d4a012215e60a16078a54a5864b1f24440",
+      "install/fuse_install.cpp": "1e5c6e46a19f2db2f0a74181f6a1f3fbd2e7fec2"
+    }
+  },
+  "host_mksh": {
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/m/mksh/mksh_59c-43_amd64.deb",
+    "deb_sha256": "7f14f571c372191bcd1be788f9c1800dc0f17da0fb8bedb7c011a9266698d893",
+    "exe_sha256": "332253891188a2b61ba6fa79cbc962a953219787be0a07fcc3680e9faed22758"
+  }
+}

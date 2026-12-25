@@ -1,0 +1,45 @@
+#!/system/bin/sh
+# AnyKernel3 backend derived from osm0sis / palazik. See LICENSE.
+# Only BakaSU's private staging directory. Never run the recovery setup path.
+PATH=/system/bin
+export PATH
+umask 077
+set -f
+stop48() { printf 'ui_print STOP %s\n' "$1"; exit 1; }
+[ "$#" = 4 ] && [ "$1:$2:$4" = 3:1:b ] || stop48 BAKASU_EXPLICIT_B_REQUIRED
+[ "$(id -u)" = 0 ] && [ "$(getenforce)" = Enforcing ] || stop48 CONTEXT
+[ -f "$3" ] && [ ! -L "$3" ] || stop48 ZIP
+ZIPFILE=$3
+OUTFD=1
+case "$POSTINSTALL" in
+  /data/adb/ksu/anykernel3-*) ;;
+  *) stop48 MANAGER_DIRECTORY ;;
+esac
+[ "$POSTINSTALL" = "$(pwd -P)" ] && [ "$POSTINSTALL" = "$(readlink -f "$POSTINSTALL")" ] &&
+  [ "$POSTINSTALL" = "/data/adb/ksu/$(basename "$POSTINSTALL")" ] || stop48 WORKING_DIRECTORY
+[ -d tmp ] && [ ! -L tmp ] && [ ! -e /postinstall/tmp ] || stop48 POSTINSTALL
+[ "$(stat -Lc '%u:%g:%a' /data/adb/ksu)" = 0:0:700 ] || stop48 PRIVATE_PARENT
+case "$(stat -Lc '%u:%a' "$POSTINSTALL")" in
+  0:700|0:750|0:755) ;;
+  *) stop48 PRIVATE_DIRECTORY ;;
+esac
+AKHOME=$POSTINSTALL/tmp/anykernel
+mkdir "$AKHOME" && cd "$AKHOME" && mkdir tools || stop48 WORKSPACE
+
+digest48() {
+  val48=$(sha256sum "$1") || return 1
+  printf '%s\n' "${val48%% *}"
+}
+unpack48() {
+  unzip -p "$ZIPFILE" "$1" > "$1" || stop48 "EXTRACT $1"
+  [ "$(digest48 "$1")" = "$2" ] || stop48 "HASH $1"
+}
+zip48=$(digest48 "$ZIPFILE") || stop48 ZIP_READ
+[ "${#zip48}" = 64 ] || stop48 ZIP_DIGEST
+unpack48 anykernel.sh @SCRIPT@
+unpack48 tools/ak3-core.sh @CORE@
+unpack48 boot.img @BOOT@
+unpack48 init_boot.img @CLEAN@
+[ "$zip48" = "$(digest48 "$ZIPFILE")" ] || stop48 ZIP_CHANGED
+. ./anykernel.sh
+stop48 UNEXPECTED_RETURN

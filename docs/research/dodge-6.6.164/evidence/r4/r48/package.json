@@ -1,0 +1,27 @@
+{
+  "name": "Dodge-6.6.164-354-R4.8-AnyKernel3-B-TEST.zip",
+  "bytes": 20769542,
+  "sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+  "zlib": "1.4",
+  "members": [
+    "LICENSE",
+    "META-INF/com/google/android/update-binary",
+    "META-INF/com/google/android/updater-script",
+    "NOTICE.ru.txt",
+    "anykernel.sh",
+    "boot-public.pem",
+    "boot.img",
+    "init_boot.img",
+    "tools/ak3-core.sh"
+  ],
+  "boot_sha256": "03c58ef0f454f864abaed616e3d05b39c442d386193590490c5fc6f404ebb749",
+  "init_boot_sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+  "template": "343",
+  "profile": "BakaSU 35351, explicit B, known LKM or already pristine OTA init_boot",
+  "default_exit": 20,
+  "target_tested": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}

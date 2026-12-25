@@ -1,0 +1,27 @@
+# AnyKernel3 by osm0sis and contributors. See LICENSE.
+# Device-specific private fork. Full verified v4 image, no repack at installation.
+properties() { '
+kernel.string=Dodge 6.6.164 #354 | crDroid 13.2 #37 | B only
+do.devicecheck=1
+do.modules=0
+do.systemless=0
+do.cleanup=1
+do.cleanuponabort=1
+device.name1=dodge
+device.name2=OP5D0DL1
+supported.versions=17
+'; }
+BLOCK=/dev/block/by-name/boot_b
+INITBLOCK=/dev/block/by-name/init_boot_b
+IS_SLOT_DEVICE=0
+PATCH_VBMETA_FLAG=0
+NO_MAGISK_CHECK=1
+BOOT_NEW=@BOOT@
+BOOT_OLD=@STOCK@
+INIT_CLEAN=@CLEAN@
+INIT_LKM=@LKM@
+. ./tools/ak3-core.sh
+setup_ak
+dump_boot
+write_boot
+exit 0

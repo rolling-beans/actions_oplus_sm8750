@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "1db32296aee9b6d6f6d0301acbde7dc9531f2dbc67dd47cb397f2ed046482253",
+  "ramdisk_sha256": "9ff1cc5a67e41da9586a9de51ba5e1ce15a3124d63f1fb1e405c3f0d41b82b98",
+  "entries": 663,
+  "markers": {
+    "Apply from ADB": true,
+    "Choose from ": true,
+    "Choose from virtiofs": true,
+    "Apply update": true,
+    "Install Image": false,
+    "OrangeFox": false,
+    "TWRP": false,
+    "META-INF/com/google/android/update-binary": true,
+    "Signature verification failed": true,
+    "Installing update...": true,
+    "ADB Sideload": true
+  },
+  "fstabs": {
+    "system/etc/recovery.fstab": [
+      [
+        "/devices/platform/soc/*.ssusb/*.dwc3/xhci-hcd.*.auto*",
+        "/storage/usbotg",
+        "vfat",
+        "nosuid,nodev",
+        "wait,voldmanaged=usbotg:auto"
+      ]
+    ]
+  },
+  "usb_media_seen": null,
+  "offline_restore_proven": false,
+  "recovery_started": false
+}

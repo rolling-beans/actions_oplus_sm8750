@@ -1,0 +1,289 @@
+{
+  "zip_sha256": "529244e31b7a61a541526d4c46121cbdd3dac1de93fbcc89db8bdb7e5be1d4c6",
+  "simulator": "Linux bubblewrap and files",
+  "shell": "/bin/dash",
+  "real_blocks": false,
+  "actual_manager": false,
+  "results": [
+    {
+      "case": "busy",
+      "exit": 1,
+      "marker": "BUSY",
+      "writes": []
+    },
+    {
+      "case": "check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": []
+    },
+    {
+      "case": "clean_check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": []
+    },
+    {
+      "case": "no_slot",
+      "exit": 1,
+      "marker": "EXPLICIT_B",
+      "writes": []
+    },
+    {
+      "case": "slot_a",
+      "exit": 1,
+      "marker": "EXPLICIT_B",
+      "writes": []
+    },
+    {
+      "case": "recovery",
+      "exit": 1,
+      "marker": "MANAGER_DIRECTORY",
+      "writes": []
+    },
+    {
+      "case": "ota_dir",
+      "exit": 1,
+      "marker": "POSTINSTALL",
+      "writes": []
+    },
+    {
+      "case": "permissive",
+      "exit": 1,
+      "marker": "CONTEXT",
+      "writes": []
+    },
+    {
+      "case": "wrong_rom",
+      "exit": 1,
+      "marker": "ROM",
+      "writes": []
+    },
+    {
+      "case": "no_lkm",
+      "exit": 1,
+      "marker": "EXPECTED_RUNNING_LKM",
+      "writes": []
+    },
+    {
+      "case": "daemon",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": []
+    },
+    {
+      "case": "slot_a_bootconfig",
+      "exit": 1,
+      "marker": "BOOTCONFIG",
+      "writes": []
+    },
+    {
+      "case": "spoofed_b",
+      "exit": 1,
+      "marker": "HAL 2",
+      "writes": []
+    },
+    {
+      "case": "wrong_next",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": []
+    },
+    {
+      "case": "unbootable",
+      "exit": 1,
+      "marker": "HAL 6",
+      "writes": []
+    },
+    {
+      "case": "unsuccessful",
+      "exit": 1,
+      "marker": "HAL 7",
+      "writes": []
+    },
+    {
+      "case": "merging",
+      "exit": 1,
+      "marker": "HAL 4",
+      "writes": []
+    },
+    {
+      "case": "hal_error",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": []
+    },
+    {
+      "case": "snaps",
+      "exit": 1,
+      "marker": "SNAPSHOTS",
+      "writes": []
+    },
+    {
+      "case": "snap_boot",
+      "exit": 1,
+      "marker": "SNAPSHOT_BOOT",
+      "writes": []
+    },
+    {
+      "case": "ota_state",
+      "exit": 1,
+      "marker": "OTA_STATE",
+      "writes": []
+    },
+    {
+      "case": "misc",
+      "exit": 1,
+      "marker": "MISC",
+      "writes": []
+    },
+    {
+      "case": "partname",
+      "exit": 1,
+      "marker": "PARTNAME",
+      "writes": []
+    },
+    {
+      "case": "size",
+      "exit": 1,
+      "marker": "SIZE",
+      "writes": []
+    },
+    {
+      "case": "readonly",
+      "exit": 1,
+      "marker": "READ_ONLY",
+      "writes": []
+    },
+    {
+      "case": "vbmeta",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": []
+    },
+    {
+      "case": "wrong_boot",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": []
+    },
+    {
+      "case": "unknown",
+      "exit": 1,
+      "marker": "UNKNOWN_INIT",
+      "writes": []
+    },
+    {
+      "case": "full",
+      "exit": 1,
+      "marker": "BACKUP_BOOT",
+      "writes": []
+    },
+    {
+      "case": "bad_mode",
+      "exit": 1,
+      "marker": "AUTH_FILE",
+      "writes": []
+    },
+    {
+      "case": "stale",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": []
+    },
+    {
+      "case": "wrong_zip",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": []
+    },
+    {
+      "case": "bad_source",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": []
+    },
+    {
+      "case": "pair",
+      "exit": 0,
+      "marker": "PAIR_READBACK_OK",
+      "writes": [
+        "i",
+        "b"
+      ]
+    },
+    {
+      "case": "clean",
+      "exit": 0,
+      "marker": "PAIR_READBACK_OK",
+      "writes": [
+        "b"
+      ]
+    },
+    {
+      "case": "change",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": [
+        "i"
+      ]
+    },
+    {
+      "case": "refuse",
+      "exit": 1,
+      "marker": "unchanged",
+      "writes": [
+        "i"
+      ]
+    },
+    {
+      "case": "partial_init",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "i",
+        "ri"
+      ]
+    },
+    {
+      "case": "partial_boot",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "i",
+        "b",
+        "rb"
+      ]
+    },
+    {
+      "case": "short_ok",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "i",
+        "b",
+        "rb"
+      ]
+    },
+    {
+      "case": "broken_init",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "i",
+        "b",
+        "rb"
+      ]
+    },
+    {
+      "case": "both",
+      "exit": 1,
+      "marker": "REPAIR_FAILED",
+      "writes": [
+        "i",
+        "b",
+        "rb"
+      ]
+    }
+  ]
+}
