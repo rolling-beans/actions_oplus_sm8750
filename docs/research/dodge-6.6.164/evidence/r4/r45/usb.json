@@ -1,0 +1,42 @@
+{
+  "source": "owner-provided PowerShell output, no serial",
+  "date": "2026-12-25",
+  "host": "Windows",
+  "client": "35.0.2-12147458",
+  "host_images": {
+    "boot": {
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "matched": true
+    },
+    "init_boot": {
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "matched": true
+    }
+  },
+  "device_count": 1,
+  "getvar": {
+    "is-userspace": "no",
+    "product": "sun",
+    "current-slot": "b",
+    "slot-count": "2",
+    "unlocked": "yes",
+    "snapshot-update-status": "snapshotted",
+    "slot-successful:a": "yes",
+    "slot-successful:b": "no",
+    "slot-unbootable:a": "no",
+    "slot-unbootable:b": "no",
+    "slot-retry-count:a": "5",
+    "slot-retry-count:b": "7",
+    "partition-size:boot_b": "0x6000000",
+    "partition-size:init_boot_b": "0x800000"
+  },
+  "reported_ms_min": 31,
+  "reported_ms_max": 33,
+  "before_first_target_start": true,
+  "flash_performed": false,
+  "set_active_performed": false,
+  "write_permission_tested": false,
+  "boot_candidate_tested": false
+}
