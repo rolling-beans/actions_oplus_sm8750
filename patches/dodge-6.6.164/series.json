@@ -72,12 +72,6 @@
   },
   {
     "phase": "opt",
-    "path": "wildkernels_patches/common/minimise_wakeup_time.patch",
-    "source": "3058f76531add1cab3fe3387b6cb2c76db42062d3af038c9a31c2c5a8ed048ef",
-    "applied": "3058f76531add1cab3fe3387b6cb2c76db42062d3af038c9a31c2c5a8ed048ef"
-  },
-  {
-    "phase": "opt",
     "path": "wildkernels_patches/common/int_sqrt.patch",
     "source": "d40b3e750d556b6748345a704039d68a5801416368da2800be3d30f3d88cb15c",
     "applied": "d40b3e750d556b6748345a704039d68a5801416368da2800be3d30f3d88cb15c"
@@ -87,12 +81,6 @@
     "path": "wildkernels_patches/common/reduce_gc_thread_sleep_time.patch",
     "source": "c4c81b00cf0a44419dc22f828d489df598fb747700e7453077cd12f51c3a6a84",
     "applied": "c4c81b00cf0a44419dc22f828d489df598fb747700e7453077cd12f51c3a6a84"
-  },
-  {
-    "phase": "opt",
-    "path": "wildkernels_patches/common/add_timeout_wakelocks_globally.patch",
-    "source": "4d31750a38718b7ea34267ce4862a0712762ae458344ad2f28e9b6ddfd0ba120",
-    "applied": "4d31750a38718b7ea34267ce4862a0712762ae458344ad2f28e9b6ddfd0ba120"
   },
   {
     "phase": "opt",

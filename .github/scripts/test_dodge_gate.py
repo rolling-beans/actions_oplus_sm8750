@@ -156,9 +156,10 @@ class DodgeTests(unittest.TestCase):
 
     def test_bad_series(self):
         manifest = g.load(series.MANIFEST)
-        self.assertEqual(len(manifest), 34)
+        self.assertEqual(len(manifest), 32)
         self.assertEqual(list(dict.fromkeys(r["phase"] for r in manifest)), list(series.PHASES))
-        self.assertEqual(sum(r["phase"] == "opt" for r in manifest), 24)
+        self.assertEqual(sum(r["phase"] == "opt" for r in manifest), 22)
+        self.assertEqual(len({r["path"] for r in manifest}), 32)
         with self.assertRaises(ValueError):
             series.prepare(manifest[1], b"changed")
         with self.assertRaises(ValueError):
@@ -166,6 +167,57 @@ class DodgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             series.apply(self.w, "bbr3")
         self.assertFalse(any("optional" in r["path"] for r in manifest))
+
+    def test_excluded_pm_patches_are_rejected_even_at_expected_count(self):
+        manifest = g.load(series.MANIFEST)
+        row = next(r for r in manifest if r["phase"] == "opt")
+        for name in ("add_timeout_wakelocks_globally.patch", "minimise_wakeup_time.patch"):
+            path = "wildkernels_patches/common/" + name
+            self.assertNotIn(path, [r["path"] for r in manifest])
+            with self.subTest(name=name), patch.object(series, "MANIFEST", self.w / "series.json"):
+                modified = [dict(r, path=path) if r is row else r for r in manifest]
+                series.MANIFEST.write_text(json.dumps(modified))
+                with self.assertRaisesRegex(ValueError, "Excluded PM patch"):
+                    series.apply(self.w, "polly")
+
+    def test_only_two_pm_patches_removed_from_351(self):
+        evidence = g.DOC / "evidence/r3"
+        previous = (evidence / "r35/series-351.json").read_bytes()
+        for folder in ("350", "r33"):
+            ci = g.load(evidence / folder / "ci.json")
+            retained = ci["artifact"]["entries"]["production-evidence/series.json"]
+            self.assertEqual(hashlib.sha256(previous).hexdigest(), retained["sha256"])
+        expected = [r for r in json.loads(previous) if Path(r["path"]).name not in series.EXCLUDED_PM]
+        self.assertEqual(g.load(series.MANIFEST), expected)
+
+    def test_pm_sources_match_crdroid_37(self):
+        reviewed = g.load(g.DOC / "evidence/r3/r34/pm.json")["sources_37_351"]
+        paths = ("kernel/power/wakelock.c", "kernel/time/alarmtimer.c")
+        self.assertEqual(series.STOCK_PM, {p: reviewed[p][0] for p in paths})
+        for path in paths:
+            self.assertNotEqual(reviewed[path][0], reviewed[path][1])
+
+    def test_pm_guard_rejects_modified_and_missing_sources(self):
+        samples = {
+            "kernel/power/wakelock.c": (b"__pm_stay_awake(wl->ws);", b"__pm_wakeup_event(wl->ws, 500);"),
+            "kernel/time/alarmtimer.c": (b"pm_wakeup_event(dev, 2 * MSEC_PER_SEC);",
+                                         b"pm_wakeup_event(dev, ktime_to_ms(min) + 1);"),
+        }
+        for path, (good, _) in samples.items():
+            (self.w / path).parent.mkdir(parents=True)
+            (self.w / path).write_bytes(good)
+        with patch.object(series, "STOCK_PM", {p: series.digest(v[0]) for p, v in samples.items()}):
+            series.validate_pm(self.w)
+            for path, (good, reverted) in samples.items():
+                with self.subTest(path=path):
+                    target = self.w / path
+                    target.write_bytes(reverted)
+                    with self.assertRaisesRegex(ValueError, "Unexpected PM source: " + path):
+                        series.validate_source(self.w)
+                    target.unlink()
+                    with self.assertRaisesRegex(ValueError, "Missing regular PM source: " + path):
+                        series.validate_pm(self.w)
+                    target.write_bytes(good)
 
     def test_layout_diagnostics_retain_removed_types(self):
         delta = g.layout_delta({"task_struct": [["changed"]]})

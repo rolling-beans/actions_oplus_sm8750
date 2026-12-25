@@ -1,0 +1,28 @@
+{
+  "series": {
+    "files": 82369,
+    "delta": {
+      "kernel/power/wakelock.c": [
+        "59ba91985375c6835bd6381209fd307c7c4f37e3f9e2b72b599cd60c0b71053b",
+        "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e"
+      ],
+      "kernel/time/alarmtimer.c": [
+        "ce8d5162228edc9ce44ea360c2c8d482c1968f2dd99a369263ae7a6d068919da",
+        "65da9da0773f84294d5568e9140783d59a3e02ea8b81030e98242ee02a3de37c"
+      ]
+    }
+  },
+  "ports": {
+    "files": 82370,
+    "delta": {
+      "kernel/power/wakelock.c": [
+        "59ba91985375c6835bd6381209fd307c7c4f37e3f9e2b72b599cd60c0b71053b",
+        "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e"
+      ],
+      "kernel/time/alarmtimer.c": [
+        "ce8d5162228edc9ce44ea360c2c8d482c1968f2dd99a369263ae7a6d068919da",
+        "65da9da0773f84294d5568e9140783d59a3e02ea8b81030e98242ee02a3de37c"
+      ]
+    }
+  }
+}

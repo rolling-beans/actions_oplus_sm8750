@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "patches/dodge-6.6.164/series.json"
 PHASES = ("polly", "crypto", "unicode", "bore", "opt", "ntsync", "ipc", "lrng", "bbr3")
 
+# R3.5: crDroid #37, 8dc24ab4282d. See evidence/r3/r34/pm.json.
+STOCK_PM = {
+    "kernel/power/wakelock.c": "a658988e9f6dd412f78163247f373bd2b5b0a8ae8a9a1a3a841eb649a3ddc30e",
+    "kernel/time/alarmtimer.c": "65da9da0773f84294d5568e9140783d59a3e02ea8b81030e98242ee02a3de37c",
+}
+EXCLUDED_PM = {"add_timeout_wakelocks_globally.patch", "minimise_wakeup_time.patch"}
+
 
 def require(ok, message):
     if not ok:
@@ -39,7 +46,16 @@ def prepare(row, raw):
     return raw
 
 
+def validate_pm(source):
+    for path, expected in STOCK_PM.items():
+        file = source / path
+        require(file.is_file() and not file.is_symlink(), "Missing regular PM source: " + path)
+        actual = digest(file.read_bytes())
+        require(actual == expected, f"Unexpected PM source: {path} {actual} (expected {expected})")
+
+
 def validate_source(source):
+    validate_pm(source)
     checks = {
         "drivers/tty/tty_port.c": ["EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);"],
         "drivers/usb/host/xhci.c": ["EXPORT_SYMBOL_GPL(xhci_portsc_readl);",
@@ -66,8 +82,10 @@ def apply(w, phase):
     source = w / "kernel_workspace/common"
     log = w / "production-evidence/series.json"
     manifest = json.loads(MANIFEST.read_text())
-    require(len(manifest) == 34 and sum(r["phase"] == "opt" for r in manifest) == 24,
-            "Incomplete R2 series")
+    excluded = EXCLUDED_PM.intersection(Path(r["path"]).name for r in manifest)
+    require(not excluded, "Excluded PM patch: " + ", ".join(sorted(excluded)))
+    require(len(manifest) == 32 and sum(r["phase"] == "opt" for r in manifest) == 22,
+            "Incomplete R3.5 series")
     done = json.loads(log.read_text()) if log.exists() else []
     require(done == manifest[:len(done)], "Changed series journal")
     if phase == "verify":
