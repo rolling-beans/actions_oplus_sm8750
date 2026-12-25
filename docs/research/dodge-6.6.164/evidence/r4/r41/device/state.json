@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-25",
+  "base": "070c4f781efee80bcb6ec66f893c8de1e57e610f",
+  "target": "dodge crDroid 13.2 #37",
+  "source": "dodge crDroid 13.1 v13.1-20261129 #34",
+  "review": "REVIEW_REQUIRED",
+  "boot_tested": false,
+  "release_allowed": false,
+  "boot_control": {
+    "samples_utc": [
+      "08:07:58",
+      "08:18:31"
+    ],
+    "getters_equal": true,
+    "active_next": 1,
+    "merge": 0,
+    "number": 2,
+    "current": 0,
+    "slots": [
+      {
+        "suffix": "_a",
+        "bootable": true,
+        "successful": true
+      },
+      {
+        "suffix": "_b",
+        "bootable": true,
+        "successful": false
+      }
+    ]
+  },
+  "virtual_ab": {
+    "misc_check_utc": "08:22:43",
+    "misc_prefix_at_32768": "02 b0 0a 74 56 02 00",
+    "misc_prefix_reads": 2,
+    "hal_merge_between_reads": 0,
+    "snapshot_boot": "_a",
+    "update_state": 2,
+    "previous_slot": 0,
+    "completion_boot_matches": true,
+    "update_engine_service": "running",
+    "current_update_engine_status": null,
+    "installation_sha256": {
+      "boot": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "dtbo": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "init_boot": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "odm": "fc12f08c4a65fc924828326056f9061a5b1984287335f425e2c025e4f4ebf9f6",
+      "product": "4ddba1c4d53874c26c5f63d05adae49d605e982c9c1ca87354ed804c14c52f80",
+      "recovery": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+      "system": "acf8095964a5658bbb3139200da3635e0473599efc0d7990bc2dd6bef5f20186",
+      "system_dlkm": "1d1fa2ce7ac75d62534160802c0e17f21fd62149aaea0b823c0e3b00a1d0c7ba",
+      "system_ext": "524eaa799ab99f79eb823a7b8b280d08edb1cfbc09529fb335a2fc2ba8524ad2",
+      "vbmeta": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a",
+      "vbmeta_system": "19dd3c21b3fab2dd44d07ab727f25ad668aeef51c54f5763432a5388fb9df1a8",
+      "vbmeta_vendor": "b2ddd2a5f8e3d28d7e7ba06fd25c0cc9ba6a0d1292845d7d2187a96e2e18933c",
+      "vendor": "b836168e9c3670cd988e5cbebcd89a0b36b757c8ec8c6ed31bfecbbc436c76c7",
+      "vendor_boot": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "vendor_dlkm": "99c88841c170e1dc7fdf6eec589efee493a7cbaad74199e2a6200c212587da04"
+    },
+    "snapshot_records_unchanged": true,
+    "snapshots": {
+      "odm_b": {
+        "state": 1,
+        "bytes": 2500075520,
+        "snapshot_bytes": 2500075520,
+        "cow_partition_bytes": 2509848576,
+        "cow_file_bytes": 0,
+        "using_snapuserd": false,
+        "source_bytes": 2500071424
+      },
+      "product_b": {
+        "state": 1,
+        "bytes": 2782334976,
+        "snapshot_bytes": 2782334976,
+        "cow_partition_bytes": 2793209856,
+        "cow_file_bytes": 0,
+        "using_snapuserd": false,
+        "source_bytes": 2781872128
+      },
+      "system_b": {
+        "state": 1,
+        "bytes": 1088290816,
+        "snapshot_bytes": 1088290816,
+        "cow_partition_bytes": 108883968,
+        "cow_file_bytes": 983662592,
+        "using_snapuserd": false,
+        "source_bytes": 1088061440
+      },
+      "system_dlkm_b": {
+        "state": 1,
+        "bytes": 7553024,
+        "snapshot_bytes": 7553024,
+        "cow_partition_bytes": 0,
+        "cow_file_bytes": 7589888,
+        "using_snapuserd": false,
+        "source_bytes": 7512064
+      },
+      "system_ext_b": {
+        "state": 1,
+        "bytes": 943562752,
+        "snapshot_bytes": 943562752,
+        "cow_partition_bytes": 0,
+        "cow_file_bytes": 947253248,
+        "using_snapuserd": false,
+        "source_bytes": 1115430912
+      },
+      "vendor_b": {
+        "state": 1,
+        "bytes": 359714816,
+        "snapshot_bytes": 359714816,
+        "cow_partition_bytes": 0,
+        "cow_file_bytes": 361127936,
+        "using_snapuserd": false,
+        "source_bytes": 362967040
+      },
+      "vendor_dlkm_b": {
+        "state": 1,
+        "bytes": 60596224,
+        "snapshot_bytes": 60596224,
+        "cow_partition_bytes": 0,
+        "cow_file_bytes": 60837888,
+        "using_snapuserd": false,
+        "source_bytes": 60592128
+      }
+    },
+    "dlkm_comparison": {
+      "system_dlkm": {
+        "ranges": 1,
+        "cow_bytes": 7589888,
+        "chunk_bytes": 4096,
+        "exceptions": 1844,
+        "from_base": 0,
+        "bytes": 7553024,
+        "sha256": "1d1fa2ce7ac75d62534160802c0e17f21fd62149aaea0b823c0e3b00a1d0c7ba"
+      },
+      "vendor_dlkm": {
+        "ranges": 3,
+        "cow_bytes": 60837888,
+        "chunk_bytes": 4096,
+        "exceptions": 14794,
+        "from_base": 0,
+        "bytes": 60596224,
+        "sha256": "99c88841c170e1dc7fdf6eec589efee493a7cbaad74199e2a6200c212587da04"
+      }
+    }
+  },
+  "boot_properties": {
+    "flash_locked": "1",
+    "vbmeta_device_state": "locked",
+    "verifiedbootstate": "green",
+    "bootconfig_verifiedbootstate": "orange",
+    "loader_lock_verified_independently": null
+  },
+  "running_a": {
+    "android": 17,
+    "sdk": 37,
+    "kernel": "6.6.144-palaziks-ShiftPorts",
+    "selinux": "Enforcing",
+    "gnu_build_id": "1bb6e825bb6530f1531eec61348f73f2d1195685",
+    "btf_sha256": "44bae961bae00b635426490ad98636ea74fab4b39bab0b24252776fd30e865dd",
+    "ikconfig_sha256": "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
+    "proc_modules_count": 570,
+    "proc_modules_selected": {
+      "present": [
+        "6lowpan",
+        "msm_sysstats",
+        "qcom_dynamic_ramoops"
+      ],
+      "absent": [
+        "zram",
+        "zsmalloc",
+        "kernelsu",
+        "nomount",
+        "vpnhide_kmod"
+      ]
+    },
+    "zram0": {
+      "disksize": 0,
+      "selected": "lz4kd",
+      "recomp_algorithm": "",
+      "mm_stat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enoent": [
+        "backing_dev",
+        "bd_stat",
+        "writeback"
+      ],
+      "crypto_selftest_passed": [
+        "lz4k",
+        "lz4kd"
+      ],
+      "swap_total_kib": [
+        0,
+        0
+      ],
+      "proc_swaps_entries": [
+        0,
+        0
+      ],
+      "swappiness": 0,
+      "mmd_setup": "stopped"
+    },
+    "psi_memory": {
+      "utc": "08:12:17",
+      "some": {
+        "avg10": 0,
+        "avg60": 0,
+        "avg300": 0,
+        "total_us": 6783341
+      },
+      "full": {
+        "avg10": 0,
+        "avg60": 0,
+        "avg300": 0,
+        "total_us": 5835801
+      }
+    },
+    "pstore": {
+      "entries": 0,
+      "ramoops": {
+        "bytes": 2359296,
+        "console": 262144,
+        "pmsg": 2097152,
+        "record": 0,
+        "ftrace": 0
+      }
+    }
+  },
+  "stored_a": {
+    "check_utc": "08:21:55",
+    "boot": {
+      "header": 4,
+      "kernel_offset": 4096,
+      "kernel_bytes": 44628480,
+      "kernel_sha256": "fef1af19e49bfd3b070a711af1ed2f0478d6af5d109292d7537dcfed04c9d63f"
+    },
+    "init_boot": {
+      "unique_paths": 36,
+      "modules": []
+    }
+  },
+  "stored_b": {
+    "physical_partition_reads": 2,
+    "physical": {
+      "boot": {
+        "bytes": 100663296,
+        "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+      },
+      "init_boot": {
+        "bytes": 8388608,
+        "matches_original": false,
+        "unchanged_across_reads": true
+      },
+      "vendor_boot": {
+        "bytes": 100663296,
+        "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed"
+      },
+      "vbmeta": {
+        "bytes": 65536,
+        "sha256": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7"
+      },
+      "vbmeta_vendor": {
+        "bytes": 65536,
+        "sha256": "61803a25daa561cc954e7d3ef23ff73699fc7e642dbf097b1fe75320388ddaac"
+      },
+      "vbmeta_system": {
+        "bytes": 65536,
+        "sha256": "7a450d6c7aec08c759b5859f68e7989e8a60ba65e76dcf81afa7771b53b301cc"
+      },
+      "dtbo": {
+        "bytes": 25165824,
+        "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d"
+      },
+      "recovery": {
+        "bytes": 104857600,
+        "sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+      }
+    },
+    "init_boot": {
+      "header": 4,
+      "empty_cmdline": true,
+      "ramdisk_bytes": 3280080,
+      "unique_paths": 41,
+      "added": [
+        "init.real",
+        "kernelsu.ko",
+        "ksu_block_modules",
+        "ksu_config",
+        "stock_image.sha1"
+      ],
+      "removed": [],
+      "changed": [
+        "init"
+      ],
+      "init_real_matches_original": true,
+      "stock_sha1_marker_matches": true,
+      "modules": [
+        {
+          "file": "kernelsu.ko",
+          "bytes": 448888,
+          "elf": "AArch64 ET_REL",
+          "license": "GPL",
+          "tag": "v1.0.0-4ccbfff0@BakaSU",
+          "vermagic": "6.6.127-4k-g46a034eca005-dirty SMP preempt mod_unload modversions aarch64",
+          "signature_marker": false,
+          "versions_section_bytes": 0,
+          "undefined_global": 247,
+          "stock_export_count": 16806,
+          "in_stock_vmlinux": 179,
+          "absent_from_stock_vmlinux": 68,
+          "git_comparison": {
+            "base": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+            "revision": "4ccbfff022d30158990098e915066f10dc273534",
+            "status": "ahead",
+            "ahead": 14,
+            "behind": 0
+          },
+          "version_code_inferred": 35351,
+          "runtime_verified": null
+        }
+      ]
+    },
+    "ramoops": {
+      "vendor_boot_dtbs": 13,
+      "sun_with_console_pmsg": 8,
+      "dtbo_checked": 6
+    }
+  },
+  "autoload": {
+    "max_depth": 6,
+    "shell_and_rc": 110,
+    "module_dirs": 29,
+    "pending_dirs": 1,
+    "ko_in_disabled_dirs": 7,
+    "ko_in_enabled_dirs": 2,
+    "vpnhide_fallback_release": "6.6.164-4k-g8dc24ab4282d",
+    "vpnhide_fallback_slot": "_b",
+    "nomount_reported_a": "24 (877)",
+    "nomount_fallback_possible": true
+  },
+  "recovery": {
+    "prior_fastboot_reported": true,
+    "computer_and_cable_reported": true,
+    "offline_pair_on_usb_host_verified": false,
+    "loader_access_tested": false
+  },
+  "candidate": {
+    "diagnostic": 352,
+    "packaged": false,
+    "boot_allowed": false,
+    "runtime_zram_provider": null,
+    "runtime_writeback": null,
+    "runtime_swap": null
+  }
+}
