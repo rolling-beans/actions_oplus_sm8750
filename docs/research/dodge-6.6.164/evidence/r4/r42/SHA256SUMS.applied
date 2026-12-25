@@ -1,0 +1,6 @@
+61209844cfd533d958e44400f3c0968d4bc62499ab5f80b100cef102be28b3a7  docs/research/dodge-6.6.164/R4.2-applied.ru.md
+15504f05fc7a618598f01af42eb7cf6da38a56e3a214ea70548ab3e792a570c1  .github/workflows/Build Kernel AOSP.yml
+af2d0feb8f675a148d79f9a03e87f673573f0bbea0c901831671646a4b500e0c  .github/scripts/dodge_boot.py
+fa7e0e479ede08379d523c8b80e0526322d6a4f68eb92fb72fd5da3e3a44dfeb  .github/scripts/dodge_r42.py
+ad2423bc061e91ec9dafd40abda91a4c7add1f20e82eeb41c8b8e1370d3429a2  .github/scripts/test_dodge_r42.py
+43ce4fa306054351a6c2922ee9292467cbbb1d0610be23384ad24748cde2d2e2  docs/research/dodge-6.6.164/evidence/r4/r42/stock37.json

@@ -1,0 +1,62 @@
+{
+  "originals": {
+    "boot": {
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "header": 4,
+      "kernel": 36608512,
+      "ramdisk": 0,
+      "empty_cmdline": true
+    },
+    "init_boot": {
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "header": 4,
+      "kernel": 0,
+      "ramdisk": 2756962,
+      "empty_cmdline": true,
+      "unique_paths": 36,
+      "modules": [],
+      "init_sha256": "73775ffb5ba7d4993a897fff8535c1297f7e3b19d5b5428a26e4bff2e5ff19ba"
+    }
+  },
+  "kernel": {
+    "bytes": 36608512,
+    "sha256": "8c6c336e32d2bc0e87324a3c1d9e597b739769a4d73052c8637ee60c77f6560f",
+    "memory_bytes": 37224448,
+    "flags": 10
+  },
+  "layout": {
+    "header_version": 4,
+    "kernel_offset": 4096,
+    "kernel_bytes": 36608512,
+    "ramdisk_bytes": 0,
+    "signature_size": 0,
+    "avb_original_bytes": 36614144,
+    "reserved_bytes": 69632,
+    "remaining_bytes": 63979520,
+    "partition_bytes": 100663296
+  },
+  "stock_avb": {
+    "vbmeta_sha256": "9337bb26552aa731841ade1310815da3e0c62150f960e9828529988cc635a2c8",
+    "key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "signature_verified": true,
+    "loader_trust": null,
+    "boot_allowed": false
+  },
+  "candidate": null,
+  "release_allowed": false,
+  "boot_allowed": false,
+  "boot_tested": false,
+  "negative_controls": {
+    "cmdline": "changed v4 header, cmdline or ramdisk",
+    "ramdisk": "changed v4 header, cmdline or ramdisk",
+    "sig": "changed v4 header, cmdline or ramdisk",
+    "image": "packaged Image",
+    "stale": "stale AVB boot hash",
+    "alignment": "nonzero kernel padding",
+    "signature": "InvalidSignature",
+    "key": "changed AVB descriptors or key",
+    "footer": "AVB footer"
+  }
+}
