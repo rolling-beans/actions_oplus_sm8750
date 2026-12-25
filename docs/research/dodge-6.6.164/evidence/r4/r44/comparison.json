@@ -1,0 +1,55 @@
+{
+  "covered": 2764800,
+  "cpio_offsets": [
+    136,
+    137,
+    256,
+    257,
+    380,
+    381,
+    504,
+    505
+  ],
+  "different_bytes": 2699009,
+  "images": {
+    "ota": {
+      "cpio_bytes": 5222912,
+      "cpio_sha256": "e56245c463e759523d1d1285b1473a56d5b665199083aa8e53044a1f0747f74c",
+      "init_sha256": "73775ffb5ba7d4993a897fff8535c1297f7e3b19d5b5428a26e4bff2e5ff19ba",
+      "ko_count": 0,
+      "matches_descriptor": true,
+      "paths": 36,
+      "ramdisk_bytes": 2756962,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    "standalone": {
+      "cpio_bytes": 5222912,
+      "cpio_sha256": "bdacf8523f885b3f9a7cb66deffb3feb4ea483278ae954d123c8b3e96cc62152",
+      "init_sha256": "73775ffb5ba7d4993a897fff8535c1297f7e3b19d5b5428a26e4bff2e5ff19ba",
+      "ko_count": 0,
+      "matches_descriptor": false,
+      "paths": 36,
+      "ramdisk_bytes": 2756965,
+      "sha256": "979aa8b98fbe0b5dd333ed24277d218289b9727ac639432d537621aca7de0a27"
+    }
+  },
+  "modes_ota_then_standalone": {
+    "dev/console": [
+      "0o20755",
+      "0o20644"
+    ],
+    "dev/kmsg": [
+      "0o20755",
+      "0o20644"
+    ],
+    "dev/null": [
+      "0o20755",
+      "0o20644"
+    ],
+    "dev/urandom": [
+      "0o20755",
+      "0o20644"
+    ]
+  },
+  "vbmeta_sha256": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a"
+}

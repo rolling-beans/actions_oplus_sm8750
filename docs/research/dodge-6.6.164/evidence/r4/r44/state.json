@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-25",
+  "base": "0b3f5c3881c405300fc9f9065ed28f7b4f2f9b7b",
+  "review": "REVIEW_REQUIRED",
+  "release_allowed": false,
+  "boot_allowed": false,
+  "phone_writes": 0,
+  "phone_mode_changed": false,
+  "boot_control": {
+    "samples_utc": [
+      "12:05:46",
+      "12:18:57"
+    ],
+    "getters_equal": true,
+    "number": 2,
+    "current": 0,
+    "active_next": 1,
+    "merge": 0,
+    "slots": [
+      {
+        "suffix": "_a",
+        "bootable": true,
+        "successful": true
+      },
+      {
+        "suffix": "_b",
+        "bootable": true,
+        "successful": false
+      }
+    ]
+  },
+  "virtual_ab": {
+    "misc_prefix_at_32768": "02 b0 0a 74 56 02 00",
+    "snapshot_boot": "_a",
+    "update_state": 2,
+    "snapshot_prefix_state_1": [
+      "odm_b",
+      "product_b",
+      "system_b",
+      "system_dlkm_b",
+      "system_ext_b",
+      "vendor_b",
+      "vendor_dlkm_b"
+    ],
+    "update_engine_service": "running",
+    "target_boot_confirmed": false
+  },
+  "running_a": {
+    "android": 17,
+    "rom": "v13.1-20261129",
+    "incremental": 34,
+    "selinux": "Enforcing",
+    "kernel": "6.6.144-palaziks-ShiftPorts",
+    "gnu_build_id": "1bb6e825bb6530f1531eec61348f73f2d1195685",
+    "btf_sha256": "44bae961bae00b635426490ad98636ea74fab4b39bab0b24252776fd30e865dd",
+    "ikconfig_sha256": "a8d13e760619965d81739706ea45e337f52d21435cd10ff9b2b34eb12d5b97ea",
+    "swap_total_kib": 0,
+    "zram0_disksize": 0,
+    "zram0_algorithm": "lz4kd",
+    "zram0_enoent": [
+      "backing_dev",
+      "bd_stat",
+      "writeback"
+    ]
+  },
+  "stored_a": {
+    "kernel_bytes": 44628480,
+    "kernel_sha256": "fef1af19e49bfd3b070a711af1ed2f0478d6af5d109292d7537dcfed04c9d63f"
+  },
+  "stored_b": {
+    "physical": {
+      "boot": {
+        "bytes": 100663296,
+        "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+      },
+      "recovery": {
+        "bytes": 104857600,
+        "sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+      },
+      "vendor_boot": {
+        "bytes": 100663296,
+        "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed"
+      },
+      "vbmeta": {
+        "bytes": 65536,
+        "sha256": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7"
+      },
+      "dtbo": {
+        "bytes": 25165824,
+        "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d"
+      }
+    },
+    "boot_sha256_reads": 2,
+    "init_boot": {
+      "utc": "2026-12-25T12:07:40+00:00",
+      "original": false,
+      "bytes": 8388608,
+      "ramdisk": 3280080,
+      "header_version": 4,
+      "empty_cmdline": true,
+      "paths": 41,
+      "only_kernelsu": true,
+      "module_bytes": 448888,
+      "init_real_matches": true,
+      "only_init_changes": true,
+      "expected_five_additions_no_removals": true,
+      "tag_in_cpio": true,
+      "vermagic_marker_in_cpio": true
+    },
+    "stock_release": "6.6.164-4k-g8dc24ab4282d",
+    "stock_ikconfig_gz_sha256": "1eb0996c8525a33b1648c34524620da812bb4f14a95a3c096f03e64d5985b5b0",
+    "recovery": {
+      "utc": "2026-12-25T12:09:30+00:00",
+      "ramdisk_bytes": 20581596,
+      "unpacked_bytes": 42851072,
+      "entries_before_trailer": 663,
+      "observations": {
+        "system/bin/adbd": 2480328,
+        "system/bin/fastbootd": 1552328,
+        "system/bin/recovery": 2965136,
+        "binary_sha256": "1db32296aee9b6d6f6d0301acbde7dc9531f2dbc67dd47cb397f2ed046482253",
+        "markers": [
+          "Apply update",
+          "Apply from ADB",
+          "ADB Sideload",
+          "Apply from",
+          "ADB"
+        ],
+        "system/bin/sh": 334888,
+        "system/bin/toybox": 692312,
+        "system/bin/update_engine_sideload": 2961504
+      },
+      "adb_shell_tested": false,
+      "raw_install_confirmed": false
+    }
+  },
+  "external": {
+    "vpnhide_static_matches": [
+      "slot_b_if_booted",
+      "release",
+      "config_gz",
+      "module_prop",
+      "post_fs_data",
+      "ko"
+    ],
+    "nomount_fallback_possible": true,
+    "actual_external_loads_on_b": null
+  },
+  "sourceforge": {
+    "catalog": "https://sourceforge.net/projects/crdroid/files/dodge/13.x/recovery/",
+    "date_prefix": "20261222-",
+    "catalog_sha256": {
+      "recovery": "da7d15a7c9b46c0c50a70b2c069696253265469f45860f8b4e5f66e81e184555",
+      "boot": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "init_boot": "979aa8b98fbe0b5dd333ed24277d218289b9727ac639432d537621aca7de0a27"
+    },
+    "standalone_complete_read": [
+      "init_boot"
+    ],
+    "standalone_timeouts": [
+      "boot",
+      "recovery"
+    ],
+    "ota": "https://downloads.sourceforge.net/project/crdroid/dodge/13.x/crDroidAndroid-17.0-20261222-dodge-v13.2.zip",
+    "range_bytes": 13113565,
+    "full_zip_hashed": false,
+    "range_memory_pass": true,
+    "range_disk_pass": true,
+    "offline_reread_pass": true
+  },
+  "pending": {
+    "offline_pair_on_usb_host_verified": false,
+    "bootloader_usb_tested": false,
+    "bootloader_lock_confirmed": false,
+    "selected_recovery_transport_verified": false,
+    "stock_b_ever_observed_running": false,
+    "custom_354_boot_tested": false
+  }
+}
