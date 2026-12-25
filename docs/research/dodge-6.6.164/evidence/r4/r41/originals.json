@@ -1,0 +1,49 @@
+{
+  "boot": {
+    "bytes": 100663296,
+    "empty_cmdline": true,
+    "header": 4,
+    "kernel": 36608512,
+    "ramdisk": 0,
+    "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+  },
+  "dtbo": {
+    "bytes": 25165824,
+    "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d"
+  },
+  "init_boot": {
+    "bytes": 8388608,
+    "empty_cmdline": true,
+    "header": 4,
+    "init_sha256": "73775ffb5ba7d4993a897fff8535c1297f7e3b19d5b5428a26e4bff2e5ff19ba",
+    "kernel": 0,
+    "modules": [],
+    "ramdisk": 2756962,
+    "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+    "unique_paths": 36
+  },
+  "system_dlkm": {
+    "bytes": 7553024,
+    "sha256": "1d1fa2ce7ac75d62534160802c0e17f21fd62149aaea0b823c0e3b00a1d0c7ba"
+  },
+  "vbmeta": {
+    "bytes": 12288,
+    "sha256": "486b2d269d1e0dc64385e83a13fac90e635a079419252a73daef16e5639df06a"
+  },
+  "vbmeta_system": {
+    "bytes": 8192,
+    "sha256": "19dd3c21b3fab2dd44d07ab727f25ad668aeef51c54f5763432a5388fb9df1a8"
+  },
+  "vbmeta_vendor": {
+    "bytes": 4096,
+    "sha256": "b2ddd2a5f8e3d28d7e7ba06fd25c0cc9ba6a0d1292845d7d2187a96e2e18933c"
+  },
+  "vendor_boot": {
+    "bytes": 100663296,
+    "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed"
+  },
+  "vendor_dlkm": {
+    "bytes": 60596224,
+    "sha256": "99c88841c170e1dc7fdf6eec589efee493a7cbaad74199e2a6200c212587da04"
+  }
+}
