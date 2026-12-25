@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-25",
+  "base": "104ef96eaf612a0b34fd2802f2cd3dba2b53e8e6",
+  "build": "dodge crDroid 13.2 #37",
+  "kernel": "6.6.164-4k-g8dc24ab4282d",
+  "rom_display": "v13.2-20261222",
+  "incremental": 37,
+  "boot_completed": true,
+  "post_boot_read_only": true,
+  "slot_set_manually": false,
+  "flash_performed": false,
+  "boot_control": {
+    "samples_utc": [
+      "15:02:16",
+      "15:03:39"
+    ],
+    "matching_getters": true,
+    "active_next": 1,
+    "current": 1,
+    "number": 2,
+    "merge": 0,
+    "slots": [
+      {
+        "suffix": "_a",
+        "bootable": false,
+        "successful": true
+      },
+      {
+        "suffix": "_b",
+        "bootable": true,
+        "successful": true
+      }
+    ]
+  },
+  "virtual_ab": {
+    "misc_prefix_at_32768": "02 b0 0a 74 56 00 01",
+    "metadata_state_bytes": 0,
+    "snapshot_boot_enoent": true,
+    "snapshots": 0,
+    "update_result": "OTA_SUCCESSFUL",
+    "completed": [
+      "system_dlkm_b",
+      "vendor_dlkm_b",
+      "vendor_b",
+      "system_b",
+      "system_ext_b",
+      "product_b",
+      "odm_b"
+    ],
+    "merge_ms": 7759,
+    "resumes": 0,
+    "cleanup": "ErrorCode::kSuccess",
+    "recorded_percent": [
+      19,
+      50,
+      78
+    ]
+  },
+  "running": {
+    "boot_b_sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+    "ikconfig_gz_sha256": "1eb0996c8525a33b1648c34524620da812bb4f14a95a3c096f03e64d5985b5b0",
+    "selinux": "Enforcing",
+    "root_uid": 0,
+    "root_context": "u:r:ksu:s0",
+    "vendor_modules_ready": true,
+    "modules_count": 575,
+    "selected_live_modules": {
+      "vpnhide_kmod": 176128,
+      "nomount": 73728,
+      "zram": 45056,
+      "zsmalloc": 36864,
+      "kernelsu": 229376
+    },
+    "sys_module_not_visible": [
+      "kernelsu",
+      "nomount"
+    ],
+    "dev_tmpfs": true,
+    "dev_modes": {
+      "null": [
+        "0666",
+        "0:0"
+      ],
+      "urandom": [
+        "0666",
+        "0:0"
+      ],
+      "kmsg": [
+        "0620",
+        "0:1000"
+      ],
+      "console": [
+        "0600",
+        "0:0"
+      ]
+    }
+  },
+  "zram": {
+    "modules": {
+      "zram": {
+        "path": "/system_dlkm/lib/modules/zram.ko",
+        "sha256": "546e20300412446aa617d61fcce8a48498525be6edeea3334f466b4c3b6f826e",
+        "bytes": 75953,
+        "build_id": "e10d093a741ec29af4e6ee14bc7706e958675df7",
+        "elf_note_matches": true,
+        "note_offset": 34240,
+        "sig_marker": true
+      },
+      "zsmalloc": {
+        "path": "/system_dlkm/lib/modules/zsmalloc.ko",
+        "sha256": "3df3eac57f5cd63182b7f6efd8cd2e2fc83573386a8d25a71c293dfdbc61d604",
+        "bytes": 50945,
+        "build_id": "8a72cc592bbc7f970e41f24183cc947b51efa741",
+        "elf_note_matches": true,
+        "note_offset": 23424,
+        "sig_marker": true
+      }
+    },
+    "zsmalloc_loaded_s": 1.467586,
+    "zram_load_start_s": 1.46759,
+    "zram_loaded_s": 1.468883,
+    "device_added_s": 1.468614,
+    "ikconfig": {
+      "HZ": 250,
+      "SWAP": "y",
+      "ZSMALLOC": "m",
+      "ZRAM": "m",
+      "ZRAM_MULTI_COMP": "y",
+      "ZRAM_WRITEBACK": "y",
+      "ZRAM_DEF_COMP": "lzo-rle"
+    },
+    "capacity_sectors_512": 12582912,
+    "capacity_up_s": 32.295117,
+    "adding_swap_s": 32.306766,
+    "swap_kib": 6291452,
+    "priority": 32758,
+    "capacity_zero_s": 39.497202,
+    "swap_used_kib_at_guard": 0,
+    "swappiness_change": [
+      100,
+      0
+    ],
+    "swapoff_success": true,
+    "reset_success": true,
+    "late_checks_inactive": 2,
+    "post_reset_algorithm": "lzo-rle",
+    "actual_swap_algorithm": null,
+    "pre_reset_bd_stat": null,
+    "pre_reset_backing_dev": null,
+    "post_reset_swaps": 0,
+    "post_reset_swappiness": 0,
+    "writeback_interface_exists": true,
+    "mm_stat_after_reset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "post_reset_samples": [
+      {
+        "utc": "15:02:16",
+        "uptime": 99.87,
+        "bd_stat": [
+          0,
+          0,
+          0
+        ],
+        "backing_dev": "none",
+        "disksize": 0,
+        "swap_total_kib": 0,
+        "psi_us": [
+          3781,
+          55
+        ]
+      },
+      {
+        "utc": "15:03:39",
+        "uptime": 182.97,
+        "bd_stat": [
+          0,
+          0,
+          0
+        ],
+        "backing_dev": "none",
+        "disksize": 0,
+        "swap_total_kib": 0,
+        "psi_us": [
+          3781,
+          55
+        ]
+      }
+    ],
+    "mmd_setup": "stopped",
+    "mmd_running_verified": false
+  },
+  "custom_354": {
+    "review": "REVIEW_REQUIRED",
+    "boot_allowed": false,
+    "boot_tested": false,
+    "release_allowed": false
+  }
+}
