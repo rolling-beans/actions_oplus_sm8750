@@ -1,0 +1,211 @@
+{
+  "transport": "FB01 on 127.0.0.1, SHA-256 sink only",
+  "linux_fastboot_sha256": "bfe2ee0bf34a5d885c592eee573963ba955ca096d0c126f15de6651e9ade0d3b",
+  "client": "35.0.2-12147458",
+  "usb": false,
+  "windows_executed": false,
+  "flash_performed": false,
+  "max_download_size_simulated": 268435456,
+  "trials": [
+    {
+      "case": "direct",
+      "part": "init_boot_b",
+      "exit_code": 0,
+      "commands": [
+        "getvar:has-slot:init_boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot_b",
+        "getvar:is-logical:init_boot_b",
+        "getvar:partition-size:init_boot_b",
+        "download:00800000",
+        "flash:init_boot_b"
+      ],
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    {
+      "case": "slot",
+      "part": "init_boot_b",
+      "exit_code": 0,
+      "commands": [
+        "getvar:slot-count",
+        "getvar:has-slot:init_boot",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot_b",
+        "getvar:is-logical:init_boot_b",
+        "getvar:partition-size:init_boot_b",
+        "download:00800000",
+        "flash:init_boot_b"
+      ],
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    {
+      "case": "deny-download",
+      "part": "init_boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:init_boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot_b",
+        "getvar:is-logical:init_boot_b",
+        "getvar:partition-size:init_boot_b",
+        "download:00800000"
+      ],
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "case": "deny-flash",
+      "part": "init_boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:init_boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot_b",
+        "getvar:is-logical:init_boot_b",
+        "getvar:partition-size:init_boot_b",
+        "download:00800000",
+        "flash:init_boot_b"
+      ],
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    {
+      "case": "double",
+      "part": "init_boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:init_boot_b",
+        "getvar:current-slot",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot_b_b",
+        "getvar:is-logical:init_boot_b_b",
+        "getvar:partition-size:init_boot_b_b",
+        "getvar:is-logical:init_boot_b_b",
+        "download:00800000",
+        "flash:init_boot_b_b"
+      ],
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    {
+      "case": "unknown-base",
+      "part": "init_boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:slot-count",
+        "getvar:has-slot:init_boot",
+        "getvar:max-download-size",
+        "getvar:is-logical:init_boot",
+        "getvar:is-logical:init_boot",
+        "getvar:partition-size:init_boot",
+        "getvar:is-logical:init_boot",
+        "download:00800000",
+        "flash:init_boot"
+      ],
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+    },
+    {
+      "case": "direct",
+      "part": "boot_b",
+      "exit_code": 0,
+      "commands": [
+        "getvar:has-slot:boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot_b",
+        "getvar:is-logical:boot_b",
+        "getvar:partition-size:boot_b",
+        "download:06000000",
+        "flash:boot_b"
+      ],
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    },
+    {
+      "case": "slot",
+      "part": "boot_b",
+      "exit_code": 0,
+      "commands": [
+        "getvar:slot-count",
+        "getvar:has-slot:boot",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot_b",
+        "getvar:is-logical:boot_b",
+        "getvar:partition-size:boot_b",
+        "download:06000000",
+        "flash:boot_b"
+      ],
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    },
+    {
+      "case": "deny-download",
+      "part": "boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot_b",
+        "getvar:is-logical:boot_b",
+        "getvar:partition-size:boot_b",
+        "download:06000000"
+      ],
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "case": "deny-flash",
+      "part": "boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:boot_b",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot_b",
+        "getvar:is-logical:boot_b",
+        "getvar:partition-size:boot_b",
+        "download:06000000",
+        "flash:boot_b"
+      ],
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    },
+    {
+      "case": "double",
+      "part": "boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:has-slot:boot_b",
+        "getvar:current-slot",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot_b_b",
+        "getvar:is-logical:boot_b_b",
+        "getvar:partition-size:boot_b_b",
+        "getvar:is-logical:boot_b_b",
+        "download:06000000",
+        "flash:boot_b_b"
+      ],
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    },
+    {
+      "case": "unknown-base",
+      "part": "boot_b",
+      "exit_code": 1,
+      "commands": [
+        "getvar:slot-count",
+        "getvar:has-slot:boot",
+        "getvar:max-download-size",
+        "getvar:is-logical:boot",
+        "getvar:is-logical:boot",
+        "getvar:partition-size:boot",
+        "getvar:is-logical:boot",
+        "download:06000000",
+        "flash:boot"
+      ],
+      "bytes": 100663296,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e"
+    }
+  ]
+}

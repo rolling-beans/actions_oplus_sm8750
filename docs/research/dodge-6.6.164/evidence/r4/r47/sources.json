@@ -1,0 +1,61 @@
+{
+  "stage": "R4.7",
+  "date": "2026-12-25",
+  "base": "2003f8c0951e14f2c4e030a7b49f81599a8318d5",
+  "run": 51773071529,
+  "attempt": 1,
+  "head_sha": "3c2df7d7174dca1994181d131b12c29a80a13358",
+  "status": "REVIEW_REQUIRED",
+  "boot_allowed": false,
+  "boot_tested": false,
+  "release_allowed": false,
+  "flash_allowed": false,
+  "phone_accessed": false,
+  "windows_accessed": false,
+  "production_signing": false,
+  "stock_checks": {
+    "boot_expected_key": true,
+    "init_boot_salted_prefix_bytes": 2764800,
+    "originals_unchanged": true,
+    "full_vbmeta_partition_hash_source": "R4.1 and R4.4 before B boot, OTA data padded to 65536"
+  },
+  "avb": {
+    "commit": "d0168f0691745c7e74c1c2ac6d644feb2f23a63c",
+    "slot_verify_c_sha256": "3686a7f2d744a374d91356726252829f96e9e8be6225e213447f07e3a19e54fe",
+    "lab_openssl": "3.5.10",
+    "lab_python": "3.12.16"
+  },
+  "fastboot": {
+    "source": "https://android.googlesource.com/platform/system/core",
+    "tag": "platform-tools-35.0.2",
+    "commit": "90e4908e776d2be9b26b87af649e63e4208cf085",
+    "client": "35.0.2-12147458",
+    "matched_build_id_only": true,
+    "sha256": {
+      "fastboot/fastboot.cpp": "9cd4a040f913cbad10deb764b4eb1d8bd89dbc6b3fd4689d76ff6168d0c1e9b3",
+      "fastboot/task.cpp": "61881208fe04166cf674c2a07e152042dd47ca72ec476a4a696316ab521de498",
+      "fastboot/fastboot_driver.cpp": "7ff6f646dd0dfd16bdcb40595573a4b62a3ff895b2d70489aa1e9d73bfb2b7a0",
+      "https://dl.google.com/android/repository/platform-tools_r35.0.2-linux.zip": "acfdcccb123a8718c46c46c059b2f621140194e5ec1ac9d81715be3d6ab6cd0a",
+      "https://dl.google.com/android/repository/platform-tools_r35.0.2-win.zip": "2975a3eac0b19182748d64195375ad056986561d994fffbdc64332a516300bb9"
+    },
+    "wire_runs": 2,
+    "trials_per_run": 12,
+    "wire_receipt_sha256": "d0a22c5c5005dce3b4ab358258c7773eb437efdf6073bd640c482004cabe9b2d",
+    "python": "3.14.4"
+  },
+  "collector": {
+    "runtime": "PowerShell 7.4.19 on Linux, portable",
+    "deb_sha256": "bbd6fdb8e97bd7533b21cb01d7ca876a084bf485fb46f26fd3f70e775f089fc2",
+    "file_source": "official Windows archive and OTA files",
+    "files_only": true,
+    "simulated_cases": 9,
+    "windows_native_tested": false,
+    "probe_executed": false
+  },
+  "manager_source": {
+    "repo": "Baka-SU/BakaSU",
+    "rev": "4ccbfff022d30158990098e915066f10dc273534",
+    "path": "userspace/ksud/src/anykernel3.rs",
+    "blob": "a2c8cd244a1f2ec0f2c9f3aaaf22731f2041a2c6"
+  }
+}
