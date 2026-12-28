@@ -1,0 +1,88 @@
+{
+  "stage": "R4.12b",
+  "phase": "permission_issued",
+  "source_revision": "9302bd1f2ba341216fb611a342c1a56b8d8bff52",
+  "time_zone": "UTC",
+  "previous_session": {
+    "owner_report": "previous log on launch and again after file selection",
+    "picker_events": 2,
+    "execution_count": null,
+    "post_restore_check_utc": [
+      "2026-12-28T22:12:30Z",
+      "2026-12-28T22:12:32Z"
+    ],
+    "result": "BASELINE_BYTES",
+    "observer_exit": 10,
+    "same_boot": true
+  },
+  "fresh_session": {
+    "start_utc": [
+      "2026-12-28T22:13:18Z",
+      "2026-12-28T22:13:21Z"
+    ],
+    "background_manager_closed": true,
+    "launcher_main": true,
+    "flag_new_task_clear_task": true,
+    "uri_sent": false,
+    "launch_state": "COLD",
+    "old_activity_destroyed": true,
+    "new_activity_created": true,
+    "new_process_verified": true,
+    "owner_report": "R4.12a selected, skip ksud on, stopped before Next",
+    "pre_issue_check_utc": [
+      "2026-12-28T22:14:17Z",
+      "2026-12-28T22:14:17Z"
+    ],
+    "init_cache_parent_readable": true,
+    "init_cache_item_absent": true,
+    "ksu_parent_matches_init": true,
+    "manager_and_boot_stable": true
+  },
+  "zip": {
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "bytes": 20770611,
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "artifact_id": 18057274719,
+    "compared_twice_by_checker": true
+  },
+  "pre_issue": {
+    "time_utc": [
+      "2026-12-28T22:14:32Z",
+      "2026-12-28T22:14:36Z"
+    ],
+    "observer": "BASELINE_BYTES",
+    "boot_b": "STOCK37",
+    "init_boot_b": "KNOWN_LKM",
+    "control_b_matches": 4,
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "bootable_a": false,
+      "successful_a": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true
+    },
+    "apk_and_ksud_pinned": true,
+    "old_permissions_absent": true,
+    "prior_r412a_permission_absent": true,
+    "exclusive_create": true,
+    "receipt": "R412B PERMIT_VERIFIED",
+    "exit": 0,
+    "attributes_verified": "root:root 0600, one link",
+    "contents_reread": true
+  },
+  "scope": {
+    "single_pair_operation": true,
+    "recovery_check_waived": true,
+    "partition_writes_by_issuer": false,
+    "boot_allowed": false,
+    "release_allowed": false
+  },
+  "installer_outcome_at_this_checkpoint": "unknown",
+  "retry_allowed": false,
+  "status": "VERIFY_RESULT_BEFORE_ANY_FURTHER_ACTION"
+}
