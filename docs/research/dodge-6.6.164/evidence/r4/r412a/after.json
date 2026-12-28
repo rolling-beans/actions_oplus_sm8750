@@ -1,0 +1,173 @@
+{
+  "stage": "R4.12a",
+  "phase": "after_manager",
+  "source_revision": "73a0afc9859ea81082b9089dec71a724bfac9261",
+  "time_zone": "UTC",
+  "zip": {
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "bytes": 20770611,
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "artifact_id": 18057274719,
+    "compared_twice_by_checker": true
+  },
+  "scope": "Owner-supplied BakaSU AnyKernel3 log and read-only post-checks. No rerun.",
+  "result": "CHECK_OK_NO_FLASH",
+  "log_evidence": {
+    "bytes": 441,
+    "sha256": "b19cfb4161e2bd9c699efe298df0c0d9e856064fea286b0748366b203fc60892",
+    "events": [
+      "- Extracting AnyKernel3",
+      "- Executing AnyKernel3 installer",
+      "B: known LKM on disk. Plan clean init_boot first.",
+      "B: stock boot, OTA clear, package hashes OK.",
+      "R412A CHECK_OK | NO_FLASH | no authorisation | intentional exit 20",
+      "Error: AnyKernel3 update-binary exited with status exit status: 20"
+    ]
+  },
+  "installer_exit": 20,
+  "manager_process_exit": null,
+  "manager_screen": null,
+  "skip_ksud_selection": null,
+  "archive_sha256_in_log": false,
+  "offline_archive": {
+    "all_members_verified": 9,
+    "crc_ok": true,
+    "update_binary_slot_required": "b",
+    "anykernel_order": [
+      "setup_ak",
+      "dump_boot",
+      "write_boot"
+    ],
+    "core_lines": {
+      "pair_checked": 244,
+      "check_ok": 274,
+      "exit_20": 276,
+      "first_init_transfer": 297,
+      "boot_transfer": 306
+    }
+  },
+  "backups_verified_by_control_flow": [
+    "boot_b",
+    "init_boot_b"
+  ],
+  "partition_write_path_reached": false,
+  "post_read": {
+    "observe_utc": [
+      "2026-12-28T21:52:31Z",
+      "2026-12-28T21:52:32Z"
+    ],
+    "read_utc": [
+      "2026-12-28T21:52:41Z",
+      "2026-12-28T21:52:43Z"
+    ],
+    "observer": {
+      "rendered_sha256": "52336d2c836ad8f2c854287cc8a4c8bd8c592505729d6f0f96b5a9475d34dda3",
+      "result": "R412 BASELINE_BYTES",
+      "exit": 10
+    },
+    "checker": {
+      "sha256": "515e1c8ec6679eb259404f762fcbc077ef31503a5ada0153bbaaa13eedc83731",
+      "result": "R412A READ_OK | 37 B/B | stock boot + known LKM | APK + both ksud OK | ZIP OK | no permit",
+      "exit": 0
+    },
+    "same_boot_as_before": true,
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "bootable_a": false,
+      "successful_a": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true
+    },
+    "partition_sha256": {
+      "boot_b": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+      "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+    },
+    "init_boot_b_matches_pinned_lkm_binding": true,
+    "device": {
+      "rom": "crDroid v13.2-20261222 #37",
+      "sdk": 37,
+      "kernel": "6.6.164-4k-g8dc24ab4282d",
+      "selinux": "Enforcing",
+      "battery_percent": 70,
+      "modules_observed_live": [
+        "kernelsu",
+        "nomount",
+        "vpnhide_kmod"
+      ]
+    },
+    "manager": {
+      "code": 35354,
+      "apk_bytes": 11227592,
+      "apk_sha256": "738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0",
+      "arm64_libksud_bytes": 6085435,
+      "ksud_sha256_both": "7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8",
+      "manager_process_identity": "one process observed across post-checks, not established before test",
+      "free_data_at_least_512_MiB": true,
+      "anykernel3_cache_present": false,
+      "anykernel3_workspace_present": false,
+      "permits_present": {
+        "r48": false,
+        "r410": false,
+        "r412a": false
+      },
+      "estimated_start_utc": "2026-12-28T21:50:07Z",
+      "log_filename_inferred_utc": "2026-12-28T21:50:24Z",
+      "time_inference": "device UTC+03:00 observed, filename is not a trusted event clock"
+    }
+  },
+  "stock_only": {
+    "utc": [
+      "2026-12-28T21:54:23Z",
+      "2026-12-28T21:54:24Z"
+    ],
+    "swap_total_kib": 0,
+    "active_swaps": 0,
+    "zram_and_zsmalloc_live": true,
+    "disksize_bytes": 0,
+    "comp_algorithm": "lzo [lzo-rle] lz4 zstd",
+    "recomp_algorithm": "",
+    "backing_dev": "none",
+    "bd_stat": [
+      0,
+      0,
+      0
+    ],
+    "candidate_runtime_tested": false
+  },
+  "boot_protector": {
+    "checked_utc": [
+      "2026-12-28T21:54:40Z",
+      "2026-12-28T21:55:15Z"
+    ],
+    "id": "YetAnotherBootloopProtector",
+    "current_code": 152,
+    "pending_code": 152,
+    "service_sha256": {
+      "current": "88e7f7278f7c82fd827541fd310fa4f4ea7d4d490f293f9bec2e6bb46193b85a",
+      "pending": "b62e94b67ba0b1ec7071f5c11604b8e3086eb30187a7594ef49b2e46e577fefd"
+    },
+    "post_fs_data_sha256_both": "b524e189661f5d47d40ce884555c3d5b762ae94071c95e4873a9bb45085f63cd",
+    "boot_timeout_setting_seconds_both": 100,
+    "marker_sets_seen": false,
+    "executed_by_probe": false,
+    "behavior_on_candidate": "unverified"
+  },
+  "safety": {
+    "write_permit_created": false,
+    "partition_writes_by_probe": false,
+    "rebooted": false,
+    "manual_retry_allowed": false,
+    "flash_allowed": false,
+    "boot_allowed": false,
+    "release_allowed": false
+  },
+  "status": "REVIEW_REQUIRED"
+}
