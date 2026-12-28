@@ -1,0 +1,69 @@
+{
+  "zip_sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+  "simulator": "Linux bubblewrap and files",
+  "shell": "/system/bin/sh",
+  "real_blocks": false,
+  "actual_manager": false,
+  "lkm_source": "synthetic fixture",
+  "host_tools_sha256": {
+    "dd": "3e06b1d53515cc95aacb7ca1b838739e401d5c4516ccd1f6fe93a3de792922a0",
+    "mktemp": "edb83c6d7444589457095dcef3819b6948f31cf173cb093e7481cae2cbefa230",
+    "stat": "98e3e8cca0ff14c18122539b1b8d0f0115a8621c1f1445cd8badbf5f9571868b",
+    "mksh": "332253891188a2b61ba6fa79cbc962a953219787be0a07fcc3680e9faed22758"
+  },
+  "results": [
+    {
+      "case": "pair",
+      "exit": 0,
+      "marker": "PAIR_READBACK_OK",
+      "writes": [
+        "i",
+        "b"
+      ],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "stale",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "wrong_zip",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "bad_source",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    },
+    {
+      "case": "check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": [],
+      "backup_attempts": [
+        "boot",
+        "init"
+      ]
+    }
+  ]
+}

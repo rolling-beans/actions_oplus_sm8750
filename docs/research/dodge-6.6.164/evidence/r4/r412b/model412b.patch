@@ -1,0 +1,84 @@
+--- a/tools/dodge-ak3/exercise410.py
++++ b/tools/dodge-ak3/exercise410.py
+@@ -138,8 +138,9 @@
+             bad = {"wrong_zip": 1, "stale": 2, "bad_source": 3}
+             if name in bad:
+                 auth[bad[name]] = "invalid"
+-            write(permit, " ".join(auth) + "\n")
+-            permit.chmod(0o666 if name == "bad_mode" else 0o600)
++            if name != "pair":
++                write(permit, " ".join(auth) + "\n")
++                permit.chmod(0o666 if name == "bad_mode" else 0o600)
+         permit_present = os.path.lexists(permit)
+         model_binding = sha256(("dodge-r410:" + old_i).encode("ascii")).hexdigest()
+         env = dict(PATH="/usr/bin", CASE=name, MODEL_BOOT=old_b, MODEL_BIND=model_binding,
+@@ -155,6 +156,69 @@
+         for key, path in tools.items():
+             dest = "/system/bin/sh" if key == "mksh" else "/model-tools/" + key
+             cmd += ["--ro-bind", str(path), dest]
++        if name == "pair":
++            # Never run against a device. All paths are inside a private bubblewrap fixture.
++            require(cmd[0] == "bwrap" and (root / "model-only/isolated").is_file(), "fixture")
++            body = r"""PATH=/system/bin
++export PATH
++set -f
++[ -f /model-only/isolated ] && [ -f /dev/block/i ] || exit 92
++parent=/data/adb/ksu
++entry=$parent/dodge-354-r412a.allow
++pin=$1
++source_zip=/archive.zip
++source_init=/dev/block/i
++initial=$2
++approved_boot=$3
++digest49() { x=$(sha256sum "$1") || return 1; printf '%s\n' "${x%% *}"; }
++pub412b() {
++    (
++        umask 077
++        set -C
++        [ "$(id -u):$(id -g)" = 0:0 ] || exit 51
++        [ -d "$parent" ] && [ ! -L "$parent" ] &&
++            [ "$(stat -Lc '%u:%g:%a' "$parent")" = 0:0:700 ] || exit 52
++        for path in "$parent"/dodge-354.allow "$parent"/dodge-354-r410.allow "$entry"; do
++            [ ! -e "$path" ] && [ ! -L "$path" ] || exit 53
++        done
++        [ "$entry" = "$parent/dodge-354-r412a.allow" ] || exit 54
++        [ "$pin" = "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c" ] || exit 55
++        [ "$pin" = "$(digest49 "$source_zip")" ] || exit 56
++        [ "$(digest49 "$source_init")" = "$initial" ] && [ "${#initial}" = 64 ] || exit 57
++        case "$initial" in *[!0-9a-f]*) exit 58;; esac
++        this_boot=$(cat /proc/sys/kernel/random/boot_id) || exit 59
++        [ "${#this_boot}" = 36 ] && [ "$this_boot" = "$approved_boot" ] || exit 60
++        line="DODGE-354-B-PAIR-AND-REPAIR $pin $this_boot $initial"
++        printf '%s\n' "$line" > "$entry" || exit 61
++        [ -f "$entry" ] && [ ! -L "$entry" ] &&
++            [ "$(stat -Lc '%u:%g:%a:%h' "$entry")" = 0:0:600:1 ] || exit 62
++        h=$(printf '%s\n' "$line" | sha256sum) || exit 63
++        [ "${h%% *}" = "$(digest49 "$entry")" ] || exit 64
++        printf '%s\n' 'R412B PERMIT_VERIFIED'
++    )
++}
++pub412b
++"""
++            def request(code, z=pin, raw=initial, bid=boot_id):
++                got = subprocess.run(cmd + [shell, "-s", "--", z, raw, bid],
++                                     capture_output=True, input=body.encode(), timeout=20, env=env)
++                require(got.returncode == code, (code, got.returncode, got.stderr[:120]))
++                require((got.stdout == b"R412B PERMIT_VERIFIED\n") == (code == 0), "receipt")
++                require(raw.encode() not in got.stdout + got.stderr, "leak")
++            request(55, z="0" * 64)
++            request(57, raw="0" * 64)
++            request(60, bid="0" * 36)
++            require(not os.path.lexists(permit), "unexpected permit")
++            permit.symlink_to("missing")
++            request(53)
++            require(permit.is_symlink() and not permit.exists(), "link changed")
++            permit.unlink()
++            request(0)
++            require(permit.read_bytes() == (" ".join(auth) + "\n").encode(), "not exact")
++            original = (permit.stat().st_ino, permit.read_bytes())
++            request(53)
++            require(original == (permit.stat().st_ino, permit.read_bytes()), "replacement")
++            permit_present = True
+         cmd += ["--chdir", "/" + stage, shell, ENTRY, "3", "1", "/archive.zip"]
+         if name != "no_slot":
+             cmd.append("a" if name == "slot_a" else "b")

@@ -1,0 +1,174 @@
+{
+  "stage": "R4.12b",
+  "phase": "preparation_hold",
+  "source_revision": "4323a2a75da3cc752bd3a8364181d140f8c1d092",
+  "scope": {
+    "one_user_run_allowed": true,
+    "same_archive_as_r412a": true,
+    "write_order": [
+      "init_boot_b",
+      "boot_b"
+    ],
+    "recovery_readiness_check_waived_by_owner": true,
+    "independent_recovery_verified_this_stage": false,
+    "reboot_allowed": false,
+    "release_allowed": false
+  },
+  "zip": {
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "bytes": 20770611,
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "artifact_id": 18057274719,
+    "compared_twice_by_checker": true
+  },
+  "precheck": {
+    "time_zone": "UTC",
+    "observer_times": [
+      "2026-12-28T22:00:42Z",
+      "2026-12-28T22:00:44Z"
+    ],
+    "observer": {
+      "rendered_sha256": "52336d2c836ad8f2c854287cc8a4c8bd8c592505729d6f0f96b5a9475d34dda3",
+      "result": "R412 BASELINE_BYTES",
+      "exit": 10
+    },
+    "checker_times": [
+      "2026-12-28T22:01:14Z",
+      "2026-12-28T22:01:15Z"
+    ],
+    "checker": {
+      "sha256": "515e1c8ec6679eb259404f762fcbc077ef31503a5ada0153bbaaa13eedc83731",
+      "result": "R412A READ_OK | 37 B/B | stock boot + known LKM | APK + both ksud OK | ZIP OK | no permit",
+      "exit": 0
+    },
+    "boot_control": {
+      "current": "b",
+      "active": "b",
+      "slots": 2,
+      "bootable_b": true,
+      "successful_b": true,
+      "bootable_a": false,
+      "successful_a": true,
+      "merge": 0,
+      "snapshots_empty": true,
+      "ota_state_empty": true
+    },
+    "same_boot_as_r412a": true,
+    "platform": {
+      "rom": "crDroid v13.2-20261222 #37",
+      "sdk": 37,
+      "kernel": "6.6.164-4k-g8dc24ab4282d",
+      "selinux": "Enforcing",
+      "battery_percent": 70,
+      "modules_observed_live": [
+        "kernelsu",
+        "nomount",
+        "vpnhide_kmod"
+      ]
+    },
+    "partitions": "STOCK37 + KNOWN_LKM, vbmeta/vendor_boot/dtbo/recovery matched",
+    "hash_reference": "../r412a/before.json",
+    "manager_code": 35354,
+    "apk_both_ksud_verified": true,
+    "all_permits_absent": true,
+    "anykernel_cache_and_workspace_absent": true
+  },
+  "manager": {
+    "previous_process_still_present": true,
+    "cached_confirmed_utc": [
+      "2026-12-28T22:01:30Z",
+      "2026-12-28T22:01:31Z"
+    ],
+    "services_reported": false,
+    "background_close_utc": [
+      "2026-12-28T22:01:52Z",
+      "2026-12-28T22:01:53Z"
+    ],
+    "method": "am kill --user 0, cached manager package only",
+    "old_process_gone": true,
+    "kernelsu_still_live": true,
+    "new_process_verified_at_checkpoint": true,
+    "restored_task": {
+      "user_reported_previous_log": true,
+      "process_start_estimate_utc": "2026-12-28T22:06:27Z",
+      "window_events_utc": "2026-12-28T22:06:28Z",
+      "events": [
+        "wm_new_intent",
+        "am_proc_start",
+        "wm_restart_activity"
+      ],
+      "distinct_process": true,
+      "automatic_check_reran": null
+    }
+  },
+  "autoload": {
+    "read_start": "2026-12-28T22:02:46Z",
+    "read_end": "2026-12-28T22:03:01Z",
+    "active_sh_rc": 70,
+    "pending_sh_rc": 6,
+    "common_files": 12,
+    "common_sh_rc": 11,
+    "active_hits": 3,
+    "common_hits": 0,
+    "pending_hits": 0,
+    "active_ko": [
+      "nomount.ko",
+      "vpnhide_kmod.ko"
+    ],
+    "pending_ko": 0,
+    "pending_module": "YetAnotherBootloopProtector",
+    "script_sha256": [
+      "9b7636248857ad477be0d5cb65a976e9ede4215680ad771c60a0b1a643f551fd",
+      "411267d03c95401aceeca2937fbf20c4126585c036ef8c354f286c9ba25e75f3",
+      "0575231bcb9ae7ae857e340b54e14a006a931c7190f770369c021400233df9ec"
+    ],
+    "search_scope": "selected shell and rc files and common script directories; no binaries executed"
+  },
+  "offline": {
+    "archive_model": "installer-mksh.json",
+    "issuer_cases_in_pair": 6,
+    "issuer_body_sha256": "fa21e990e2ec2c8518e4a29ab461544075b8443c0ee61a566c8f9630f4b0d440",
+    "full_preflight_template_sha256": "8719d88ac00696da79ceb856550e46d51d955d88e3cb36cd4e815db207bfb18a",
+    "combined_model": [
+      "restored 1 OK",
+      "cache_missing 1 OK",
+      "cache_hidden 1 OK",
+      "original 0 OK",
+      "dry_manager 1 OK",
+      "boot_changed 1 OK",
+      "app_changed 1 OK",
+      "target 1 OK",
+      "wrong_next 1 OK",
+      "cache 1 OK",
+      "extra 1 OK",
+      "bad_apk 1 OK",
+      "link412a 1 OK"
+    ],
+    "real_blocks": false,
+    "actual_manager": false,
+    "first_template_sha256": "f8665baec7db326a03457dc8d9ef7821590bda3a96c80a37957171051d28ae74",
+    "first_combined_checks": 10
+  },
+  "permit_created": false,
+  "installer_invoked_in_r412b": null,
+  "partition_writes": false,
+  "rebooted": false,
+  "status": "HOLD_RESTORED_ACTIVITY",
+  "post_restore": {
+    "utc": "2026-12-28T22:08:35Z",
+    "end_utc": "2026-12-28T22:08:37Z",
+    "same_boot": true,
+    "observer_exit": 10,
+    "observer": "BASELINE_BYTES",
+    "other_partition_matches": 4,
+    "cache": {
+      "ssh_parent_visible": false,
+      "init_cache_visible": true,
+      "owner_matches_manager_uid": true,
+      "staged_zip_absent_in_init_view": true,
+      "ksu_device_inode_agree": true
+    },
+    "all_permits_absent": true
+  },
+  "explicit_write_attempt": false
+}
