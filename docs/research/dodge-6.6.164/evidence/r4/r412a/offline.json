@@ -1,0 +1,24 @@
+{
+  "phase": "R4.12a offline",
+  "zip_sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+  "real_blocks": false,
+  "actual_manager": false,
+  "python": {
+    "test_410": 10,
+    "test_412a": 7
+  },
+  "per_shell": {
+    "installer": 72,
+    "read": 45,
+    "observe": 27
+  },
+  "shells": [
+    "mksh",
+    "dash"
+  ],
+  "passed": 305,
+  "skipped": 0,
+  "failed": 0,
+  "installer_results_identical": true,
+  "workflow_bash_syntax": 5
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+  "bytes": 20770611,
+  "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+  "members": [
+    "LICENSE",
+    "META-INF/com/google/android/update-binary",
+    "META-INF/com/google/android/updater-script",
+    "NOTICE.ru.txt",
+    "anykernel.sh",
+    "boot-public.pem",
+    "boot.img",
+    "init_boot.img",
+    "tools/ak3-core.sh"
+  ],
+  "boot_sha256": "03c58ef0f454f864abaed616e3d05b39c442d386193590490c5fc6f404ebb749",
+  "init_boot_sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+  "template": "343",
+  "profile": "BakaSU 35354 ARM64, explicit B, known LKM or already pristine OTA init_boot",
+  "default_exit": 20,
+  "target_tested": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED",
+  "stage": "R4.12a",
+  "kernel_run": 51773071529,
+  "members_sha256": {
+    "LICENSE": "df6f65da47d459fdf2a2ef0eadb34f37d838befc91352b64a84f35507bea95cd",
+    "META-INF/com/google/android/update-binary": "3c0e4d76e7790c23cefd7531e9007ab09c84808b3df741fee393196abae6d6f0",
+    "META-INF/com/google/android/updater-script": "bb624eb9bfdf3b2ee9f5aa1b6b6324fb05cd0408bb98cfd1397d667076072b31",
+    "NOTICE.ru.txt": "3542bb2900dc79a1136eb550a7660135e1f727ac84c7edb9391628a4a5372a5a",
+    "anykernel.sh": "cfea1daa9e990a9dfc21dedc5abe3c6a066301ab9eebcbca1f0a2442ecc285da",
+    "boot-public.pem": "750a6df0532ea1e59ba9edc605821d80c5b27f83bc03a487a59ffa0c79913720",
+    "boot.img": "03c58ef0f454f864abaed616e3d05b39c442d386193590490c5fc6f404ebb749",
+    "init_boot.img": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+    "tools/ak3-core.sh": "eb8f893a05e634de424692aeaa41f236895176ccd7fba240ddca5c4bdb58abfc"
+  },
+  "parent_zip_sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+  "manager_apk_sha256": "738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0",
+  "ksud_sha256": "7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8"
+}

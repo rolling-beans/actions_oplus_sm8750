@@ -1,0 +1,267 @@
+--- a/tools/dodge-ak3/exercise410.py
++++ b/tools/dodge-ak3/exercise410.py
+@@ -29,6 +29,16 @@
+ # Existing sequence notation: i = init, b = boot, ri/rb = repair.
+ CASES = {
+     **R48_CASES,
++    "prev_permit": (1, "LEGACY_AUTH", ""),
++    "prev_link": (1, "LEGACY_AUTH", ""),
++    "old_daemon": (1, "HASH", ""),
++    "wrong_version": (1, "APP_VERSION", ""),
++    "pm_error": (1, "APP_QUERY", ""),
++    "pm_multi": (1, "APP_LAYOUT", ""),
++    "apk_modified": (1, "HASH", ""),
++    "native_modified": (1, "HASH", ""),
++    "native_missing": (1, "FILE", ""),
++    "late_manager_change": (1, "APP_VERSION", ""),
+     "legacy_auth": (1, "LEGACY_AUTH", ""),
+     "legacy_link": (1, "LEGACY_AUTH", ""),
+     "auth_link": (1, "AUTH_FILE", ""),
+@@ -64,7 +74,7 @@
+         for app in ("id", "basename", "awk", "tr", "cat", "cut", "tail", "od", "mkdir", "grep", "flock", "unzip",
+                     "ls", "timeout", "readlink", "cmp", "printf", "mv"):
+             (root / "system/bin" / app).symlink_to((Path("/usr/bin") / app).resolve(strict=True))
+-        for app in ("mktemp", "getprop", "uname", "service", "dd", "sha256sum", "stat", "blockdev", "getenforce"):
++        for app in ("pm", "mktemp", "getprop", "uname", "service", "dd", "sha256sum", "stat", "blockdev", "getenforce"):
+             dst = root / "system/bin" / app
+             shutil.copyfile(HERE / "model-android410.sh", dst)
+             dst.chmod(0o755)
+@@ -73,6 +83,9 @@
+         sentinel.chmod(0o600)
+         write(root / "model-only/isolated", "test")
+         write(root / "data/adb/ksud", "fixture")
++        write(root / "data/app/fixture/base.apk", "fixture")
++        if name != "native_missing":
++            write(root / "data/app/fixture/lib/arm64/libksud.so", "fixture")
+         write(root / stage / ENTRY, entry)
+         write(root / "proc/modules", "" if name == "no_lkm" else "kernelsu 0 0 - Live 0\n")
+         letter = "a" if name == "slot_a_bootconfig" else "b"
+@@ -107,8 +120,13 @@
+         initial = STOCK_INIT if clean else old_i
+         before = (digest(block / "b"), digest(block / "i"))
+         # Synthetic permits exist only in the fixture. The device is never addressed.
+-        permit = root / "data/adb/ksu/dodge-354-r410.allow"
++        permit = root / "data/adb/ksu/dodge-354-r412a.allow"
+         legacy = permit.with_name("dodge-354.allow")
++        previous = permit.with_name("dodge-354-r410.allow")
++        if name == "prev_permit":
++            write(previous, "old")
++        if name == "prev_link":
++            previous.symlink_to("missing")
+         if name == "legacy_auth":
+             write(legacy, "old")
+         if name == "legacy_link":
+@@ -158,6 +176,11 @@
+         if name in ("temp_fail", "collision", "symlink", "hardlink", "wrong_path", "unsafe_mode",
+                     "legacy_auth", "legacy_link", "bind_error", "bind_mismatch"):
+             require(not backups, "unexpected backup attempt")
++        if name in ("prev_permit", "prev_link", "old_daemon", "wrong_version", "pm_error",
++                    "pm_multi", "apk_modified", "native_modified", "native_missing"):
++            require(not backups, "unexpected backups before manager rejection")
++        if name == "late_manager_change":
++            require(backups == ["boot", "init"], "manager re-check missing")
+         if name == "collision":
+             target = (root / "model-only/boot").read_text().strip()
+             require((root / target.lstrip("/")).read_bytes() == b"keep", "collision overwrite")
+@@ -168,7 +191,7 @@
+                     "swap_before_check", "repair_swap") or writes:
+             require(backups == ["boot", "init"], "backup sequence")
+         if code in (0, 20):
+-            require((b"R410 " + reason.encode()) in result.stdout, "unexpected version")
++            require((b"R412A " + reason.encode()) in result.stdout, "unexpected version")
+             require((root / "model-only/bind").exists() == (not clean), "binding route")
+             require((b"NO_FLASH" in result.stdout) == (code == 20), "mode marker")
+             for part, expected in zip(("boot", "init"), before):
+--- a/tools/dodge-ak3/model-android410.sh
++++ b/tools/dodge-ak3/model-android410.sh
+@@ -9,6 +9,20 @@
+         /usr/bin/mv -- ./duplicate "$1" || exit 92
+ }
+ case ${0##*/} in
++  pm)
++    case "$*" in
++      "list packages --show-versioncode com.resukisu.resukisu")
++        code=35354
++        [ "$CASE" != pm_error ] || exit 91
++        if [ "$CASE" = wrong_version ] || { [ "$CASE" = late_manager_change ] && [ -f /model-only/boot ]; }; then
++            code=35351
++        fi
++        echo "package:com.resukisu.resukisu versionCode:$code" ;;
++      "path com.resukisu.resukisu")
++        echo package:/data/app/fixture/base.apk
++        if [ "$CASE" = pm_multi ]; then echo package:/data/app/fixture/extra.apk; fi ;;
++      *) exit 91 ;;
++    esac ;;
+   uname) echo 6.6.164-4k-g8dc24ab4282d ;;
+   getenforce) if [ "$CASE" = permissive ];then echo Permissive;else echo Enforcing;fi ;;
+   getprop)
+@@ -40,6 +54,8 @@
+     printf "Result: Parcel(\\t00000000 0000000%s   '........')\\n" "$value" ;;
+   stat)
+     case "$2:$3" in
++      %s:/data/app/fixture/base.apk) echo 11227592 ;;
++      %s:/data/app/fixture/lib/arm64/libksud.so) echo 6085435 ;;
+       %F:/dev/block/[bi]) echo 'block device' ;;
+       %t:/dev/block/[bi]) echo 103 ;;
+       %T:/dev/block/b) echo 22 ;;
+@@ -61,7 +77,15 @@
+       /dev/block/by-name/vbmeta_b)
+         if [ "$CASE" = vbmeta ];then echo changed;else echo 8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7;fi ;;
+       /data/adb/ksud)
+-        if [ "$CASE" = daemon ];then echo changed;else echo 19945274734af308897f1872f634bb49dc0caf42c450c4b9ec838cad4ce7cb06;fi ;;
++        case "$CASE" in
++          daemon) echo changed ;;
++          old_daemon) echo 19945274734af308897f1872f634bb49dc0caf42c450c4b9ec838cad4ce7cb06 ;;
++          *) echo 7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8 ;;
++        esac ;;
++      /data/app/fixture/base.apk)
++        if [ "$CASE" = apk_modified ]; then echo changed; else echo 738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0; fi ;;
++      /data/app/fixture/lib/arm64/libksud.so)
++        if [ "$CASE" = native_modified ]; then echo changed; else echo 7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8; fi ;;
+       /dev/block/[bi]|*/prior-boot.??????|*/prior-init.??????)
+         value=$(/usr/bin/sha256sum "$1") || exit 95
+         case ${value%% *} in
+@@ -133,7 +157,7 @@
+         esac ;;
+       of=/dev/block/i|of=/dev/block/b)
+         label=${2##*/}
+-        [ ! -e /data/adb/ksu/dodge-354-r410.allow ] && [ -f consumed ] || exit 99
++        [ ! -e /data/adb/ksu/dodge-354-r412a.allow ] && [ -f consumed ] || exit 99
+         case "$1" in
+           if=*/prior-*) label="r$label" ;;
+         esac
+--- a/docs/research/dodge-6.6.164/evidence/r4/r410/test_read410.py
++++ b/docs/research/dodge-6.6.164/evidence/r4/r410/test_read410.py
+@@ -1,4 +1,4 @@
+-"""Simulate read410.sh on Linux with read-only files, a pinned ZIP and no private digest."""
++"""Simulate read412a.sh on Linux with read-only files, a pinned ZIP and no private digest."""
+ import argparse
+ from hashlib import sha256
+ import json
+@@ -14,7 +14,10 @@
+ sys.path.insert(0, str(HERE.parent / "r49"))
+ import test_read49 as previous
+
+-CASES = dict(previous.CASES, marker410="PERMIT", link410="PERMIT",
++PREP = HERE.parent / "r412a"
++CASES = dict(previous.CASES, marker412a="PERMIT", link412a="PERMIT",
++             bad_apk="APP_HASH", old_manager="APP_VERSION", pm_multi="APP_PATH",
++             marker410="PERMIT", link410="PERMIT",
+              late_marker="PERMIT", late_marker410="PERMIT", bind_error="BIND_READ",
+              bad_read="READ", wrong_binding="INIT")
+ check = previous.check
+@@ -23,6 +26,17 @@
+ def seed(root, tag, package):
+     with patch.object(previous, "PACKAGE", package):
+         previous.seed(root, tag)
++    pm = root / "system/bin/pm"
++    if tag != "old_manager":
++        pm.write_text(pm.read_text().replace("35351", "35354"))
++    if tag == "pm_multi":
++        pm.write_text(pm.read_text().replace("echo package:/data/app/fixture/base.apk",
++            "echo package:/data/app/fixture/base.apk; echo package:/data/app/fixture/split.apk"))
++    marker = root / "data/adb/ksu/dodge-354-r412a.allow"
++    if tag == "marker412a":
++        previous.put(marker, "invalid")
++    if tag == "link412a":
++        marker.symlink_to("missing")
+     new = root / "data/adb/ksu/dodge-354-r410.allow"
+     if tag == "marker410":
+         previous.put(new, "invalid")
+@@ -48,6 +62,12 @@
+     needle = "  sha256sum)\n"
+     body = digest.read_text()
+     check(body.count(needle) == 1, "unexpected model")
++    old = "19945274734af308897f1872f634bb49dc0caf42c450c4b9ec838cad4ce7cb06"
++    check(body.count(old) == 1, "daemon fixture")
++    body = body.replace(old, package["ksud_sha256"])
++    apk = "0" * 64 if tag == "bad_apk" else package["manager_apk_sha256"]
++    body = body.replace(needle, needle +
++        f'    if [ "$1" = /data/app/fixture/base.apk ]; then echo {apk}; exit 0; fi\n')
+     digest.write_text(body.replace(needle, needle + """    if [ "$#" = 0 ]; then
+         [ "$CASE" != bind_error ] || exit 95
+         got=$(/usr/bin/sha256sum) || exit 95
+@@ -72,7 +92,7 @@
+         args = ["bwrap", "--unshare-user", "--die-with-parent", "--cap-drop", "ALL",
+                 "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
+                 "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+-                "--dev", "/dev", "--ro-bind", str(HERE / "read410.sh"), "/read.sh",
++                "--dev", "/dev", "--ro-bind", str(PREP / "read412a.sh"), "/read.sh",
+                 "--bind", str(root / "model-only"), "/model-only"]
+         for sub in ("data", "proc", "sys", "dev/block", "system", "metadata"):
+             args += ["--ro-bind", str(root / sub), "/" + sub]
+@@ -83,7 +103,7 @@
+         if shell:
+             args += ["--ro-bind", str(shell), "/system/bin/sh"]
+         args += ["--chdir", "/", "/system/bin/sh" if shell else "/bin/dash", "/read.sh"]
+-        daemon = json.loads((HERE.parent / "r48/facts.json").read_text())["manager"]["daemon_sha256"]
++        daemon = package["ksud_sha256"]
+         mock = sha256(b"synthetic R4.10 init_boot").hexdigest()
+         expected = sha256(b"dodge-r410:" + mock.encode("ascii")).hexdigest()
+         env = dict(PATH="/usr/bin", LC_ALL="C", CASE=tag, DAEMON=daemon,
+@@ -91,7 +111,7 @@
+                    STOCK_LKM=mock, EXPECTED=expected, PUBLIC=binding,
+                    STOCK_BOOT="d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e")
+         out = subprocess.run(args, env=env, text=True, capture_output=True, timeout=30)
+-        verdict = "R410 " + ("" if tag == "ok" else "STOP ") + CASES[tag]
++        verdict = "R412A " + ("" if tag == "ok" else "STOP ") + CASES[tag]
+         check(mock not in out.stdout + out.stderr, "reference printed")
+         check(out.returncode == int(tag != "ok") and out.stdout.split(" |")[0].strip() == verdict,
+               (tag, out.returncode, out.stdout[:90], out.stderr[:120]))
+@@ -110,10 +130,10 @@
+     cli.add_argument("--mksh", type=Path)
+     cli.add_argument("--case", choices=CASES, action="append")
+     opt = cli.parse_args()
+-    package = json.loads((HERE / "package.json").read_text())
+-    check(package["name"] == "Dodge-6.6.164-354-R4.10-AnyKernel3-B-TEST.zip", "candidate name")
++    package = json.loads((PREP / "package.json").read_text())
++    check(package["name"] == "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip", "candidate name")
+     check(opt.zip.is_file() and sha256(opt.zip.read_bytes()).hexdigest() == package["sha256"], "ZIP")
+-    check("pin49=" + package["sha256"] in (HERE / "read410.sh").read_text().splitlines(), "pin")
++    check("pin49=" + package["sha256"] in (PREP / "read412a.sh").read_text().splitlines(), "pin")
+     if opt.mksh:
+         check(sha256(opt.mksh.read_bytes()).hexdigest() == previous.MKSH["exe_sha256"], "mksh")
+     with zipfile.ZipFile(opt.zip) as z:
+--- a/docs/research/dodge-6.6.164/evidence/r4/r412/test_observe412.py
++++ b/docs/research/dodge-6.6.164/evidence/r4/r412/test_observe412.py
+@@ -7,7 +7,8 @@
+ import sys
+ import tempfile
+
+-from observe412 import render
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "r412a"))
++from observe412a import render
+
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE.parent / "r410"))
+@@ -15,9 +16,10 @@
+
+ check = model.check
+ put = model.previous.put
+-PACKAGE = json.loads((HERE.parent / "r410/package.json").read_text())
++PACKAGE = json.loads((HERE.parent / "r412a/package.json").read_text())
+ BEFORE = json.loads((HERE.parent / "r411/before.json").read_text())
+-CODES = {"original": 10, "target": 0, "clean": 11, "mixed": 2,
++CODES = {"marker412a": 2, "link412a": 2, "old_manager": 2, "bad_apk": 2, "pm_multi": 2,
++         "original": 10, "target": 0, "clean": 11, "mixed": 2,
+          "boot_read_error": 2, "init_read_error": 2, "unknown_boot": 2,
+          "unknown_init": 2, "part": 2, "size": 2, "major": 2, "extra": 2,
+          "marker410": 2, "link410": 2, "marker": 2, "cache": 2, "work": 2,
+@@ -76,7 +78,7 @@
+         if shell:
+             args += ["--ro-bind", str(shell), "/system/bin/sh"]
+         args += ["--chdir", "/", "/system/bin/sh" if shell else "/bin/dash", "/read.sh"]
+-        daemon = json.loads((HERE.parent / "r48/facts.json").read_text())["manager"]["daemon_sha256"]
++        daemon = PACKAGE["ksud_sha256"]
+         env = dict(PATH="/usr/bin", LC_ALL="C", CASE=case, DAEMON=daemon,
+                    EXPECTED=sha256(b"dodge-r410:" + mock.encode()).hexdigest(), PUBLIC=binding)
+         out = subprocess.run(args, env=env, text=True, capture_output=True, timeout=30)
+@@ -94,7 +96,7 @@
+             check("boot_b=TEST354 init_boot_b=ERROR" in out.stdout, case)
+         if case == "mixed":
+             check("boot_b=TEST354 init_boot_b=KNOWN_LKM" in out.stdout, case)
+-        if case in ("link410", "marker410", "marker"):
++        if case in ("link410", "marker410", "marker", "marker412a", "link412a"):
+             check("STOP PERMIT" in out.stdout and "init_boot_b=CLEAN37" in out.stdout, case)
+         if case == "extra":
+             check("vendor_boot_b=UNKNOWN" in out.stdout, case)
