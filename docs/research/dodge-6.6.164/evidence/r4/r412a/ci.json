@@ -1,0 +1,87 @@
+{
+  "stage": "R4.12a",
+  "status": "REVIEW_REQUIRED",
+  "repo": "rolling-beans/actions_oplus_sm8750",
+  "head": "e7aabfac2aae070f29da3589bcdaab5f7f0dc9a1",
+  "branch": "migration/dodge-6.6.164-r2",
+  "tree": "5492e0b8cc17954ea60eff629f941db0d6f04f60",
+  "workflow": ".github/workflows/Dodge-R412a.yml",
+  "event": "push",
+  "run_id": 52317081247,
+  "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/52317081247",
+  "attempt": 1,
+  "job_id": 161802006358,
+  "started": "2026-12-28T14:38:07Z",
+  "updated": "2026-12-28T14:38:41Z",
+  "conclusion": "success",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check revision, assembly rules and critical files",
+      "conclusion": "success"
+    },
+    {
+      "name": "Get the two exact artifacts from this repo (#354 Image and",
+      "conclusion": "success"
+    },
+    {
+      "name": "Extract the exact clean init_boot range from crDroid 13.2 OTA 37",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reassemble, verify both images and compare with the offline test digest",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload single test ZIP without another ZIP wrapper",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check GitHub digest and record the download link",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "log_checks": {
+    "sha": true,
+    "zip": true,
+    "tests": [
+      "Ran 10 tests",
+      "Ran 7 tests"
+    ],
+    "archive": true,
+    "verified": 39,
+    "err": false
+  },
+  "artifact": {
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "id": 18057274719,
+    "bytes": 20770611,
+    "expires_at": "2027-01-11T14:38:37Z",
+    "url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/52317081247/artifacts/18057274719",
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "archive": false,
+    "downloaded_cmp": true,
+    "unzip_test": true
+  },
+  "kernel_rebuilt": false,
+  "images_identical_to_r410": true,
+  "phone_execution_in_ci": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false
+}
