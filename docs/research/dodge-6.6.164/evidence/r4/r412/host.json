@@ -1,0 +1,97 @@
+{
+  "stage": "R4.12",
+  "phase": "host_restored_inputs_changed",
+  "source_revision": "8413b42609cb2f91539fd89728affbeb5d6de0b3",
+  "date": "2026-12-28",
+  "windows": {
+    "access": "owner-confirmed laptop and cable, read-only SSH",
+    "fastboot_version": "35.0.2-12147458",
+    "hashes_match_r47": [
+      "fastboot.exe",
+      "AdbWinApi.dll",
+      "AdbWinUsbApi.dll"
+    ],
+    "usb_bootloader_session_now": false,
+    "prior_session": "R4.5",
+    "stock37": {
+      "boot_sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "init_boot_sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "boot_bytes": 100663296,
+      "init_boot_bytes": 8388608
+    },
+    "additional_downloads": {
+      "20261222-boot.img": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "20261222-init_boot.img": "979aa8b98fbe0b5dd333ed24277d218289b9727ac639432d537621aca7de0a27"
+    }
+  },
+  "device": {
+    "utc": "2026-12-28T14:23:12Z",
+    "kernel": "6.6.164-4k-g8dc24ab4282d",
+    "selinux": "Enforcing",
+    "battery": 70,
+    "boot_b": "STOCK37",
+    "init_boot_b": "KNOWN_LKM",
+    "other_b_partitions_matched": 4,
+    "slot_b_current_next_bootable_successful": true,
+    "slot_a_bootable": false,
+    "old_or_r410_permit_at_initial_check": false,
+    "observer_exit": 2,
+    "first_failure": "R410 STOP ZIP_PATH",
+    "r410_expected_path_exists": false,
+    "scan_utc": "2026-12-28T14:23:20Z",
+    "active_ko": 2,
+    "active_script_matches": 3,
+    "pending_ko": 0,
+    "pending_module": "YetAnotherBootloopProtector",
+    "pending_script_count": 6
+  },
+  "bakasu": {
+    "code": 35354,
+    "run": 52127635510,
+    "attempt": 1,
+    "revision": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+    "ancestor": "4ccbfff022d30158990098e915066f10dc273534",
+    "artifact": 17984045377,
+    "artifact_sha256": "cdf9342354fba357c2db2bd2c6ef71eb75e9a220a1318f823c70f3f91f743c6d",
+    "member": "BakaSU_v1.0.0_35354-arm64-v8a-release.apk",
+    "apk_bytes": 11227592,
+    "apk_sha256": "738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0",
+    "ksud_bytes": 6085435,
+    "ksud_sha256": "7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8",
+    "matches_official_artifact": [
+      "installed APK",
+      "APK native libksud.so",
+      "installed ksud"
+    ],
+    "source_blobs_unchanged": {
+      "userspace/ksud/src/anykernel3.rs": "a2c8cd244a1f2ec0f2c9f3aaaf22731f2041a2c6",
+      "manager/common/src/main/java/org/bakasu/bakasu/data/flash/HorizonKernelDataSource.kt": "3b41257ef89f600a853082a419b4e794c5411449",
+      "manager/common/src/main/java/org/bakasu/bakasu/data/shell/KsuCli.kt": "66d979416dd5aabc7589a7bf94077bca7e4a397d",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/KernelFlash.kt": "53cefa9757c60108d2adec27552b59038e547c5a",
+      "manager/common/src/main/java/org/bakasu/bakasu/ui/viewmodel/KernelFlashViewModel.kt": "1b5871ed8801d58791ac469f9f669b9e3754fc5b",
+      "userspace/ksud/src/defs.rs": "a1b56a732d44aa4c097e349c128b53e7cdcf9875",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/Install.kt": "aa7e6aa576b946d761947f37ba6f5437d11cb9ab",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/screen/Flash.kt": "235a82e54ea2dae992d4b4e20e2d38a2906455d1",
+      "manager/build.gradle.kts": "04dbf56b26b78dfb019d193b961685f679a13a61",
+      "manager/common/src/main/java/org/bakasu/bakasu/data/flash/FlashRepository.kt": "2c8f9b923f3b8cd00cabbcd5932b468551151b13",
+      "manager/common/src/main/java/org/bakasu/bakasu/di/AppModules.kt": "ecb6d5ce001c03fed02c2772053e9bcb8b90a18c",
+      "manager/common/src/main/java/org/bakasu/bakasu/domain/usecase/FlashUseCases.kt": "81e5a41568ef0cdf1a864b9f7285ac34ae2f820c",
+      "manager/common/src/main/res/values-ru/strings.xml": "bbab29617c72f43a2431ae41ccc8aae75e0be164",
+      "manager/mobile/src/main/java/org/bakasu/bakasu/ui/component/settings/SettingsChooseWidget.kt": "f33c037b425b92d369a1a736d26846403671531e"
+    }
+  },
+  "old_archive_simulation": {
+    "zip_sha256": "6534967301a8a79ad1f0cc32e3705906421da36664a7c28e79ceed9607eefc38",
+    "host": "Linux mksh, R4.10 bubblewrap, synthetic block devices, daemon hash set to observed 35354",
+    "result": "STOP HASH /data/adb/ksud",
+    "exit": 1,
+    "backup_attempts": [],
+    "writes": []
+  },
+  "permit_created": false,
+  "installer_invoked_on_device": false,
+  "partitions_written": false,
+  "rebooted": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
