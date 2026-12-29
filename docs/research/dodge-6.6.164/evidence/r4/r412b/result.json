@@ -1,0 +1,195 @@
+{
+  "stage": "R4.12b",
+  "phase": "owner_install_post_read",
+  "source_revision": "52b50e7fc4d7b09fc45e2afa75ab2ad07d7b244b",
+  "previous": "readiness-live.json",
+  "status": "PAIR_VERIFIED_AWAIT_SEPARATE_BOOT_DECISION",
+  "owner_log": {
+    "bytes": 417,
+    "sha256": "c8e93751f68d9a709038c284bb974e92bc9a4d7935a232eefbce87464b04fd98",
+    "marker": "R412A PAIR_READBACK_OK | B | await separate boot decision",
+    "clean_init_readback_reported": true,
+    "done": true,
+    "zip_digest_in_log": false,
+    "includes_ksud_install_result": false
+  },
+  "android_events": {
+    "source": "filtered Android main log for manager UID",
+    "pair_marker_utc": "2026-12-29T02:58:36.645Z",
+    "anykernel3_result_utc": "2026-12-29T02:58:36.691Z",
+    "anykernel3_exit": 0,
+    "anykernel3_success": true,
+    "ksud_install_result_utc": "2026-12-29T02:58:36.764Z",
+    "ksud_install_success": true,
+    "ksud_install_cost_ms": 73,
+    "manager_exit_reason": "USER REQUESTED / REMOVE TASK",
+    "manager_exit_status": 0
+  },
+  "archive": {
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "artifact_id": 18057274719,
+    "slot": "b"
+  },
+  "observer": {
+    "path": "../r412a/observe412a.py",
+    "rendered_sha256": "52336d2c836ad8f2c854287cc8a4c8bd8c592505729d6f0f96b5a9475d34dda3",
+    "modified": false,
+    "reads": [
+      {
+        "utc": [
+          "2026-12-29T02:59:18Z",
+          "2026-12-29T02:59:20Z"
+        ],
+        "bytes": {
+          "boot_b": 100663296,
+          "init_boot_b": 8388608,
+          "vbmeta_b": 65536,
+          "vendor_boot_b": 100663296,
+          "dtbo_b": 25165824,
+          "recovery_b": 104857600
+        },
+        "full_sha256_class": {
+          "boot_b": "TEST354",
+          "init_boot_b": "CLEAN37",
+          "vbmeta_b": "MATCH",
+          "vendor_boot_b": "MATCH",
+          "dtbo_b": "MATCH",
+          "recovery_b": "MATCH"
+        },
+        "permit_absent_before_and_after": true,
+        "boot_stable_within_read": true,
+        "result": "TARGET_BYTES",
+        "observer_exit": 0,
+        "ssh_exit": 0
+      },
+      {
+        "utc": [
+          "2026-12-29T03:01:09Z",
+          "2026-12-29T03:01:10Z"
+        ],
+        "bytes": {
+          "boot_b": 100663296,
+          "init_boot_b": 8388608,
+          "vbmeta_b": 65536,
+          "vendor_boot_b": 100663296,
+          "dtbo_b": 25165824,
+          "recovery_b": 104857600
+        },
+        "full_sha256_class": {
+          "boot_b": "TEST354",
+          "init_boot_b": "CLEAN37",
+          "vbmeta_b": "MATCH",
+          "vendor_boot_b": "MATCH",
+          "dtbo_b": "MATCH",
+          "recovery_b": "MATCH"
+        },
+        "permit_absent_before_and_after": true,
+        "boot_stable_within_read": true,
+        "result": "TARGET_BYTES",
+        "observer_exit": 0,
+        "ssh_exit": 0
+      }
+    ]
+  },
+  "confirmed_sha256": {
+    "boot_b": "03c58ef0f454f864abaed616e3d05b39c442d386193590490c5fc6f404ebb749",
+    "vbmeta_b": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+    "vendor_boot_b": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+    "dtbo_b": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+    "recovery_b": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+    "init_boot_b": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+  },
+  "additional_read": {
+    "utc": "2026-12-29T03:00:31Z",
+    "both_full_partition_hashes_match": true,
+    "android_boot_header": 4,
+    "kernel_offset": 4096,
+    "kernel_bytes": 44763648,
+    "ramdisk_bytes": 0,
+    "image_sha256": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+    "match_build": 354
+  },
+  "device": {
+    "first_utc": "2026-12-29T02:59:12Z",
+    "last_utc": "2026-12-29T03:01:11Z",
+    "rom": "crDroid v13.2-20261222 #37",
+    "running_kernel": "6.6.164-4k-g8dc24ab4282d",
+    "selinux": "Enforcing",
+    "boot_completed": true,
+    "vendor_all_modules_ready": true,
+    "current": "b",
+    "active": "b",
+    "bootable_b": true,
+    "successful_b": true,
+    "bootable_a": false,
+    "successful_a": true,
+    "merge": 0,
+    "ota_clear": true,
+    "continuity": "same btime as before issuance, uptime spans operation, no boot change within reads",
+    "direct_pre_post_boot_uuid_comparison": false,
+    "modules_observed_live": [
+      "kernelsu",
+      "nomount",
+      "vpnhide_kmod",
+      "zram",
+      "zsmalloc"
+    ],
+    "permits_remaining": 0,
+    "workspace_seen": false,
+    "staged_zip_in_init_view": false
+  },
+  "manager": {
+    "code": 35354,
+    "apk_sha256": "738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0",
+    "ksud_sha256_both": "7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8",
+    "ksud_cmp_exit": 0,
+    "ksud_executable": true,
+    "ksud_mode": "0755",
+    "ksud_selinux": "u:object_r:ksu_file:s0",
+    "libadbroot_cmp_exit": 0,
+    "ksud_and_libadbroot_mtime_utc": "2026-12-29T02:58:36Z",
+    "ksud_and_resetprop_links_resolve": true,
+    "ksud_refresh_observed": true,
+    "all_helpers_compared": false
+  },
+  "autoload": {
+    "utc": [
+      "2026-12-29T03:00:52Z",
+      "2026-12-29T03:00:53Z"
+    ],
+    "active_scripts": 70,
+    "active_hits": 3,
+    "known_script_sha256": [
+      "9b7636248857ad477be0d5cb65a976e9ede4215680ad771c60a0b1a643f551fd",
+      "411267d03c95401aceeca2937fbf20c4126585c036ef8c354f286c9ba25e75f3",
+      "0575231bcb9ae7ae857e340b54e14a006a931c7190f770369c021400233df9ec"
+    ],
+    "active_ko": [
+      "nomount.ko",
+      "vpnhide_kmod.ko"
+    ],
+    "pending_scripts": 6,
+    "pending_hits": 0,
+    "pending_ko": 0,
+    "common_hits": 0,
+    "scope": "regular .sh/.rc and .ko, depth up to 6, no script execution",
+    "protector": {
+      "current_and_pending_code": 152,
+      "service_hashes_match_r412a": true,
+      "post_fs_data_hashes_match_r412a": true,
+      "marker1_to_3_or_s1_to_3_seen_at_module_roots": false,
+      "behavior_on_candidate": "unverified"
+    }
+  },
+  "safety": {
+    "on_device_probe_read_only": true,
+    "permit_reissued": false,
+    "retry_allowed": false,
+    "external_recovery_rechecked": false,
+    "boot_allowed": false,
+    "boot_tested": false,
+    "release_allowed": false,
+    "candidate_zram_runtime_tested": false
+  }
+}
