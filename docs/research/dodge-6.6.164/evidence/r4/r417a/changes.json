@@ -1,0 +1,120 @@
+{
+  "added_vs_355": [
+    "production-evidence/r42-review.json"
+  ],
+  "archive_sha256": {
+    "354": "06affd4aaeab3378a529770be72e36d7e98e4b92b5c7ab2583a5a6378a217c81",
+    "355": "f99909142ef852202107f758a430f8603d5bc8b8becb9544b9a753d6af352d3d",
+    "356": "1c18fe3f68be001f3d6f5cec082745db4b6886ace72e1434c1ebe91048913db1"
+  },
+  "changed_fields_vs_355": {
+    "production-evidence/dependency-versions-final.json": [
+      "fixed.ccache_ecs.binary_sha256",
+      "fixed.ccache_ecs.version",
+      "workflow_commit"
+    ],
+    "production-evidence/dependency-versions.json": [
+      "fixed.ccache_ecs.binary_sha256",
+      "fixed.ccache_ecs.version",
+      "workflow_commit"
+    ],
+    "production-evidence/diagnostic-review.json": [
+      "head",
+      "image_sha256",
+      "run"
+    ],
+    "production-evidence/linked-report.json": [
+      "image_sha256"
+    ],
+    "production-evidence/preflight.json": [
+      "identity.dependency_versions"
+    ],
+    "production-evidence/trust-review.json": [
+      "certificates[0].der_sha256",
+      "certificates[0].spki_sha256",
+      "image_sha256",
+      "list_sha256",
+      "vmlinux_sha256"
+    ]
+  },
+  "changed_vs_355": [
+    "ccache-binary.sha256",
+    "ccache-version.txt",
+    "clang-archive.sha256",
+    "experiment-evidence/zstd-generator.log",
+    "experiment-evidence/zstd-kmi/prepare.log",
+    "production-evidence/dependencies.log",
+    "production-evidence/dependency-versions-final.json",
+    "production-evidence/dependency-versions.json",
+    "production-evidence/diagnostic-review.json",
+    "production-evidence/image.sha256",
+    "production-evidence/linked-report.json",
+    "production-evidence/preflight.json",
+    "production-evidence/trust-review.json",
+    "tmp/kbuild.log"
+  ],
+  "compiled": {
+    "354": {
+      "ccache": "2db5d34bc0e7f1d0e5c228afff6fe9a180b36147e5a8da03e26798b51100d7a5",
+      "ccache_commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "ccache_version": "ccache version migration/dodge-6.6.164-r2.3c2df7d7",
+      "clang_and_ld": {
+        "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+        "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+      },
+      "clang_archive": "17135c4f58d069c49302b3b95283e8c43fa1be3fec47a4c0eb092c0b8fc0e1c3",
+      "compiler_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+      "image": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+      "spki": "ad06606da339ccc4d71d8b742293cec788d1ffeb0b782c5967d2108c93d60946"
+    },
+    "355": {
+      "ccache": "d6c45054b8ea355e2338836da0c66a0b6f4ff57c3db77e3725eb1bb7786c5713",
+      "ccache_commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "ccache_version": "ccache version migration/dodge-6.6.164-r2.6c31eb32",
+      "clang_and_ld": {
+        "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+        "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+      },
+      "clang_archive": "d729584561ff5c9afce185cfac83a3f4db58493d9f088c2f324181acc09fe2cb",
+      "compiler_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+      "image": "57c3fa05a973b0123f6f32f80d3a121993dd4673ec50c8b89768219ee1169e7c",
+      "spki": "448cd7f12a9f7fdf3e78eaa2b318bb81501dad83c66b52ffae7b7369a2a8194e"
+    },
+    "356": {
+      "ccache": "1a5f4f8bd40505fff41fd6c1b51d280f79a3833ed1ed2545104208ff142e7949",
+      "ccache_commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "ccache_version": "ccache version migration/dodge-6.6.164-r2.ab4e50a5",
+      "clang_and_ld": {
+        "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+        "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+      },
+      "clang_archive": "071da2e8d1ee4f00f5c8ad674f3453e73f1bb4ccc075120c7446357e8e5682d5",
+      "compiler_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+      "image": "c2fbbed9c8d3c3d1faa6897dc30fd5a27739467ca9d33f5aed95e86d74fc45ad",
+      "spki": "d84832151603f4d962bc87259fc8c24b0bc13ceba355fb0f3bf608749ac689b3"
+    }
+  },
+  "diagnostic_checks": {
+    "complete_certificate_path": true,
+    "linked_image": true,
+    "same_config_and_exports": true,
+    "same_rom_and_btf": true,
+    "same_strict_gate": false,
+    "synchronous_requests": true,
+    "unchanged_scope": true
+  },
+  "identical_355": 77,
+  "removed_vs_355": [],
+  "same_across_three": {
+    "kout/.config": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "kout/vmlinux.symvers": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135",
+    "production-evidence/embedded.config": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "production-evidence/kmi-13.2.json": "f4ea7c256868e653e03dad561dfdc3c0f44f455eaaf92a29e6f5aa8dbdf70a84",
+    "production-evidence/module-review.json": "540fe0721f95eb65e1213d40d8db672e779989e73eb7999b8d8a0a92402aa0c1",
+    "production-evidence/rom-review.json": "3d2e4df6bc036a3122a7f99a44512ea017166884a1974caa9ad94faafc194dd3",
+    "production-evidence/selection.json": "f93b08ed0e0951e80325176ff3efa0d914dd0a0c534e0ded5e7b386370700cf1"
+  },
+  "same_warning_multiset_as_355": true,
+  "strict_same_as_355": true,
+  "warning_lines_356": 29
+}

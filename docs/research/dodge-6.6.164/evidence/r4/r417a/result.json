@@ -1,0 +1,190 @@
+{
+  "bound": 34,
+  "commits": {
+    "autofdo": "1092b628660d0cd8e07be46d474e6a9e0fd7bc16",
+    "bakasu": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+    "baseband_guard": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+    "nomount": "76dd549067e6b17eab588fd16cb88984cbe1f517",
+    "susfs": "94986ea8c162e4ca55ca4be5f4853446cf66e257",
+    "vpnhide": "6022782536db4febb159e57a4efa957c1a3512ee"
+  },
+  "exports": 17555,
+  "fixed_same_as_355": 20,
+  "identity": {
+    "banners": {
+      "array_sizes": [
+        369,
+        409,
+        438
+      ],
+      "field_lengths": [
+        6,
+        13,
+        325,
+        14,
+        43
+      ],
+      "final_sha256_including_nul": "1e977dc75928f64d597c5219d4b3f8fb333a0582e736729b645e5fd2c2d229f5",
+      "final_version": "#1 SMP PREEMPT Tue Dec 29 13:33:48 CST 2026",
+      "offsets": [
+        25890120,
+        25890489,
+        28285536
+      ]
+    },
+    "bounds": {
+      "file_bytes": 44763648,
+      "header_bytes": 65536,
+      "memory_bytes": 46268416,
+      "sections": {
+        ".data": {
+          "file_bytes": 3148288,
+          "memory_bytes": 4653056,
+          "offset": 41615360
+        },
+        ".text": {
+          "file_bytes": 41549824,
+          "memory_bytes": 41549824,
+          "offset": 65536
+        }
+      }
+    },
+    "compiled_cmdline_offsets": {
+      ".data": 41705864,
+      ".text": 25062219
+    },
+    "ikconfig": {
+      "gzip_bytes": 47349,
+      "offset": 21445408,
+      "raw": {
+        "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+        "size": 218184
+      }
+    },
+    "image_sha256": "c2fbbed9c8d3c3d1faa6897dc30fd5a27739467ca9d33f5aed95e86d74fc45ad",
+    "module_cert": {
+      "der": {
+        "sha256": "b9cd35bdabd042803a91ba596ced26ccfcee44a8eb6ed93acc8239457eb2aa21",
+        "size": 1324
+      },
+      "offset": 41708336,
+      "spki_sha256": "d84832151603f4d962bc87259fc8c24b0bc13ceba355fb0f3bf608749ac689b3"
+    },
+    "notes": {
+      "btf": {
+        "sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+        "size": 7116968
+      },
+      "btf_offset": 29288384,
+      "gnu_build_id": "803e30acc5852e1b1715e9ad7ff46ebec97475e1",
+      "gnu_candidates": [
+        21435004,
+        21439000,
+        29288348
+      ],
+      "gnu_note_offset": 29288348,
+      "note_sequence": {
+        "sha256": "de7fd78453b5d2b79401772b281cc70f48e3ea536302701ba76e1597384460f7",
+        "size": 84
+      },
+      "note_start": 29288300
+    },
+    "runtime_confirmed": false,
+    "vermagic_offset": 26024392
+  },
+  "if_both_denied": {
+    "direct": 0,
+    "indirect": 0,
+    "k": 5607,
+    "missing": 0,
+    "n": 591,
+    "overlap": 0,
+    "wrong": 0
+  },
+  "inputs": {
+    "SUSFS": true,
+    "adios_enable": true,
+    "baseband_guard": true,
+    "bbr_enable": "default",
+    "bore_enable": true,
+    "bpf_stack_enable": true,
+    "cpu_opt": true,
+    "droidspaces_enable": true,
+    "f2fs_opt": true,
+    "fengchi": true,
+    "github_release": false,
+    "ip_set_enable": true,
+    "ksu_type": "ReSukiSU",
+    "ksumi_lkm": false,
+    "lrng_enable": true,
+    "lto_type": "thin",
+    "lz4_enable": true,
+    "lz4kd_enable": true,
+    "mem_opt_patches": true,
+    "netfilter_full": false,
+    "ntsync_enable": true,
+    "rekernel_enable": true,
+    "ttl_enable": true,
+    "wakelock_blocker": true,
+    "wireguard": true
+  },
+  "members": {
+    "diagnostics": 92,
+    "review": 2
+  },
+  "offsets": {
+    "bakasu": 25511673,
+    "nomount": 25118378
+  },
+  "prepared": {
+    "entries": 83412,
+    "sha256_uncompressed": "ad12a51dec8b26b7694df0521b31c3c29026c218f82c52fda3bbbb7c5b5f4921"
+  },
+  "profile": "R4.17",
+  "remaining_planned_bytes": 55824384,
+  "review_sha256": "b5a9dda0d7c70de6f1b0cacdcc97f0404318d42a98a69b6827b26837dd9e6255",
+  "rom": {
+    "dlkm": {
+      "direct": 0,
+      "indirect": 0,
+      "k": 5651,
+      "missing": 0,
+      "n": 593,
+      "overlap": 11,
+      "wrong": 0
+    },
+    "vendor_boot": {
+      "direct": 0,
+      "indirect": 0,
+      "k": 3288,
+      "missing": 0,
+      "n": 399,
+      "overlap": 0,
+      "wrong": 0
+    }
+  },
+  "scope": {
+    "boot_allowed": false,
+    "boot_tested": false,
+    "packaged": false,
+    "release_allowed": false,
+    "runtime_provider": null,
+    "runtime_swap": null,
+    "runtime_writeback": null
+  },
+  "size_delta_354": 0,
+  "status": "REVIEW_REQUIRED",
+  "strict_failed": [
+    "all_13_2_and_early",
+    "bakasu_343",
+    "exact_rc2_build_config",
+    "exact_rc2_linked_exports",
+    "module_policy_and_dependencies",
+    "unique_zsmalloc"
+  ],
+  "strict_total": 56,
+  "versions": {
+    "bakasu": "v35354-177b0144-dirty@palaziks",
+    "nomount": "24 (900)"
+  }
+}

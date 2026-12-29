@@ -1,0 +1,109 @@
+{
+  "base": "ab4e50a59b400cd4bb7dc1f5d001326643eecd57",
+  "repository": "rolling-beans/actions_oplus_sm8750",
+  "stage": "R4.17a",
+  "run": {
+    "id": 52453808860,
+    "run_number": 356,
+    "run_attempt": 1,
+    "workflow_id": 359056441,
+    "event": "workflow_dispatch",
+    "head_branch": "migration/dodge-6.6.164-r2",
+    "head_sha": "ab4e50a59b400cd4bb7dc1f5d001326643eecd57",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-29T05:06:23Z",
+    "updated_at": "2026-12-29T05:34:50Z",
+    "html_url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/52453808860"
+  },
+  "actor": "rolling-beans",
+  "job_id": 162266049855,
+  "steps": [
+    {
+      "number": 44,
+      "name": "Record actual source and tool provenance",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:16:38Z",
+      "completed_at": "2026-12-29T05:16:43Z"
+    },
+    {
+      "number": 45,
+      "name": "🔨 Build Kernel",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:16:43Z",
+      "completed_at": "2026-12-29T05:34:38Z"
+    },
+    {
+      "number": 46,
+      "name": "Capture DLKM and vendor_boot evidence before library gates",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:38Z",
+      "completed_at": "2026-12-29T05:34:39Z"
+    },
+    {
+      "number": 47,
+      "name": "Verify actual linked kernel and embedded configuration",
+      "conclusion": "failure",
+      "started_at": "2026-12-29T05:34:39Z",
+      "completed_at": "2026-12-29T05:34:41Z"
+    },
+    {
+      "number": 48,
+      "name": "Dodge R4.17 verify R3.3 results and exact 355 delta",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:41Z",
+      "completed_at": "2026-12-29T05:34:42Z"
+    },
+    {
+      "number": 49,
+      "name": "SUSFS — verify linked kallsyms",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:42Z",
+      "completed_at": "2026-12-29T05:34:43Z"
+    },
+    {
+      "number": 50,
+      "name": "Dodge R4.17 bind raw Image to reviewed diagnostics",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:43Z",
+      "completed_at": "2026-12-29T05:34:44Z"
+    },
+    {
+      "number": 51,
+      "name": "📋 Preserve resolved kernel config",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:44Z",
+      "completed_at": "2026-12-29T05:34:46Z"
+    },
+    {
+      "number": 52,
+      "name": "Dodge R4.17 retain review files only",
+      "conclusion": "success",
+      "started_at": "2026-12-29T05:34:46Z",
+      "completed_at": "2026-12-29T05:34:48Z"
+    }
+  ],
+  "artifacts": {
+    "diagnostics": {
+      "id": 18118326003,
+      "name": "dodge-6.6.164-r2-diagnostics-52453808860",
+      "size_in_bytes": 16542615,
+      "digest": "sha256:1c18fe3f68be001f3d6f5cec082745db4b6886ace72e1434c1ebe91048913db1",
+      "expires_at": "2027-01-12T05:34:44Z"
+    },
+    "review": {
+      "id": 18116639235,
+      "name": "dodge-6.6.164-r417-review-52453808860-1",
+      "size_in_bytes": 19035269,
+      "digest": "sha256:3387c35d3ab2be25df6f494a6e045a6c79bb98c9c8a79825556eac7aefa453a8",
+      "expires_at": "2027-01-12T05:34:46Z"
+    }
+  },
+  "artifact_count": 2,
+  "rerun": false,
+  "review_image_saved": true,
+  "packaged": false,
+  "boot_allowed": false,
+  "boot_tested": false,
+  "release_allowed": false
+}
