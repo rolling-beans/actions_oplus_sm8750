@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-29",
+  "r2_before": "8d70b2b5affd4d5508bf4cb2799a4a58bf7ac4d2",
+  "source": {
+    "upstream": "Caelvorun/patchnest",
+    "fork": "rolling-beans/patchnest",
+    "branch": "main",
+    "commit": "422645e7b262eebe5de2b51b884bf91baf658408",
+    "tree": "c330dd1b499fee8ab4ba38a156e301ddd6d4930f",
+    "commits": 328,
+    "tracked_edits": false,
+    "built_from": "upstream checkout on VPS",
+    "fork_same_revision": true
+  },
+  "toolchain": {
+    "ndk": "26.3.11579264",
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "node": "22.22.1",
+    "pnpm": "10.28.2",
+    "cli": [
+      "arm64-v8a",
+      "android-33",
+      "kpatch-public1158"
+    ]
+  },
+  "validation": {
+    "completed_utc": "2026-12-29T20:27:36Z",
+    "webui": {
+      "files": 10,
+      "passed": 127,
+      "failed": 0,
+      "workers": 1
+    },
+    "kpm_fixtures": {
+      "passed": 32,
+      "failed": 0
+    },
+    "module": {
+      "passed": 64,
+      "failed": 0,
+      "warnings": [
+        "uninstall.sh",
+        "patch/util_functions.sh"
+      ]
+    },
+    "crc": true,
+    "bin_markers": {
+      "kpimg": [
+        "hello1158"
+      ],
+      "kpatch": [
+        "hello1158"
+      ]
+    },
+    "hot_copy_subset": {
+      "script": "customize.sh",
+      "lines": [
+        79,
+        90
+      ],
+      "host": "Linux, /bin/sh, scratch directories",
+      "disjoint": {
+        "before": 31,
+        "after": 31,
+        "exit": 0
+      },
+      "same": {
+        "before": 31,
+        "after": 1,
+        "exit": 0,
+        "remaining": "detect_env.sh"
+      }
+    }
+  },
+  "archive": {
+    "name": "PatchNest-328-422645e.zip",
+    "version": "0.4.1-rc2",
+    "versionCode": 26,
+    "bytes": 2411088,
+    "sha256": "aab4c75615e51568f69171c96ec8914482d67f55cbf18a49e4a8ca5b18366a8b",
+    "entries": 51,
+    "files": 44,
+    "bin_sha256": {
+      "bin/magiskboot": "d7440e2cd89899426e809554bf793baef9804ccbe5a52ce34a8b6242725d3c77",
+      "bin/kpatch": "dac3ede1844fc76dd7d5df6fe4ccd5f038c931d5d7ec87d2dbbe42e8c558c2a2",
+      "bin/kptools": "ebf9b8eb17b4b3a6b1d4959402033bb1c6c4044d0e2532d480c34d1f412d5225",
+      "bin/kpimg": "7b8cf7e97169d2d73bba2e11653ad5bdbc6fc6251c5507b8d108f4a2e0bcd76f",
+      "bin/kp-safemode": "99552e48cabd0df2bf68eafabd8f5e3e6d9feba391eaaf713ba7ba1babdda7bc"
+    }
+  },
+  "legacy_manifest_sha256_of_zip": "5b7b9ce62ad2e4f66b9bf8d2692cc6f4362f22015d46a7ad9b8845e67d734fe8",
+  "baka_source": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+  "actions_requested_by_researcher": 0,
+  "device_install": false,
+  "device_boot_test": false,
+  "boot_patched": false
+}

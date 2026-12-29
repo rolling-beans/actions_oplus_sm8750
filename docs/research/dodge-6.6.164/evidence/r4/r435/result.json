@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-29",
+  "r2_before": "8d70b2b5affd4d5508bf4cb2799a4a58bf7ac4d2",
+  "bootloader": {
+    "start_utc": "2026-12-29T20:13:35Z",
+    "end_utc": "2026-12-29T20:13:36Z",
+    "opens_by_observer": 1,
+    "lines": 738,
+    "matched_lines": 15,
+    "pmic_lines": 10,
+    "spmi_lines": 4,
+    "matched_lines_with_selected_error_words": 0,
+    "bus_records_matching_pattern": 0,
+    "model_tokens": {
+      "PM8550B": 1
+    },
+    "raw_log_exported": false
+  },
+  "xbl_archive": {
+    "sha256": "b0326f5b6ad6a7017b73bea1d93321f75d22f104ca8a00e2b84523169abe421f",
+    "ascii_offsets": {
+      "PMIC found on bus: 0x%04X": [
+        "0xc2c07"
+      ],
+      "PM8550B": [
+        "0xc9576"
+      ],
+      "PM8750": [],
+      "PM8010": [],
+      "PMD8028": []
+    }
+  },
+  "slot": {
+    "current": "B",
+    "active": "B",
+    "bootable_a": false,
+    "bootable_b": true,
+    "merge_status": 0
+  },
+  "private_verified_copies": [
+    {
+      "partition": "boot_b",
+      "reference": "boot357",
+      "verified_utc": "2026-12-29T20:14:56Z",
+      "bytes": 100663296,
+      "sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+      "header_version": 4,
+      "descriptor_digest_match": false
+    },
+    {
+      "partition": "recovery_b",
+      "reference": "stock37_recovery",
+      "verified_utc": "2026-12-29T20:15:18Z",
+      "bytes": 104857600,
+      "sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+      "header_version": 4,
+      "descriptor_digest_match": true
+    }
+  ],
+  "attempt": {
+    "time_utc": "2026-12-29T20:17:09Z",
+    "source": "recovery_a",
+    "source_sha256": "259f43e16d76c522aec2625f014c41e1b9729561e1fa208c6fbecd986ab4364e",
+    "destination": "recovery_b",
+    "attempts": 1,
+    "result": "write EPERM",
+    "cause": "baseband_guard: deny write to protected partition",
+    "config": {
+      "BBG": true,
+      "BBG_BLOCK_RECOVERY": true,
+      "BBG_BLOCK_BOOT": false
+    },
+    "retry": false
+  },
+  "post": {
+    "end_utc": "2026-12-29T20:18:46Z",
+    "full_hash_matches_reference": [
+      "recovery_a",
+      "recovery_b",
+      "boot_b",
+      "init_boot_b",
+      "vbmeta_b",
+      "vendor_boot_b",
+      "dtbo_b"
+    ],
+    "direct_read_chunk_bytes": 1048576,
+    "direct_matches": 7,
+    "active": "B",
+    "recovery_b": "stock37",
+    "recovery_a": "OrangeFox R12.0_2",
+    "boot_b": "357",
+    "init_boot_b": "stock37",
+    "selinux": "Enforcing",
+    "debugfs_mounted": false,
+    "reboot": false
+  }
+}
