@@ -1,0 +1,31 @@
+{
+  "stage": "R4.12b",
+  "phase": "owner_clarification",
+  "source_revision": "2f3b4cbbb9e17b1fff9d8c5dffbb7add93356f95",
+  "previous": "observation.json",
+  "owner_report": {
+    "pressed_next_after_issue": false,
+    "rebooted": false
+  },
+  "installer_started_by_owner_in_prepared_session": false,
+  "installer_exit": null,
+  "cache_change_cause": null,
+  "last_observation_msk": "2026-12-29T05:18:01+03:00",
+  "last_observed_pair": [
+    "STOCK37",
+    "KNOWN_LKM"
+  ],
+  "last_observed_permit_present": true,
+  "manager_source": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+  "kernel_bakasu_source": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+  "skip_ksud_required_for_pair": false,
+  "skip_ksud_default": false,
+  "skip_ksud_previously_selected": true,
+  "skip_ksud_purpose": "Avoid a separate userspace refresh after a successful ZIP run",
+  "device_rechecked": false,
+  "permit_changed": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "HOLD_BEFORE_NEXT"
+}
