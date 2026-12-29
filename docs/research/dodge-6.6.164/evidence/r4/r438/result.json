@@ -1,0 +1,119 @@
+{
+  "r2_before": "c4c319df0b0fc61489d6190b1bb91bd0682f3435",
+  "repo": "rolling-beans/patchnest",
+  "branch": "research/dodge-installer-safety",
+  "base": "422645e7b262eebe5de2b51b884bf91baf658408",
+  "workflow": ".github/workflows/module.yml",
+  "runs": [
+    {
+      "id": 52611176834,
+      "run_number": 1,
+      "run_attempt": 1,
+      "head_sha": "503d2fb3a36d028d4e4813e97c293a1d5c4b2304",
+      "conclusion": "success",
+      "created_at": "2026-12-29T20:51:07Z",
+      "updated_at": "2026-12-29T20:53:12Z",
+      "outer": {
+        "id": 18183182495,
+        "digest": "sha256:be9959abdc268eef532dfe7afb6ca1e3a3bd60276674e1207a4b786943da916f",
+        "size_in_bytes": 1970517,
+        "expires_at": "2027-01-12T20:53:09Z"
+      },
+      "inner": {
+        "zip": "PatchNest-329-503d2fb.zip",
+        "size": 1976821,
+        "sha": "ec884d14b918915a4db2e9e82643da97e10845e734ce4ac50ae9fbb16815fb65"
+      }
+    },
+    {
+      "id": 52612112199,
+      "run_number": 2,
+      "run_attempt": 1,
+      "head_sha": "c83a6728e17a89f06702a136f413f8561b294feb",
+      "conclusion": "failure",
+      "created_at": "2026-12-29T20:56:34Z",
+      "updated_at": "2026-12-29T20:58:19Z"
+    },
+    {
+      "id": 52612813806,
+      "run_number": 3,
+      "run_attempt": 1,
+      "head_sha": "c58c56853ed4a2b7e990bf68a9318284052f144a",
+      "conclusion": "success",
+      "created_at": "2026-12-29T21:00:47Z",
+      "updated_at": "2026-12-29T21:02:07Z",
+      "outer": {
+        "id": 18184130774,
+        "digest": "sha256:f9787d398c4b56a5fbbb79d146c93e6a0bf4d22e7b17614dc29d81c040a9eb3f",
+        "size_in_bytes": 2399406,
+        "expires_at": "2027-01-12T21:02:03Z"
+      },
+      "inner": {
+        "zip": "PatchNest-331-c58c568.zip",
+        "size": 2411045,
+        "sha": "bdb12d5eed772c7d182b82de637a37555623b6e5a923b4dd49984e1a640df3c4"
+      }
+    }
+  ],
+  "first": {
+    "configured": "r26d",
+    "actual": "27.3.13750724",
+    "clang": "18.0.4",
+    "different_from_vps": [
+      "uninstall.sh",
+      "bin/kpatch",
+      "bin/kp-safemode",
+      "customize.sh"
+    ]
+  },
+  "second": {
+    "selected": "26.3.11579264",
+    "stage": "release metadata",
+    "http_failure": 403,
+    "curl_exit": 22,
+    "upstream_reason": null
+  },
+  "final": {
+    "ndk": "26.3.11579264",
+    "clang": "17.0.2",
+    "webui_passed": 127,
+    "fixtures_passed": 32,
+    "package_passed": 64,
+    "package_failed": 0,
+    "package_warnings": [
+      "patch/util_functions.sh"
+    ],
+    "markers": [
+      "hello1158",
+      "hello1158"
+    ],
+    "compared_with_r436": {
+      "content_changed": [
+        "customize.sh",
+        "uninstall.sh"
+      ],
+      "differing_external_attrs": 48,
+      "equal_binaries": 5,
+      "equal_files": 42
+    }
+  },
+  "archive": {
+    "name": "PatchNest-331-c58c568.zip",
+    "bytes": 2411045,
+    "sha256": "bdb12d5eed772c7d182b82de637a37555623b6e5a923b4dd49984e1a640df3c4",
+    "version": "0.4.1-rc2",
+    "versionCode": 26,
+    "files": 44,
+    "entries": 51,
+    "bin_sha256": {
+      "bin/kpimg": "7b8cf7e97169d2d73bba2e11653ad5bdbc6fc6251c5507b8d108f4a2e0bcd76f",
+      "bin/kpatch": "dac3ede1844fc76dd7d5df6fe4ccd5f038c931d5d7ec87d2dbbe42e8c558c2a2",
+      "bin/magiskboot": "d7440e2cd89899426e809554bf793baef9804ccbe5a52ce34a8b6242725d3c77",
+      "bin/kptools": "ebf9b8eb17b4b3a6b1d4959402033bb1c6c4044d0e2532d480c34d1f412d5225",
+      "bin/kp-safemode": "99552e48cabd0df2bf68eafabd8f5e3e6d9feba391eaaf713ba7ba1babdda7bc"
+    }
+  },
+  "installed_on_device": false,
+  "boot_modified": false,
+  "release_published": false
+}

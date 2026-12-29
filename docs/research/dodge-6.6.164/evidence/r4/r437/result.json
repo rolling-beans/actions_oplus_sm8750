@@ -1,0 +1,180 @@
+{
+  "date_utc": "2026-12-29",
+  "r2_before": "c4c319df0b0fc61489d6190b1bb91bd0682f3435",
+  "device_read_utc": "2026-12-29T20:58:01Z",
+  "rom": 37,
+  "slot": "B",
+  "kernel_notes_match_357": true,
+  "drivers": {
+    "0-04": null,
+    "0-0c": "pmic-spmi",
+    "0-0d": null,
+    "0-0a": "pmic-spmi"
+  },
+  "irq_snapshot": {
+    "regulator_alarm": 51313,
+    "regulator_ocp": 0
+  },
+  "module": {
+    "state": "Live",
+    "vendor_and_vendor_dlkm_file_hash_matches": true,
+    "loaded_note_hash_matches": true,
+    "listed_in_vendor_modules_load": true,
+    "listed_in_vendor_boot_ramdisk_modules_load": false
+  },
+  "oneplus": [
+    {
+      "commit": "a85bac41e21a790e216039cde1d34a6c5d6416d1",
+      "branch": "oneplus/sm8750_v_15.0.0_oneplus_13",
+      "misc_blob": "fdce20bf10b4297116da1710cfe71d80455bc66e",
+      "sync": "0ad855dad885b83100703ed59ec6db6ffcbe78e4",
+      "same_as_sync": true,
+      "normal_overlay_misc_line": [
+        8
+      ],
+      "early_overlay_misc_line": [
+        8
+      ],
+      "zero_d40_to_d46": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "k6": [
+        162
+      ],
+      "pmic_include": [
+        8,
+        12
+      ],
+      "pm8010_M_N": [
+        15,
+        29
+      ],
+      "pmd802x": [
+        15
+      ],
+      "disabled_child": [
+        64
+      ]
+    },
+    {
+      "commit": "94abfbeabb2b95ab17a560349970565ecfe0c1a1",
+      "branch": "oneplus/sm8750_v_15.0.0_oneplus_13_global",
+      "misc_blob": "fdce20bf10b4297116da1710cfe71d80455bc66e",
+      "sync": "0ad855dad885b83100703ed59ec6db6ffcbe78e4",
+      "same_as_sync": true,
+      "normal_overlay_misc_line": [
+        8
+      ],
+      "early_overlay_misc_line": [
+        8
+      ],
+      "zero_d40_to_d46": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "k6": [
+        162
+      ],
+      "pmic_include": [
+        8,
+        12
+      ],
+      "pm8010_M_N": [
+        15,
+        29
+      ],
+      "pmd802x": [
+        15
+      ],
+      "disabled_child": [
+        64
+      ]
+    },
+    {
+      "commit": "d50b305f7da9e14715a25120a4ac7b1a4b8b97c3",
+      "branch": "oneplus/sm8750_b_16.0.0_oneplus_13",
+      "misc_blob": "bfe18cbd82bd421ebd747b04e35bbbeef4aac391",
+      "sync": "c9e903b41c2b197534d5acbcbf64f6adc8056a72",
+      "same_as_sync": true,
+      "normal_overlay_misc_line": [
+        8
+      ],
+      "early_overlay_misc_line": [
+        8
+      ],
+      "zero_d40_to_d46": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "k6": [
+        162
+      ],
+      "pmic_include": [
+        8,
+        12
+      ],
+      "pm8010_M_N": [
+        15,
+        35
+      ],
+      "pmd802x": [
+        15
+      ],
+      "disabled_child": [
+        70
+      ]
+    }
+  ],
+  "android16_misc_files_examined": {
+    "oplus-misc-23821.dtsi": 7,
+    "oplus-misc-23893.dtsi": 7,
+    "oplus-misc-24811.dtsi": 7,
+    "oplus-misc-24816.dtsi": 0,
+    "oplus-misc-24821.dtsi": 7,
+    "oplus-misc-24851-dvt2.dtsi": 7,
+    "oplus-misc-24851.dtsi": 7,
+    "oplus-misc-24875.dtsi": 7,
+    "oplus-misc-24885-EU.dtsi": 0,
+    "oplus-misc-24885-IN-T0.dtsi": 0,
+    "oplus-misc-24885-IN.dtsi": 0,
+    "oplus-misc-24924.dtsi": 7
+  },
+  "normalized_ecid_comparison": {
+    "pm8010_a15_equal_after_removing_ecid_comments_and_whitespace": true,
+    "pmd802x_a15_equal_after_removing_ecid_comments_and_whitespace": true,
+    "a15_global_matches_cn_for_both_files": true
+  },
+  "notifier": {
+    "build_id_note_sha256": "cbe751f10a845b060449d0fff6a84ee6d7f581db249fe21861123f54a020bf73",
+    "calls": {
+      "alarm_notifier_handler": {
+        "event": 1,
+        "section_offset": "0x824"
+      },
+      "ocp_notifier_handler": {
+        "event": 2,
+        "section_offset": "0x77c"
+      }
+    },
+    "module_bytes": 21384,
+    "module_sha256": "b47506c8f97e3ce06cb46887cea012f69001439e7abc10fa18036cfebe65756f"
+  },
+  "new_debugfs": false,
+  "bootloader_log_reads": 0
+}
