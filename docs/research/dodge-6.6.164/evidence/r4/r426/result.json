@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-29",
+  "reference_release": "PJZ110_16.0.1.303(CN01)_CN",
+  "source_assets": {
+    "PJZ110_16.0.1.303-CN01_CN-boot.7z": "sha256:7a3e7a91100cb0b4ee9d9e84c68140402be4b9393f240a6114f35a194da8ee0c",
+    "PJZ110_16.0.1.303-CN01_CN-hash.sha256": "sha256:3f8a23e8cd9a299eb721f003fffa03ed6ec517c2aea7f9a2af773d4cec0b988f"
+  },
+  "live": {
+    "notes_checks_utc": [
+      "12:06:50",
+      "12:13:12"
+    ],
+    "kernel_build": 356,
+    "slot_at_first_check": "_b",
+    "present_regulators": [
+      "pm_humu_l4",
+      "pm_humu_l11",
+      "pm_humu_l12",
+      "pm_humu_l13",
+      "pmr_nalojr_l6"
+    ],
+    "observed_coloros_boot": false
+  },
+  "offline": {
+    "coloros": {
+      "overlay_idx": 5,
+      "overlays_checked": 6,
+      "base_candidate": 2,
+      "direct_supply_counts": {
+        "M": [
+          5,
+          3,
+          5,
+          3,
+          15,
+          3,
+          9
+        ],
+        "N": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "displays": {
+        "primary": {
+          "tvdd-supply": "ldob4",
+          "vci-supply": "ldob13",
+          "vdd-supply": "ldob11",
+          "vddio-supply": "ldob12"
+        },
+        "secondary": {
+          "tvdd-supply": "ldob4",
+          "vci-supply": "ldob13",
+          "vdd-supply": "ldob11",
+          "vddio-supply": "ldob12"
+        }
+      },
+      "periph_d40_to_d46_zero": true,
+      "modules": {
+        "ko_count": 506,
+        "sha256": {
+          "qcom-spmi-pmic": "385015fd0c7bdcb1996eb162bf59f32bb26b1e55ce41ecfc3dc71f330749bf68",
+          "rpmh-regulator": "d454e82d22dabc9a2076009df5bb7ac39f6737038bf7eea428e7848e2e103e64",
+          "spmi-pmic-arb": "471656704a1e169c580c9444a923322dc4a07d7c4899f4ff5efaa65073b1a517"
+        },
+        "wait_warning_line": 312,
+        "bug_flags": 2305,
+        "arm64_bug_brk": true,
+        "all_in_modules_load": true
+      }
+    },
+    "crdroid": {
+      "overlay_idx": 2,
+      "overlays_checked": 6,
+      "base_candidate": 2,
+      "direct_supply_counts": {
+        "M": [
+          5,
+          3,
+          5,
+          3,
+          15,
+          3,
+          9
+        ],
+        "N": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "displays": {
+        "primary": {
+          "tvdd-supply": "ldob4",
+          "vci-supply": "ldob13",
+          "vdd-supply": "ldob11",
+          "vddio-supply": "ldob12"
+        },
+        "secondary": {
+          "tvdd-supply": "ldob4",
+          "vci-supply": "ldob13",
+          "vdd-supply": "ldob11",
+          "vddio-supply": "ldob12"
+        }
+      },
+      "periph_d40_to_d46_zero": true,
+      "modules": {
+        "ko_count": 399,
+        "sha256": {
+          "qcom-spmi-pmic": "8740c1aee44223d26052c2c012973f47a230decac16f17e2829aa06401d46ed3",
+          "rpmh-regulator": "7784bf713a848efbd3925a922f7a0149a7b4ccd7142794cbaa6436a46fe297b7",
+          "spmi-pmic-arb": "c22a18b59ce8a9bb2264b0d35c8b96046fb061990cbbf42b66fec6a965b19469"
+        },
+        "wait_warning_line": 312,
+        "bug_flags": 2305,
+        "arm64_bug_brk": true,
+        "all_in_modules_load": true
+      }
+    },
+    "equal_overlay_nodes": 30,
+    "equal_overlay_properties": 122,
+    "local_fixups_equal": true,
+    "equal_rpmh_nodes": 28,
+    "equal_rpmh_properties": 128
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-29",
+  "release_repo": "Caelvorun/patchnest-module",
+  "release": "v0.4.1-rc2",
+  "release_commit": "bf19fea68817a45f2740cff0e860321d8cf68b70",
+  "zip": {
+    "size": 1917799,
+    "zip_sha256": "5b7b9ce62ad2e4f66b9bf8d2692cc6f4362f22015d46a7ad9b8845e67d734fe8",
+    "entries": 50,
+    "binaries": {
+      "bin/kpatch": {
+        "size": 13808,
+        "sha256": "d6a654816f11c8d297ca59aaace9c61537238f26191738c14610d2dcf39bf3b0",
+        "abi_markers": [
+          "hello2026"
+        ],
+        "github_asset": "kpatch-android",
+        "matches_legacy_version_file": false,
+        "matches_monorepo_version_file": true
+      },
+      "bin/kpimg": {
+        "size": 183744,
+        "sha256": "7b8cf7e97169d2d73bba2e11653ad5bdbc6fc6251c5507b8d108f4a2e0bcd76f",
+        "abi_markers": [
+          "hello1158"
+        ],
+        "github_asset": "kpimg-linux",
+        "matches_legacy_version_file": false,
+        "matches_monorepo_version_file": true
+      },
+      "bin/kptools": {
+        "size": 225176,
+        "sha256": "ebf9b8eb17b4b3a6b1d4959402033bb1c6c4044d0e2532d480c34d1f412d5225",
+        "abi_markers": [],
+        "github_asset": "kptools-android",
+        "matches_legacy_version_file": false,
+        "matches_monorepo_version_file": true
+      }
+    },
+    "files": {
+      "customize.sh": "278c3f7a5b744cda0c3793d4fb4c8ad9e2207d4e4d1162e98ba4d46b2ad446a9",
+      "detect_env.sh": "40947d74bb02995860ff1155732dff0d0463f914b02b64877692090be5f3164c",
+      "install_kpm.sh": "737e946e35f7bd6346db7004b06c905dd3ea2292cf13d69a2c611ad85a8ca295",
+      "kpm_verify.sh": "3a4fa337d90244f71293edb428432c8620dbd2518f1476661161f5a329bb727d",
+      "module.prop": "039d180c28907f86b9027b7cc23f65e254ff76c840ed24a020d3a87577d44bb4",
+      "service.sh": "c17f9a5e10a7f174a20108ca29729d758d3bebd5bb08999e5ded63988560fe02",
+      "uninstall.sh": "cf06d6d86032ce6476244cc0b2792d3644e1744ce64488c7ace2d9e90cf15394"
+    }
+  },
+  "source_match_order": [
+    "release_commit",
+    "monorepo_head"
+  ],
+  "source_matches": {
+    "customize.sh": [
+      true,
+      true
+    ],
+    "detect_env.sh": [
+      true,
+      true
+    ],
+    "install_kpm.sh": [
+      true,
+      false
+    ],
+    "kpm_verify.sh": [
+      true,
+      false
+    ],
+    "module.prop": [
+      true,
+      false
+    ],
+    "service.sh": [
+      true,
+      false
+    ],
+    "uninstall.sh": [
+      true,
+      true
+    ]
+  },
+  "monorepo_head": "422645e7b262eebe5de2b51b884bf91baf658408",
+  "core_main": "f2ce68f2893d9353e2d30c546e05820051869f9d",
+  "core_pr16": "787252b1457a4ddca9978a1f906ab52d3abac6cf",
+  "ci": {
+    "pr20_merge": "5be76c9043f32fbd2d12194c6c0d62f4e6b2b1e8",
+    "pr20_tree": "c330dd1b499fee8ab4ba38a156e301ddd6d4930f",
+    "main_tree": "c330dd1b499fee8ab4ba38a156e301ddd6d4930f",
+    "package_jobs": [
+      {
+        "run": 45211852623,
+        "job": 137822831533,
+        "commit": "04dd24804bcb4419f75f113b801611e47dc72eda",
+        "result": "success",
+        "log_evidence": {
+          "vite_first_attempt_missing": true,
+          "webui_built": true,
+          "pairing_confirmed": true,
+          "http_403": false
+        }
+      },
+      {
+        "run": 45212493276,
+        "job": 137825422090,
+        "commit": "5be76c9043f32fbd2d12194c6c0d62f4e6b2b1e8",
+        "result": "success",
+        "log_evidence": {
+          "vite_first_attempt_missing": true,
+          "webui_built": true,
+          "pairing_confirmed": true,
+          "http_403": false
+        }
+      },
+      {
+        "run": 45215143774,
+        "job": 137834732847,
+        "commit": "422645e7b262eebe5de2b51b884bf91baf658408",
+        "result": "failure",
+        "log_evidence": {
+          "vite_first_attempt_missing": true,
+          "webui_built": true,
+          "pairing_confirmed": false,
+          "http_403": true
+        }
+      }
+    ]
+  },
+  "device_tested": false
+}
