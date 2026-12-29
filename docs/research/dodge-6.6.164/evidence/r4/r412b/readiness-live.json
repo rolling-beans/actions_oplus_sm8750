@@ -1,0 +1,169 @@
+{
+  "stage": "R4.12b",
+  "phase": "live_readiness_with_existing_permit",
+  "date": "2026-12-29",
+  "source_revision": "f8df915181869893c338e50745ad5bae6475b418",
+  "previous": "readiness.json",
+  "result": "PRECHECK_MATCH_ONE_OWNER_ATTEMPT_ONLY",
+  "time_zone": "UTC",
+  "first": "2026-12-29T02:53:26Z",
+  "last": "2026-12-29T02:56:40Z",
+  "last_msk": "2026-12-29T05:56:40+03:00",
+  "observer": {
+    "path": "../r412a/observe412a.py",
+    "rendered_sha256": "52336d2c836ad8f2c854287cc8a4c8bd8c592505729d6f0f96b5a9475d34dda3",
+    "modified": false,
+    "reads": [
+      {
+        "utc": [
+          "2026-12-29T02:53:55Z",
+          "2026-12-29T02:53:57Z"
+        ],
+        "bytes": {
+          "boot_b": 100663296,
+          "init_boot_b": 8388608,
+          "vbmeta_b": 65536,
+          "vendor_boot_b": 100663296,
+          "dtbo_b": 25165824,
+          "recovery_b": 104857600
+        },
+        "full_sha256_class": {
+          "boot_b": "STOCK37",
+          "init_boot_b": "KNOWN_LKM",
+          "vbmeta_b": "MATCH",
+          "vendor_boot_b": "MATCH",
+          "dtbo_b": "MATCH",
+          "recovery_b": "MATCH"
+        },
+        "permit_present_before_and_after": true,
+        "boot_stable_within_read": true,
+        "observer_messages": [
+          "R412A STOP PERMIT",
+          "R412 CONTEXT_UNVERIFIED"
+        ],
+        "observer_exit": 2,
+        "ssh_exit": 0
+      },
+      {
+        "utc": [
+          "2026-12-29T02:56:37Z",
+          "2026-12-29T02:56:38Z"
+        ],
+        "bytes": {
+          "boot_b": 100663296,
+          "init_boot_b": 8388608,
+          "vbmeta_b": 65536,
+          "vendor_boot_b": 100663296,
+          "dtbo_b": 25165824,
+          "recovery_b": 104857600
+        },
+        "full_sha256_class": {
+          "boot_b": "STOCK37",
+          "init_boot_b": "KNOWN_LKM",
+          "vbmeta_b": "MATCH",
+          "vendor_boot_b": "MATCH",
+          "dtbo_b": "MATCH",
+          "recovery_b": "MATCH"
+        },
+        "permit_present_before_and_after": true,
+        "boot_stable_within_read": true,
+        "observer_messages": [
+          "R412A STOP PERMIT",
+          "R412 CONTEXT_UNVERIFIED"
+        ],
+        "observer_exit": 2,
+        "ssh_exit": 0
+      }
+    ],
+    "exit_2_reason": "existing permit; separate read-only context and binding checks completed"
+  },
+  "supplementary_context_utc": [
+    [
+      "2026-12-29T02:54:43Z",
+      "2026-12-29T02:54:44Z"
+    ],
+    [
+      "2026-12-29T02:56:38Z",
+      "2026-12-29T02:56:40Z"
+    ]
+  ],
+  "platform": {
+    "rom": "crDroid v13.2-20261222 #37",
+    "kernel": "6.6.164-4k-g8dc24ab4282d",
+    "selinux": "Enforcing",
+    "slot_current": "b",
+    "slot_active": "b",
+    "bootable_b": true,
+    "successful_b": true,
+    "bootable_a": false,
+    "successful_a": true,
+    "merge": 0,
+    "misc_matches_r46": true,
+    "ota_state_empty": true,
+    "snapshots_empty": true,
+    "battery_percent": 70,
+    "ac_powered": true,
+    "free_data_at_least_512_MiB": true,
+    "blockdev_getro": {
+      "boot_b": 0,
+      "init_boot_b": 0
+    }
+  },
+  "manager": {
+    "version_code": 35354,
+    "process_start_matches_prepared_session": true,
+    "cache_parent_verified_in_init_view": true,
+    "staged_zip_seen": false,
+    "workspace_seen": false,
+    "installer_process_seen": false,
+    "apk_sha256": "738d8625a65ae5a907423805382615082015b0f361b368804944da1fdb2d0fe0",
+    "ksud_sha256_both": "7535cd850f46aac2be6fa42323019077c463261244520488a19cdb4636d067b8",
+    "libadbroot_cmp_exit": 0,
+    "skip_ksud_requested": false,
+    "screen_and_checkbox_observed": false
+  },
+  "archive": {
+    "id": 18057274719,
+    "name": "Dodge-6.6.164-354-R4.12a-AnyKernel3-B-TEST.zip",
+    "bytes": 20770611,
+    "sha256": "556d905eb1b708dc4e5dc1312307717bb8eeed2878ff16dfb7e1b1b0a4bf8d5c",
+    "member_verification_utc": [
+      "2026-12-29T02:55:06Z",
+      "2026-12-29T02:55:07Z"
+    ],
+    "member_hash_matches": 9,
+    "granted_document": {
+      "utc": [
+        "2026-12-29T02:56:05Z",
+        "2026-12-29T02:56:07Z"
+      ],
+      "provider": "Downloads",
+      "single_read_grant_observed": true,
+      "display_name_size_and_sha256_match": true,
+      "read_via": "Android content resolver from diagnostic shell",
+      "ui_selection_verified": false
+    }
+  },
+  "permit": {
+    "old_paths_absent": true,
+    "original_record_present": true,
+    "metadata_matches_issue": true,
+    "dir_and_file_inode_agree_across_views": true,
+    "action_zip_boot_and_source_match": true,
+    "format_and_size_match": true,
+    "installer_validation_invoked": false,
+    "new_record_created": false,
+    "consumed_by_probe": false
+  },
+  "limits": {
+    "single_owner_attempt_with_explicit_b_only": true,
+    "external_recovery_rechecked": false,
+    "write_tested": false,
+    "installer_invoked_by_probe": false,
+    "manager_launched_by_probe": false,
+    "boot_tested": false,
+    "boot_allowed": false,
+    "retry_allowed": false,
+    "release_allowed": false
+  }
+}
