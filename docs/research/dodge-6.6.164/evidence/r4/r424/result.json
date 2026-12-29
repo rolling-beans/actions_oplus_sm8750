@@ -1,0 +1,337 @@
+{
+  "scope": "Dodge PJZ110, crDroid 13.2 #37, 2026-12-29",
+  "observation_utc": [
+    "10:39:10",
+    "10:46:25"
+  ],
+  "runtime": {
+    "slot": "_b",
+    "kernel_build": 356,
+    "notes_sha256": "de7fd78453b5d2b79401772b281cc70f48e3ea536302701ba76e1597384460f7",
+    "board_id": [
+      "0x40008",
+      0
+    ],
+    "bootconfig": {
+      "dtb_idx": 2,
+      "dtbo_idx": 2
+    },
+    "project": 23821,
+    "pcb": 40
+  },
+  "dt": {
+    "board": {
+      "project": 23821,
+      "pcb": 40,
+      "dtb_idx": 2,
+      "dtbo_idx": 2
+    },
+    "dtbs": 13,
+    "overlays": [
+      {
+        "project": [
+          23821
+        ],
+        "hw": [
+          16
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      },
+      {
+        "project": [
+          23821
+        ],
+        "hw": [
+          8,
+          9,
+          10
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      },
+      {
+        "project": [
+          23821
+        ],
+        "hw": [
+          40,
+          24,
+          33,
+          17,
+          25,
+          32
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      },
+      {
+        "project": [
+          23895,
+          23893,
+          23894
+        ],
+        "hw": [
+          16
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      },
+      {
+        "project": [
+          23895,
+          23893,
+          23894
+        ],
+        "hw": [
+          8,
+          9,
+          10
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      },
+      {
+        "project": [
+          23895,
+          23893,
+          23894
+        ],
+        "hw": [
+          40,
+          24,
+          33,
+          17,
+          25,
+          32
+        ],
+        "local_references": 3,
+        "spmi_04_0c_0d_declared": true,
+        "periph_d40_to_d46_zero": true
+      }
+    ],
+    "phandle_delta": 1639,
+    "overlay_equals_live": {
+      "qcom,pm8010@c": {
+        "nodes": 3,
+        "properties": 13
+      },
+      "qcom,pm8010@d": {
+        "nodes": 3,
+        "properties": 13
+      },
+      "qcom,pmd802x@4": {
+        "nodes": 9,
+        "properties": 53
+      },
+      "pm8010m_tz": {
+        "nodes": 5,
+        "properties": 13
+      },
+      "pm8010n_tz": {
+        "nodes": 5,
+        "properties": 13
+      },
+      "pmd802x_tz": {
+        "nodes": 5,
+        "properties": 17
+      }
+    },
+    "spmi_nodes": 215,
+    "spmi_properties": 1160,
+    "older_spmi_equal": [
+      true,
+      true,
+      true
+    ],
+    "references": [
+      [
+        "pm8010m_tz",
+        "/fragment@1/__overlay__/pm8010m_tz",
+        "thermal-sensors",
+        0
+      ],
+      [
+        "pm8010n_tz",
+        "/fragment@1/__overlay__/pm8010n_tz",
+        "thermal-sensors",
+        0
+      ],
+      [
+        "pmd802x_tz",
+        "/fragment@9/__overlay__/pmd802x_tz",
+        "thermal-sensors",
+        0
+      ]
+    ],
+    "regulators": {
+      "pmr_nalojr_l6": {
+        "resource": "ldok6",
+        "supply_properties": 1
+      },
+      "pm8010m_l1": {
+        "resource": "ldom1",
+        "supply_properties": 5
+      },
+      "pm8010m_l2": {
+        "resource": "ldom2",
+        "supply_properties": 3
+      },
+      "pm8010m_l3": {
+        "resource": "ldom3",
+        "supply_properties": 5
+      },
+      "pm8010m_l4": {
+        "resource": "ldom4",
+        "supply_properties": 3
+      },
+      "pm8010m_l5": {
+        "resource": "ldom5",
+        "supply_properties": 15
+      },
+      "pm8010m_l6": {
+        "resource": "ldom6",
+        "supply_properties": 3
+      },
+      "pm8010m_l7": {
+        "resource": "ldom7",
+        "supply_properties": 9
+      },
+      "pm8010n_l1": {
+        "resource": "ldon1",
+        "supply_properties": 0
+      },
+      "pm8010n_l2": {
+        "resource": "ldon2",
+        "supply_properties": 0
+      },
+      "pm8010n_l3": {
+        "resource": "ldon3",
+        "supply_properties": 0
+      },
+      "pm8010n_l4": {
+        "resource": "ldon4",
+        "supply_properties": 0
+      },
+      "pm8010n_l5": {
+        "resource": "ldon5",
+        "supply_properties": 0
+      },
+      "pm8010n_l6": {
+        "resource": "ldon6",
+        "supply_properties": 0
+      },
+      "pm8010n_l7": {
+        "resource": "ldon7",
+        "supply_properties": 0
+      }
+    },
+    "notifier_live": {
+      "periph_d40_to_d46_zero": true,
+      "periph_c40_to_c46_match_m": true,
+      "periph_ac6": "pmr_nalojr_l6"
+    },
+    "older_periph_d40_to_d46_zero": [
+      true,
+      true,
+      true
+    ]
+  },
+  "older_spmi_equal_order": [
+    "2026-12-04 stock crDroid 6.6.144",
+    "2026-12-04 RC2 6.6.144",
+    "2026-11-22 archive"
+  ],
+  "sysfs": {
+    "spmi_devices": 13,
+    "spmi_bound": 11,
+    "spmi_unbound": [
+      "0-04",
+      "0-0d"
+    ],
+    "thermal_zones": 85,
+    "thermal_zone_present": {
+      "pm8010m_tz": true,
+      "pm8010n_tz": false,
+      "pmd802x_tz": false
+    },
+    "rpmh": {
+      "ldom": {
+        "platform": 7,
+        "registered": 7
+      },
+      "ldon": {
+        "platform": 7,
+        "bound": 0,
+        "registered": 0
+      }
+    }
+  },
+  "early_boot": {
+    "scope": "One row per distinct boot. Seconds since boot. Not wall clock time.",
+    "usid_order": [
+      "0xd",
+      "0x4"
+    ],
+    "reg": "0x104",
+    "status": "0x3",
+    "probe_rc": -5,
+    "rpmh_address_lookup_errors": [
+      "ldon1",
+      "ldon2",
+      "ldon3",
+      "ldon4",
+      "ldon5",
+      "ldon6",
+      "ldon7"
+    ],
+    "samples": [
+      {
+        "date": "2026-12-04",
+        "kernel": "6.6.144-4k-g1b8fd033a51e",
+        "spmi_fail_s": [
+          0.65004,
+          0.651526
+        ],
+        "rpmh_interval_s": [
+          0.76681,
+          0.766858
+        ]
+      },
+      {
+        "date": "2026-12-04",
+        "kernel": "6.6.144-4k-g1b8fd033a51e",
+        "spmi_fail_s": [
+          0.647018,
+          0.648545
+        ],
+        "rpmh_interval_s": [
+          0.75562,
+          0.755666
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "kernel": "6.6.164 #356",
+        "spmi_fail_s": [
+          0.626171,
+          0.627656
+        ],
+        "spmi_probe_fail_s": [
+          0.626292,
+          0.627748
+        ],
+        "rpmh_interval_s": [
+          0.737896,
+          0.737947
+        ]
+      }
+    ]
+  },
+  "fdt_recheck_completed_by_utc": "10:54:55"
+}
