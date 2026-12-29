@@ -1,0 +1,46 @@
+{
+  "stage": "R4.22",
+  "phase": "first_boot_access",
+  "base": "bca0fc0c69c2fd3a86a79683070fb1b9a222a4b8",
+  "previous": "../r421/result.json",
+  "owner_reports_reboot": true,
+  "observed_utc": [
+    "2026-12-29T08:14:14Z",
+    "2026-12-29T08:15:35Z",
+    "2026-12-29T08:16:24Z",
+    "2026-12-29T08:16:58Z",
+    "2026-12-29T08:17:08Z",
+    "2026-12-29T08:17:18Z",
+    "2026-12-29T08:17:54Z",
+    "2026-12-29T08:18:35Z"
+  ],
+  "tailscale_online_all_samples": false,
+  "online_samples": 0,
+  "ssh_timed_out": true,
+  "ssh_timeout_rc": 124,
+  "observed_live_kernel": null,
+  "android_boot_completed": null,
+  "boot_outcome": "UNVERIFIED_AWAITING_ACCESS",
+  "expected_only": {
+    "build": 356,
+    "gnu_build_id": "803e30acc5852e1b1715e9ad7ff46ebec97475e1",
+    "notes_sha256": "de7fd78453b5d2b79401772b281cc70f48e3ea536302701ba76e1597384460f7",
+    "btf_sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+    "ikconfig_raw_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+  },
+  "offline": {
+    "replay_356_matches": true,
+    "identity_block_mksh": {
+      "354": "NOTES",
+      "356": "MATCH",
+      "354_BTF": "BTF",
+      "modified_config": "IKCONFIG",
+      "truncated_gzip": "CONFIG_READ"
+    },
+    "full_observer_run_on_phone": false
+  },
+  "investigator_device_writes": false,
+  "investigator_reboots": 0,
+  "trace_started": false,
+  "release_allowed": false
+}
