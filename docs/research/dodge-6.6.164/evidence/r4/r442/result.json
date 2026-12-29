@@ -1,0 +1,206 @@
+{
+  "model_only": true,
+  "resources": 93,
+  "baseline_anchors": [
+    54,
+    13,
+    76
+  ],
+  "baseline_assigned": 76,
+  "baseline_end": 77,
+  "by_group": {
+    "N": {
+      "fixed_width": {
+        "subsets": 128,
+        "anchors_match": 128,
+        "all_survivors_match": 54,
+        "distinct_anchor_triples": 1,
+        "all_omitted": {
+          "anchors": [
+            54,
+            13,
+            76
+          ],
+          "assigned": 69,
+          "end_exclusive": 77,
+          "changed_survivors": []
+        }
+      },
+      "reduce_width": {
+        "subsets": 128,
+        "anchors_match": 1,
+        "all_survivors_match": 1,
+        "distinct_anchor_triples": 18,
+        "all_omitted": {
+          "anchors": [
+            49,
+            13,
+            69
+          ],
+          "assigned": 69,
+          "end_exclusive": 70,
+          "changed_survivors": [
+            "ldob11",
+            "ldob13",
+            "ldob14",
+            "ldob16",
+            "ldob17",
+            "ldob2",
+            "ldob5",
+            "ldob6",
+            "ldob7",
+            "ldob8",
+            "ldob9",
+            "ldod1",
+            "ldod2",
+            "ldod3",
+            "ldof1",
+            "ldof2",
+            "ldog1",
+            "ldog2",
+            "ldog3",
+            "ldoi1",
+            "ldoi2",
+            "ldoi3",
+            "ldoj1",
+            "ldoj2",
+            "ldoj3",
+            "ldok1",
+            "ldok2",
+            "ldok3",
+            "ldok4",
+            "ldok5",
+            "ldok7",
+            "ldom1",
+            "ldom2",
+            "ldom3",
+            "ldom4",
+            "ldom7",
+            "smpd2",
+            "smpd5",
+            "smpf5",
+            "smpf8",
+            "smpg1",
+            "smpg2",
+            "smpg4",
+            "smpg5",
+            "smpg7",
+            "smpi1",
+            "smpi3",
+            "smpi5",
+            "smpi6",
+            "smpi8",
+            "smpj1",
+            "smpj2",
+            "smpj3"
+          ]
+        }
+      },
+      "independent_tail_lengths": {
+        "bobb1": 2,
+        "bobb2": 2,
+        "smpd1": 2,
+        "smpg3": 1
+      }
+    },
+    "M": {
+      "fixed_width": {
+        "subsets": 128,
+        "anchors_match": 128,
+        "all_survivors_match": 3,
+        "distinct_anchor_triples": 1,
+        "all_omitted": {
+          "anchors": [
+            54,
+            13,
+            76
+          ],
+          "assigned": 69,
+          "end_exclusive": 77,
+          "changed_survivors": [
+            "ldon3",
+            "ldon4",
+            "ldon5",
+            "ldon6",
+            "ldon7"
+          ]
+        }
+      },
+      "reduce_width": {
+        "subsets": 128,
+        "anchors_match": 1,
+        "all_survivors_match": 1,
+        "distinct_anchor_triples": 8,
+        "all_omitted": {
+          "anchors": [
+            47,
+            13,
+            69
+          ],
+          "assigned": 69,
+          "end_exclusive": 70,
+          "changed_survivors": [
+            "ldob11",
+            "ldob13",
+            "ldob14",
+            "ldob16",
+            "ldob17",
+            "ldob2",
+            "ldob5",
+            "ldob6",
+            "ldob7",
+            "ldob8",
+            "ldob9",
+            "ldod1",
+            "ldod2",
+            "ldod3",
+            "ldof1",
+            "ldof2",
+            "ldog1",
+            "ldog2",
+            "ldog3",
+            "ldoi1",
+            "ldoi2",
+            "ldoi3",
+            "ldoj1",
+            "ldoj2",
+            "ldoj3",
+            "ldok1",
+            "ldok2",
+            "ldok3",
+            "ldok4",
+            "ldok5",
+            "ldok7",
+            "ldon1",
+            "ldon2",
+            "ldon3",
+            "ldon4",
+            "ldon5",
+            "ldon6",
+            "ldon7",
+            "smpd2",
+            "smpd5",
+            "smpf5",
+            "smpf8",
+            "smpg1",
+            "smpg2",
+            "smpg4",
+            "smpg5",
+            "smpg7",
+            "smpi1",
+            "smpi3",
+            "smpi5",
+            "smpi6",
+            "smpi8",
+            "smpj1",
+            "smpj2",
+            "smpj3"
+          ]
+        }
+      },
+      "independent_tail_lengths": {
+        "smpi7": 2
+      }
+    }
+  }
+}
