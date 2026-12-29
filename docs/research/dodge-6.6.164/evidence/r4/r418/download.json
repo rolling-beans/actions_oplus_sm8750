@@ -1,0 +1,74 @@
+{
+  "zip_sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+  "simulator": "Linux bubblewrap and files",
+  "shell": "/system/bin/sh",
+  "real_blocks": false,
+  "actual_manager": false,
+  "init_read_only": true,
+  "host_tools_sha256": {
+    "dd": "fb01eb07f92d5ee45fd49ad4d4f33dec705cf2ff6a0a88fdaee3a38bb3bf4731",
+    "mktemp": "ac445b03634104d9b8405553a4d4db2adff72dd16f6948a43320505dc386fa12",
+    "stat": "97d94e6b1188eee89b0485e5e8adf10583e2ae1fcea142090b41caee838c8086",
+    "mksh": "332253891188a2b61ba6fa79cbc962a953219787be0a07fcc3680e9faed22758"
+  },
+  "results": [
+    {
+      "case": "check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "unknown",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "slot_a",
+      "exit": 1,
+      "marker": "EXPLICIT_B",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "r412a",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_notes",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "late_init",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    }
+  ]
+}

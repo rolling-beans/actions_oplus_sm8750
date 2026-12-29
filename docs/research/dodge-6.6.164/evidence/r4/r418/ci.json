@@ -1,0 +1,124 @@
+{
+  "stage": "R4.18",
+  "repository": "rolling-beans/actions_oplus_sm8750",
+  "base": "dfc8e4586cd63d3f323240d4f9add481bc3bc1f9",
+  "run": {
+    "id": 52472318795,
+    "run_number": 1,
+    "run_attempt": 1,
+    "workflow_id": 472633522,
+    "event": "push",
+    "head_branch": "migration/dodge-6.6.164-r2",
+    "head_sha": "ca6475e0e21c08b34d2f985bafa3364c5b44e17e",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T07:23:17Z",
+    "updated_at": "2026-12-29T07:23:35Z",
+    "html_url": "https://github.com/rolling-beans/actions_oplus_sm8750/actions/runs/52472318795"
+  },
+  "actor": "rolling-beans",
+  "job_id": 162326694455,
+  "steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:20Z",
+      "completed_at": "2026-12-29T07:23:21Z"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:21Z",
+      "completed_at": "2026-12-29T07:23:22Z"
+    },
+    {
+      "number": 3,
+      "name": "Check revision, assembly rules and critical files",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:22Z",
+      "completed_at": "2026-12-29T07:23:22Z"
+    },
+    {
+      "number": 4,
+      "name": "Download locked R4.12a template and reviewed Image 356",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:22Z",
+      "completed_at": "2026-12-29T07:23:24Z"
+    },
+    {
+      "number": 5,
+      "name": "Recreate the boot-only ZIP and match the offline digest",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:24Z",
+      "completed_at": "2026-12-29T07:23:32Z"
+    },
+    {
+      "number": 6,
+      "name": "Upload single test ZIP without another ZIP wrapper",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:32Z",
+      "completed_at": "2026-12-29T07:23:33Z"
+    },
+    {
+      "number": 7,
+      "name": "Check GitHub digest and record the download link",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:33Z",
+      "completed_at": "2026-12-29T07:23:33Z"
+    },
+    {
+      "number": 14,
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:33Z",
+      "completed_at": "2026-12-29T07:23:33Z"
+    },
+    {
+      "number": 15,
+      "name": "Complete job",
+      "conclusion": "success",
+      "started_at": "2026-12-29T07:23:33Z",
+      "completed_at": "2026-12-29T07:23:33Z"
+    }
+  ],
+  "artifact": {
+    "id": 18123682395,
+    "name": "Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip",
+    "size_in_bytes": 18353086,
+    "digest": "sha256:55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+    "expires_at": "2027-01-12T07:23:32Z"
+  },
+  "artifact_count": 1,
+  "downloaded_zip_crc": 8,
+  "downloaded_bytes_identical": true,
+  "downloaded_avb_verified": true,
+  "downloaded_model_checks": 6,
+  "postcheck": {
+    "from_utc": "2026-12-29T07:24:08Z",
+    "until_utc": "2026-12-29T07:24:09Z",
+    "probe": "baseline.sh",
+    "marker": "R418 BASELINE_354_CLEAN37_OK",
+    "exit": 0,
+    "boot_b": "TEST354",
+    "init_boot_b": "CLEAN37",
+    "vbmeta_b": "MATCH",
+    "vendor_boot_b": "MATCH",
+    "dtbo_b": "MATCH",
+    "recovery_b": "MATCH",
+    "slot": "B",
+    "active": "B",
+    "ota_clear": true,
+    "permit_found": false
+  },
+  "kernel_rebuilt": false,
+  "device_inspection_only": true,
+  "approval_created": false,
+  "installer_ran_on_phone": false,
+  "boot_tested": false,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "release_allowed": false,
+  "status": "REVIEW_REQUIRED"
+}
