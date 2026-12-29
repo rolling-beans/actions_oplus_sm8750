@@ -1,0 +1,70 @@
+{
+  "stage": "R4.19",
+  "base": "a1eda0c6fb2a1063d1210b9224f1c69cb626246f",
+  "artifact": {
+    "id": 18123682395,
+    "run": 52472318795,
+    "name": "Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip",
+    "bytes": 18353086,
+    "sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+    "download_checked_after": true,
+    "matched_download": true,
+    "log_contains_zip_hash": false
+  },
+  "log": {
+    "bytes": 403,
+    "sha256": "bc6b117e0953fe3ea750118d1b206803bde535185157a496ce606d736bb8e670",
+    "baseline_marker": true,
+    "check_ok": true,
+    "no_flash": true,
+    "no_authorisation": true,
+    "reported_exit": 20,
+    "stop": false,
+    "boot_readback_ok": false,
+    "raw_published": false
+  },
+  "observation": {
+    "from_utc": "2026-12-29T07:39:40Z",
+    "until_utc": "2026-12-29T07:39:42Z",
+    "probe": "../r418/baseline.sh",
+    "probe_sha256": "12a8cd39c3961a06ae08b7f08ca42c886cfa3d49ccedf7a289704b9db00fd32f",
+    "exit": 0,
+    "result": "R418 BASELINE_354_CLEAN37_OK",
+    "slot": "B",
+    "active": "B",
+    "release": 354,
+    "matching_notes_and_btf": true,
+    "ota_clear": true,
+    "selinux": "Enforcing",
+    "module_lines": 570,
+    "kernelsu_lkm": 0,
+    "manager_version": 35354,
+    "manager_apk_and_both_ksud_match": true,
+    "permit_present": false,
+    "installer_workspace_present": false,
+    "installer_zip_cache_present": false,
+    "partition_checks": {
+      "boot_b": {
+        "bytes": 100663296,
+        "match": "TEST354",
+        "sha256": "03c58ef0f454f864abaed616e3d05b39c442d386193590490c5fc6f404ebb749"
+      },
+      "init_boot_b": {
+        "bytes": 8388608,
+        "match": "CLEAN37",
+        "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07"
+      },
+      "vbmeta_b": "MATCH",
+      "vendor_boot_b": "MATCH",
+      "dtbo_b": "MATCH",
+      "recovery_b": "MATCH"
+    }
+  },
+  "outcome": "CHECK_OK_NO_FLASH",
+  "new_permit_issued": false,
+  "device_inspection_only": true,
+  "flash_allowed": false,
+  "boot_allowed": false,
+  "boot_tested_356": false,
+  "release_allowed": false
+}
