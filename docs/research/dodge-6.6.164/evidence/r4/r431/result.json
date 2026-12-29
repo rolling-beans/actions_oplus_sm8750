@@ -1,0 +1,81 @@
+{
+  "base": "464d38fd7a9c5f8660647c7289cbd89c23c19595",
+  "date": "2026-12-29",
+  "reference_build": 357,
+  "source_modules": "d396cbe3a4da2636466eff317b6b4368537fca6c",
+  "source_kernel": "8dc24ab4282d7da986aa0f1f0759464ef4cfd52b",
+  "offline": {
+    "config": {
+      "buses": {
+        "/soc/spmi_bus@c400000": {
+          "changed_handles": [
+            "/soc/spmi_bus@c400000/pmk8550@0",
+            "/soc/spmi_bus@c400000/pmk8550@0/spmi-vadc@92/vadc_ch_cfg"
+          ],
+          "nodes": 41
+        },
+        "/soc/spmi_bus@c431000": {
+          "changed_handles": [],
+          "nodes": 1
+        }
+      },
+      "groups_of_four_cells": {
+        "apps": {
+          "bytes": 208,
+          "groups": 13,
+          "second": [
+            0,
+            1,
+            5,
+            6,
+            7
+          ],
+          "third_contains_one": false
+        },
+        "uefi": {
+          "bytes": 144,
+          "groups": 9,
+          "second": [
+            0,
+            1,
+            3,
+            7,
+            8
+          ],
+          "third_contains_one": false
+        }
+      },
+      "sw_pmic_added": [
+        "/sw/pmic/arb",
+        "/sw/pmic/arb/access",
+        "/sw/pmic/arb/mgpi",
+        "/sw/pmic/arb/pvc",
+        "/sw/pmic/qcom-chgr-cfg",
+        "/sw/pmic/qcom-chgr-cfg/plt-common",
+        "/sw/pmic/qcom-chgr-cfg/plt-common/chgr-lib-cfg-data",
+        "/sw/pmic/qcom-chgr-cfg/plt-common/chgr-pd-log-data",
+        "/sw/pmic/qcom-chgr-cfg/plt-mtp",
+        "/sw/pmic/qcom-chgr-cfg/plt-qrd"
+      ],
+      "sw_pmic_common_including_parent": 26
+    },
+    "format_offset": "0xc2c07",
+    "log_reader": {
+      "module_bytes": 18000,
+      "module_sha256": "bfa650c012b24a49b444d9ff0efb02c7f2eef40c926067fb7d89c609d8265734",
+      "modules.load": "bootloader_log",
+      "modules.load.recovery": "bootloader_log.ko",
+      "seq_printf_call_offset": 48,
+      "show_bytes": 64,
+      "zero_byte_store_offset": 40
+    }
+  },
+  "negative_test": "swapped XBL and XBL_CONFIG rejected",
+  "live": {
+    "ssh_established": false,
+    "debugfs_mount_attempts": 0,
+    "smem_array_read": false,
+    "bootloader_log_opened": false,
+    "device_changed": false
+  }
+}

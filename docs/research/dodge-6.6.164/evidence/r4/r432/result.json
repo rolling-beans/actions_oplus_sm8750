@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-29",
+  "base": "464d38fd7a9c5f8660647c7289cbd89c23c19595",
+  "previous_phone_verification": "r428",
+  "reference": {
+    "boot357": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+    "boot356": "93792196dd016f0c4a2460a11e92a6848215975418c5d8a21e7e80f900c32a17",
+    "stock_recovery37": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a"
+  },
+  "external_file_checks": [
+    {
+      "reference": "stock37_boot",
+      "bytes": 100663296,
+      "kernel": 36608512,
+      "ramdisk": 0,
+      "sha256": "d7072cc15bd1f0e12cfbc38e7e1ee18a6f56677d0b5cb8c7608f6073b7866a8e",
+      "matches": true
+    },
+    {
+      "reference": "stock37_init_boot",
+      "bytes": 8388608,
+      "kernel": 0,
+      "ramdisk": 2756962,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "matches": true
+    },
+    {
+      "reference": "fox_R12_0_2",
+      "bytes": 104857600,
+      "kernel": 0,
+      "ramdisk": 64799651,
+      "sha256": "259f43e16d76c522aec2625f014c41e1b9729561e1fa208c6fbecd986ab4364e",
+      "matches": true
+    }
+  ],
+  "negative_tests": [
+    "fox as stock recovery",
+    "stock boot as boot357",
+    "stock boot as init_boot",
+    "vendor_boot as boot",
+    "directory as boot",
+    "matching size and header but wrong digest",
+    "symlink"
+  ],
+  "confirmed_external_full_boot357": false,
+  "external_full_boot357_status": "not verified in inspected files",
+  "usb_fastboot_this_stage": "not tested",
+  "recovery_decryption": "not tested",
+  "artifacts_as_seen": [
+    {
+      "name": "AnyKernel3_ReSukiSU_35354_6.6.164_palaziks_AOSP-ShiftPorts.zip",
+      "id": 18132155591,
+      "expired": false,
+      "expires_at": "2027-03-29T08:57:16Z"
+    },
+    {
+      "name": "Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip",
+      "id": 18123682395,
+      "expired": false,
+      "expires_at": "2027-01-12T07:23:32Z"
+    }
+  ],
+  "patchnest": {
+    "repo": "Caelvorun/patchnest",
+    "commit": "422645e7b262eebe5de2b51b884bf91baf658408",
+    "main_sha256": {
+      "uninstall.sh": "cf06d6d86032ce6476244cc0b2792d3644e1744ce64488c7ace2d9e90cf15394",
+      "customize.sh": "278c3f7a5b744cda0c3793d4fb4c8ad9e2207d4e4d1162e98ba4d46b2ad446a9",
+      "post-fs-data.sh": "44637afff95f52db93e5fece8d86cd46abbb054facd7c78ea92e82fb1db90a42",
+      "service.sh": "77637871ed89c89f0e688a72fbe8365b00e405067a0330e95d8c02204c996cab",
+      "status.sh": "c1cbdab42f7ff3288f4e5f3da765da0300d53a8fae1b7ae1bb826cef31408cde"
+    },
+    "release_match_r427": {
+      "customize.sh": true,
+      "uninstall.sh": true,
+      "service.sh": false
+    },
+    "backup_inside_uninstall_target": true,
+    "uninstall_restores_boot": false,
+    "status_helper_in_common_service_dir": true,
+    "missing_handshake_skips_counter_reset": true,
+    "tested_on_phone": false
+  },
+  "bakasu": {
+    "code": 35354,
+    "commit": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+    "safe_mode_attempts_disable_all": true,
+    "safe_mode_disables_before_update_processing": true,
+    "normal_common_scripts_separate_from_enabled_modules": true,
+    "simulated_safe_mode": false
+  }
+}
