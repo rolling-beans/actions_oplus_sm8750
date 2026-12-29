@@ -1,0 +1,61 @@
+{
+  "base": "a3ade98d12aece5890791c48db578c49654e2db8",
+  "master": "0fc7f25fd2a0075f17b3b94582ca2e8285f6ec8b",
+  "verified_354_diagnostics_sha256": "06affd4aaeab3378a529770be72e36d7e98e4b92b5c7ab2583a5a6378a217c81",
+  "nomount": {
+    "status": "ahead",
+    "ahead": 23,
+    "behind": 0,
+    "total": 23,
+    "base": "1cc85ff017b1156770cf884b32e19748c54c64c6",
+    "head": "76dd549067e6b17eab588fd16cb88984cbe1f517"
+  },
+  "bakasu": {
+    "status": "ahead",
+    "ahead": 17,
+    "behind": 0,
+    "total": 17,
+    "base": "07ca95c7633ef9eacdad4690c25487610b5720ef",
+    "head": "177b01445693d697d8d0bfb03b9a07debbdd9053"
+  },
+  "nomount_release": {
+    "tag": "v2.4.1",
+    "published_at": "2026-12-28T22:19:23Z",
+    "asset": "NoMount-v2.4.1-release-900.zip",
+    "master_build": 52397256048,
+    "release": 52397691672
+  },
+  "dynamic_lock_sha256": "c772ca4e27daa449a79ea236f7058ac40d445318a819a66b00de3fb1ca1bf13f",
+  "afdo": {
+    "bytes": 3426960,
+    "sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+    "profile_identical_to_343": true
+  },
+  "susfs": {
+    "base_blob_origin": "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+    "base_files_match_354": 28,
+    "patch_sections_changed": [
+      "security/selinux/selinuxfs.c"
+    ],
+    "hunks": 134,
+    "context_adjustments": 3,
+    "patch_fuzz": 0,
+    "verified_reverse": true
+  },
+  "offline": {
+    "unit_tests": 127,
+    "external_input_tests": 7,
+    "known_kmi_controls_reproduced": true,
+    "unchanged_inputs": 25,
+    "bash_blocks": 48,
+    "bakasu_policydb_replay": "APPLIED",
+    "ordinary_symbol_probe": {
+      "g": 2,
+      "g_watch": 1,
+      "get_user_arg_ptr": 1
+    }
+  },
+  "dispatches_at_preparation": 0,
+  "release_allowed": false,
+  "boot_allowed": false
+}

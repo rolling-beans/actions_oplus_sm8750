@@ -188,13 +188,13 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py test_dodge_r33.py test_dodge_r42.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py test_dodge_refresh.py test_dodge_r33.py test_dodge_r42.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/docs/research/dodge-6.6.164/kmi/check_kmi.py
           python3 ci-tools/.github/scripts/production_refresh.py select "$GITHUB_WORKSPACE/production-evidence"
 
-      - name: Require CI 343 selections and pin all six dependency revisions for R2
+      - name: Keep CI 343 inputs and pin all six R4.15 dynamic revisions
         run: python3 ci-tools/.github/scripts/dodge_gate.py pin "$GITHUB_WORKSPACE"
 
       - name: 🧠 Add swap space (for LTO link)
@@ -439,7 +439,7 @@ jobs:
           # Keep this externally supplied patch separate from the locked local series.
           susfs=50_add_susfs_in_gki-android15-6.6.patch
           sha256sum "$susfs" > "$GITHUB_WORKSPACE/production-evidence/susfs-patch.sha256"
-          # R3.1 applies only the reviewed .164 context changes, still with -F0.
+          # Replayed R4.15 input with the same three R3.1 context changes and -F0.
           python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/test_dodge_susfs.py" "$PWD/$susfs"
           python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_susfs.py" \
             "$susfs" "$GITHUB_WORKSPACE/production-evidence"

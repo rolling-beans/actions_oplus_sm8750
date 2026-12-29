@@ -72,13 +72,45 @@ def selection(w):
     return choice
 
 
+SNAPSHOT = Path(__file__).with_name("dodge-refresh.json")
+SNAPSHOT_DIGEST = "c772ca4e27daa449a79ea236f7058ac40d445318a819a66b00de3fb1ca1bf13f"
+
+
+def snapshot():
+    """Only the six dynamic inputs move. Retain the CI 343 configuration and tools."""
+    raw = SNAPSHOT.read_bytes()
+    need(hashlib.sha256(raw).hexdigest() == SNAPSHOT_DIGEST, "Unreviewed Dodge snapshot")
+    spec = json.loads(raw)
+    need(set(spec["dynamic"]) == set(spec["expected"]) == set(deps.DYNAMIC),
+         "Incomplete Dodge dependency inventory")
+    for name, row in spec["dynamic"].items():
+        url, ref, _, _ = deps.DYNAMIC[name]
+        need(row["repository"] == url, "Different repository " + name)
+        if name == "vpnhide":
+            ref = "refs/tags/" + row["release_tag"]
+        need(row["requested_ref"] == ref, "Different reference " + name)
+        deps.checked_sha(row["commit"])
+    return spec
+
+
+def check_snapshot(spec, rows, *, linked=False):
+    need(set(rows) == set(spec["dynamic"]), "Different dynamic dependencies")
+    for name, row in rows.items():
+        required = {**spec["dynamic"][name], **spec["expected"][name], "enabled": True}
+        if linked and name == "bakasu":
+            required["actual_driver_version_code"] = spec["bakasu_driver"]
+        for field, value in required.items():
+            need(type(row.get(field)) is type(value) and row[field] == value,
+                 "Dodge snapshot mismatch: " + name + "." + field)
+
+
 def pin(w):
     choice = selection(w)
     ref = baseline()
+    spec = snapshot()
     result, exports = {}, {}
     for key, (url, branch, env, _) in deps.DYNAMIC.items():
-        row = ref["dynamic"][key]
-        need(row["enabled"] and row["repository"] == url, "Different dependency " + key)
+        row = dict(spec["dynamic"][key], enabled=True)
         keys = ["enabled", "repository", "requested_ref", "commit"]
         if key == "vpnhide":
             keys.extend(["release_tag", "release_published_at"])
@@ -91,14 +123,15 @@ def pin(w):
         need(os.environ[env] == ref["fixed"][key]["commit"], "Changed fixed input " + key)
     need(os.environ["CLANG_GIT"] == ref["fixed"]["clang"]["prebuilts_commit"] and
          os.environ["CLANG_REV"] == ref["fixed"]["clang"]["revision"], "Unexpected Clang")
-    exports["DODGE_AFDO_SHA256"] = ref["dynamic"]["autofdo"]["sha256"]
+    exports["DODGE_AFDO_SHA256"] = spec["expected"]["autofdo"]["sha256"]
+    prod.dump(w / "production-evidence/dodge-refresh.json", spec)
     prod.dump(w / "production-evidence/dynamic-resolved.json", result)
     os.environ.update(exports)
     deps.load_resolved(w, choice["inputs"])
     with Path(os.environ["GITHUB_ENV"]).open("a") as out:
         for name, value in exports.items():
             print(f"{name}={value}", file=out)
-    print("R2 inputs locked to CI 343:", json.dumps(result, sort_keys=True))
+    print("R4.15 resolved dynamic snapshot:", json.dumps(result, sort_keys=True))
 
 
 def required_mismatches(actual):
@@ -133,15 +166,19 @@ def preflight_data(w):
                                receipt["local_commit"] == os.environ["KERNEL_SHA"])
     checks["dodge_series"] = load(out / "series.json") == load(dodge_series.MANIFEST)
     versions = load(out / "dependency-versions.json")
+    spec = snapshot()
+    need(load(out / "dodge-refresh.json") == spec, "Changed refresh receipt")
+    check_snapshot(spec, versions["dynamic"])
     base = baseline()
+    base["dynamic"] = spec["dynamic"]
     checks["dodge_dependency_commits"] = all(
         versions[group][k]["commit"] == item["commit"]
         for group in ("dynamic", "fixed") for k, item in base[group].items()
         if "commit" in item and k not in ("kernel", "anykernel3"))
     checks["dodge_afdo_bytes"] = (prod.digest(w / "kernel.afdo") ==
-                                   base["dynamic"]["autofdo"]["sha256"])
+                                   spec["expected"]["autofdo"]["sha256"])
     identity = prod.evidence_identity(w)
-    for name in ("source-merge.json", "series.json", "base-files.jsonl.gz", "prepared-files.jsonl.gz",
+    for name in ("dodge-refresh.json", "source-merge.json", "series.json", "base-files.jsonl.gz", "prepared-files.jsonl.gz",
                  "prepared-manifest.json", "susfs-patch.sha256", "susfs-context.json",
                  "susfs-dry-run.txt", "susfs-apply.txt"):
         identity[name] = prod.digest(out / name)
@@ -290,6 +327,8 @@ def linked(w):
     checks["gki_headers"] = all((w / "kout/include/generated" / f"gki_module_{k}.h").is_file()
                                 for k in ("protected_exports", "unprotected"))
     final = load(out / "dependency-versions-final.json")
+    check_snapshot(snapshot(), final["dynamic"], linked=True)
+    # This historical comparison remains visible and fatal on the new driver.
     checks["bakasu_343"] = (final["dynamic"]["bakasu"]["actual_driver_version_code"] ==
                             baseline()["dynamic"]["bakasu"]["actual_driver_version_code"])
     delta = layout_delta(load(evidence / "btf-layouts.json")["layouts"])

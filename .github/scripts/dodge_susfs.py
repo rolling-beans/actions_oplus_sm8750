@@ -7,21 +7,23 @@ from pathlib import Path
 import subprocess as sp
 import sys
 
-REVISION = "5391c3b97e52e2b3554893cec6ee57f9f921dd61"
-SOURCE = "ace42d559166afc5b660d4308f2f710d3e1948fa601cdb47c64effe09a3bba65"
-ADAPTED = "901afe3073d4dcf9ea8bbaee986d08cef78d63acec67cce1c39692bfc0fc40b0"
+REVISION = "94986ea8c162e4ca55ca4be5f4853446cf66e257"
+SOURCE = "7da4d1a8b994fde307e9c54ed22edb44164e11bdb7e044a5b2208db06b4ecbcd"
+ADAPTED = "f6e3abdab5987d0de22f7d34088b678d9daf12a9c58a239503aaf03a355cefce"
 BEFORE = {
+    "security/selinux/selinuxfs.c": "6d914668b8fb254ffa9da5f77071b4019a1764ea443f75458dbc3f6786c19335",
     "fs/namespace.c": "dd3074ccac001a65fa822f0fb94ce24d267543dba48637c325849667fba1306f",
     "fs/stat.c": "8d840e90bea0992c0199c8ab10c20de1ced448a35be697e13f4b6a970b9480ca",
 }
 AFTER = {
+    "security/selinux/selinuxfs.c": "406632e9ca45d0287e5fbd22aee2b8d6f22aaadbe1b044cf0ced41892ff7da87",
     "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
     "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f",
 }
 # GNU patch with LC_ALL=C. Includes all 28 filenames and 54 exact offsets.
 LOGS = {
-    "dry-run": "91ff6e0321cb1ed3a90f14a23116b399904727877857d76b34ef5a14e90a67e4",
-    "apply": "c38665e1a6001f28c1469cf57b60e3a987424f4a40c455fc7c154c63d48c2a97",
+    "dry-run": "b19fd3d8a5f5ef32eba3a9f4906746ee0ab462070a3565370ee6050c3b73015f",
+    "apply": "80db27e2bba378d01fbf28df4b6450e5503e7cf5e81e790e842f69429a9bc377",
 }
 
 

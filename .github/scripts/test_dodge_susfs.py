@@ -17,11 +17,16 @@ INPUT = None
 
 class ContextTests(unittest.TestCase):
     def test_pins(self):
-        ref = json.loads((DOC / "evidence/ci/343/dependency-versions-final.json").read_text())
+        ref = json.loads(Path(__file__).with_name("dodge-refresh.json").read_text())
+        current = json.loads((DOC / "evidence/r4/r415/patch.json").read_text())
         self.assertEqual(ctx.REVISION, ref["dynamic"]["susfs"]["commit"])
-        self.assertEqual(ctx.SOURCE, REVIEW["source_sha256"])
-        self.assertEqual(ctx.ADAPTED, REVIEW["context_only"]["sha256"])
-        self.assertEqual(ctx.AFTER, REVIEW["context_only"]["post_vfs_sha256"])
+        self.assertEqual(ctx.SOURCE, current["source_sha256"])
+        self.assertEqual(ctx.ADAPTED, current["adapted_sha256"])
+        self.assertEqual(ctx.LOGS, current["log_sha256"])
+        self.assertEqual(ctx.BEFORE, current["before"])
+        self.assertEqual(ctx.AFTER, current["after"])
+        for path, digest in REVIEW["context_only"]["post_vfs_sha256"].items():
+            self.assertEqual(ctx.AFTER[path], digest)
 
     def test_different_revision(self):
         with self.assertRaisesRegex(ValueError, "revision"):

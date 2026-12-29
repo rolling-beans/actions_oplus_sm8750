@@ -1,0 +1,21 @@
+{
+  "revision": "94986ea8c162e4ca55ca4be5f4853446cf66e257",
+  "source_sha256": "7da4d1a8b994fde307e9c54ed22edb44164e11bdb7e044a5b2208db06b4ecbcd",
+  "adapted_sha256": "f6e3abdab5987d0de22f7d34088b678d9daf12a9c58a239503aaf03a355cefce",
+  "payload_identical": true,
+  "before": {
+    "security/selinux/selinuxfs.c": "6d914668b8fb254ffa9da5f77071b4019a1764ea443f75458dbc3f6786c19335",
+    "fs/namespace.c": "dd3074ccac001a65fa822f0fb94ce24d267543dba48637c325849667fba1306f",
+    "fs/stat.c": "8d840e90bea0992c0199c8ab10c20de1ced448a35be697e13f4b6a970b9480ca"
+  },
+  "after": {
+    "security/selinux/selinuxfs.c": "406632e9ca45d0287e5fbd22aee2b8d6f22aaadbe1b044cf0ced41892ff7da87",
+    "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
+    "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f"
+  },
+  "log_sha256": {
+    "dry-run": "b19fd3d8a5f5ef32eba3a9f4906746ee0ab462070a3565370ee6050c3b73015f",
+    "apply": "80db27e2bba378d01fbf28df4b6450e5503e7cf5e81e790e842f69429a9bc377"
+  },
+  "reverse_checked": true
+}

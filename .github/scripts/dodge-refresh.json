@@ -1,0 +1,64 @@
+{
+  "profile": "R4.15",
+  "master": "0fc7f25fd2a0075f17b3b94582ca2e8285f6ec8b",
+  "dynamic": {
+    "autofdo": {
+      "commit": "1092b628660d0cd8e07be46d474e6a9e0fd7bc16",
+      "repository": "https://android.googlesource.com/kernel/common",
+      "requested_ref": "refs/heads/android15-6.6"
+    },
+    "bakasu": {
+      "commit": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+      "repository": "https://github.com/Baka-SU/BakaSU.git",
+      "requested_ref": "refs/heads/main"
+    },
+    "baseband_guard": {
+      "commit": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "repository": "https://github.com/cctv18/Baseband-guard.git",
+      "requested_ref": "refs/heads/master"
+    },
+    "nomount": {
+      "commit": "76dd549067e6b17eab588fd16cb88984cbe1f517",
+      "repository": "https://github.com/maxsteeel/nomount.git",
+      "requested_ref": "refs/heads/dev"
+    },
+    "susfs": {
+      "commit": "94986ea8c162e4ca55ca4be5f4853446cf66e257",
+      "repository": "https://gitlab.com/simonpunk/susfs4ksu.git",
+      "requested_ref": "refs/heads/gki-android15-6.6"
+    },
+    "vpnhide": {
+      "commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+      "repository": "https://github.com/soranerai/vpnhide_next_backend.git",
+      "requested_ref": "refs/tags/v3.1.1",
+      "release_tag": "v3.1.1",
+      "release_published_at": "2026-12-06T08:51:16Z"
+    }
+  },
+  "expected": {
+    "nomount": {
+      "commit_count": 900,
+      "source_driver_version": "24 (900)",
+      "module_version": "v2.4.1"
+    },
+    "bakasu": {
+      "commit_count": 4654
+    },
+    "baseband_guard": {
+      "tree": "079b754a93d1711585d7f5a0a4d4769f00c3486c"
+    },
+    "susfs": {
+      "source_version": "v2.4.0"
+    },
+    "autofdo": {
+      "sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+      "bytes": 3426960,
+      "path": "android/gki/aarch64/afdo/kernel.afdo"
+    },
+    "vpnhide": {
+      "version_code": 30101,
+      "uapi_sha256": "6a136ed8f3e5e4fb94394b3f97fc1002be620a67ec4efe32b00d2e6304ead5f4"
+    }
+  },
+  "bakasu_driver": 35354
+}
