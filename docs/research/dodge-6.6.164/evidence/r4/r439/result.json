@@ -1,0 +1,94 @@
+{
+  "r2_before": "bf3c0fc3fe9b6afa9c0185448a0bc047c479e184",
+  "time_utc": "2026-12-29T21:51:10Z",
+  "device_access": false,
+  "source": {
+    "kernel_run": 52486260048,
+    "boot_sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+    "image_sha256": "ce9b84a562ae3a9e4b92d188eb3ccef77acfdd94ceb8ab9c33f1c205d0693f90",
+    "patchnest": "c58c56853ed4a2b7e990bf68a9318284052f144a",
+    "build": 52612813806,
+    "archive_sha256": "bdb12d5eed772c7d182b82de637a37555623b6e5a923b4dd49984e1a640df3c4",
+    "used_bin_sha256": {
+      "bin/kpimg": "7b8cf7e97169d2d73bba2e11653ad5bdbc6fc6251c5507b8d108f4a2e0bcd76f",
+      "bin/magiskboot": "d7440e2cd89899426e809554bf793baef9804ccbe5a52ce34a8b6242725d3c77",
+      "bin/kptools": "ebf9b8eb17b4b3a6b1d4959402033bb1c6c4044d0e2532d480c34d1f412d5225"
+    }
+  },
+  "environment": {
+    "qemu_aarch64": "10.2.1",
+    "system_install": false,
+    "network_disabled_for_tools": true,
+    "real_device_nodes_exposed": false,
+    "android_runtime": false,
+    "source_readonly": true,
+    "full_installer_executed": false,
+    "added_kpms": 0,
+    "version_reported": "0xd02",
+    "custom_keys_supplied": false
+  },
+  "ikconfig": {
+    "direct_bytes": 218184,
+    "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "tool_prefix_bytes": 59,
+    "after_prefix_identical": true,
+    "has_KALLSYMS_ALL_y": true,
+    "has_KPM_y": false
+  },
+  "phases": [
+    "original",
+    "intermediate",
+    "after_unpatch"
+  ],
+  "marker": [
+    false,
+    true,
+    false
+  ],
+  "kernel_bytes": [
+    44763648,
+    44949056,
+    44763648
+  ],
+  "arm64_image_size": [
+    46268416,
+    46268416,
+    46268416
+  ],
+  "boot_bytes": [
+    100663296,
+    100663296,
+    100663296
+  ],
+  "child_vbmeta_offset": [
+    44769280,
+    44953600,
+    44769280
+  ],
+  "child_vbmeta_unchanged": true,
+  "original_boot_descriptor_matches": false,
+  "negative_control": {
+    "changed_padding_bytes": 1,
+    "unpack_exit": 0,
+    "same_kernel": true,
+    "whole_hash_matches": false
+  },
+  "rollback": {
+    "neutral_exact": true,
+    "original_image_repack_exact": true,
+    "unpatch_exact": false,
+    "outside_kernel_equal": true,
+    "arm64_header_equal": true,
+    "ikconfig_equal": true,
+    "changed_bytes": 16,
+    "changed_ranges": 8,
+    "residual_bytes_already_present_in_intermediate": true,
+    "changed_function_entries": 8,
+    "original_instruction": "PACIASP",
+    "after_unpatch_instruction": "NOP",
+    "result_image_sha256": "f865bbcededb6141264e21de47b8eba0c6c0489437f9f156c2c014dba78c0ff6",
+    "result_boot_sha256": "823fb42f1cca9b482c2820c8f96241facb123fd73582218c90558ec6b3146fac",
+    "negative_verifier_tests_pass": 2
+  },
+  "boot_tested": false
+}

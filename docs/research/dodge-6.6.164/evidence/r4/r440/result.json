@@ -1,0 +1,307 @@
+{
+  "rom": {
+    "dtbo.img": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+    "vendor_boot.img": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed"
+  },
+  "aop_sha256": "1742966b31d510a5a8547e3197b9895fbc69f31326f437e0dc5c66fc4d8f0fb5",
+  "smpg3_children": [
+    "ldob1",
+    "ldob4",
+    "ldob10",
+    "ldob12",
+    "ldob15",
+    "ldof3",
+    "ldok6",
+    "ldom5",
+    "ldom6",
+    "ldon6"
+  ],
+  "resources": 28,
+  "indexed_board": "2",
+  "counts": {
+    "ldob1": {
+      "ocp": [
+        "periph-1c1-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    },
+    "ldob10": {
+      "ocp": [
+        "periph-1ca-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldob12": {
+      "ocp": [
+        "periph-1cc-supply"
+      ],
+      "proxy": 1,
+      "other": 2,
+      "available": 2
+    },
+    "ldob15": {
+      "ocp": [
+        "periph-1cf-supply"
+      ],
+      "proxy": 0,
+      "other": 13,
+      "available": 5
+    },
+    "ldob4": {
+      "ocp": [
+        "periph-1c4-supply"
+      ],
+      "proxy": 0,
+      "other": 5,
+      "available": 3
+    },
+    "ldof3": {
+      "ocp": [
+        "periph-5c3-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    },
+    "ldok1": {
+      "ocp": [
+        "periph-ac1-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok2": {
+      "ocp": [
+        "periph-ac2-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok3": {
+      "ocp": [
+        "periph-ac3-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok4": {
+      "ocp": [
+        "periph-ac4-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok5": {
+      "ocp": [
+        "periph-ac5-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok6": {
+      "ocp": [
+        "periph-ac6-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldok7": {
+      "ocp": [
+        "periph-ac7-supply"
+      ],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldom1": {
+      "ocp": [
+        "periph-c40-supply"
+      ],
+      "proxy": 0,
+      "other": 4,
+      "available": 4
+    },
+    "ldom2": {
+      "ocp": [
+        "periph-c41-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    },
+    "ldom3": {
+      "ocp": [
+        "periph-c42-supply"
+      ],
+      "proxy": 0,
+      "other": 4,
+      "available": 4
+    },
+    "ldom4": {
+      "ocp": [
+        "periph-c43-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    },
+    "ldom5": {
+      "ocp": [
+        "periph-c44-supply"
+      ],
+      "proxy": 0,
+      "other": 14,
+      "available": 14
+    },
+    "ldom6": {
+      "ocp": [
+        "periph-c45-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    },
+    "ldom7": {
+      "ocp": [
+        "periph-c46-supply"
+      ],
+      "proxy": 0,
+      "other": 8,
+      "available": 8
+    },
+    "ldon1": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon2": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon3": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon4": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon5": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon6": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "ldon7": {
+      "ocp": [],
+      "proxy": 0,
+      "other": 0,
+      "available": 0
+    },
+    "smpg3": {
+      "ocp": [
+        "periph-6a1-supply"
+      ],
+      "proxy": 0,
+      "other": 2,
+      "available": 2
+    }
+  },
+  "radio": {
+    "smpg3": [
+      [
+        "bt_peach",
+        "qcom,bt-vdd-rfa1p8-supply",
+        true
+      ],
+      [
+        "qcom,cnss-peach@b0000000",
+        "vdd-wlan-rfa1-supply",
+        true
+      ]
+    ],
+    "ldof3": [
+      [
+        "bt_peach",
+        "qcom,bt-vdd18-aon-supply",
+        true
+      ],
+      [
+        "qcom,cnss-peach@b0000000",
+        "vdd-wlan-io-supply",
+        true
+      ]
+    ]
+  },
+  "links": {
+    "0": "0c4ed98ea396c2bf9239f53d61eeddf3a8bf9730a37bbe76ef80e151f44bfa0d",
+    "1": "555a6b03dd5bab0227adf4f456fdca72b164616bff4a56c36784957deb57c6d4",
+    "2": "0c4ed98ea396c2bf9239f53d61eeddf3a8bf9730a37bbe76ef80e151f44bfa0d",
+    "3": "0c4ed98ea396c2bf9239f53d61eeddf3a8bf9730a37bbe76ef80e151f44bfa0d",
+    "4": "555a6b03dd5bab0227adf4f456fdca72b164616bff4a56c36784957deb57c6d4",
+    "5": "0c4ed98ea396c2bf9239f53d61eeddf3a8bf9730a37bbe76ef80e151f44bfa0d",
+    "older": "0c4ed98ea396c2bf9239f53d61eeddf3a8bf9730a37bbe76ef80e151f44bfa0d"
+  },
+  "count_deltas": {
+    "0": {},
+    "1": {
+      "ldom7": {
+        "ocp": [
+          "periph-c46-supply"
+        ],
+        "proxy": 0,
+        "other": 9,
+        "available": 9
+      }
+    },
+    "2": {},
+    "3": {},
+    "4": {
+      "ldom7": {
+        "ocp": [
+          "periph-c46-supply"
+        ],
+        "proxy": 0,
+        "other": 9,
+        "available": 9
+      }
+    },
+    "5": {},
+    "older": {}
+  },
+  "extra": {
+    "1": [
+      "ldom7",
+      "qcom,ois@1",
+      "cam_vaf-supply"
+    ],
+    "4": [
+      "ldom7",
+      "qcom,ois@1",
+      "cam_vaf-supply"
+    ]
+  }
+}
