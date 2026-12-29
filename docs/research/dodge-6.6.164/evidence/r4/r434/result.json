@@ -1,0 +1,136 @@
+{
+  "date_utc": "2026-12-29",
+  "r2_base": "0eef6ed6c770f01f545e45fadbfa1ef92461e56d",
+  "phone": {
+    "utc": [
+      "19:57:20",
+      "19:57:21",
+      "20:04:50"
+    ],
+    "slot_suffix": "_b",
+    "hal": {
+      "current": 1,
+      "active": 1,
+      "count": 2,
+      "merge": 0,
+      "bootable": [
+        false,
+        true
+      ],
+      "successful": [
+        true,
+        true
+      ]
+    },
+    "kernel": 357,
+    "notes_match_r428": true,
+    "parts": {
+      "recovery_a": {
+        "ref": "fox_R12_0_2",
+        "bytes": 104857600,
+        "sha256": "259f43e16d76c522aec2625f014c41e1b9729561e1fa208c6fbecd986ab4364e",
+        "kernel": 0,
+        "ramdisk": 64799651
+      },
+      "recovery_b": {
+        "ref": "stock37_recovery",
+        "bytes": 104857600,
+        "sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+        "kernel": 0,
+        "ramdisk": 20581596
+      },
+      "boot_b": {
+        "ref": "boot357",
+        "bytes": 100663296,
+        "sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+        "kernel": 44763648,
+        "ramdisk": 0
+      },
+      "init_boot_b": {
+        "ref": "stock37_init_boot",
+        "bytes": 8388608,
+        "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+        "kernel": 0,
+        "ramdisk": 2756962
+      }
+    },
+    "config": {
+      "KSU": true,
+      "KPM_y": false,
+      "HZ": 250,
+      "ZRAM": true,
+      "ZSMALLOC": true,
+      "ZRAM_WRITEBACK": false
+    },
+    "bakasu": {
+      "code": 35354,
+      "apk_matches_r428": true,
+      "both_ksud_match_r428": true,
+      "kernelsu_in_proc_modules": false
+    },
+    "markers_present": {
+      "module": false,
+      "update": false,
+      "data_dir": false,
+      "common_status": false
+    }
+  },
+  "patchnest": {
+    "repo": "Caelvorun/patchnest",
+    "head": "422645e7b262eebe5de2b51b884bf91baf658408",
+    "jobs": [
+      {
+        "run": 45211852623,
+        "job": 137822831533,
+        "completed_utc": "2026-11-23T16:03:45Z",
+        "result": "success",
+        "upload": "success",
+        "artifact_query_total": 0
+      },
+      {
+        "run": 45212493276,
+        "job": 137825422090,
+        "completed_utc": "2026-11-23T16:07:37Z",
+        "result": "success",
+        "upload": "success",
+        "artifact_query_total": 0
+      },
+      {
+        "run": 45215143774,
+        "job": 137834732847,
+        "completed_utc": "2026-11-23T16:21:19Z",
+        "result": "failure",
+        "upload": "skipped",
+        "artifact_query_total": 0
+      }
+    ],
+    "same_workflow_in_three_revisions": true,
+    "retention_days": 14,
+    "all_listed_artifacts": 0,
+    "module_release": {
+      "repo": "Caelvorun/patchnest-module",
+      "tag": "v0.4.1-rc2",
+      "digest": "sha256:5b7b9ce62ad2e4f66b9bf8d2692cc6f4362f22015d46a7ad9b8845e67d734fe8",
+      "size": 1917799,
+      "matches_r427_and_main_update_json": true
+    },
+    "main_release": "0.13.5-2",
+    "main_release_assets": [
+      "kpatch-android"
+    ],
+    "native_pr16_head": "787252b1457a4ddca9978a1f906ab52d3abac6cf",
+    "native_pr16_merged": false,
+    "validation_pr11_head": "9d5233bc949534a4a843036f03180966293262c5",
+    "validation_pr11_merged": false,
+    "bakasu_main": "177b01445693d697d8d0bfb03b9a07debbdd9053"
+  },
+  "external": {
+    "usb_fastboot_tested": false,
+    "recovery_entered": false,
+    "full_357_in_checked_archives_confirmed": false,
+    "boot357_copied_this_stage": false
+  },
+  "device_writes": false,
+  "patchnest_run": false,
+  "new_build": false
+}

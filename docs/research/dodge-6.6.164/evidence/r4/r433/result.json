@@ -1,0 +1,297 @@
+{
+  "date_utc": "2026-12-29",
+  "r2_base": "0eef6ed6c770f01f545e45fadbfa1ef92461e56d",
+  "reference": "Dodge #357 on crDroid #37",
+  "slot": "_b",
+  "dtb_index": 2,
+  "dtbo_index": 2,
+  "smem": {
+    "observed_utc": "19:56:50",
+    "mount_flags": [
+      "ro",
+      "nosuid",
+      "nodev",
+      "noexec",
+      "relatime"
+    ],
+    "unshared": true,
+    "mounts": 1,
+    "single_file": "qcom_socinfo/pmic_model_array",
+    "unmounted": true,
+    "postcheck_parent_and_init": true,
+    "second_check_utc": "19:57:20",
+    "rows": [
+      "unknown (74)",
+      "unknown (73)",
+      "unknown (70)",
+      "unknown (70)",
+      "unknown (70)",
+      "unknown (86)",
+      "unknown (70)",
+      "unknown (69)",
+      "unknown (72)",
+      "PM8010 1.3"
+    ],
+    "model_codes": [
+      74,
+      73,
+      70,
+      70,
+      70,
+      86,
+      70,
+      69,
+      72,
+      65
+    ],
+    "decoded": [
+      "PMK8550",
+      "PM8550",
+      "PM8550VE",
+      "PM8550VE",
+      "PM8550VE",
+      "PM8750B",
+      "PM8550VE",
+      "PM8550VS",
+      "PMR735D",
+      "PM8010"
+    ]
+  },
+  "spmi": [
+    {
+      "bus": 0,
+      "sid": 0,
+      "node": "qcom,pmk8550@0",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 1,
+      "node": "qcom,pm8550@1",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 3,
+      "node": "qcom,pm8550ve@3",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 4,
+      "node": "qcom,pmd802x@4",
+      "driver": null
+    },
+    {
+      "bus": 0,
+      "sid": 5,
+      "node": "qcom,pm8550ve@5",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 6,
+      "node": "qcom,pm8550ve@6",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 7,
+      "node": "qcom,pmih010x@7",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 8,
+      "node": "qcom,pm8550ve@8",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 9,
+      "node": "qcom,pm8550vs@9",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 10,
+      "node": "qcom,pmr735d@a",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 12,
+      "node": "qcom,pm8010@c",
+      "driver": "pmic-spmi"
+    },
+    {
+      "bus": 0,
+      "sid": 13,
+      "node": "qcom,pm8010@d",
+      "driver": null
+    },
+    {
+      "bus": 1,
+      "sid": 7,
+      "node": "qcom,pmih010x-debug@7",
+      "driver": "pmic-spmi"
+    }
+  ],
+  "thermal": {
+    "registered": [
+      "pm8010m_tz",
+      "pmr735d_tz",
+      "pmih010x_tz",
+      "pm8550ve_f_tz"
+    ],
+    "not_seen": [
+      "pm8010n_tz",
+      "pmd802x_tz"
+    ]
+  },
+  "supply": {
+    "ldom_bound": 7,
+    "ldon_bound": 0,
+    "ldom_registered": 7,
+    "ldon_registered": 0,
+    "sid_5": [
+      "pm_v8f_l1",
+      "pm_v8f_s5"
+    ]
+  },
+  "active_status_5": {
+    "pm8550ve": "ok",
+    "pm8550vs": "disabled"
+  },
+  "early_log": {
+    "kernel_banner_matches": true,
+    "log_age_after_boot_s": 33,
+    "lines": 11978,
+    "range_s": [
+      0,
+      33.756684
+    ],
+    "type_register": "0x104",
+    "status": "0x3",
+    "probe_rc": -5,
+    "sid_error_s": [
+      [
+        13,
+        0.625278
+      ],
+      [
+        4,
+        0.626876
+      ]
+    ],
+    "warn_cpu_pid_lines": 2,
+    "warning_case_insensitive_lines": 6,
+    "ldons_without_address": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ldok6_ppid": "0xAC6",
+    "mode": 7,
+    "before_kernel_lines": 3,
+    "runtime_lines": 24
+  },
+  "irq_observations_utc": [
+    [
+      "19:57:20–21",
+      43386,
+      0
+    ],
+    [
+      "19:58:20–23",
+      43487,
+      0
+    ],
+    [
+      "19:59:21–22",
+      43592,
+      0
+    ],
+    [
+      "20:02:07–08",
+      43884,
+      0
+    ]
+  ],
+  "source": {
+    "linux": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+    "socinfo_sha256": "c0cb3d3798776b3a6e59a6c392aa760b9ac1f50042223c16523dc9d9f0f2eb3d",
+    "rom_tree": "d77b6851f0db0d2dcf8cae500489316353ee51d6",
+    "rom_kernel": "8dc24ab4282d7da986aa0f1f0759464ef4cfd52b"
+  },
+  "matched_firmware": [
+    "xbl_b",
+    "xbl_config_b",
+    "aop_b",
+    "aop_config_b",
+    "vendor_boot_b",
+    "dtbo_b"
+  ],
+  "offline": {
+    "all_six_same_active_map": true,
+    "ascending_sid": {
+      "omitted_sids": [
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "tested": 66
+    },
+    "assumed": {
+      "PMD802X": "PMD8028",
+      "PMIH010X": "PM8750B"
+    },
+    "overlays": 6,
+    "smem_counts": {
+      "PM8010": 1,
+      "PM8550": 1,
+      "PM8550VE": 4,
+      "PM8550VS": 1,
+      "PM8750B": 1,
+      "PMK8550": 1,
+      "PMR735D": 1
+    },
+    "status_default_okay": {
+      "disabled": 5,
+      "ok": 5,
+      "okay": 7
+    },
+    "unbound": [
+      4,
+      13
+    ],
+    "unbound_is_candidate": true,
+    "unordered": {
+      "omitted_sids": [
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "tested": 66
+    },
+    "xbl_ve_count": 3
+  },
+  "live_log_checked_before_any_bootloader_access": true,
+  "bootloader_log_opened": false,
+  "xbl_bus_value": null,
+  "alarm_samples_note": "Times bracket complete commands, approximate. Columns UTC, regulator-alarm, regulator-ocp."
+}
