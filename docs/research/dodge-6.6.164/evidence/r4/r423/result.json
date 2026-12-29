@@ -1,0 +1,137 @@
+{
+  "run": 52486260048,
+  "build": 357,
+  "commit": "4d876c3e53c6e8460bc555b43a7e39a39cb71753",
+  "date": "2026-12-29",
+  "status": "IMAGE_357_PRESENT_356_RUNNING_STALE_AVB_DESCRIPTOR",
+  "preflight_checks": 30,
+  "linked_checks": 60,
+  "checked_ak3_files": {
+    "META-INF/com/google/android/update-binary": "388a0ba661d794695735fe00960cc188c8ae4df682aab0c4b5078a9217a1a618",
+    "tools/ak3-core.sh": "0d79197b1ae313bfdb2a60f43ab0865653edec7a81823638a7e8bf430fb6d8d5",
+    "anykernel.sh": "7f1c6fccfa86916edf1045d77b3549a17da131c4889421fbd599d44ab9cdfbf2",
+    "Image": "ce9b84a562ae3a9e4b92d188eb3ccef77acfdd94ceb8ab9c33f1c205d0693f90",
+    "Image.sha256": "f01bd89201f39beffddd7a8b7f7e64ec8025807cfc79d00ad3e1c5c820229a18"
+  },
+  "zip_sha256": "ced268f49d244556251eb6eed34fb35960c19efab50c3dbc0923c5bd89aa46e4",
+  "prepared_entries": 83412,
+  "delta_prepared_vs_356": [
+    "drivers/interconnect/debugfs-client.c"
+  ],
+  "config_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "symvers_sha256": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135",
+  "exports": 17555,
+  "btf_sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+  "dynamic": {
+    "autofdo": "1092b628660d0cd8e07be46d474e6a9e0fd7bc16",
+    "bakasu": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+    "baseband_guard": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+    "nomount": "76dd549067e6b17eab588fd16cb88984cbe1f517",
+    "susfs": "94986ea8c162e4ca55ca4be5f4853446cf66e257",
+    "vpnhide": "6022782536db4febb159e57a4efa957c1a3512ee"
+  },
+  "boot": {
+    "size": 100663296,
+    "sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+    "image_bytes": 44763648,
+    "image_offset": 4096,
+    "same_bytes_outside_image_as_356": true,
+    "old_boot_sha256": "93792196dd016f0c4a2460a11e92a6848215975418c5d8a21e7e80f900c32a17",
+    "image_sha256": "ce9b84a562ae3a9e4b92d188eb3ccef77acfdd94ceb8ab9c33f1c205d0693f90",
+    "child_vbmeta_sha256": "05b9a52260899f55a89f5241d108a33fc85084574daace5ee46ca623138d7e63",
+    "child_vbmeta_offset": 44769280,
+    "child_vbmeta_bytes": 2368,
+    "avb_covered_bytes": 44769280,
+    "boot_descriptor_from_356": "7e08634cbfb5b5db093faccfe17a9e4e4932c1ceb2ff6e1d75f24e0c870490cc",
+    "calculated_357": "f4b108bcd7973504e7481134c18ce04f646eb5a7235fce3d9c0b8238e2086ee7",
+    "avbtool_verify_image_exit_356": 0,
+    "avbtool_verify_image_exit_357": 1,
+    "internal_vbmeta_signature_valid": true,
+    "matches_descriptor": false,
+    "top_level_vbmeta_flags": 3
+  },
+  "user_reported_install": true,
+  "reboot_observed_since_356": false,
+  "interventions_by_investigator": [],
+  "artifacts": [
+    {
+      "id": 18132155591,
+      "digest": "sha256:d12063a231def87ccea85371a01609738b15f031e57c906057d14df588fe4658",
+      "name": "AnyKernel3_ReSukiSU_35354_6.6.164_palaziks_AOSP-ShiftPorts.zip"
+    },
+    {
+      "id": 18132155586,
+      "digest": "sha256:55cd03d7df0aa6c7973faaee5dd836e706cb14307ce71194cdcd6e04cfe00b86",
+      "name": "dependency-versions-52486260048"
+    },
+    {
+      "id": 18131811086,
+      "digest": "sha256:094a518f76b8de02777bc73be34bd2f803a3885ded1ff31ca6732e2adb1ad3ca",
+      "name": "dodge-6.6.164-diagnostics-52486260048"
+    }
+  ],
+  "identity": {
+    "notes_offset": 29288300,
+    "notes_bytes": 84,
+    "notes_sha256": "b6cb889d527f5242ea98614560b9bcc90760ce1c51502ff2d562bfe3af1c037c",
+    "gnu_build_id": "7e35a344fc34e6f524a055332b77b59e04ced0ba",
+    "same_btf_and_config_as_356": true
+  },
+  "reads": {
+    "utc": [
+      "09:39:25",
+      "09:40:03–09:40:04",
+      "09:41:21",
+      "09:41:45",
+      "09:42:02",
+      "09:46:57–09:46:58"
+    ],
+    "status": "read_only",
+    "current_slot": "B",
+    "active_slot": "B",
+    "bootable_b": true,
+    "successful_b_before_357_reboot": true,
+    "bootable_a": false,
+    "merge": 0,
+    "ota_state_empty": true,
+    "snapshot_dir_empty": true,
+    "charge_percent": 70,
+    "selinux": "Enforcing",
+    "running_matches_356_notes": true,
+    "boot_b_matches_full_reconstruction": true,
+    "init_boot_b_matches_clean_37": true,
+    "other_partitions_match_37": [
+      "vendor_boot_b",
+      "dtbo_b",
+      "vbmeta_b",
+      "recovery_b"
+    ],
+    "apk_35354_matches_356_baseline": true,
+    "both_ksud_match_356_baseline": true,
+    "external_kernelsu_seen": false,
+    "modules_update_entries": 0,
+    "android_reported": "locked/green",
+    "bootconfig_reported": "orange",
+    "alarm_irq225_sums": [
+      9755,
+      9816,
+      10576
+    ],
+    "ocp_irq223_sum_last": 0,
+    "alive_alarm_sample": "pmr_nalojr_l6, PPID 0xAC6, mode 7",
+    "spmi_unbound": [
+      "0-0d",
+      "0-04"
+    ],
+    "spmi_bound": [
+      "0-00",
+      "0-0a",
+      "0-0c"
+    ]
+  },
+  "limitations": [
+    "No live test of booting #357 in this observation window",
+    "AVB verification targets the embedded public key and hash descriptor, not OEM trust",
+    "No KPM experiment or new CI run"
+  ]
+}
