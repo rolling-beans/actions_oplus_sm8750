@@ -1,0 +1,119 @@
+{
+  "run": 52622580955,
+  "number": 358,
+  "attempt": 1,
+  "head_branch": "master",
+  "head_sha": "48673e662fceeb4dc0f1b884fe3bd8f53023efe9",
+  "before_master": "4d876c3e53c6e8460bc555b43a7e39a39cb71753",
+  "r2_before": "3627b04e32d8ccce7bdcad39ecc0c6c91006d800",
+  "created_at": "2026-12-29T21:58:11Z",
+  "updated_at": "2026-12-29T22:34:39Z",
+  "conclusion": "success",
+  "release": "skipped",
+  "phone_access": false,
+  "artifacts": [
+    {
+      "id": 18190540647,
+      "name": "dodge-6.6.164-diagnostics-52622580955",
+      "size_in_bytes": 16524480,
+      "digest": "sha256:7d67900589f1f869e24f108f279626853707d698f08761bec6d7b1209ce0c91e",
+      "expired": false,
+      "expires_at": "2027-01-12T22:34:15Z"
+    },
+    {
+      "id": 18190241067,
+      "name": "dependency-versions-52622580955",
+      "size_in_bytes": 11327,
+      "digest": "sha256:b56f7785fa48ec10403260f3f46a218c7a9d786c6b0f42cb79bc49d52333ac74",
+      "expired": false,
+      "expires_at": "2027-01-28T22:34:30Z"
+    },
+    {
+      "id": 18188534019,
+      "name": "AnyKernel3_ReSukiSU_35354_6.6.164_palaziks_AOSP-ShiftPorts.zip",
+      "size_in_bytes": 21771849,
+      "digest": "sha256:395881c473fd0338c473c349287da68217613665f64169c9f13978d1f556aae4",
+      "expired": false,
+      "expires_at": "2027-03-29T21:58:14Z"
+    }
+  ],
+  "review": {
+    "workflow_commit": "48673e662fceeb4dc0f1b884fe3bd8f53023efe9",
+    "package": "AnyKernel3_ReSukiSU_35354_6.6.164_palaziks_AOSP-ShiftPorts.zip",
+    "package_sha256": "e94288c4057c0317c3c8adbac48ce8f8d6b178864a62d46622ec53ddd143484a",
+    "package_bytes": 21838137,
+    "image_sha256": "bbb73ed955ddeb88a7643e2f32a66a8080373fefd730d48b1c433b55996cde19",
+    "image_bytes": 44763648,
+    "arm64_size": 46268416,
+    "config_sha256": "ab0489527afa06f6dd6bd61351465f8e50c382f34dbc09465fc6fe0cb1767766",
+    "config_delta": {
+      "CONFIG_BBG_BLOCK_RECOVERY": [
+        "y",
+        "n"
+      ]
+    },
+    "symvers_sha256": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135",
+    "exports": 17555,
+    "btf_sha256": "867bf0b5ea137ed48555645b0cb7ec15f03da2d55b7f6e399d172726a50fac42",
+    "btf_byte_equal": false,
+    "preflight_passed": 30,
+    "linked_passed": 60,
+    "kmi": {
+      "dlkm": [
+        593,
+        0,
+        0,
+        11
+      ],
+      "vendor_boot": [
+        399,
+        0,
+        0,
+        0
+      ],
+      "without_rom_pair": [
+        591,
+        0,
+        0,
+        0
+      ]
+    },
+    "dynamic": {
+      "autofdo": "1092b628660d0cd8e07be46d474e6a9e0fd7bc16",
+      "bakasu": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+      "baseband_guard": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "nomount": "06869b2f047f14453ebe039e548ebba213f5b8eb",
+      "susfs": "771732512ec0464fae2fabd325daa681e165ba4a",
+      "vpnhide": "6022782536db4febb159e57a4efa957c1a3512ee"
+    },
+    "dynamic_delta": [
+      "nomount",
+      "susfs"
+    ],
+    "bakasu": 35354,
+    "nomount": "24 (902)",
+    "installer": "fcb882bee47bba5efd4076f8d5c2a00609c533fd",
+    "susfs_version": "v2.4.0",
+    "susfs_patch_equal": true,
+    "package_delta": [
+      "Image",
+      "Image.sha256"
+    ],
+    "prepared_delta": [
+      "NoMount/kernel/src/Makefile",
+      "NoMount/kernel/src/nomount.c",
+      "NoMount/kernel/src/nomount.h",
+      "arch/arm64/configs/gki_defconfig"
+    ],
+    "boot_tested": false
+  },
+  "btf": {
+    "records": 164557,
+    "moved": 16677,
+    "edges": 349091,
+    "edge_mismatches": 0,
+    "refinement_rounds": 23,
+    "normalized_initstub_names": 1,
+    "raw_byte_equal": false
+  }
+}
