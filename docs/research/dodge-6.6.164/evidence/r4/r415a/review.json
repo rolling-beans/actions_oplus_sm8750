@@ -1,0 +1,143 @@
+{
+  "base": "6c31eb32f153a6e1325da498ba4e28b7fbbe2834",
+  "date": "2026-12-29",
+  "kernel_run": 354,
+  "old_trace_sha256": "d1864bc1719b0a97d863d62350b0d1a482aa3725d7a2d62a22f28ef9784166d2",
+  "new_trace": false,
+  "rom_reference": "8dc24ab4282d7da986aa0f1f0759464ef4cfd52b",
+  "vendor_module": {
+    "file": "sched-walt.ko",
+    "size": 944840,
+    "sha256": "1fceca43f124c129b7616cfc87f826e39f1f1cda90938afd375c5fa432de9e4d",
+    "build_id_matches_live_second_boot": "7a1c154b252daf70e754f6657898bf43f4352c46",
+    "full_source_equivalence_proven": false,
+    "elf_functions_pre_relocation": {
+      "waltgov_update_freq": {
+        "length": 1144,
+        "sha256": "2655856547adb0125311eed9275a21cc6bd6d610c1bd09894b15b69f7c1e41e7"
+      },
+      "waltgov_next_freq_shared": {
+        "length": 2996,
+        "sha256": "a3d979002b88c7a0ed352703688ce2638554d3957d146b309d87d9ce00700090"
+      }
+    },
+    "next_freq_shared_relative_offsets_decimal": {
+      "NWD_32_and_select_cpu": [
+        772,
+        792
+      ],
+      "PL_2_and_select_cpu": [
+        988,
+        1008
+      ],
+      "static_key": "sched_uclamp_used",
+      "static_branch": 900,
+      "load_rq_limits": [
+        916,
+        920
+      ],
+      "keep_prior_max": 956,
+      "conditional_uclamp_marker": [
+        2460,
+        2504
+      ],
+      "read_reason_before_trace": 2708,
+      "per_cpu_reason_reset": 2792
+    },
+    "runtime_static_key_observed_in_bad_window": false
+  },
+  "diagnostics_zip_sha256": "06affd4aaeab3378a529770be72e36d7e98e4b92b5c7ab2583a5a6378a217c81",
+  "btf_sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+  "layout": {
+    "rq_size": 3840,
+    "uclamp_rq_size": 168,
+    "rq_uclamp_value_bytes_min_max": [
+      128,
+      296
+    ],
+    "module_load_offsets": [
+      128,
+      296
+    ]
+  },
+  "ack": "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+  "scheduler_files": {
+    "kernel/sched/sched.h": {
+      "prepared_sha256": "42d7e336d846c8befeaa079275dd94418964d53a7857fd28ff7f3521f1451bd7",
+      "ack_sha256": "0a0d24a18034cb65e9e9ef81c28d4422328c07a69378cea2cd0c778bd0efeffd",
+      "slice_start": "unsigned long uclamp_rq_util_with(",
+      "slice_end_exclusive": "static inline bool uclamp_rq_is_capped",
+      "common_slice_sha256": "281e4e9a24018109d406307991b46c3f2c1289ffe49f18051c149266eab50d00"
+    },
+    "kernel/sched/core.c": {
+      "prepared_sha256": "5cf3d110b79f80ea6e308ff6886a5cd613e8b1162ea7a52136efcb2549f63083",
+      "ack_sha256": "bf50cec8ee35bd91f6bfd6fb7fcd419806bb584191962c3c08ccce91c34d63ea",
+      "slice_start": "static inline unsigned int uclamp_none(",
+      "slice_end_exclusive": "static inline void uclamp_rq_inc(",
+      "common_slice_sha256": "ac85c3fad31de154695d6d1f22d630e3f8da4843804de3eaea291eb91f4b557b"
+    }
+  },
+  "policy6": {
+    "decisions": 1598,
+    "known_reason_counts": [
+      [
+        0,
+        818
+      ],
+      [
+        2,
+        350
+      ],
+      [
+        65536,
+        344
+      ],
+      [
+        256,
+        36
+      ],
+      [
+        262146,
+        18
+      ]
+    ],
+    "known_without_NWD_bit": 1566,
+    "unknown_count": 32,
+    "NWD_bit_count_lower_upper": [
+      0,
+      32
+    ],
+    "UCLAMP_reason_count": 0,
+    "uclamp_input_bit_count": 0,
+    "callback_flag_256_count": 963,
+    "per_rq_min_at_fault": null,
+    "per_cpu_order_known": false,
+    "hypothesis": "rq minimum clamp, contributor not identified"
+  },
+  "second_boot_only": {
+    "utc": [
+      "04:06:43",
+      "04:06:44"
+    ],
+    "uptime_s": [
+      1447.89,
+      1448.09
+    ],
+    "policy6_transitions": 6020,
+    "read_cgroups": [
+      "top-app",
+      "foreground",
+      "background",
+      "system",
+      "system-background",
+      "rt"
+    ],
+    "uniform_cpu_uclamp_min_max": [
+      "0.00",
+      "max"
+    ],
+    "dedicated_uclamp_tracepoint_seen": false,
+    "sched_debug_interfaces_seen": false,
+    "new_writes_to_phone": false
+  }
+}
