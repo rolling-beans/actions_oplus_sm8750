@@ -1,0 +1,235 @@
+{
+  "stage": "R4.14",
+  "date": "2026-12-29",
+  "source_revision": "bdab2148fc2e53716437bd68d3270214bd627eae",
+  "previous": "../r413/direct.json",
+  "operation": "owner normal boot to B; no flash, no slot change by investigator",
+  "status": "BOOT_CONFIRMED_WALT_REVIEW_REQUIRED",
+  "reads_utc": [
+    [
+      "03:37:32",
+      "03:37:35"
+    ],
+    [
+      "03:37:51",
+      "03:38:09"
+    ],
+    [
+      "03:38:13",
+      "03:38:14"
+    ],
+    [
+      "03:38:35",
+      "03:38:39"
+    ],
+    [
+      "03:38:52",
+      "03:38:54"
+    ],
+    [
+      "03:39:31",
+      "03:39:33"
+    ],
+    [
+      "03:40:36",
+      "03:40:39"
+    ],
+    [
+      "03:40:52",
+      "03:40:52"
+    ]
+  ],
+  "observed_uptime_s": [
+    258.61,
+    458.3
+  ],
+  "owner_reports_unlocked": true,
+  "rom": "crDroid v13.2-20261222 #37",
+  "boot_completed": true,
+  "vendor_all_modules_ready": true,
+  "selinux": "Enforcing",
+  "slots": {
+    "current": "b",
+    "active": "b",
+    "a_bootable": false,
+    "a_successful": true,
+    "b_bootable": true,
+    "b_successful": true,
+    "merge": 0,
+    "snapshot_entries": 0,
+    "ota_state_bytes": 0
+  },
+  "sim": {
+    "loaded": 2,
+    "service_state_voice": [
+      0,
+      0
+    ],
+    "service_state_data": [
+      0,
+      0
+    ],
+    "calls_tested": false
+  },
+  "identity": {
+    "build": 354,
+    "uname": "6.6.164-palaziks-ShiftPorts",
+    "gnu_build_id": "748ea58302e4121cfa20dd9c74b8b97398293813",
+    "notes_sha256": "5270a36ed3090572bc1b6eaf439eb35a521b8f22e777c0acdb97857a50358cde",
+    "btf_sha256": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+    "uncompressed_config_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "all_match": true
+  },
+  "config": [
+    "# CONFIG_HZ_100 is not set",
+    "CONFIG_HZ_250=y",
+    "# CONFIG_HZ_300 is not set",
+    "# CONFIG_HZ_1000 is not set",
+    "CONFIG_HZ=250",
+    "CONFIG_SWAP=y",
+    "CONFIG_ZSMALLOC=y",
+    "# CONFIG_ZSMALLOC_STAT is not set",
+    "CONFIG_ZSMALLOC_CHAIN_SIZE=8",
+    "CONFIG_ZRAM=y",
+    "CONFIG_ZRAM_DEF_COMP_LZORLE=y",
+    "# CONFIG_ZRAM_DEF_COMP_ZSTD is not set",
+    "# CONFIG_ZRAM_DEF_COMP_LZ4 is not set",
+    "# CONFIG_ZRAM_DEF_COMP_LZO is not set",
+    "# CONFIG_ZRAM_DEF_COMP_LZ4HC is not set",
+    "# CONFIG_ZRAM_DEF_COMP_842 is not set",
+    "CONFIG_ZRAM_DEF_COMP=\"lzo-rle\"",
+    "# CONFIG_ZRAM_WRITEBACK is not set",
+    "# CONFIG_ZRAM_TRACK_ENTRY_ACTIME is not set",
+    "# CONFIG_ZRAM_MEMORY_TRACKING is not set",
+    "CONFIG_ZRAM_MULTI_COMP=y",
+    "CONFIG_KSU=y",
+    "CONFIG_CRYPTO_LZ4=y",
+    "CONFIG_CRYPTO_LZ4K=y",
+    "CONFIG_CRYPTO_LZ4KD=y",
+    "CONFIG_CRYPTO_LZ4HC=y"
+  ],
+  "root": {
+    "uid": 0,
+    "mode": "Built-in",
+    "version": 35337,
+    "revision_prefix": "07ca95c7",
+    "manager_version_code": 35354,
+    "ksud_sha256_matches_prior": true,
+    "second_kernelsu_lkm_seen": false
+  },
+  "modules": {
+    "proc_modules_count": 570,
+    "not_listed": [
+      "zram",
+      "zsmalloc",
+      "kernelsu",
+      "nomount",
+      "vpnhide_kmod"
+    ],
+    "nomount_log_loaded": true,
+    "vpnhide_ctrl_log_in_tree": true,
+    "external_autoload_files_present": true,
+    "enabled_sh_rc": 71,
+    "skipped_sh_rc": 28,
+    "pending_sh_rc": 0,
+    "protector_service_matches_previously_pending": true,
+    "protector_version_code": 152,
+    "protector_markers_seen": false,
+    "full_functionality_tested": false
+  },
+  "kernel_log": {
+    "starts_at_s": 0,
+    "pstore_entries": 0,
+    "matched_unknown_symbol_or_bad_version_or_duplicate_export_or_module_verification_failure": false,
+    "matched_cpu_warnings": {
+      "debugfs_create_str": 2,
+      "pmic_arb_wait_for_done": 2
+    },
+    "spmi_probe_failures": [
+      {
+        "endpoint": "0-0d",
+        "err": -5
+      },
+      {
+        "endpoint": "0-04",
+        "err": -5
+      }
+    ],
+    "cpu_cause_established": false
+  },
+  "zram": {
+    "cmdline_token": "module_blacklist=zram,zsmalloc",
+    "device_added_s": 0.355742,
+    "zsmalloc_blacklist_hits_s": [
+      1.282155,
+      1.284858
+    ],
+    "zram_load_failed_s": 1.282178,
+    "stock_pair_live": false,
+    "builtin_provider_confirmed": true,
+    "capacity_nonzero_s": 26.088669,
+    "capacity_sectors": 12582912,
+    "swap_added_s": 26.100962,
+    "swap_kib": 6291452,
+    "capacity_zero_s": 33.766204,
+    "interval_add_to_zero_s": 7.665242,
+    "exact_swapoff_s": null,
+    "early_compressor": null,
+    "early_pages_used": null,
+    "missing_attributes_enoent": [
+      "backing_dev",
+      "bd_stat",
+      "writeback",
+      "writeback_limit",
+      "writeback_limit_enable"
+    ],
+    "directory_readable": true,
+    "writeback_supported": false,
+    "proc_crypto_exact": [
+      "lz4",
+      "lz4hc",
+      "lz4k",
+      "lz4kd",
+      "lzo",
+      "lzo-rle",
+      "zstd"
+    ],
+    "comp_algorithm_after_reset": "lzo [lzo-rle] lz4 lz4hc 842 zstd",
+    "mm_stat_all_zero_after_reset": true,
+    "mmd_setup": "stopped",
+    "late_samples": [
+      {
+        "seconds": 300.02,
+        "swap_total_kib": 0,
+        "active_swaps": 0,
+        "disksize": 0,
+        "mem_available_kib": 15543204,
+        "psi_memory_avg10_some_full": [
+          0,
+          0
+        ]
+      },
+      {
+        "seconds": 458.3,
+        "swap_total_kib": 0,
+        "active_swaps": 0,
+        "disksize": 0,
+        "mem_available_kib": 15625892,
+        "psi_memory_avg10_some_full": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "temporary_walt_trace_owner_approved": true,
+    "changes_to_cpufreq": false,
+    "changes_to_swap": false,
+    "partition_writes": false,
+    "investigator_reboots": 0,
+    "second_trace_authorized": false,
+    "release_allowed": false,
+    "long_term_stability_confirmed": false
+  }
+}
