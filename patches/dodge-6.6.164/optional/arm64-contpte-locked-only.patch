@@ -1,0 +1,26 @@
+Subject: [EXPERIMENT] arm64 contpte locked only
+
+Independent variant for ACK 6.6.164. Not part of the R2 control.
+Related crDroid change: 07289a416554e04a5140acf8f7dab62ee5561cae
+
+--- a/arch/arm64/mm/contpte.c
++++ b/arch/arm64/mm/contpte.c
+@@ -161,6 +161,7 @@
+ 	 * feet.
+ 	 */
+ 
++	pte_t saturated = pte_mkyoung(pte_mkdirty(orig_pte));
+ 	pte_t pte;
+ 	int i;
+ 
+@@ -174,6 +175,10 @@
+ 
+ 		if (pte_young(pte))
+ 			orig_pte = pte_mkyoung(orig_pte);
++
++		/* Under PTL only. Compare the full result, including SW dirty. */
++		if (pte_val(orig_pte) == pte_val(saturated))
++			break;
+ 	}
+ 
+ 	return orig_pte;

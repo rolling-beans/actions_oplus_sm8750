@@ -1,0 +1,331 @@
+{
+  "scope": "Independent local checks outside Actions. No linked kernel, release or device test.",
+  "release_allowed": false,
+  "boot_tested": false,
+  "head_sha": "4d528600df59ed2dc48bdbdb7dad6a5679ab59af",
+  "source": {
+    "merge": {
+      "roots": {
+        "a": [
+          "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+          "cfe28057ba691d954572b5f04069103a73478c55"
+        ],
+        "b": [
+          "712c2cd5cdc1c35470b3142e46622c0a8decc7c4",
+          "75909b27513cc875807cf7e635f43a9cb1c2ca75"
+        ],
+        "p": [
+          "7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b",
+          "5c4f2472db5572125c25393e7c81bf70f87a6ec7"
+        ],
+        "s": [
+          "1f0e3cc3aee75024821db84aff395f82d9d77195",
+          "ea66ecbe79335542c64237035a1ee47c3d1cd27a"
+        ],
+        "j": [
+          "79b0613b1469034890f89c55eca1f22691874e5b",
+          "6f531ea8b30a025b4f22ccb2409ad6b52e005124"
+        ]
+      },
+      "resolutions": {
+        "kernel/sched/core.c": [
+          "100755",
+          "02638a08064da4f7274101ac8a42310a1cce4668"
+        ],
+        "include/trace/hooks/mm.h": [
+          "100755",
+          "6145aae5a33e990f0849739db9dfa8b8d80029a1"
+        ],
+        "drivers/net/ethernet/intel/ice/ice_txrx.c": [
+          "100644",
+          "0139c393980aa55459c9d2c010896173082e2600"
+        ],
+        "drivers/usb/gadget/composite.c": [
+          "100644",
+          "cadbd1a11922007ae75d401b2f0b320de86a153f"
+        ]
+      },
+      "lts_tree": "a71fed0f85f0424280e772e7dc16b45d32410d39",
+      "source_tree": "8f12f959881fee24561feb0be11efdb8a08f02ac",
+      "path_delta_sha256": "7b13c23f9a8181eb46f176057a088b9ba7bad6848220c6fc4d585bc2e8d0acab",
+      "changed_paths": 6960,
+      "lts_commit": "ef6ce124b0ee6caf62a6519939f4b69041ec357a",
+      "local_commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca",
+      "asb_delta": [
+        ":100644 100644 c8934103989147f2e36e76a119d1c404e04fe4f0 c02cc5f68bcc8ed1e10ef80dd1e8cf8f494fe892 M\tdrivers/usb/gadget/android_configfs_uevent.c",
+        ":100644 100644 cadbd1a11922007ae75d401b2f0b320de86a153f 4e8e9b283e8e3a260d022e04f7dde32be9b6b597 M\tdrivers/usb/gadget/composite.c",
+        ":100644 100644 fae4036b5b34c36ea22058ff033ba857ae460b91 212def36dd1cd63fb3ad98c7dfdb874c6da6b2c0 M\tdrivers/usb/gadget/function/android_f_accessory.c",
+        ":100644 100644 384ec3d02b48f1503206b164253e958acb93603c 666fe8733a2a820b21d165f2d9677aed596e4d09 M\tinclude/linux/usb/android_accessory.h"
+      ],
+      "fetched_from": {
+        "p": "https://github.com/palazik/android_kernel_common_oneplus_sm8750.git",
+        "abjs": "https://github.com/crdroidandroid/android_kernel_oneplus_sm8750.git"
+      },
+      "git": "git version 2.56.1",
+      "base_manifest": {
+        "entries": 82287,
+        "sha256_uncompressed": "8a4adfb9d64f368f21b204b606751565ad945bf2f4dea76db3c2ff13ca862164"
+      }
+    },
+    "base_files_gzip_sha256": "a0b4d344fb5e9f6883da74f3e89688e029d2ee5e9f64a9d3f6de98fe82dc92f9",
+    "fsck_exit": 0,
+    "mode_counts": {
+      "100644": 81250,
+      "100755": 974,
+      "120000": 63
+    }
+  },
+  "tests": {
+    "base_inputs_25": true,
+    "r22_manifest_checks": 19,
+    "historical_manifest_checks": 93,
+    "checks_of_previous_r2_manifest_on_82c92471": 15,
+    "full_local_pre_and_post_commit_runs": 2,
+    "per_run": {
+      "passed": 98,
+      "skipped": 0,
+      "failed": 0,
+      "fixture_comparisons": 5,
+      "bash_parse": 46,
+      "python_parse": 25
+    },
+    "full_source_optional_patch_suite_repeat": {
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "isolated_series": {
+    "scope": "Full base, locked 34 patches, LZ4K crypto source files and older port baselines only. No external setup or SUSFS in this comparison. Manifest captured before the two new library ports.",
+    "series_count": 34,
+    "series_phases": 9,
+    "entries": {
+      "entries": 82368,
+      "sha256_uncompressed": "d72b8596891b73db8046413fa788df565be54aa36d68643b498e824938ef92f3"
+    },
+    "added": 88,
+    "modified": 119,
+    "removed": 7,
+    "zram_zsmalloc_module_loader_source_delta": [],
+    "old_zstd_patch_offsets_each_pass": 49,
+    "old_zstd_patch_fuzz": 0
+  },
+  "independent_host_ports": {
+    "zstd-port.json": {
+      "status": "APPLIED_FOR_RESEARCH",
+      "host_tests_passed": true,
+      "source_callers": [],
+      "upstream_commit": "916e8e70b33317d469a41ee837e47317807815c8",
+      "binary_consumers_checked": false,
+      "baseline_manifest_sha256": "d6f72095bb610db34bb9700b03571100c764cf97c290d996a1ff5de83c7cb82e",
+      "candidate_manifest_sha256": "b3bc12e8a850c4cbf9d4df23cef7916c37f1ccb91314ccf973d49b2d5872b931",
+      "applied": true,
+      "changed_paths": [
+        "include/linux/zstd.h",
+        "include/linux/zstd_errors.h",
+        "include/linux/zstd_lib.h",
+        "lib/zstd/common/allocations.h",
+        "lib/zstd/common/bits.h",
+        "lib/zstd/common/bitstream.h",
+        "lib/zstd/common/bmi2.h",
+        "lib/zstd/common/compiler.h",
+        "lib/zstd/common/entropy_common.c",
+        "lib/zstd/common/fse_decompress.c",
+        "lib/zstd/common/portability_macros.h",
+        "lib/zstd/common/zstd_common.c",
+        "lib/zstd/common/zstd_internal.h",
+        "lib/zstd/compress/hist.c",
+        "lib/zstd/compress/hist.h",
+        "lib/zstd/compress/huf_compress.c",
+        "lib/zstd/compress/zstd_compress.c",
+        "lib/zstd/compress/zstd_compress_internal.h",
+        "lib/zstd/compress/zstd_compress_sequences.c",
+        "lib/zstd/compress/zstd_compress_superblock.c",
+        "lib/zstd/compress/zstd_double_fast.c",
+        "lib/zstd/compress/zstd_fast.c",
+        "lib/zstd/compress/zstd_lazy.c",
+        "lib/zstd/compress/zstd_ldm.c",
+        "lib/zstd/compress/zstd_ldm.h",
+        "lib/zstd/compress/zstd_opt.c",
+        "lib/zstd/compress/zstd_preSplit.c",
+        "lib/zstd/decompress/huf_decompress.c",
+        "lib/zstd/decompress/zstd_ddict.c",
+        "lib/zstd/decompress/zstd_ddict.h",
+        "lib/zstd/decompress/zstd_decompress.c",
+        "lib/zstd/decompress/zstd_decompress_block.c",
+        "lib/zstd/decompress/zstd_decompress_internal.h"
+      ]
+    },
+    "lz4-port.json": {
+      "changed_paths": [
+        "lib/lz4/lz4.c",
+        "lib/lz4/lz4.h",
+        "lib/lz4/lz4hc.c",
+        "lib/lz4/lz4hc.h"
+      ],
+      "host_tests_passed": true,
+      "status": "APPLIED_FOR_RESEARCH",
+      "unreviewed_internal_state_or_removed_helper_hits": [],
+      "upstream_commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+    },
+    "lz4-host-tests.json": {
+      "block_decode_checks": 2560,
+      "destsize_cross_checks": 16,
+      "dictionary_cross_checks": 8,
+      "encoded_blocks": 320,
+      "hc_allocation_checks": 9,
+      "input_mode_cases": 160,
+      "kernel_macro_collision_stubs": [
+        "current",
+        "noinline"
+      ],
+      "limits": [
+        "host x86_64 C paths only",
+        "ARM64 wrappers tested without NEON acceleration",
+        "canary checks are not sanitizer or full memory-safety proof"
+      ],
+      "max_static_or_bounded_host_stack_frame": {
+        "baseline": 496,
+        "candidate": 544
+      },
+      "ring_wraps": 60,
+      "status": "PASS",
+      "stream_blocks": 1152,
+      "stream_cases": 12,
+      "versions": [
+        11000,
+        11101
+      ],
+      "workspaces": [
+        {
+          "fast": 16416,
+          "hc": 262200,
+          "ring_margin": 14
+        },
+        {
+          "fast": 16416,
+          "hc": 262200,
+          "ring_margin": 64
+        }
+      ]
+    },
+    "lz4-source.json": {
+      "crypto/lz4.c": "9e01760b6d060a1e9fed957cdd8ba4c4af4c2b0bbe2271dd8b28ccd9f7888f3a",
+      "crypto/lz4hc.c": "c756139c6be2302add659306705e0a3dca7ea97be684ce4e333e2e94b784eeb4",
+      "fs/incfs/data_mgmt.c": "efc2d79f9833f09b79a02495a62d7b773b04d64f34eac04417ab5264447709aa",
+      "include/linux/lz4.h": "2cbb41b944724a8b5efb121fd874a13a7c767bec68cc720ffb365ed8a28ff4fb",
+      "lib/lz4/Makefile": "de0cfbad589b719d1a2cdf61551e21492276d0e25ea46a7143992b51d26aed3b",
+      "lib/lz4/lz4.c": "8dcba60ab895fb64a10bf45526de313e1a91ab4c91be0d9f473648e8d663cbef",
+      "lib/lz4/lz4.h": "31918058568810502f24b420ca9b9be4299623f87a159e58dd99c9b11dec2781",
+      "lib/lz4/lz4armv8/lz4accel.c": "c9c12814fd447d0f92947b9968432bafffab44298b72833dd2de04627ba9dc3e",
+      "lib/lz4/lz4armv8/lz4accel.h": "e7ad3b96e7b8e58a3176ea6cc93c071846a6fca8e37d09aec2b406658457b2b1",
+      "lib/lz4/lz4armv8/lz4armv8.S": "83a28faf39a422dc104d321102fec63d4634c266348c0d7d589d3985ebade0ef",
+      "lib/lz4/lz4hc.c": "af1f7442a1535ce5a46fc3fddb1608f11c9f535e8819332fd255b3fce7f32ebb",
+      "lib/lz4/lz4hc.h": "9ed327190890156a50c680dcae75bced6367b2b4f724d1fa6788efe1ea1a9810"
+    },
+    "zstd_literal_capacity": "ZSTD_LITERAL_CAPACITY_0_7_REJECT_8_ROUNDTRIP_PASS",
+    "zstd_host_tests_exit": 0
+  },
+  "isolated_context_replay": {
+    "source_sha256": "ace42d559166afc5b660d4308f2f710d3e1948fa601cdb47c64effe09a3bba65",
+    "original_dry_run_sha256": "2f23ee051a322e72cf9f658c4c194a1348bb5edb1627e515a377c7061c133f61",
+    "files": 28,
+    "hunks": 134,
+    "vfs_git_blobs": {
+      "fs/namespace.c": {
+        "7c4d3772a8db": "97fc4227773ff4f5255306892934daf329815604",
+        "712c2cd5cdc1": "97fc4227773ff4f5255306892934daf329815604",
+        "807d8c34a74f": "0bee8792b992ad71f04668e58b5ca564fbc13aa7",
+        "8f12f959881f": "0bee8792b992ad71f04668e58b5ca564fbc13aa7"
+      },
+      "fs/stat.c": {
+        "7c4d3772a8db": "517fa4ed885e82926be81e5949a86d71013e2b05",
+        "712c2cd5cdc1": "517fa4ed885e82926be81e5949a86d71013e2b05",
+        "807d8c34a74f": "69402e9328047d35f7d5a6efc2ed0d716488593c",
+        "8f12f959881f": "69402e9328047d35f7d5a6efc2ed0d716488593c"
+      }
+    },
+    "palazik_control": {
+      "failed": [],
+      "offset_count": 4,
+      "offset_range": [
+        23,
+        114
+      ],
+      "fuzz_count": 0
+    },
+    "dodge_164_control": {
+      "failed": [
+        "fs/namespace.c#8",
+        "fs/stat.c#2",
+        "fs/stat.c#5"
+      ],
+      "offset_count": 54,
+      "offset_range": [
+        -20,
+        258
+      ],
+      "fuzz_count": 0,
+      "equals_ci_output": true
+    },
+    "context_trials": {
+      "000": [
+        "fs/namespace.c#8",
+        "fs/stat.c#2",
+        "fs/stat.c#5"
+      ],
+      "001": [
+        "fs/namespace.c#8",
+        "fs/stat.c#2"
+      ],
+      "010": [
+        "fs/namespace.c#8",
+        "fs/stat.c#5"
+      ],
+      "011": [
+        "fs/namespace.c#8"
+      ],
+      "100": [
+        "fs/stat.c#2",
+        "fs/stat.c#5"
+      ],
+      "101": [
+        "fs/stat.c#2"
+      ],
+      "110": [
+        "fs/stat.c#5"
+      ],
+      "111": []
+    },
+    "context_only": {
+      "dry_run": {
+        "offset_count": 54,
+        "offset_range": [
+          -20,
+          258
+        ],
+        "fuzz_count": 0
+      },
+      "payload_identical": true,
+      "sha256": "901afe3073d4dcf9ea8bbaee986d08cef78d63acec67cce1c39692bfc0fc40b0",
+      "source_files_unchanged": true,
+      "git_vs_patch_all_equal": 28,
+      "post_vfs_sha256": {
+        "fs/namespace.c": "64a65edf3b3e604e8751d14f3d887e49683acc30ac9d0b54498cd988d46e3bc9",
+        "fs/stat.c": "40b6a99657a7ec8c634d56d407699648b05f14eb250ef23f31a0b57b948dbb3f"
+      },
+      "same_offsets_by_path_and_hunk": 54,
+      "explained_position_changes": {
+        "fs/namespace.c#9": 5,
+        "fs/namespace.c#10": 5,
+        "fs/stat.c#3": 43,
+        "fs/stat.c#4": 43
+      },
+      "delta_sha256": "3e6fc3797a4bf41925724e8c7610acb354d041533b5101f5c3bb6a52029fc2c4",
+      "roundtrip_bytes_equal": 28,
+      "vfs_context_intact": true
+    },
+    "notes": "Bit order is namespace #8, stat #2, stat #5. Each trial lists the remaining failures. Source files unchanged during dry-run. Successful application and reverse tests in temporary copies only.",
+    "proposal_only_vfs_context_delta": "--- source.patch\n+++ review.patch\n@@ -910 +910 @@\n- \tmnt->mnt.mnt_flags &= ~(MNT_WRITE_HOLD|MNT_MARKED|MNT_INTERNAL);\n+ \tmnt->mnt.mnt_flags &= ~(MNT_WRITE_HOLD|MNT_MARKED|MNT_INTERNAL|MNT_UMOUNT);\n@@ -2022,2 +2022,3 @@\n-@@ -131,10 +146,53 @@ int vfs_getattr_nosec(const struct path *path, struct kstat *stat,\n- \t\t\t\t  STATX_ATTR_DAX);\n+@@ -134,12 +149,55 @@ int vfs_getattr_nosec(const struct path *path, struct kstat *stat,\n+ \t\t\t\t  STATX_ATTR_DAX |\n+ \t\t\t\t  STATX_ATTR_VERITY);\n@@ -2075,0 +2077 @@\n+ }\n@@ -2106 +2108 @@\n-@@ -247,7 +321,16 @@ static int vfs_statx(int dfd, struct filename *filename, int flags,\n+@@ -251,11 +325,20 @@ static int vfs_statx(int dfd, struct filename *filename, int flags,\n@@ -2108,0 +2111,2 @@\n+ \tif (error)\n+ \t\tgoto out_path;\n@@ -2122,0 +2127,2 @@\n+ \t\tstat->attributes |= STATX_ATTR_MOUNT_ROOT;\n+ \tstat->attributes_mask |= STATX_ATTR_MOUNT_ROOT;\n"
+  }
+}

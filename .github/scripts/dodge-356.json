@@ -1,0 +1,207 @@
+{
+  "base_manifest": {
+    "entries": 82287,
+    "sha256_uncompressed": "8a4adfb9d64f368f21b204b606751565ad945bf2f4dea76db3c2ff13ca862164"
+  },
+  "build": 356,
+  "config_canonical_sha256": "28097c495701113a8b86135fd9d92dcfb6598d731436cbfe8ebd96a411e7c6f7",
+  "config_raw_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "export_count": 17555,
+  "fixed": {
+    "anykernel3": {
+      "commit": "fcb882bee47bba5efd4076f8d5c2a00609c533fd"
+    },
+    "build_tools": {
+      "commit": "434f141b6d22a773a163fa9c707b19b4d254d989",
+      "tree": "5b038078deabb559e2dc392510385db6fb5838c4"
+    },
+    "ccache_ecs": {
+      "commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "tree": "98cdbf5eab90cc6f8f2b12d3ff42702751cc2f29"
+    },
+    "clang": {
+      "binaries": {
+        "clang": "8c380373128f2e6e139a8fd5ea0bf0adc68807152922d5fa6190c1c26b134631",
+        "ld.lld": "a99be22f3edbb2d5de9acfe0292813800662f8e436347e2a8480369397c04c25"
+      },
+      "prebuilts_commit": "f2a51799ed27862d57ebe4e6411f4d6b41f89dd7",
+      "revision": "clang-r614150"
+    },
+    "kernel": {
+      "commit": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca"
+    },
+    "lz4": {
+      "commit": "aa4647fad575d01a874aaaadcdbe8e6a40e072f5",
+      "tree": "c5eb44cf1a00d3f768a87efbcb3996d87ef96a44"
+    },
+    "mrcx_patches": {
+      "commit": "bb66b906b0c4e2be0682dd488ccbedfe50a183bf",
+      "tree": "5b7affed78958d7ee9d2bfd7bf89b6794344e131"
+    },
+    "sukisu_patches": {
+      "commit": "4ee085a39e3c95e44c9cac7af040e83bf926e6fa",
+      "tree": "8d52334d73910c5e98e6ce570c2489cb09a37e4c"
+    },
+    "wild_patches": {
+      "commit": "060d753ed9a088bfcc3f7408690eeaa591291d61",
+      "tree": "669604825c48f9f789788895b998c650f98636f5"
+    },
+    "zstd": {
+      "commit": "916e8e70b33317d469a41ee837e47317807815c8",
+      "tree": "c2b3c570a97cad3f9214594a3036897bd1294d0e"
+    }
+  },
+  "kernel": "8a07c2a098c7e9994a65d3e13bc1608d9ac3e9ca",
+  "run": 52453808860,
+  "series_sha256": "667ff4f382cfa75460bcea857e7e4b4fe95ffb6d87098370e174bd60abc3e63c",
+  "sources": {
+    "arch/arm64/include/uapi/asm/setup.h": "f6a50ff1548f7980161fa79ab367a7cafcf65e15a5257132cb03b0aa4975835d",
+    "arch/arm64/kernel/setup.c": "6ac276443e380577b5b762f3618f37a450d418a146caf0bc433414e56d40d4ce",
+    "certs/Makefile": "62594f6f19cde20d46563869b5c20bc6c6bcb782fae6b9a0e04e6fa2c5ffcd5f",
+    "certs/system_certificates.S": "23b927e393266e50fc790f4763dc6558c81df8cd62f91baf418960b21aeb87cb",
+    "certs/system_keyring.c": "2b56aa9066e5bae4c27ded90d34fabd5d4c748d8767f0189b4f5a9390e19a91f",
+    "crypto/Kconfig": "1c4953862b9171e096a410836d10ba7bd00aa0b821460f130dc8cea94524d188",
+    "crypto/Makefile": "919e6fb87300bd7f32bad8d1906cc3b240eefe1947986bb137c07864c77e6bca",
+    "crypto/algapi.c": "bde9c166632d44aa51a9ba7de6ccf58735ac0c7f6d72fdfd1bfa1fdce60f6d01",
+    "crypto/asymmetric_keys/pkcs7_trust.c": "4f8f1af0592a79a18fe60870a6d2b829d4992eb055920c6f760b4645f08f6617",
+    "crypto/lz4k.c": "cc4086ea7d77085cc05da00cbd9bdcbfabad07a08a11bddc2a62af35166cb173",
+    "crypto/lz4kd.c": "d033407caef02e6cbd8c747029dc5b7a6d77ad9a532c5d099eea4ee38f1f99c5",
+    "crypto/proc.c": "058dac0eaec7bf45d8a4899dc2d48e306ce35351e75a736ffd5453069f47d0a1",
+    "drivers/block/zram/Kconfig": "af51ea63d503712f327d94af5243a296b312a9956d6e2cf68b0192787bbab56a",
+    "drivers/block/zram/Makefile": "575a093ddbc5b71cf8eab8712e1f6ac8b75a8209402036243dd9b09ca4a2166e",
+    "drivers/block/zram/zcomp.c": "794445c5b07edf551f345bd74b0af36970871a03b4286748a96ca7ef503df2e4",
+    "drivers/block/zram/zram_drv.c": "002563e66aa4a75a20ad9b124680f35aa798cee38b484799025b1995e45aa61f",
+    "drivers/block/zram/zram_drv.h": "46c947e3c5c5c4583468a4ea3f2d17461a1bdf631b669768f56739dcbfcfb377",
+    "drivers/interconnect/debugfs-client.c": "74d3cd53e32710fdf67344ce16ab6cefffc1faf64ee73663d5030c43c468779a",
+    "drivers/of/fdt.c": "f945382b848a0399a465dd7a072b994595b89d2f520058cd515df83997ab7ea2",
+    "fs/debugfs/file.c": "f77cc6f3446d09d154485c5808364dfe11ead315187c1ecd5a77ca9eac62dea0",
+    "fs/proc/bootconfig.c": "eb33b3664977592b9a2b47e9879fffd46b44b106d9f511532ee939d8abad996d",
+    "fs/proc/cmdline.c": "04d555d42ca53cc6adb524fdeeb9ad19cd4ebbdc7cc23d0add1626c312d36350",
+    "include/linux/init.h": "ffdd4dbcc29f4ab3b25851c1d6f6c24ed2f0600acccf7d1b8cec87ee17f4de43",
+    "include/linux/module.h": "e7f42172d89adc11f0cfd7d5c982e2a5449fe826dc7bf60a41e8bbbf017a899e",
+    "init/main.c": "b218ee801452573bab268619a3294fd0019cdd03204c917d38c25e5667578685",
+    "kernel/module/gki_module.c": "fe29ab30b710549ffd4457df5d511adb74ec815c7ab8a22fc23ec7139e61ee86",
+    "kernel/module/main.c": "2b52dfd59e0ae2f007557d999c52db38c1d6ac9555d2870b530f50e51f9f7a4e",
+    "kernel/module/signing.c": "f7ab53d8454c6564578f54e72866aa671513c5cb38c8cc4a5511a7354269177f",
+    "kernel/module/version.c": "59e095d2e241f81f9148ace8e62a557376ec74f904a349f27aa1504737165ac0",
+    "kernel/params.c": "3cf258d2b38689b8acaaa50ab663aa1b25e2c8de7f97c0489c83b3d8570b839d",
+    "lib/cmdline.c": "3e2229a2e56060a6490de39fff002132c95253a1cba037583f5cbed70b03a1e0",
+    "lib/string.c": "58c0fd42f58508e412a68a2e0549f138f0a1a47ed970a12574b214425ec6130f",
+    "mm/zsmalloc.c": "bcac47ba016872316cc99256d6119bf4a98e06c622c124111320960874c89358",
+    "security/selinux/hooks.c": "7f95688b187093c22313daffa597b7b3eb532f156fdb0e62f7cc3c25f5633a12"
+  },
+  "symvers_canonical_sha256": "7ac3c2abe5ce3ffef29815bfd75455c51a47fae4b62fc8ca3a1216dc586d8df1",
+  "symvers_raw_sha256": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135",
+  "zram_btf": {
+    "functions_found": [
+      "comp_algorithm_show",
+      "recomp_algorithm_show",
+      "mm_stat_show",
+      "zram_add",
+      "zcomp_available_show",
+      "zcomp_available_algorithm",
+      "lz4k_compress_crypto",
+      "lz4k_decompress_crypto",
+      "lz4kd_compress_crypto",
+      "lz4kd_decompress_crypto"
+    ],
+    "functions_not_found": [
+      "backing_dev_store",
+      "backing_dev_show",
+      "bd_stat_show",
+      "writeback_store",
+      "writeback_limit_store"
+    ],
+    "layouts": {
+      "lz4k_ctx": {
+        "bytes": 8,
+        "fields": [
+          "lz4k_comp_mem"
+        ],
+        "offsets": [
+          0
+        ]
+      },
+      "lz4kd_ctx": {
+        "bytes": 8,
+        "fields": [
+          "lz4kd_comp_mem"
+        ],
+        "offsets": [
+          0
+        ]
+      },
+      "zcomp": {
+        "bytes": 32,
+        "fields": [
+          "stream",
+          "name",
+          "node"
+        ],
+        "offsets": [
+          0,
+          64,
+          128
+        ]
+      },
+      "zram": {
+        "bytes": 264,
+        "fields": [
+          "table",
+          "mem_pool",
+          "comps",
+          "disk",
+          "init_lock",
+          "limit_pages",
+          "stats",
+          "disksize",
+          "comp_algs",
+          "num_active_comps",
+          "claim"
+        ],
+        "offsets": [
+          0,
+          64,
+          128,
+          384,
+          448,
+          960,
+          1024,
+          1728,
+          1792,
+          2048,
+          2056
+        ]
+      },
+      "zram_stats": {
+        "bytes": 88,
+        "fields": [
+          "compr_data_size",
+          "failed_reads",
+          "failed_writes",
+          "notify_free",
+          "same_pages",
+          "huge_pages",
+          "huge_pages_since",
+          "pages_stored",
+          "max_used_pages",
+          "writestall",
+          "miss_free"
+        ],
+        "offsets": [
+          0,
+          64,
+          128,
+          192,
+          256,
+          320,
+          384,
+          448,
+          512,
+          576,
+          640
+        ]
+      }
+    }
+  }
+}

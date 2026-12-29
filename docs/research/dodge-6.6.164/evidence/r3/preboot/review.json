@@ -1,0 +1,138 @@
+{
+  "base": "c33cd68bf22fea6df641913a4b5fd40c9494acc2",
+  "boot_tested": false,
+  "head_sha": "75d2639071783cc83121cef5879d288c7f33ef19",
+  "model": {
+    "additional": {
+      "arm_smmu": [
+        "msm_kgsl"
+      ],
+      "iommu_logger": [],
+      "qcom_cpucp": [
+        "qcom_scmi_vendor"
+      ],
+      "qcom_hwspinlock": [
+        "ipclite",
+        "smem"
+      ],
+      "qcom_ipcc": [
+        "qsee_ipc_irq_bridge"
+      ],
+      "qcom_pdc": [
+        "pinctrl_msm"
+      ],
+      "qcom_scmi_vendor": [
+        "qcom_scmi_client"
+      ]
+    },
+    "errors": {
+      "already_present": {
+        "msm_sysstats": 17
+      },
+      "background_fault": {
+        "oplus_nfc": 13
+      },
+      "dependency_failure": {
+        "gh_arm_drv": 13
+      },
+      "first_fail": {
+        "msm_sysstats": 13
+      },
+      "transient": {
+        "msm_sysstats": [
+          13,
+          0
+        ]
+      }
+    },
+    "find_link": "toybox_vendor",
+    "libmodprobe": "5247f33f4e9ebc8ce132ed170c6b9b9ba1cade59",
+    "mmd_reference": "f9501112b1e2adec659532e5ce0d5aa614cfdf8e",
+    "modprobe_link": "toolbox",
+    "system_exclusions": [
+      "can-bcm",
+      "can-gw",
+      "can-raw",
+      "kheaders",
+      "ptp_kvm"
+    ],
+    "vendor_calls_sha256": "7b7d1b93daf34e3e834dee7686dccc9d89daaade748c9a55d92f9264424ade70",
+    "vendor_modules_link": "/vendor_dlkm/lib/modules"
+  },
+  "observed_dec_25": {
+    "absent_system_names": [
+      "can_bcm",
+      "can_gw",
+      "can_raw",
+      "kheaders",
+      "ptp_kvm",
+      "zram",
+      "zsmalloc"
+    ],
+    "active_13_1_build": 34,
+    "active_hashes": {
+      "6lowpan": "7083043082835e34c88b4e87ed35d0864c206ff34649bd76f668f5173a240a80",
+      "msm_sysstats": "d38376c10eeda138868a0b0e66204bf4270e731a684b9c94b7f55a6dd4e8610a"
+    },
+    "aidl_merge_status": 0,
+    "b_init_boot_matches_ota": false,
+    "b_init_boot_modules": [
+      "kernelsu.ko"
+    ],
+    "b_matches_ota": [
+      "boot",
+      "dtbo",
+      "vendor_boot"
+    ],
+    "b_vbmeta_matches_zero_padded": [
+      "vbmeta",
+      "vbmeta_system",
+      "vbmeta_vendor"
+    ],
+    "bootable": [
+      "a",
+      "b"
+    ],
+    "chosen_bytes": 1373,
+    "cmdline_bytes": 1505,
+    "compiled_bytes": 131,
+    "current": "a",
+    "metadata_state_field_1": 2,
+    "module_names_total": 570,
+    "msm_sysstats_required_names_present": 9,
+    "next": "b",
+    "observed_system_order": "8dd60904f769213b18d42531673cc00415058fdadbbbe32c8967c1024956ca76",
+    "pending_b_entries": 7,
+    "same_vendor_hashes_as_37": [
+      "bin/toolbox",
+      "bin/toybox_vendor",
+      "bin/sh",
+      "bin/vendor_modprobe.sh",
+      "bin/system_dlkm_modprobe.sh"
+    ],
+    "selinux": "Enforcing",
+    "service_log_completions": 72,
+    "service_log_starts": 72,
+    "snapshot_boot": "_a",
+    "successful": [
+      "a"
+    ],
+    "swap_total_kib": 0,
+    "swappiness": 0,
+    "system_present_by_name": 88,
+    "vendor_ready": "1",
+    "zram0_compressor_after_reset": "lz4kd",
+    "zram0_disksize": 0,
+    "zram0_enoent": [
+      "backing_dev",
+      "bd_stat",
+      "writeback"
+    ]
+  },
+  "release_allowed": false,
+  "run": 51676350065,
+  "runtime_provider": null,
+  "runtime_writeback": null,
+  "status": "REVIEW_REQUIRED",
+  "stock_key_trusted_by_350": null
+}
