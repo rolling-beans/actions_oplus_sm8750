@@ -1,0 +1,147 @@
+{
+  "stage": "R4.21",
+  "base": "0b49be608f027e5d5b9a8c2b9012bf258c9fde64",
+  "phase": "owner_install_before_first_boot",
+  "status": "TARGET_BYTES_356_VERIFIED_AWAIT_SEPARATE_BOOT_DECISION",
+  "source": {
+    "stage": "R4.18",
+    "zip": "Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip",
+    "sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+    "bytes": 18353086,
+    "download_match": true,
+    "package_avb_and_image_rechecked_offline": true,
+    "artifact": 18123682395,
+    "kernel_run": 52453808860
+  },
+  "owner_log": {
+    "bytes": 358,
+    "sha256": "938d03b764e498f6eaf4b78d39a95612dd0af275af5312c203b1814561c0d92a",
+    "baseline_message": true,
+    "marker": "R418 BOOT_READBACK_OK | boot_b #356 | init_boot_b CLEAN37 untouched | no reboot",
+    "done": true,
+    "stop_or_repair_message": false,
+    "ksud_exit": null,
+    "raw_published": false
+  },
+  "reads": [
+    {
+      "utc": [
+        "2026-12-29T07:55:20Z",
+        "2026-12-29T07:55:21Z"
+      ],
+      "probe": "observe.sh without separate Image check",
+      "observer_exit": 0,
+      "match_all_six": true,
+      "image_read_separately": false,
+      "battery_percent": 70,
+      "module_lines": 570
+    },
+    {
+      "utc": [
+        "2026-12-29T07:56:44Z",
+        "2026-12-29T07:56:45Z"
+      ],
+      "probe": "observe.sh",
+      "observer_exit": 0,
+      "match_all_six": true,
+      "image_read_separately": true,
+      "battery_percent": 70,
+      "module_lines": 570
+    }
+  ],
+  "partitions": {
+    "boot_b": {
+      "bytes": 100663296,
+      "sha256": "93792196dd016f0c4a2460a11e92a6848215975418c5d8a21e7e80f900c32a17",
+      "match": "TEST356"
+    },
+    "init_boot_b": {
+      "bytes": 8388608,
+      "sha256": "8ff5eb6a2626d6166b1714a8dc9b8149c265e7cce325b8ee486e1f9bcbd0da07",
+      "match": "CLEAN37"
+    },
+    "vbmeta_b": {
+      "bytes": 65536,
+      "sha256": "8541a84de20e6e8834e92730fd7c7edd82e9ffb24fbeb2fe1cadfaf7324a74f7",
+      "match": "MATCH"
+    },
+    "vendor_boot_b": {
+      "bytes": 100663296,
+      "sha256": "2dcff2d12649e9f5dd02728f9e4f948c412ca69d145e85c017017804557e3bed",
+      "match": "MATCH"
+    },
+    "dtbo_b": {
+      "bytes": 25165824,
+      "sha256": "6505d772d33b22e77dc23de683e180b7ed88462cbaaa1b06f0d462138ff1f69d",
+      "match": "MATCH"
+    },
+    "recovery_b": {
+      "bytes": 104857600,
+      "sha256": "1e9d0550213855de37a52aa1be099526b2143bd92cc6a1140392c866cd619d5a",
+      "match": "MATCH"
+    }
+  },
+  "extra_read": {
+    "utc": "2026-12-29T07:56:06Z",
+    "sizes": true,
+    "same_ksu_directory_init_view": true,
+    "permit_absent_in_both_views": true,
+    "installer_process_matches": 0,
+    "download_checked": true
+  },
+  "image_read": {
+    "boot_header": 4,
+    "offset": 4096,
+    "bytes": 44763648,
+    "sha256": "c2fbbed9c8d3c3d1faa6897dc30fd5a27739467ca9d33f5aed95e86d74fc45ad"
+  },
+  "live": {
+    "build": 354,
+    "notes_and_btf_match": true,
+    "selinux": "Enforcing",
+    "slot_current": "B",
+    "slot_active": "B",
+    "slot_b_bootable": true,
+    "slot_b_successful": true,
+    "ota_clear": true,
+    "manager": 35354,
+    "manager_apk_and_both_ksud_match": true,
+    "kernelsu_lkm_count": 0,
+    "permit_present": false,
+    "manager_workspace_present": false,
+    "manager_zip_cache_present": false
+  },
+  "installer_audit": {
+    "observed_utc": "2026-12-29T07:59:16Z",
+    "source": "filtered root_execve records in installation window, not exit statuses",
+    "observed_order": [
+      "update-binary",
+      "dd boot_b to backup",
+      "permit move",
+      "dd boot.img to boot_b with fsync",
+      "ksud install"
+    ],
+    "matching_boot_b_writes": 1,
+    "matching_init_boot_b_writes": 0,
+    "ksud_exit": null,
+    "ksud_mtime_utc": "2026-12-29T07:54:25Z",
+    "ksud_regular_executable": true,
+    "ksud_mode": "0:0:755",
+    "ksud_init_view_same_inode": true,
+    "raw_published": false
+  },
+  "expected_after_boot": {
+    "build": 356,
+    "gnu_build_id": "803e30acc5852e1b1715e9ad7ff46ebec97475e1",
+    "notes_sha256": "de7fd78453b5d2b79401772b281cc70f48e3ea536302701ba76e1597384460f7",
+    "btf_sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+    "ikconfig_raw_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02"
+  },
+  "device_inspection_only": true,
+  "external_recovery_rechecked": false,
+  "boot_allowed": false,
+  "boot_tested_356": false,
+  "flash_allowed": false,
+  "new_permit_issued": false,
+  "release_allowed": false
+}
