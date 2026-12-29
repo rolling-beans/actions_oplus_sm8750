@@ -1,0 +1,291 @@
+{
+  "reference_354": "06affd4aaeab3378a529770be72e36d7e98e4b92b5c7ab2583a5a6378a217c81",
+  "tested": "f99909142ef852202107f758a430f8603d5bc8b8becb9544b9a753d6af352d3d",
+  "n_members": 91,
+  "zip_crc_ok": true,
+  "identical_file_content_to_354": {
+    "kout/.config": true,
+    "production-evidence/embedded.config": true,
+    "production-evidence/selection.json": true,
+    "kout/vmlinux.symvers": true,
+    "kout/modules.builtin": true,
+    "production-evidence/base-files.jsonl.gz": true,
+    "production-evidence/source-merge.json": true,
+    "production-evidence/series.json": true,
+    "production-evidence/exports-delta.json": true,
+    "production-evidence/btf-delta.json": true,
+    "production-evidence/kmi-13.2.json": true,
+    "production-evidence/kmi-13.1.json": true,
+    "production-evidence/module-review.json": true,
+    "production-evidence/rom-review.json": true,
+    "production-evidence/first-requests.json": true,
+    "production-evidence/zram-provider.json": true,
+    "experiment-evidence/vmlinux.btf": false,
+    "clang-binaries.sha256": true,
+    "afdo-sha256.txt": true,
+    "build-tools-revision.txt": true,
+    "ccache-binary.sha256": false
+  },
+  "same_base_uncompressed": true,
+  "sources": {
+    "before": {
+      "entries": 83367,
+      "sha256_uncompressed": "fce06dc1b9ff0fd2d95a1a67585b93bcf4f9e1328700cbb5af0f44ce607b5bca"
+    },
+    "after": {
+      "entries": 83412,
+      "sha256_uncompressed": "ad12a51dec8b26b7694df0521b31c3c29026c218f82c52fda3bbbb7c5b5f4921"
+    },
+    "added": 45,
+    "removed": 0,
+    "changed_including_add_delete": 97,
+    "top_level": {
+      "50_add_susfs_in_gki-android15-6.6.patch": 1,
+      "KernelSU": 71,
+      "NoMount": 24,
+      "security": 1
+    },
+    "scheduler_changes": 0
+  },
+  "workflow_commit": "6c31eb32f153a6e1325da498ba4e28b7fbbe2834",
+  "versions": {
+    "autofdo": {
+      "commit": "1092b628660d0cd8e07be46d474e6a9e0fd7bc16",
+      "sha256": "2aa4fc6ef2ff1b886e646ed29fb53a524b77b9ed74ff862bed880a1832ff7d3f",
+      "bytes": 3426960
+    },
+    "bakasu": {
+      "commit": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+      "commit_count": 4654,
+      "actual_driver_version_code": 35354
+    },
+    "baseband_guard": {
+      "commit": "a5b57f15d6b597a1bd157c42330fe80020b1d628",
+      "commit_count": null
+    },
+    "nomount": {
+      "commit": "76dd549067e6b17eab588fd16cb88984cbe1f517",
+      "commit_count": 900,
+      "source_driver_version": "24 (900)",
+      "module_version": "v2.4.1"
+    },
+    "susfs": {
+      "commit": "94986ea8c162e4ca55ca4be5f4853446cf66e257",
+      "commit_count": null,
+      "source_version": "v2.4.0"
+    },
+    "vpnhide": {
+      "commit": "6022782536db4febb159e57a4efa957c1a3512ee",
+      "commit_count": null,
+      "release_tag": "v3.1.1",
+      "version_code": 30101
+    }
+  },
+  "all_six_pins": true,
+  "bakasu_actual": 35354,
+  "nomount_source": "24 (900)",
+  "config": {
+    "sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "embedded_eq_dot_config": true,
+    "different_keys": [],
+    "observed": {
+      "HZ": "250",
+      "ZRAM": "y",
+      "ZSMALLOC": "y",
+      "ZSMALLOC_CHAIN_SIZE": "8",
+      "ZRAM_MULTI_COMP": "y",
+      "ZRAM_WRITEBACK": "n",
+      "ZRAM_DEF_COMP": "\"lzo-rle\"",
+      "SWAP": "y",
+      "KSU": "y",
+      "CMDLINE": "\"console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard module_blacklist=zram,zsmalloc\"",
+      "DEBUG_INFO_BTF": "y",
+      "LRNG": "y",
+      "LTO_CLANG_THIN": "y",
+      "AUTOFDO_CLANG": "y"
+    }
+  },
+  "exports": {
+    "count": 17555,
+    "previous": 17555,
+    "delta_symbols": [],
+    "sha256": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135"
+  },
+  "btf": {
+    "before": "f1806356aae5fb78a37e29ff4d3d24f128e28bd45ac56a9ebd8e9a0398380a98",
+    "after": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+    "types": [
+      164541,
+      164557
+    ],
+    "monitored": 35,
+    "delta": [],
+    "missing_required": [],
+    "ambiguous": []
+  },
+  "link": {
+    "status": "REVIEW_REQUIRED",
+    "compiled_image_sha256": "57c3fa05a973b0123f6f32f80d3a121993dd4673ec50c8b89768219ee1169e7c",
+    "hash_matches_image_txt": true,
+    "strict_failed": [
+      "all_13_2_and_early",
+      "bakasu_343",
+      "exact_rc2_build_config",
+      "exact_rc2_linked_exports",
+      "module_policy_and_dependencies",
+      "unique_zsmalloc"
+    ],
+    "old_failed": [
+      "all_13_2_and_early",
+      "exact_rc2_build_config",
+      "exact_rc2_linked_exports",
+      "module_policy_and_dependencies",
+      "unique_zsmalloc"
+    ],
+    "review_flags": {
+      "complete_certificate_path": true,
+      "linked_image": true,
+      "same_config_and_exports": true,
+      "same_rom_and_btf": true,
+      "same_strict_gate": false,
+      "synchronous_requests": true,
+      "unchanged_scope": true
+    },
+    "review_error_categories": [],
+    "release_allowed": false,
+    "boot_tested": false,
+    "strict_total": 56,
+    "strict_passed": 50,
+    "strict_changes": {
+      "bakasu_343": [
+        true,
+        false
+      ]
+    },
+    "r33_unclassified": [
+      "bakasu_343"
+    ]
+  },
+  "if_both_denied": {
+    "direct": [],
+    "indirect": [],
+    "k": 5607,
+    "missing": [],
+    "n": 591,
+    "overlap": [],
+    "wrong": []
+  },
+  "diagnostic_scope": {
+    "boot_allowed": false,
+    "release_allowed": false,
+    "no_raw_image": true,
+    "new_runtime_evidence": false
+  },
+  "input_count": 25,
+  "verified_refresh_semantics": true,
+  "refresh_sha256": {
+    "profile": "c772ca4e27daa449a79ea236f7058ac40d445318a819a66b00de3fb1ca1bf13f",
+    "sorted_receipt": "05db3980186ecb79e22d077eaa8501c232f5461977aadbf1b4368de65167c72e"
+  },
+  "modinfo_only_delta": [
+    "nomount.version=24 (877)",
+    "nomount.version=24 (900)"
+  ],
+  "kbuild_driver_line": "-- BakaSU version code: 35354",
+  "preflight": {
+    "checks": 29,
+    "status": "DIAGNOSTIC_ONLY",
+    "passed": 28,
+    "failed": [
+      "exact_rc2_build_config"
+    ],
+    "same_checks_as_354": true
+  },
+  "ccache": {
+    "354": {
+      "commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "banner": "ccache version migration/dodge-6.6.164-r2.3c2df7d7",
+      "binary": "2db5d34bc0e7f1d0e5c228afff6fe9a180b36147e5a8da03e26798b51100d7a5"
+    },
+    "355": {
+      "commit": "4be18dd2caa0679363f46b6b8676ea4f5a881847",
+      "banner": "ccache version migration/dodge-6.6.164-r2.6c31eb32",
+      "binary": "d6c45054b8ea355e2338836da0c66a0b6f4ff57c3db77e3725eb1bb7786c5713"
+    }
+  },
+  "rom_13_2": {
+    "dlkm": {
+      "direct": 0,
+      "indirect": 0,
+      "k": 5651,
+      "missing": 0,
+      "n": 593,
+      "overlap": 11,
+      "wrong": 0
+    },
+    "vendor_boot": {
+      "direct": 0,
+      "indirect": 0,
+      "k": 3288,
+      "missing": 0,
+      "n": 399,
+      "overlap": 0,
+      "wrong": 0
+    }
+  },
+  "r42": {
+    "executed_in_ci": false,
+    "offline_first_stop": "changed vs #352: kout/modules.builtin.modinfo",
+    "fixed_total": 20,
+    "fixed_different": [
+      "kout/modules.builtin.modinfo",
+      "experiment-evidence/vmlinux.btf",
+      "experiment-evidence/btf-layouts.json"
+    ],
+    "prepared_matches_352": false
+  },
+  "archive_recheck": {
+    "verify_artifacts.verify_link": true,
+    "zram_inputs_matching_352": 14,
+    "cmdline_inputs_matching_reference": 20,
+    "zram_probe_diff_from_352": [
+      "sha256",
+      "layout type_ids"
+    ],
+    "zram_stubs_unchanged": true,
+    "module_key_runtime_trust": null
+  },
+  "extra_hashes": {
+    "experiment-evidence/btf-layouts.json": "816884671c1e2fba1364cdf6a1693106947db6739c7b6c9bac450940ebdb57ac",
+    "experiment-evidence/susfs-kallsyms-linked.json": "21555916676ad856589437e14bde1754843a9f5cd1036b3cdc73587009277309",
+    "experiment-evidence/vmlinux.btf": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+    "kout/.config": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "kout/include/config/kernel.release": "9b1ac2f3c03436498c41ed209dc5cf2109fbb4ce1f514a4549a05ace983abd09",
+    "kout/include/generated/gki_module_protected_exports.h": "f8d74622e6caf129b2265b64fb6918fc7893b7e71174f1cfa8516b6fb92f9ceb",
+    "kout/include/generated/gki_module_unprotected.h": "f05a809950ba1917acb62bf160fb60af8ed69e7489cc1a8db5033a53d5d39b7b",
+    "kout/modules.builtin": "fe82c33111a66b98fa6e48996449706f190da35502374da3e4c46e597de505b7",
+    "kout/modules.builtin.modinfo": "798b3187ae765d014ebc813cef5bddbd0cc344223e8ea89d238d9f60088f660f",
+    "kout/vmlinux.symvers": "ba6c911e06e1413075647b2f598bde3b650b14584ad346dcb446e1dad0a37135",
+    "production-evidence/btf-delta.json": "91004ea2afe9dd63433e7cb5c6d394f6503c212c6355c8ee952969b9fb9aaf27",
+    "production-evidence/config-delta.json": "a74a9e99db1dc7c7589ea434d064de19231fcf2dd1825439d706a681a5849d7a",
+    "production-evidence/dependency-versions-final.json": "be3bbc1cc0426d2f766dfeb81bf769f6b78b71c1447a0eb3f3c288b3e6eb4b81",
+    "production-evidence/dependency-versions.json": "5a175249aef9b70616e4b6d76f4110f61fd94bb72727f006ad6dd3e88fd80730",
+    "production-evidence/diagnostic-review.json": "f69c281a06b418cedba3ab3df39d63a7a78b6bc5b4bc7a53aba266069f9171dc",
+    "production-evidence/exports-delta.json": "61e98cdb55b5887a9a6e97135f075f460c82a939928f30bb376df7ffbe389b94",
+    "production-evidence/first-requests.json": "dd9eab1a7d87247e7e2dccff63af10b89ec910f7cde5672705ef49f160bae638",
+    "production-evidence/kmi-13.1.json": "1b504ab89fa1f78db4365b1fd64c1e37ca13dd6edc6efa5cfd859084284eb9f2",
+    "production-evidence/kmi-13.2.json": "f4ea7c256868e653e03dad561dfdc3c0f44f455eaaf92a29e6f5aa8dbdf70a84",
+    "production-evidence/linked-report.json": "cec4cf2e5928673129761abe3a292ed3fc4a0d4043f439be507626417ed414a2",
+    "production-evidence/module-review.json": "540fe0721f95eb65e1213d40d8db672e779989e73eb7999b8d8a0a92402aa0c1",
+    "production-evidence/preflight.json": "75dc5d726b74044d3fc3d4ee3251a5c2fdff87d04648dcfc3996c23c2dae9953",
+    "production-evidence/prepared-files.jsonl.gz": "5f8918b3bd7f3ab31a491b07117fa5f181a1d1ba73e263c53eadc7d15d0b20b7",
+    "production-evidence/prepared-manifest.json": "c2b97de09b97d2458b0a4e450b55a067e9b4e1d0632ca9fd605d770496973970",
+    "production-evidence/rom-review.json": "3d2e4df6bc036a3122a7f99a44512ea017166884a1974caa9ad94faafc194dd3",
+    "production-evidence/selection.json": "f93b08ed0e0951e80325176ff3efa0d914dd0a0c534e0ded5e7b386370700cf1",
+    "production-evidence/series.json": "a53bcd4d6060c15ac8e54b8e185e5aecfa0931b8a55dc132ee24de0d25476c86",
+    "production-evidence/source-merge.json": "ab7e92b98dab8f8b687d60c3c92b65b9ced401b4d10fb2dc4c0c7cdb010453da",
+    "production-evidence/susfs-context.json": "436f8bf6e51c4b516b70632750675bd8cb6b7033c7e3836f713b51727bd5dd5f",
+    "production-evidence/trust-review.json": "a7bc99a5166f3e3fad390905e7327318d4d0544be24dfb40467aff507324d727",
+    "production-evidence/zram-provider.json": "b2827e1625e1f2431e207cb57a01029534a0283caeedf82fe3b8ca8be38a8a58"
+  }
+}

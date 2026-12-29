@@ -1,0 +1,10 @@
+a0d10ea7bb1e82838e87576bfb5e8ec7d6a7ee13299e5f4fb22cd6fba90db01a  docs/research/dodge-6.6.164/R4.16-355.ru.md
+de3e7ece04c6b5fdbd9ff48bb439c43a7813a9120abc34ec2b1789fcf6dc9e3a  docs/research/dodge-6.6.164/evidence/r4/r416/btf.json
+d320dd5dddc4000bdb4793424c841ef43917b5546cb59060723b06842ffc0bc5  docs/research/dodge-6.6.164/evidence/r4/r416/comparison.json
+4e4781e4ed8766e0f7f94d96c9b550c689aab7c6d825e76059e5abb31bb32410  docs/research/dodge-6.6.164/evidence/r4/r416/run.json
+f991e55d37f9e7e7fb5e2e1e2b753a61c2012a93b77f8fc527a2eaf2e9e5276e  docs/research/dodge-6.6.164/evidence/r4/r416/compare_btf.py
+c772ca4e27daa449a79ea236f7058ac40d445318a819a66b00de3fb1ca1bf13f  .github/scripts/dodge-refresh.json
+ab5850a89daac94e173a99d107aac770e574757b375cee0b491ec9bc6bdc2000  .github/scripts/dependency_btf_layout.py
+189ed35b83c43fd57c40fcf7da7602541662f1002f579339f6289e5e64c5f4e7  .github/scripts/dependency_btf_parser.py
+fa7e0e479ede08379d523c8b80e0526322d6a4f68eb92fb72fd5da3e3a44dfeb  .github/scripts/dodge_r42.py
+4808835423869a55b14284482d7254a0446d21d32e13e7cb5c680769393ba26b  docs/research/dodge-6.6.164/evidence/r3/r35/verify_artifacts.py

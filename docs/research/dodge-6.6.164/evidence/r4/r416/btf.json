@@ -1,0 +1,134 @@
+{
+  "method": "dependency_btf_layout.shape, each named struct or union grouped by kind and name. Distinct layouts, IDs and repeat counts excluded. Pointer targets by name for named aggregates. Not a complete ABI or code comparison.",
+  "ci_snapshots_recomputed_equal_to_archived": true,
+  "counts": [
+    12628,
+    12630
+  ],
+  "common": 12628,
+  "common_identical": 12625,
+  "changed": [
+    "struct nm_child_array",
+    "struct nm_node",
+    "struct nm_proxy_ctx"
+  ],
+  "added": [
+    "struct nm_dir_cursor",
+    "struct nm_proxy_target"
+  ],
+  "removed": [],
+  "additional_checks": {
+    "zram": {
+      "bytes": 264,
+      "id_354": 40434,
+      "id_355": 40442,
+      "layout_sha256": "28b1c82bbd3c973cda9960b5343a4f1b06dedfd684367c26486dacc7de3acabb"
+    },
+    "zram_stats": {
+      "bytes": 88,
+      "id_354": 40439,
+      "id_355": 40447,
+      "layout_sha256": "beaa01c6f3a01a4cd26d56ad648f20e99e37dfd75236db93b3827d561d3d88a6"
+    },
+    "zcomp": {
+      "bytes": 32,
+      "id_354": 40431,
+      "id_355": 40439,
+      "layout_sha256": "5dbdfdd1cb313a373f87a54f48dac463a2851ffc08ac7adcf6f6d9d78da77651"
+    },
+    "lz4k_ctx": {
+      "bytes": 8,
+      "id_354": 30985,
+      "id_355": 30993,
+      "layout_sha256": "d33dbc3e317073d740c38962c0b977e20e18446f96bab1d68a350ce592a4fe1e"
+    },
+    "lz4kd_ctx": {
+      "bytes": 8,
+      "id_354": 30989,
+      "id_355": 30997,
+      "layout_sha256": "22e64a76c8ab241c78217ff7b6567b1554e842e40d37ef6e829c3dee6529a62c"
+    },
+    "rq": {
+      "bytes": 3840,
+      "id_354": 7061,
+      "id_355": 7061,
+      "layout_sha256": "511ce21ab0d2bc780e1ab0e2b6d0e22828837da0458b85901d70bf670c4c5ef3"
+    },
+    "uclamp_rq": {
+      "bytes": 168,
+      "id_354": 7065,
+      "id_355": 7065,
+      "layout_sha256": "103862fb6a394ca967eebd6f37b002bb874e699cc371123252a4e4e53a7acc46"
+    },
+    "uclamp_bucket": {
+      "bytes": 8,
+      "id_354": 7067,
+      "id_355": 7067,
+      "layout_sha256": "5b5e4679db59dda32eccbcd0537db1683f28022d69f0f030143795cd48334f45"
+    }
+  },
+  "btf_kind_counts": [
+    {
+      "6": 2801,
+      "1": 29,
+      "2": 24674,
+      "8": 3367,
+      "10": 3986,
+      "3": 4196,
+      "4": 14090,
+      "9": 513,
+      "5": 3262,
+      "13": 36682,
+      "19": 14,
+      "18": 1050,
+      "7": 77,
+      "16": 1,
+      "11": 2,
+      "14": 315,
+      "12": 69481,
+      "15": 1
+    },
+    {
+      "6": 2801,
+      "1": 29,
+      "2": 24678,
+      "8": 3367,
+      "10": 3987,
+      "3": 4196,
+      "4": 14092,
+      "9": 513,
+      "5": 3263,
+      "13": 36684,
+      "19": 14,
+      "18": 1050,
+      "7": 77,
+      "16": 1,
+      "11": 2,
+      "14": 315,
+      "12": 69487,
+      "15": 1
+    }
+  ],
+  "definition_locations_in_nomount_76dd549": {
+    "nm_child_array": [
+      "kernel/src/nomount.h",
+      113
+    ],
+    "nm_node": [
+      "kernel/src/nomount.h",
+      138
+    ],
+    "nm_proxy_target": [
+      "kernel/src/nomount.c",
+      555
+    ],
+    "nm_dir_cursor": [
+      "kernel/src/nomount.c",
+      562
+    ],
+    "nm_proxy_ctx": [
+      "kernel/src/nomount.c",
+      611
+    ]
+  }
+}
