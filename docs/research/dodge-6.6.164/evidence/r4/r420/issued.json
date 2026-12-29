@@ -1,0 +1,73 @@
+{
+  "stage": "R4.20",
+  "phase": "permission_issued",
+  "base": "68da9179a94a942369bac8092e22a07d135b0bb2",
+  "artifact": {
+    "id": 18123682395,
+    "name": "Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip",
+    "bytes": 18353086,
+    "sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+    "run": 52472318795,
+    "offline_image_and_avb_verified": true
+  },
+  "first_read": {
+    "from_utc": "2026-12-29T07:45:51Z",
+    "until_utc": "2026-12-29T07:45:53Z",
+    "baseline_rc": 0,
+    "battery_percent": 70,
+    "zip_match": true,
+    "permit_absent": true
+  },
+  "pre_issue": {
+    "from_utc": "2026-12-29T07:46:41Z",
+    "until_utc": "2026-12-29T07:46:43Z",
+    "baseline": "R418 BASELINE_354_CLEAN37_OK",
+    "boot_b": "TEST354",
+    "init_boot_b": "CLEAN37",
+    "control_b_matches": 4,
+    "slot_current": "B",
+    "slot_active": "B",
+    "slot_b_successful": true,
+    "ota_clear": true,
+    "live_notes_and_btf": 354,
+    "manager_version": 35354,
+    "apk_both_ksud_match": true,
+    "old_and_current_permits_absent": true,
+    "manager_workspace_absent": true,
+    "init_cache_clear": true,
+    "installer_lock_acquired": true,
+    "zip_matched_twice": true
+  },
+  "issue": {
+    "at_utc": "2026-12-29T07:46:43Z",
+    "receipt": "R420 PERMIT_VERIFIED",
+    "exit": 0,
+    "exclusive_create": true,
+    "contents_verified": true,
+    "attributes_verified": "root:root 0600, one link"
+  },
+  "independent_read": {
+    "from_utc": "2026-12-29T07:46:56Z",
+    "until_utc": "2026-12-29T07:46:57Z",
+    "present_and_bound": true,
+    "init_view_same_inode": true,
+    "zip_match": true,
+    "boot_b": "TEST354",
+    "init_boot_b": "CLEAN37",
+    "control_b_matches": 4
+  },
+  "scope": {
+    "single_installer_operation": "R4.18",
+    "write_target": "boot_b",
+    "repair_limit": 1,
+    "repair_target": "boot_b",
+    "init_boot_read_only": true,
+    "device_installer_started_by_issuer": false,
+    "partition_writes_by_issuer": false,
+    "reboot_allowed": false,
+    "boot_tested_356": false,
+    "release_allowed": false,
+    "automatic_reissue": false
+  },
+  "installation_result": "NOT_OBSERVED_AT_CHECKPOINT"
+}
