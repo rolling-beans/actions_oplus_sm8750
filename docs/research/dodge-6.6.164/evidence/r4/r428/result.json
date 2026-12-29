@@ -1,0 +1,135 @@
+{
+  "observed_utc": [
+    "2026-12-29T14:01:39Z",
+    "2026-12-29T14:07:25Z"
+  ],
+  "build": 357,
+  "source": "4d876c3e53c6e8460bc555b43a7e39a39cb71753",
+  "slot": "_b",
+  "android_boot_completed": true,
+  "slot_b_bootable_successful": true,
+  "ota_merge": 0,
+  "selinux": "Enforcing",
+  "sim_application_state": [
+    "LOADED",
+    "LOADED"
+  ],
+  "boot_sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+  "init_boot_b": "clean #37",
+  "matched_37": [
+    "vendor_boot_b",
+    "vbmeta_b",
+    "dtbo_b",
+    "recovery_b"
+  ],
+  "image_sha256": "ce9b84a562ae3a9e4b92d188eb3ccef77acfdd94ceb8ab9c33f1c205d0693f90",
+  "elf_notes_sha256": "b6cb889d527f5242ea98614560b9bcc90760ce1c51502ff2d562bfe3af1c037c",
+  "gnu_build_id": "7e35a344fc34e6f524a055332b77b59e04ced0ba",
+  "config_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+  "btf_sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+  "header": {
+    "kernel": 44763648,
+    "ramdisk": 0,
+    "header": 1584,
+    "header_ver": 4,
+    "signature_size": 0,
+    "arm64_image_size": 46268416,
+    "image_magic": "ARM64"
+  },
+  "avb_descriptor_matches": false,
+  "software": {
+    "bakasu_builtin": 35354,
+    "apk_and_both_daemons_match": true,
+    "nomount": "24 (900)",
+    "no_separate_kernelsu_module": true
+  },
+  "early_log": {
+    "range_seconds": [
+      0,
+      33.897413
+    ],
+    "lines": 12081,
+    "kernel_banner_matches": true,
+    "interconnect_warnings": 0,
+    "warnings_total": 2,
+    "unknown_symbol": 0,
+    "spmi": [
+      {
+        "device": "0-0d",
+        "status": "0x3",
+        "register": "0x104",
+        "seconds": 0.624677,
+        "probe_result": -5
+      },
+      {
+        "device": "0-04",
+        "status": "0x3",
+        "register": "0x104",
+        "seconds": 0.626253,
+        "probe_result": -5
+      }
+    ],
+    "missing_rpmh_address": [
+      "ldon1",
+      "ldon2",
+      "ldon3",
+      "ldon4",
+      "ldon5",
+      "ldon6",
+      "ldon7"
+    ],
+    "alarm_l6_mode7_log_lines": {
+      "before_kernel": 3,
+      "runtime": 21
+    }
+  },
+  "irq_observations": [
+    {
+      "time_utc": "14:05:13–14:05:14",
+      "alarm": 6544,
+      "ocp": 0
+    },
+    {
+      "time_utc": "14:06:24",
+      "alarm": 6670,
+      "ocp": 0
+    },
+    {
+      "time_utc": "14:07:25",
+      "alarm": 6818,
+      "ocp": 0
+    }
+  ],
+  "irq_numbers_this_boot": {
+    "alarm": 247,
+    "ocp": 240
+  },
+  "zram": {
+    "builtin": true,
+    "zsmalloc_builtin": true,
+    "writeback": false,
+    "writeback_attributes_seen": [],
+    "swap_added_s": 21.151731,
+    "swap_size_kib": 6291452,
+    "zero_capacity_s": 27.627072,
+    "late_swap_devices": 0,
+    "late_pswpin": 0,
+    "late_pswpout": 0
+  },
+  "policy6": {
+    "related_cpus": [
+      6,
+      7
+    ],
+    "cur_khz": [
+      2841600,
+      1017600,
+      2841600,
+      1017600,
+      1017600
+    ],
+    "min_khz": 1017600,
+    "max_khz": 2841600
+  },
+  "mods_executed_by_investigator": []
+}

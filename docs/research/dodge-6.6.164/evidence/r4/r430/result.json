@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-29",
+  "reference_build": 357,
+  "slot": "_b",
+  "verified_android_boot": true,
+  "boot_bytes": 100663296,
+  "boot_sha256": "a7f3d072ad4fb3cf8f6cdce9fdb9733bc2e307275cacc0d4b8d75fa3c02e3129",
+  "header": {
+    "kernel": 44763648,
+    "ramdisk": 0,
+    "header": 1584,
+    "header_ver": 4,
+    "signature_size": 0,
+    "arm64_image_size": 46268416,
+    "image_magic": "ARM64"
+  },
+  "image_sha256": "ce9b84a562ae3a9e4b92d188eb3ccef77acfdd94ceb8ab9c33f1c205d0693f90",
+  "arm64_size_minus_file_bytes": 1504768,
+  "config": {
+    "KALLSYMS_ALL": true,
+    "KPM_y": false,
+    "KSU": true,
+    "ARM64_4K_PAGES": true,
+    "LTO_CLANG_THIN": true,
+    "ARM64_BTI": true,
+    "CFI_CLANG": true
+  },
+  "source": {
+    "bakasu": "177b01445693d697d8d0bfb03b9a07debbdd9053",
+    "patchnest": "422645e7b262eebe5de2b51b884bf91baf658408",
+    "kp_public": "f2ce68f2893d9353e2d30c546e05820051869f9d",
+    "pr11": "9d5233bc949534a4a843036f03180966293262c5"
+  },
+  "main_review": {
+    "files_checked_for_recovery_markers": 48,
+    "post_fs_threshold": 3,
+    "service_resets_on_handshake": true,
+    "reset_precedes_boot_completed_wait": true,
+    "verified_backup_means_unpacked": true,
+    "auto_restore_on_early_kernel_failure_proven": false
+  },
+  "on_device_patchnest_test": false,
+  "external_recovery_retested": false,
+  "images_changed": false,
+  "observed_same_boot_bytes_as_r423": true
+}

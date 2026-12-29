@@ -1,0 +1,101 @@
+{
+  "read_utc": "2026-12-29T14:06:24Z",
+  "slot": "_b",
+  "matched_firmware_archive": "2026-11-29",
+  "firmware": {
+    "aop_config_b": {
+      "bytes": 524288,
+      "sha256": "1742966b31d510a5a8547e3197b9895fbc69f31326f437e0dc5c66fc4d8f0fb5"
+    },
+    "xbl_config_b": {
+      "bytes": 409600,
+      "sha256": "3a1c10e8ed1da0450ee0ed5ba8893bc284b11bdbda3f8c884d861e9c53b40c5d"
+    },
+    "aop_b": {
+      "bytes": 524288,
+      "sha256": "ba57cb9ce12296c038a5d3176dbb562b47f58cd79e8c45dacf453e9ab34fd264"
+    },
+    "xbl_b": {
+      "bytes": 3670016,
+      "sha256": "b0326f5b6ad6a7017b73bea1d93321f75d22f104ca8a00e2b84523169abe421f"
+    }
+  },
+  "offline": {
+    "xbl": [
+      {
+        "fdt_offset": 1540,
+        "nodes": 190,
+        "declared": {
+          "0x0": "pmk8550@0",
+          "0x1": "pm8550@1",
+          "0x3": "pm8550ve@3",
+          "0x4": "luminous@4",
+          "0x5": "pm8550vs@5",
+          "0x6": "pm8550ve@6",
+          "0x7": "pm8750bh@7",
+          "0x8": "pm8550ve@8",
+          "0x9": "pm8550vs@9",
+          "0xa": "pmr735d@a",
+          "0xc": "pm8010@c",
+          "0xd": "pm8010@d"
+        }
+      },
+      {
+        "fdt_offset": 34568,
+        "nodes": 848,
+        "declared": {
+          "0x0": "pmk8550@0",
+          "0x1": "pm8550@1",
+          "0x3": "pm8550ve@3",
+          "0x4": "luminous@4",
+          "0x5": "pm8550vs@5",
+          "0x6": "pm8550ve@6",
+          "0x7": "pm8750bh@7",
+          "0x8": "pm8550ve@8",
+          "0x9": "pm8550vs@9",
+          "0xa": "pmr735d@a",
+          "0xc": "pm8010@c",
+          "0xd": "pm8010@d"
+        }
+      }
+    ],
+    "aop": {
+      "resources": 93,
+      "parents": {
+        "ldok6": "smpg3",
+        "ldob4": "smpg3",
+        "ldob11": "smpi7",
+        "ldob12": "smpg3",
+        "ldob13": "bobb1",
+        "ldom1": "smpi7",
+        "ldom2": "smpi7",
+        "ldom3": "bobb2",
+        "ldom4": "bobb2",
+        "ldom5": "smpg3",
+        "ldom6": "smpg3",
+        "ldom7": "bobb1",
+        "ldon1": "smpd1",
+        "ldon2": "smpd1",
+        "ldon3": "bobb2",
+        "ldon4": "bobb2",
+        "ldon5": "bobb1",
+        "ldon6": "smpg3",
+        "ldon7": "bobb1"
+      },
+      "smpg3_children": [
+        "ldob1",
+        "ldob4",
+        "ldob10",
+        "ldob12",
+        "ldob15",
+        "ldof3",
+        "ldok6",
+        "ldom5",
+        "ldom6",
+        "ldon6"
+      ]
+    }
+  },
+  "debugfs_mounted_at_initial_inspection": false,
+  "smem_array_read": false
+}
