@@ -31,6 +31,7 @@ MQ_IOSCHED_ADIOS MQ_IOSCHED_DEFAULT_ADIOS FUSE_BPF NET_ACT_CONNMARK TCP_CONG_BIC
 IP6_NF_TARGET_HL IP_SET NET_SCH_FQ NET_SCH_FQ_CODEL NET_SCH_CAKE NTSYNC LRNG
 """.split(), "y"))
 REQUIRED.update(dict.fromkeys("""
+BBG_BLOCK_BOOT BBG_BLOCK_RECOVERY
 HZ_100 HZ_300 HZ_1000 MODULE_SIG_FORCE MODULE_ALLOW_MISSING_NAMESPACE_IMPORTS
 TRIM_UNUSED_KSYMS CFS_BANDWIDTH CGROUP_PIDS ZSWAP CMDLINE_FORCE ZRAM_WRITEBACK
 """.split(), "n"))
@@ -82,6 +83,14 @@ def reference():
     return load(REFERENCE)
 
 
+def build_reference():
+    # Keep the #356 baseline immutable. Only BBG_BLOCK_RECOVERY changes from y to n.
+    return reference() | {
+        "config_raw_sha256": "ab0489527afa06f6dd6bd61351465f8e50c382f34dbc09465fc6fe0cb1767766",
+        "config_canonical_sha256": "ea23b4a40aef16ebfed0d80d156d33e4301fcf2d352199d3d9e2e03857f258d0",
+    }
+
+
 def contract(ref):
     # Reuse the production toolchain, object CRCs, genksyms and selected BTF contract.
     # Never admit the previous kernel's optional config transition on this path.
@@ -113,7 +122,7 @@ def exact_config(path, ref):
 
 
 def preflight_data(w):
-    ref = reference()
+    ref = build_reference()
     out, evidence = w / "production-evidence", w / "experiment-evidence"
     c = contract(ref)
     choice = prod.select_inputs(c, json.loads(os.environ["BUILD_INPUTS_JSON"]))
@@ -121,7 +130,7 @@ def preflight_data(w):
     choice["profile"] = PROFILE
     need(choice == load(out / "selection.json"), "selection changed")
     checks = prod.preflight_checks(c, w, choice)
-    checks["exact_356_config"] = checks.pop("exact_rc2_build_config") and exact_config(w / "kout/.config", ref)
+    checks["exact_recovery_config"] = checks.pop("exact_rc2_build_config") and exact_config(w / "kout/.config", ref)
     merge = load(out / "source-merge.json")
     checks["source_base"] = (merge["roots"] == dodge_merge.ROOTS and
                              merge["source_tree"] == dodge_merge.FINAL_TREE and
@@ -211,7 +220,7 @@ def drivers(image, modinfo, versions):
 
 
 def linked_checks(w):
-    ref = reference()
+    ref = build_reference()
     c = contract(ref)
     kout, ev, out = w / "kout", w / "experiment-evidence", w / "production-evidence"
     table = kout / "vmlinux.symvers"

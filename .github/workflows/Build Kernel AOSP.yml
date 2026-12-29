@@ -59,7 +59,7 @@ on:
         type: boolean
         default: true
       baseband_guard:
-        description: 'Enable Baseband Guard (Anti-brick modem protection)'
+        description: 'Enable Baseband Guard (modem protection, recovery writes allowed)'
         required: false
         type: boolean
         default: true
@@ -897,6 +897,7 @@ jobs:
         run: |
           cd kernel_workspace
           echo "CONFIG_BBG=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "# CONFIG_BBG_BLOCK_RECOVERY is not set" >> ./common/arch/arm64/configs/gki_defconfig
           cd ./common
           git init Baseband-guard
           git -C Baseband-guard remote add origin https://github.com/cctv18/Baseband-guard.git
@@ -1091,6 +1092,7 @@ jobs:
             for symbol in \
               LTO_NONE LTO_CLANG_FULL LTO_CLANG_THIN AUTOFDO_CLANG \
               CMDLINE CMDLINE_EXTEND CMDLINE_FORCE SWAP ZRAM ZSMALLOC ZRAM_WRITEBACK ZRAM_MULTI_COMP ZRAM_DEF_COMP ZRAM_DEF_COMP_LZORLE ZSMALLOC_CHAIN_SIZE EXT4_FS \
+              BBG BBG_BLOCK_BOOT BBG_BLOCK_RECOVERY \
               HZ HZ_100 HZ_250 HZ_300 HZ_1000 NO_HZ_IDLE NO_HZ_FULL \
               NETWORK_FILESYSTEMS NFS_FS NFS_V2 NFS_V3 NFS_V3_ACL \
               NFS_V4 NFS_V4_1 NFS_V4_2 NFS_V4_2_READ_PLUS \
@@ -1140,7 +1142,7 @@ jobs:
           grep -qx 'CONFIG_VPNHIDE=y' "$CFG" || { echo "::error::VPNHIDE is not built in"; exit 1; }
           grep -qx 'CONFIG_MODVERSIONS=y' "$CFG" || { echo "::error::MODVERSIONS is not enabled"; exit 1; }
 
-          # Check the prepared Dodge tree and the resolved configuration against #356.
+          # Check the prepared Dodge tree and the recovery-enabled variant of the #356 configuration.
           python3 "$GITHUB_WORKSPACE/ci-tools/.github/scripts/dodge_production.py" preflight "$GITHUB_WORKSPACE"
 
           # Check the resolved configuration and pass the profile via the
@@ -1436,6 +1438,7 @@ jobs:
           echo "ADIOS: ${{ github.event.inputs.adios_enable }}" >> ./ak3.log
           echo "Re-Kernel: ${{ github.event.inputs.rekernel_enable }}" >> ./ak3.log
           echo "BBG: ${{ github.event.inputs.baseband_guard }}" >> ./ak3.log
+          echo "BBG_BLOCK_RECOVERY: n" >> ./ak3.log
           echo "NTSync: ${{ github.event.inputs.ntsync_enable }}" >> ./ak3.log
           echo "Droidspaces: ${{ github.event.inputs.droidspaces_enable }}" >> ./ak3.log
           echo "IP_SET+IPv6NAT: ${{ github.event.inputs.ip_set_enable }}" >> ./ak3.log
@@ -1613,7 +1616,7 @@ jobs:
           - **BBR/Brutal:** ${{ github.event.inputs.bbr_enable }}
           - **BBRv3:** true (stock)
           - **ADIOS IO:** ${{ github.event.inputs.adios_enable }}
-          - **Baseband Guard:** ${{ github.event.inputs.baseband_guard }}
+          - **Baseband Guard:** ${{ github.event.inputs.baseband_guard }} (BBG_BLOCK_RECOVERY=n)
           - **Fengchi:** ${{ github.event.inputs.fengchi }}
           - **Oryon CPU Optimizations:** ${{ github.event.inputs.cpu_opt }}
           - **Unicode Fix:** true (stock)

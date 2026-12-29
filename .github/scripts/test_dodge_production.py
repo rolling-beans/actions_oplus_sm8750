@@ -46,13 +46,24 @@ class Production(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.dodge_series.prepare(row, raw + b"\n")
 
+    def test_recovery_profile(self):
+        old, new = gate.reference(), gate.build_reference()
+        self.assertEqual(set(old), set(new))
+        self.assertEqual({k for k in old if old[k] != new[k]},
+                         {"config_raw_sha256", "config_canonical_sha256"})
+        self.assertEqual(gate.REQUIRED["CONFIG_BBG"], "y")
+        self.assertEqual(gate.REQUIRED["CONFIG_BBG_BLOCK_BOOT"], "n")
+        self.assertEqual(gate.REQUIRED["CONFIG_BBG_BLOCK_RECOVERY"], "n")
+
     def test_constraints_even_with_matching_digests(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = Path(tmp) / "config"
             for mutation in ({}, {"CONFIG_ZRAM_WRITEBACK": "y"}, {"CONFIG_ZSMALLOC": "m"},
+                             {"CONFIG_BBG": "n"}, {"CONFIG_BBG_BLOCK_RECOVERY": "y"},
+                             {"CONFIG_BBG_BLOCK_BOOT": "y"}, {"CONFIG_BBG_BLOCK_RECOVERY": None},
                              {"CONFIG_HZ": "1000"}, {"CONFIG_CMDLINE": '""'}):
                 cfg.write_text("".join(f"# {k} is not set\n" if v == "n" else f"{k}={v}\n"
-                                       for k, v in (gate.REQUIRED | mutation).items()))
+                                       for k, v in (gate.REQUIRED | mutation).items() if v is not None))
                 ref = {"config_raw_sha256": gate.prod.digest(cfg),
                        "config_canonical_sha256": gate.prod.canonical(gate.prod.config(cfg))}
                 self.assertEqual(gate.exact_config(cfg, ref), not mutation)
