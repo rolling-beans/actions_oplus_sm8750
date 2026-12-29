@@ -1,0 +1,306 @@
+{
+  "stage": "R4.22",
+  "base": "313ac933b0464f0e108c507f483dc7e46401b1b1",
+  "phase": "first_boot_verified_after_access_restored",
+  "previous": "access.json",
+  "status": "BOOT_CONFIRMED_356_REVIEW_REQUIRED",
+  "date": "2026-12-29",
+  "time_zone": "UTC",
+  "reads": {
+    "first": "08:20:50",
+    "cpufreq": [
+      [
+        "08:20:58",
+        "08:21:17"
+      ],
+      [
+        "08:22:15",
+        "08:22:34"
+      ]
+    ],
+    "identity_zram_modules": [
+      "08:21:27",
+      "08:21:30"
+    ],
+    "observer": [
+      "08:21:45",
+      "08:21:47"
+    ],
+    "early_log": [
+      "08:22:06",
+      "08:22:07"
+    ],
+    "details": [
+      "08:22:54",
+      "08:24:32"
+    ],
+    "warnings_and_cpufreq": "08:25:25",
+    "last": "08:26:06"
+  },
+  "uptime_s": [
+    555.19,
+    871.46
+  ],
+  "observer": {
+    "script": "observe.sh",
+    "exit": 0,
+    "result": "R422 DISK_356_CLEAN37_LIVE_356_OK",
+    "partitions_match": "../r421/result.json",
+    "boot_b": 356,
+    "init_boot_b": "CLEAN37",
+    "control_match_count": 4,
+    "boot_image_payload_verified": true,
+    "permit_absent": true
+  },
+  "live": {
+    "build": 356,
+    "gnu_build_id": "803e30acc5852e1b1715e9ad7ff46ebec97475e1",
+    "notes_sha256": "de7fd78453b5d2b79401772b281cc70f48e3ea536302701ba76e1597384460f7",
+    "btf_sha256": "26132b7973a688ca851e6ecd38a4e028482fe615061d0b8122154a2304c11ca6",
+    "ikconfig_raw_sha256": "db41b2f3e4abf2fd8c34d3d49cbf80e128921004f84614370db8f46f3f301d02",
+    "release": "6.6.164-palaziks-ShiftPorts",
+    "rom": "crDroid v13.2-20261222 #37",
+    "boot_completed": true,
+    "vendor_all_modules_ready": true,
+    "current": "B",
+    "active": "B",
+    "bootable": true,
+    "successful": true,
+    "ota_clear": true,
+    "selinux": "Enforcing",
+    "sim_loaded": 2,
+    "registration_voice": [
+      0,
+      0
+    ],
+    "registration_data": [
+      0,
+      0
+    ],
+    "traffic_or_call_test": false
+  },
+  "root": {
+    "uid": 0,
+    "version": 35354,
+    "revision": "177b0144",
+    "mode": "Built-in",
+    "init_s": 0.369992,
+    "manager": 35354,
+    "apk_and_ksud_hashes_match": true,
+    "second_kernelsu_lkm_seen": false
+  },
+  "modules": {
+    "live": 570,
+    "nomount_loaded_s": 0.289099,
+    "nomount_sysfs": "24 (900)",
+    "nomount_module_at_s": 4.288159,
+    "nomount_module_version": "v2.4.1 (900)",
+    "nomount_enabled": true,
+    "nomount_update_marker": false,
+    "vpnhide_ctrl_in_tree_s": 0.412974,
+    "vpnhide_module_version": "v3.1.1",
+    "enabled_directories": 24,
+    "skipped_directories": 5,
+    "pending_directories": 0,
+    "protector": 152,
+    "protector_markers_seen": false,
+    "not_in_proc_modules": [
+      "kernelsu",
+      "nomount",
+      "vpnhide_kmod",
+      "zram",
+      "zsmalloc"
+    ],
+    "application_behavior_tested": false
+  },
+  "logs": {
+    "early_source": "ksu dmesg snapshot",
+    "matches_running_banner": true,
+    "early_range_s": [
+      0,
+      34.115127
+    ],
+    "early_lines": 11295,
+    "live_first_available_s": 2.582007,
+    "android_main_system_start_after_early_period": true,
+    "pstore_count": 0,
+    "unknown_symbols_versions_duplicate_exports_signature_failure_seen": false,
+    "expected_modprobe_errors": [
+      "zsmalloc",
+      "zram"
+    ],
+    "warning_count": 4,
+    "debugfs": {
+      "function": "debugfs_create_str",
+      "line": 938,
+      "at_s": [
+        0.368782,
+        0.368957
+      ],
+      "caller": "icc_debugfs_client_init",
+      "caller_offsets": [
+        "0xbc",
+        "0xd8"
+      ],
+      "names": [
+        "src_node",
+        "dst_node"
+      ],
+      "mode": "0600",
+      "write_mask": "0222",
+      "debugfs_mounted_in_observer": false,
+      "source_matches_prepared_354_and_356": [
+        {
+          "repo": "crdroidandroid/android_kernel_oneplus_sm8750",
+          "ref": "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+          "path": "drivers/interconnect/debugfs-client.c",
+          "h": "1fe31e18dd07bd70ac7c983a200dace4e520462203f940fd8851a47cd2a22987"
+        },
+        {
+          "repo": "crdroidandroid/android_kernel_oneplus_sm8750",
+          "ref": "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+          "path": "fs/debugfs/file.c",
+          "h": "f77cc6f3446d09d154485c5808364dfe11ead315187c1ecd5a77ca9eac62dea0"
+        },
+        {
+          "repo": "crdroidandroid/android_kernel_oneplus_sm8750",
+          "ref": "807d8c34a74fa74debabf4e5a72b950baddd3c9b",
+          "path": "drivers/interconnect/core.c",
+          "h": "f215c669398f07848840d65670946552a9b1c22f7ad67c3fb13cc079c8856d8b"
+        }
+      ]
+    },
+    "pmic": {
+      "function": "pmic_arb_wait_for_done",
+      "at_s": [
+        0.626185,
+        0.627665
+      ],
+      "probe_targets": [
+        "0-0d",
+        "0-04"
+      ],
+      "register": "0x104",
+      "status": "0x3",
+      "probe_return": -5,
+      "cause_known": false
+    },
+    "haptics": {
+      "message": "polling HPWR_INTF timeout",
+      "at_s": 32.463704,
+      "further_hits_since_s": 33.365449,
+      "further_hits": 0
+    }
+  },
+  "config": [
+    "CONFIG_HZ_250=y",
+    "CONFIG_HZ=250",
+    "CONFIG_SWAP=y",
+    "CONFIG_ZSMALLOC=y",
+    "CONFIG_ZSMALLOC_CHAIN_SIZE=8",
+    "CONFIG_ZRAM=y",
+    "CONFIG_ZRAM_DEF_COMP=\"lzo-rle\"",
+    "# CONFIG_ZRAM_WRITEBACK is not set",
+    "CONFIG_ZRAM_MULTI_COMP=y",
+    "CONFIG_KSU=y",
+    "CONFIG_NOMOUNT=y",
+    "CONFIG_CRYPTO_LZ4K=y",
+    "CONFIG_CRYPTO_LZ4KD=y"
+  ],
+  "zram": {
+    "builtin_zram_zsmalloc_confirmed": true,
+    "cmdline": "module_blacklist=zram,zsmalloc",
+    "device_added_s": 0.359722,
+    "zsmalloc_blacklist_s": [
+      1.294094,
+      1.29602
+    ],
+    "rom_zram_load_refused_s": 1.294135,
+    "directory_entries": 38,
+    "missing_with_enoent": [
+      "backing_dev",
+      "bd_stat",
+      "writeback",
+      "writeback_limit",
+      "writeback_limit_enable"
+    ],
+    "writeback_supported": false,
+    "capacity_nonzero_s": 22.408622,
+    "capacity_sectors": 12582912,
+    "swap_added_s": 22.421486,
+    "swap_kib": 6291452,
+    "capacity_zero_s": 29.745251,
+    "add_to_zero_s": 7.323765,
+    "exact_swapoff_completion_s": null,
+    "early_compressor": null,
+    "swappiness_guard_msk": "11:11:58",
+    "swappiness_change": [
+      100,
+      0
+    ],
+    "disable_script": "disable_zram.sh",
+    "before_swapoff_used_kib": 0,
+    "before_swapoff_available_kib": 19644212,
+    "swapoff_and_reset_success_msk": "11:12:04",
+    "followups_inactive_msk": [
+      "11:12:09",
+      "11:12:14"
+    ],
+    "after_reset": "lzo [lzo-rle] lz4 lz4hc 842 zstd",
+    "observed_crypto": [
+      "lz4",
+      "lz4hc",
+      "lz4k",
+      "lz4kd",
+      "lzo",
+      "lzo-rle",
+      "zstd"
+    ],
+    "mmd_setup": "stopped",
+    "late_samples": [
+      {
+        "uptime_s": 592.83,
+        "swap_total_kib": 0,
+        "swap_free_kib": 0,
+        "active_swaps": 0,
+        "disksize": 0,
+        "mm_stat_all_zero": true,
+        "mem_available_kib": 15654216,
+        "psi_avg10_some_full": [
+          0,
+          0
+        ],
+        "battery_c": 30.6
+      },
+      {
+        "uptime_s": 739.62,
+        "swap_total_kib": 0,
+        "swap_free_kib": 0,
+        "active_swaps": 0,
+        "disksize": 0,
+        "mm_stat_all_zero": true,
+        "mem_available_kib": 15094028,
+        "psi_avg10_some_full": [
+          0,
+          0
+        ],
+        "battery_c": 30.3,
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      {
+        "uptime_s": 871.46,
+        "active_swaps": 0,
+        "disksize": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "oom_kill": 0
+      }
+    ]
+  },
+  "investigator_device_writes": false,
+  "trace_enabled_by_investigator": false,
+  "investigator_reboots": 0,
+  "release_allowed": false,
+  "long_term_stability_confirmed": false
+}
