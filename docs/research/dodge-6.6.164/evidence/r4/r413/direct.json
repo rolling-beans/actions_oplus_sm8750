@@ -1,0 +1,82 @@
+{
+  "stage": "R4.13",
+  "phase": "direct_start_read_only_check",
+  "source_revision": "9697181a4b819ac3762bf3c21232497e0ac1b4d5",
+  "date": "2026-12-29",
+  "previous": "../r413/readiness.json",
+  "windows_usb_reprobe": false,
+  "observation_utc": [
+    "03:29:48",
+    "03:29:51"
+  ],
+  "observation_msk": [
+    "06:29:48",
+    "06:29:51"
+  ],
+  "observer_rendered_sha256": "52336d2c836ad8f2c854287cc8a4c8bd8c592505729d6f0f96b5a9475d34dda3",
+  "observer_exit": 0,
+  "ssh_exit": 0,
+  "result": "TARGET_BYTES",
+  "sha256_class": {
+    "boot_b": "TEST354",
+    "init_boot_b": "CLEAN37",
+    "vbmeta_b": "MATCH",
+    "vendor_boot_b": "MATCH",
+    "dtbo_b": "MATCH",
+    "recovery_b": "MATCH"
+  },
+  "context": {
+    "stock_kernel": "6.6.164-4k-g8dc24ab4282d",
+    "rom": "v13.2-20261222 #37",
+    "active_slot": "b",
+    "current_slot": "b",
+    "bootable_b": true,
+    "successful_b": true,
+    "merge": 0,
+    "snapshot_entries": 0,
+    "boot_completed": true,
+    "vendor_all_modules_ready": true,
+    "uptime_exceeds_3_days": true,
+    "boot_stable_during_probe": true,
+    "selinux": "Enforcing",
+    "manager_35354_and_ksud_hashes_match": true,
+    "permit_seen": false,
+    "battery_percent": 70,
+    "ac_powered": true,
+    "battery_tenths_c": 333
+  },
+  "autoload": {
+    "observed_utc": [
+      [
+        "03:30:28",
+        "03:30:29"
+      ],
+      [
+        "03:30:39",
+        "03:30:39"
+      ]
+    ],
+    "active_sh_rc": 70,
+    "active_ko": [
+      "nomount.ko",
+      "vpnhide_kmod.ko"
+    ],
+    "skipped_disable_or_remove_sh_rc": 28,
+    "skipped_disable_or_remove_ko": 7,
+    "pending_sh_rc": 6,
+    "pending_ko": 0,
+    "prior_three_script_digests_seen_under_modules": true,
+    "protector_active_and_pending_version": 152,
+    "four_protector_hashes_match": true,
+    "protector_marker_set_seen": false,
+    "scope": "Inventory and selected SHA-256 comparisons only, no module code executed"
+  },
+  "operations": {
+    "partition_writes": false,
+    "permit_issued": false,
+    "device_mode_change": false,
+    "reboot_in_this_check": false,
+    "boot_candidate_observed": false,
+    "release_allowed": false
+  }
+}
