@@ -188,7 +188,7 @@ jobs:
       - name: Check reviewed dependency profile
         run: |
           set -euo pipefail
-          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py test_dodge_refresh.py test_dodge_r33.py test_dodge_r42.py; do
+          for test in test_dependency_kmi.py test_zstd_r2.py test_lz4_r2.py test_production_refresh.py test_dependency_versions.py test_susfs_kallsyms_verify.py test_dodge_gate.py test_dodge_refresh.py test_dodge_r33.py test_dodge_r42.py test_dodge_r417.py; do
             PYTHONDONTWRITEBYTECODE=1 python3 "ci-tools/.github/scripts/$test"
           done
           python3 ci-tools/docs/research/dodge-6.6.164/kmi/check_kmi.py
@@ -1231,10 +1231,10 @@ jobs:
           python3 ci-tools/.github/scripts/dependency_versions.py finalize "$W" /tmp/kbuild.log
           python3 ci-tools/.github/scripts/dodge_gate.py linked "$W"
 
-      - name: Dodge R3.3 post-link certificate and first request diagnostics
+      - name: Dodge R4.17 verify R3.3 results and exact 355 delta
         id: certificate_review
         if: always() && steps.kernel_build.outcome == 'success'
-        run: python3 -B ci-tools/.github/scripts/dodge_r33.py "$GITHUB_WORKSPACE"
+        run: python3 -B ci-tools/.github/scripts/dodge_r42.py review-r417 "$GITHUB_WORKSPACE"
 
       - name: SUSFS — verify linked kallsyms
         id: susfs_review
@@ -1244,7 +1244,7 @@ jobs:
           export PATH="$GITHUB_WORKSPACE/kernel_workspace/$CLANG_REV/bin:$PATH"
           python3 ci-tools/.github/scripts/susfs_kallsyms_verify.py linked "$GITHUB_WORKSPACE"
 
-      - name: Dodge R4.2 bind raw Image to reviewed diagnostics
+      - name: Dodge R4.17 bind raw Image to reviewed diagnostics
         id: review_image
         if: >-
           ${{ !cancelled() && env.DODGE_REVIEW_OUTPUT == 'review-image' &&
@@ -1253,7 +1253,7 @@ jobs:
               steps.kernel_build.outcome == 'success' && steps.rom_checks.outcome == 'success' &&
               steps.strict_link.outcome == 'failure' && steps.certificate_review.outcome == 'success' &&
               steps.susfs_review.outcome == 'success' }}
-        run: python3 -B ci-tools/.github/scripts/dodge_r42.py capture "$GITHUB_WORKSPACE"
+        run: python3 -B ci-tools/.github/scripts/dodge_r42.py capture "$GITHUB_WORKSPACE" --r417
 
       - name: 📋 Preserve resolved kernel config
         id: diagnostics
@@ -1292,11 +1292,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Dodge R4.2 retain review files only
+      - name: Dodge R4.17 retain review files only
         if: ${{ !cancelled() && steps.review_image.outcome == 'success' && steps.diagnostics.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: dodge-6.6.164-r42-review-${{ github.run_id }}-${{ github.run_attempt }}
+          name: dodge-6.6.164-r417-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             r42-review/Image
             r42-review/review.json

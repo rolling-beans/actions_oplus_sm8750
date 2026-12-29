@@ -10,6 +10,7 @@ import sys
 import dodge_boot as boot
 import dodge_gate as gate
 import dodge_r33 as diag
+import dodge_r417 as refresh
 from dodge_boot import need, digest
 from dodge_gate import load, prod
 
@@ -69,34 +70,44 @@ def strict(link, review, who):
          all(v is True for v in review["diagnostic_checks"].values()), "post-link review")
 
 
-def profile(root, who):
+def profile(root, who, *, r417=False):
     """Also usable on #352, which has diagnostics but no retrievable raw Image."""
     out = root / "production-evidence"
     need(prod.digest(R35 / "ci.json") == INDEX, "reference index")
     index = load(R35 / "ci.json")["artifact"]["entries"]
-    hashes = {path: prod.digest(root / path) for path in BOUND}
-    for path in FIXED:
-        need(hashes[path] == index[path]["sha256"], "changed vs #352: " + path)
+    hashes = {path: prod.digest(root / path) for path in BOUND + (refresh.EXTRA if r417 else [])}
+    historical = {p: index[p]["sha256"] for p in FIXED}
+    if r417:
+        refresh.fixed(hashes, historical)
+    else:
+        for path in FIXED:
+            need(hashes[path] == historical[path], "changed vs #352: " + path)
     link = load(out / "linked-report.json")
-    strict(link, load(out / "diagnostic-review.json"), who)
+    validate = refresh.strict if r417 else strict
+    validate(link, load(out / "diagnostic-review.json"), who)
     need(link["rom"] == load(out / "rom-review.json"), "ROM result")
     need((out / "image.sha256").read_text() == link["image_sha256"] + "  " + prod.IMAGE + "\n",
          "image.sha256")
     versions = load(out / "dependency-versions-final.json")
-    ref = load(R35 / "dependency-versions-final.json")
-    need(versions["workflow_commit"] == who["head"] and versions["dynamic"] == ref["dynamic"],
-         "workflow or dependency revision")
+    if r417:
+        refresh.dependencies(out, versions, who)
+    else:
+        ref = load(R35 / "dependency-versions-final.json")
+        need(versions["workflow_commit"] == who["head"] and versions["dynamic"] == ref["dynamic"],
+             "workflow or dependency revision")
     merge = load(out / "source-merge.json")
     need(merge["roots"] == gate.dodge_merge.ROOTS and merge["lts_tree"] == gate.dodge_merge.LTS_TREE
          and merge["source_tree"] == gate.dodge_merge.FINAL_TREE, "merged sources")
     prep = load(out / "prepared-manifest.json")
-    need(prep == load(R35 / "prepared-manifest.json"), "prepared source drift")
+    expected = refresh.reference()["sources"]["after"] if r417 else load(R35 / "prepared-manifest.json")
+    need(prep == expected, "prepared source drift")
     rows = replay.manifest(out / "prepared-files.jsonl.gz", prep)
     zram = load(R35 / "zram.json")
     cmd = load(R35.parent / "preboot/cmdline.json")
     for group in (zram["source_sha256"], cmd["inputs"]):
         need(all(rows[k][1] == v for k, v in group.items()), "zRAM or cmdline sources")
-    need(zram_link.inspect((root / "experiment-evidence/vmlinux.btf").read_bytes()) == zram["btf"],
+    expected_btf = refresh.zram_reference(zram["btf"]) if r417 else zram["btf"]
+    need(zram_link.inspect((root / "experiment-evidence/vmlinux.btf").read_bytes()) == expected_btf,
          "zRAM BTF")
     kall = load(root / "experiment-evidence/susfs-kallsyms-linked.json")
     need(kall["linked_kallsyms"] == kall["system_map"] ==
@@ -120,8 +131,8 @@ def certificate(image, report):
     return cert["spki_sha256"]
 
 
-def inspect(root, path, who):
-    hashes = profile(root, who)
+def inspect(root, path, who, *, r417=False):
+    hashes = profile(root, who, r417=r417)
     out = root / "production-evidence"
     link, trust = (load(out / s) for s in ("linked-report.json", "trust-review.json"))
     layout = boot.plan(path.lstat().st_size)
@@ -141,7 +152,7 @@ def inspect(root, path, who):
     suffix = gate.dodge_modules.vermagic(path, release)
     need(suffix == load(out / "module-review.json")["vermagic_suffix"], "vermagic")
     spki = certificate(raw, trust)
-    return dict(schema=1, identity=who, image=info, planned_layout=layout,
+    report = dict(schema=1, identity=who, image=info, planned_layout=layout,
                 kernel_release=release, vermagic_suffix=suffix, module_spki_sha256=spki,
                 config_sha256=digest(config), compiled_cmdline=cmdline,
                 cmdline_runtime=None, zram_builtin=True, zram_writeback_compiled=False,
@@ -149,12 +160,19 @@ def inspect(root, path, who):
                 evidence_sha256=hashes, status="REVIEW_REQUIRED", boot_allowed=False,
                 boot_tested=False, release_allowed=False, packaged=False,
                 strict_failed=sorted(diag.OLD | diag.PAIR))
+    if r417:
+        btf = (root / "experiment-evidence/vmlinux.btf").read_bytes()
+        need(digest(btf) == hashes["experiment-evidence/vmlinux.btf"] and raw.count(btf) == 1,
+             "linked BTF not unique in Image")
+        report.update(schema=2, profile="R4.17", comparison_sha256=refresh.REFERENCE,
+                      strict_failed=sorted(k for k, ok in link["checks"].items() if not ok))
+    return report
 
 
-def capture(root, who):
+def capture(root, who, *, r417=False):
     """The failed strict step stays failed. Never upload an unchecked raw file."""
     path = root / prod.IMAGE
-    report = inspect(root, path, who)
+    report = inspect(root, path, who, r417=r417)
     target = root / "r42-review"
     target.mkdir()
     raw = boot.regular(path, report["image"]["bytes"])
@@ -167,10 +185,10 @@ def capture(root, who):
     return report
 
 
-def verify(root, folder, who):
+def verify(root, folder, who, *, r417=False):
     need({p.name for p in folder.iterdir()} == {"Image", "review.json"} and
          not any(p.is_symlink() for p in folder.iterdir()), "unexpected review files")
-    report = inspect(root, folder / "Image", who)
+    report = inspect(root, folder / "Image", who, r417=r417)
     need(report == load(folder / "review.json") == load(root / "production-evidence/r42-review.json"),
          "different review copies or run binding")
     return report
@@ -179,21 +197,34 @@ def verify(root, folder, who):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="action", required=True)
-    modes.add_parser("capture").add_argument("workspace", type=Path)
+    modes.add_parser("review-r417").add_argument("workspace", type=Path)
+    capture_parser = modes.add_parser("capture")
+    capture_parser.add_argument("workspace", type=Path)
+    capture_parser.add_argument("--r417", action="store_true")
     p = modes.add_parser("verify")
     p.add_argument("workspace", type=Path, help="extracted diagnostics")
     p.add_argument("folder", type=Path, help="extracted review artifact")
+    p.add_argument("--r417", action="store_true")
     for key in ("head", "run", "attempt"):
         p.add_argument("--" + key, required=True)
     p.add_argument("--stock", type=Path, help="directory with #37 boot.img and clean init_boot.img")
     p.add_argument("--boot", type=Path, help="future boot file to compare, requires --stock")
     args = parser.parse_args()
+    if args.action == "review-r417":
+        who = check_env(os.environ)
+        review = diag.collect(args.workspace)
+        out = args.workspace / "production-evidence"
+        refresh.strict(load(out / "linked-report.json"), review, who)
+        refresh.dependencies(out, load(out / "dependency-versions-final.json"), who)
+        print("R4.17 reviewed #355 delta only. Strict result remains REVIEW_REQUIRED.")
+        return
     if args.action == "capture":
-        result = capture(args.workspace, check_env(os.environ))
+        result = capture(args.workspace, check_env(os.environ), r417=args.r417)
     else:
         if args.boot and not args.stock:
             parser.error("--boot needs --stock")
-        result = verify(args.workspace, args.folder, identity(args.head, args.run, args.attempt))
+        result = verify(args.workspace, args.folder, identity(args.head, args.run, args.attempt),
+                        r417=args.r417)
         if args.stock:
             raw = boot.regular(args.folder / "Image", result["image"]["bytes"])
             need(digest(raw) == result["image"]["sha256"], "Image changed")

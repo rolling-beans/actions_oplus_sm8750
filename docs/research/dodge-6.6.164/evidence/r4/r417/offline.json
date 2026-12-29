@@ -1,0 +1,79 @@
+{
+  "base": "9a8ba1e6cc2d1f3cff8c93d454b4ca25139e1ed6",
+  "workflow": {
+    "manual_only": true,
+    "unchanged_inputs": 25,
+    "bash_n": 48,
+    "same_step_conditions": true,
+    "permissions": {
+      "contents": "read"
+    }
+  },
+  "tests": {
+    "test_dependency_kmi.py": 13,
+    "test_zstd_r2.py": 7,
+    "test_lz4_r2.py": 13,
+    "test_production_refresh.py": 19,
+    "test_dependency_versions.py": 24,
+    "test_susfs_kallsyms_verify.py": 3,
+    "test_dodge_gate.py": 18,
+    "test_dodge_refresh.py": 6,
+    "test_dodge_r33.py": 11,
+    "test_dodge_r42.py": 13,
+    "test_dodge_r417.py": 7
+  },
+  "total": 134,
+  "kmi_history": true,
+  "artifacts": {
+    "diag354": {
+      "sha256": "06affd4aaeab3378a529770be72e36d7e98e4b92b5c7ab2583a5a6378a217c81",
+      "entries": 91
+    },
+    "diag355": {
+      "sha256": "f99909142ef852202107f758a430f8603d5bc8b8becb9544b9a753d6af352d3d",
+      "entries": 91
+    },
+    "review354": {
+      "sha256": "f83b62703a8726601af8c4d1d721594ca994946f9829b56aa04ab6c230d3f848",
+      "entries": 2
+    }
+  },
+  "old_354_verified": true,
+  "old_354_image": {
+    "bytes": 44763648,
+    "sha256": "9f1bd94878939dffad35d1847a9ef6ce0b0fdb3b3b7c5f304b737c86a10627df",
+    "memory_bytes": 46268416,
+    "flags": 10
+  },
+  "profile_355_replayed": true,
+  "bound_files": 34,
+  "new_identity_replay_with_mock_trust_only": true,
+  "negative_replay_passed": [
+    "354_review_under_417",
+    "355_under_42",
+    "354_image_with_355_reports",
+    "different_autofdo",
+    "different_bakasu",
+    "different_baseband_guard",
+    "different_nomount",
+    "different_susfs",
+    "different_vpnhide",
+    "altered_actual_driver_version_code",
+    "altered_source_driver_version",
+    "altered_module_version",
+    "altered_bytes",
+    "no_kbuild",
+    "historical_r33_rejects_delta",
+    "modified_kout/.config",
+    "modified_kout/modules.builtin.modinfo",
+    "modified_kout/vmlinux.symvers",
+    "modified_experiment-evidence/vmlinux.btf",
+    "modified_production-evidence/first-requests.json",
+    "modified_production-evidence/prepared-files.jsonl.gz",
+    "modified_production-evidence/prepared-manifest.json",
+    "modified_production-evidence/rom-review.json",
+    "modified_production-evidence/zram-provider.json",
+    "modified_production-evidence/kmi-13.2.json"
+  ],
+  "scope": "No 355 Image exists. The new identity replay uses a simulated trust report. The live CI path requires the new real Image and certificate."
+}

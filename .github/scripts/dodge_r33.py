@@ -213,7 +213,7 @@ def classify(checks, delta, raw_pair):
                 added_checks=sorted(checks.keys() - reference), changed_checks=diff(reference, checks))
 
 
-def review(w):
+def collect(w):
     out, kout = w / "production-evidence", w / "kout"
     result = {"status": "REVIEW_REQUIRED", "release_allowed": False, "boot_tested": False,
               "head": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"),
@@ -259,7 +259,13 @@ def review(w):
         result["errors"]["strict"] = str(exc)
     dump(out / "diagnostic-review.json", result)
     print("R3.3 REVIEW_REQUIRED", checks, result["errors"], flush=True)
-    need(not result["errors"] and all(checks.values()), "new or incomplete R3.3 evidence")
+    return result
+
+
+def review(w):
+    result = collect(w)
+    need(not result["errors"] and all(result["diagnostic_checks"].values()),
+         "new or incomplete R3.3 evidence")
 
 
 if __name__ == "__main__":
