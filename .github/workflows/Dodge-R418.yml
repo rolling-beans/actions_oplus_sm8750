@@ -1,0 +1,82 @@
+name: Dodge R4.18 AnyKernel3
+run-name: "Dodge R4.18 · #356 B TEST · verified ZIP"
+on:
+  push:
+    branches: [migration/dodge-6.6.164-r2]
+    paths:
+      - .github/workflows/Dodge-R418.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dodge-r418-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: >-
+      github.repository == 'rolling-beans/actions_oplus_sm8750' &&
+      github.ref == 'refs/heads/migration/dodge-6.6.164-r2' &&
+      github.run_attempt == 1 &&
+      startsWith(github.event.head_commit.message, 'Dodge R4.18 build:')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      AK: tools/dodge-ak3
+      EV: docs/research/dodge-6.6.164/evidence/r4/r418
+      ZIP: Dodge-6.6.164-356-R4.18-AnyKernel3-B-TEST.zip
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check revision, assembly rules and critical files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c "$EV/inputs.sha256"
+          python3 "$AK/test_418.py"
+          mktemp -d "$RUNNER_TEMP/r418-XXXXXXXX" | sed 's/^/WORK=/' >> "$GITHUB_ENV"
+      - name: Download locked R4.12a template and reviewed Image 356
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for kind in review parent; do
+            read -r id hash < <(PYTHONPATH="$AK" python3 -c 'from package418 import SOURCES; import sys; a,_,h=SOURCES[sys.argv[1]]; print(a,h)' "$kind")
+            [[ "$id" =~ ^[0-9]+$ && "$hash" =~ ^[0-9a-f]{64}$ ]]
+            curl -fsSL --retry 3 --max-time 120 --proto '=https' --proto-redir '=https' \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "$WORK/$kind.zip"
+            printf '%s  %s\n' "$hash" "$WORK/$kind.zip" | sha256sum -c -
+          done
+      - name: Recreate the boot-only ZIP and match the offline digest
+        run: |
+          set -euo pipefail
+          inputs=("$WORK/parent.zip" "$WORK/review.zip")
+          python3 "$AK/package418.py" "${inputs[@]}" --out "$WORK/$ZIP" > "$WORK/built.json"
+          python3 "$AK/package418.py" "${inputs[@]}" --verify "$WORK/$ZIP" | diff -u "$WORK/built.json" -
+          diff -u "$EV/package.json" "$WORK/built.json"
+          sha256sum "$WORK/$ZIP"
+          unzip -tq "$WORK/$ZIP"
+      - name: Upload single test ZIP without another ZIP wrapper
+        id: artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.WORK }}/${{ env.ZIP }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check GitHub digest and record the download link
+        env:
+          URL: ${{ steps.artifact.outputs.artifact-url }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          test "${DIGEST#sha256:}" = "$(jq -er .sha256 "$EV/package.json")"
+          printf '[%s](%s)\n\nSHA-256 `%s`\n\nREVIEW_REQUIRED · flash, boot and release not approved.\n' \
+            "$ZIP" "$URL" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"

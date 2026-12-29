@@ -1,0 +1,752 @@
+{
+  "zip_sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3",
+  "simulator": "Linux bubblewrap and files",
+  "shell": "/system/bin/sh",
+  "real_blocks": false,
+  "actual_manager": false,
+  "init_read_only": true,
+  "host_tools_sha256": {
+    "dd": "fb01eb07f92d5ee45fd49ad4d4f33dec705cf2ff6a0a88fdaee3a38bb3bf4731",
+    "mktemp": "ac445b03634104d9b8405553a4d4db2adff72dd16f6948a43320505dc386fa12",
+    "stat": "97d94e6b1188eee89b0485e5e8adf10583e2ae1fcea142090b41caee838c8086",
+    "mksh": "332253891188a2b61ba6fa79cbc962a953219787be0a07fcc3680e9faed22758"
+  },
+  "results": [
+    {
+      "case": "check",
+      "exit": 20,
+      "marker": "CHECK_OK",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "clean",
+      "exit": 0,
+      "marker": "BOOT_READBACK_OK",
+      "writes": [
+        "b"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "no_slot",
+      "exit": 1,
+      "marker": "EXPLICIT_B",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "slot_a",
+      "exit": 1,
+      "marker": "EXPLICIT_B",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "recovery",
+      "exit": 1,
+      "marker": "MANAGER_DIRECTORY",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "ota_dir",
+      "exit": 1,
+      "marker": "POSTINSTALL",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "permissive",
+      "exit": 1,
+      "marker": "CONTEXT",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_rom",
+      "exit": 1,
+      "marker": "ROM",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "busy",
+      "exit": 1,
+      "marker": "BUSY",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "daemon",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "slot_a_bootconfig",
+      "exit": 1,
+      "marker": "BOOTCONFIG",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "spoofed_b",
+      "exit": 1,
+      "marker": "HAL 2",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_next",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "unbootable",
+      "exit": 1,
+      "marker": "HAL 6",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "unsuccessful",
+      "exit": 1,
+      "marker": "HAL 7",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "merging",
+      "exit": 1,
+      "marker": "HAL 4",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "hal_error",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "snaps",
+      "exit": 1,
+      "marker": "SNAPSHOTS",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "snap_boot",
+      "exit": 1,
+      "marker": "SNAPSHOT_BOOT",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "ota_state",
+      "exit": 1,
+      "marker": "OTA_STATE",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "misc",
+      "exit": 1,
+      "marker": "MISC",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "partname",
+      "exit": 1,
+      "marker": "PARTNAME",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "size",
+      "exit": 1,
+      "marker": "SIZE",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "readonly",
+      "exit": 1,
+      "marker": "READ_ONLY",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "vbmeta",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_boot",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "unknown",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "full",
+      "exit": 1,
+      "marker": "BACKUP_BOOT",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "bad_mode",
+      "exit": 1,
+      "marker": "AUTH_FILE",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "stale",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_zip",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "bad_source",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_target",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_init",
+      "exit": 1,
+      "marker": "AUTH_BINDING",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "stock",
+      "exit": 1,
+      "marker": "RUNNING_KERNEL",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "lkm",
+      "exit": 1,
+      "marker": "UNEXPECTED_LKM",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "empty_modules",
+      "exit": 1,
+      "marker": "UNEXPECTED_LKM",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_notes",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_btf",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "late_boot",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "late_init",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "consumed_init",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "change",
+      "exit": 1,
+      "marker": "HAL 1",
+      "writes": [
+        "b"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "refuse",
+      "exit": 1,
+      "marker": "unchanged",
+      "writes": [
+        "b"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "partial_boot",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "b",
+        "rb"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "short_ok",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "b",
+        "rb"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "broken_init",
+      "exit": 1,
+      "marker": "PRIOR_BYTES_RESTORED",
+      "writes": [
+        "b",
+        "rb"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "both",
+      "exit": 1,
+      "marker": "REPAIR_FAILED",
+      "writes": [
+        "b",
+        "rb"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "repair_swap",
+      "exit": 1,
+      "marker": "BACKUP_ID",
+      "writes": [
+        "b"
+      ],
+      "backups": [
+        "boot"
+      ],
+      "consumed": true,
+      "init_unchanged": true
+    },
+    {
+      "case": "r412a",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "r412a_link",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "prev_permit",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "prev_link",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "old_daemon",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_version",
+      "exit": 1,
+      "marker": "APP_VERSION",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "pm_error",
+      "exit": 1,
+      "marker": "APP_QUERY",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "pm_multi",
+      "exit": 1,
+      "marker": "APP_LAYOUT",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "apk_modified",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "native_modified",
+      "exit": 1,
+      "marker": "HASH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "native_missing",
+      "exit": 1,
+      "marker": "FILE",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "late_manager_change",
+      "exit": 1,
+      "marker": "APP_VERSION",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "legacy_auth",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "legacy_link",
+      "exit": 1,
+      "marker": "LEGACY_AUTH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "auth_link",
+      "exit": 1,
+      "marker": "AUTH_FILE",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "temp_fail",
+      "exit": 1,
+      "marker": "BACKUP_CREATE",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "collision",
+      "exit": 1,
+      "marker": "BACKUP_META",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "wrong_path",
+      "exit": 1,
+      "marker": "BACKUP_PATH",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "symlink",
+      "exit": 1,
+      "marker": "BACKUP_META",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "hardlink",
+      "exit": 1,
+      "marker": "BACKUP_META",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "unsafe_mode",
+      "exit": 1,
+      "marker": "BACKUP_META",
+      "writes": [],
+      "backups": [],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "missing_file",
+      "exit": 1,
+      "marker": "BACKUP_BOOT",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "short_backup",
+      "exit": 1,
+      "marker": "BACKUP_META",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "bad_backup",
+      "exit": 1,
+      "marker": "BACKUP_HASH",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    },
+    {
+      "case": "inode",
+      "exit": 1,
+      "marker": "BACKUP_ID",
+      "writes": [],
+      "backups": [
+        "boot"
+      ],
+      "consumed": false,
+      "init_unchanged": true
+    }
+  ]
+}

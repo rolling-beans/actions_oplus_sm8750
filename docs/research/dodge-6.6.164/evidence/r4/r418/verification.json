@@ -1,0 +1,11 @@
+{
+  "avb_bytes": 2368,
+  "boot_sha256": "93792196dd016f0c4a2460a11e92a6848215975418c5d8a21e7e80f900c32a17",
+  "boot_tested": false,
+  "flash_allowed": false,
+  "init_boot_in_zip": false,
+  "kernel_sha256": "c2fbbed9c8d3c3d1faa6897dc30fd5a27739467ca9d33f5aed95e86d74fc45ad",
+  "matches_stock_key": false,
+  "signed_by_test_key": true,
+  "zip_sha256": "55e7e04b51055c71cac91a84ab4a2fadb665ce3f448ed1ae1376135e15617ee3"
+}
