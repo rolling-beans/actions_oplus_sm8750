@@ -1,0 +1,7 @@
+{
+  "records": 6366,
+  "raw_sha256": "ab0489527afa06f6dd6bd61351465f8e50c382f34dbc09465fc6fe0cb1767766",
+  "canonical_sha256": "ea23b4a40aef16ebfed0d80d156d33e4301fcf2d352199d3d9e2e03857f258d0",
+  "rejected_controls": 5,
+  "actual_kernel_build": false
+}
